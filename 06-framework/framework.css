@@ -1,0 +1,1619 @@
+/* ==========================================================================
+   Raons · framework.css
+   Vigente · 2026-12-15 · Sustituye a web/maquetas/assets/css/framework.css (primera versión, retirada en T5).
+   Contrato: 05-diseno/DESIGN.md (v2). Decisiones: 00-proyecto/decisiones.md (R01, R02, F01-F14, D09).
+   Guía de uso: 06-framework/framework-ui.md. Pasa tal cual al tema PHP (D04, stack.md).
+
+   Reglas de esta hoja (R01, R02):
+   - Cada estilo se escribe una vez: clase base + modificadores BEM. Nombres genéricos, nunca de una página.
+   - Tamaño, interlineado y espaciado de letras SOLO en la sección 4 (estilos .t-*). Los componentes no los tocan.
+   - Colores, espacios y medidas SOLO con los tokens de la sección 2. Fuera de :root no hay valores en px.
+   - clamp() solo en los 4 tamaños de la agencia (Portada, Títol, Subtítol, Entradeta).
+     Todo lo demás: valor móvil hasta 1023 y valor desktop desde 1024 (un único cambio, en :root).
+   - Sin max-width para clavar cortes de línea del Figma (F13).
+
+   Orden: 1 fuentes · 2 tokens · 3 base · 4 tipografía · 5 tinta · 6 layout · 7 componentes · 8 estados · 9 accesibilidad
+   ========================================================================== */
+
+/* 1. Fuentes -----------------------------------------------------------------
+   Inter 4.1 (rsms/inter, licencia SIL OFL 1.1, assets/fonts/Inter-LICENSE.txt), estática 400 y 500, alojada en local. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/inter-500.woff2") format("woff2");
+}
+
+/* 2. Tokens ------------------------------------------------------------------
+   Color: los 20 de DESIGN §2 (nombres de tokens.css). Ningún color más.
+   Primero el valor móvil; el bloque @media (min-width: 1024px) pone el de desktop. */
+:root {
+  /* 2.1 Color: fondos */
+  --bg-page: #f7f4e9;
+  --bg-surface: #fffdf7;
+  --bg-muted: #eeeadd;
+  --bg-section-alt: #e9e4d2;
+  --bg-accent: #ffcb08;
+  --bg-accent-mid: #ffe071;
+  --bg-inverse: #29271d;        /* token único: si se confirma, pasa a petróleo #0f475d (Paquete §4) */
+  --bg-inverse-warm: #4c3c04;
+  --bg-feature: #222223;
+  --bg-white: #ffffff;
+
+  /* 2.2 Color: texto */
+  --text-primary: #29271d;
+  --text-secondary: #686354;
+  --text-on-accent: #3b351c;
+  --text-inverse: #fffdf7;
+  --text-white: #ffffff;
+  --text-accent: #ffcb08;
+  --text-accent-muted: #a78b00; /* [pendiente] 3,0:1 en etiquetas de 12 px (DESIGN §2) */
+  --text-legacy: #171714;
+
+  /* 2.3 Color: bordes. Las dos últimas son la tinta con transparencia (Agencia, Color: ink/900 al 20 % y al 12 %);
+     no son colores nuevos */
+  --border-default: #d6d0bc;
+  --border-strong: #29271d;
+  --border-tinta-20: color-mix(in srgb, var(--text-primary) 20%, transparent);
+  --border-tinta-12: color-mix(in srgb, var(--text-primary) 12%, transparent);
+
+  /* 2.4 Espaciado (Raons / Dimensions). 12, 20 y 28 vienen del diseño móvil. Más de 48: suma de tokens */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-48: 48px;
+
+  /* 2.5 Ritmo de sección (F07) y pie (Agencia, Footer) */
+  --seccio-pt: 56px;
+  --seccio-pb: 64px;
+  --seccio-pb-gran: 64px;
+  --seccio-gap: var(--space-32);        /* de la cabecera de sección a su contenido */
+  --seccio-intro-gap: var(--space-16);  /* del título de sección a su entradilla */
+  --peu-pt: var(--space-48);
+  --peu-pb: var(--space-48);
+  --peu-padding-inline: var(--marge);
+
+  /* 2.6 Radios (solo los usados; 8 y 12 llegarán con sus componentes) */
+  --radius-16: 16px;
+  --radius-32: 32px;
+  --radius-pill: 999px;
+
+  /* 2.7 Líneas */
+  --linia: 1px;                 /* divisores y contornos */
+  --linia-cita: 3px;            /* línea amarilla de la cita del visor en móvil (Agencia, Visor) */
+  --focus-amplada: 2px;
+  --focus-separacio: 2px;
+
+  /* 2.8 Tipografía (DESIGN §3, F01, R02).
+     Tamaño: clamp() de la agencia en los 4 grandes; el resto, fijo por rango.
+     Interlineado: en px donde la agencia lo da; en los 4 fluidos, la proporción del Figma (76/72…),
+     para que las líneas no se monten mientras el tamaño crece entre 390 y 1023.
+     Espaciado entre letras: % del tamaño (em), F01. */
+  --font-family: "Inter", sans-serif;
+  --pes-regular: 400;
+  --pes-mitja: 500;
+
+  --fs-portada: clamp(40px, 28.1px + 3.05vw, 72px);
+  --lh-portada: 1.075;          /* 43 / 40 */
+  --ls-portada: -0.01em;
+
+  --fs-titol: clamp(28px, 20.6px + 1.9vw, 48px);
+  --lh-titol: 1.125;            /* 54 / 48; móvil sin dato de la agencia: misma proporción [pendiente] */
+  --ls-titol: -0.01em;
+
+  --fs-subtitol: clamp(22px, 18.3px + 0.95vw, 32px);
+  --lh-subtitol: 1.1875;        /* 38 / 32; móvil sin dato: misma proporción [pendiente] */
+  --ls-subtitol: -0.01em;
+
+  --fs-entradeta: clamp(18px, 15.8px + 0.57vw, 24px);
+  --lh-entradeta: 1.4444;       /* 26 / 18 */
+  --ls-entradeta: -0.005em;
+
+  --fs-cos-gran: 16px;
+  --lh-cos-gran: 24px;
+  --fs-cos: 15px;
+  --lh-cos: 22px;
+  --fs-etiqueta: 12px;
+  --lh-etiqueta: 16px;
+  --ls-etiqueta: 0.02em;
+  --fs-interficie: 16px;
+  --lh-interficie: 22px;
+
+  --fs-marca: 56px;             /* «raons.coop» del pie (Agencia, Marca footer) */
+  --lh-marca: 1.0556;           /* sin dato: la proporción de Portada desktop [pendiente] */
+
+  /* 2.9 Layout */
+  --contingut-max: 1344px;      /* desde 1440 px solo crece el margen */
+  --marge: 20px;
+  --marge-nav: 20px;
+  --col-quadern: 300px;         /* columna del cuaderno (240 entre 1024 y 1199) */
+  --gap-quadern: 48px;
+  --mesura-text: 804px;         /* ancho de las entradillas de sección (Agencia, Home) */
+
+  /* 2.10 Medidas de componentes (Agencia, Componentes e Imágenes) */
+  --nav-alcada: 72px;
+  --logo-amplada: 139px;        /* 80 % de 174 × 30 */
+  --logo-alcada: 24px;
+  --boto-alcada: 44px;
+  --boto-padding-block: 9px;
+  --boto-padding-inline: 18px;
+  --boto-fletxa-gap: 2px;
+  --cercle-xl: 44px;
+  --cercle-md: 30px;
+  --cercle-sm: 20px;
+  --icona-xl: 24px;             /* dibujo dentro del círculo XL */
+  --icona-md: 16px;
+  --icona-sm: 12px;
+  --franja-padding-block: var(--space-12);
+  --franja-alcada: auto;
+  --portada-pt: var(--space-32);
+  --portada-pb: var(--seccio-pb);
+  --portada-alcada-min: auto;   /* desktop: alto del bloque de texto del hero en el Figma */
+  --portada-il-lustracio: 320px;
+  --il-lustracio-servei: 266px;
+  --carrusel-targeta: 280px;    /* F11 */
+  --carrusel-gap: var(--space-16);
+  --logotip-amplada: 92px;
+  --logotip-alcada: 56px;
+  --visor-amplada: 1208px;
+  --visor-alcada: 804px;
+  --visor-marge-superior: 12px; /* fondo oscuro que se ve encima de la hoja móvil */
+  --visor-nansa-amplada: 40px;
+  --visor-nansa-alcada: 4px;
+  --visor-indicador: 8px;       /* indicador de scroll del texto (desktop) */
+
+  /* 2.11 Capas y movimiento */
+  --capa-nav: 10;
+  --durada-visor: 300ms;        /* hoja del visor móvil (DESIGN §7) */
+  --corba-visor: ease-out;
+
+  /* 2.12 Foco (DESIGN §6, provisional; F02 claro sobre oscuro) */
+  --focus-color: var(--border-strong);
+}
+
+/* Desktop desde 1024 (provisional, Prompt §4). Único punto de cambio de valores. */
+@media (min-width: 1024px) {
+  :root {
+    --seccio-pt: 80px;
+    --seccio-pb: 96px;
+    --seccio-pb-gran: 120px;
+    --seccio-gap: var(--space-48);
+    --seccio-intro-gap: var(--space-24);
+    --peu-pt: 64px;
+    --peu-pb: 64px;
+    --peu-padding-inline: 64px;
+    --peu-enllacos-amplada: 762px; /* Figma 1440: de x614 al margen derecho; en pantallas menores se encoge */
+
+    --lh-portada: 1.0556;       /* 76 / 72 */
+    --ls-portada: -0.02em;
+    --ls-titol: -0.015em;
+    --lh-entradeta: 1.2917;     /* 31 / 24 */
+    --fs-cos-gran: 19px;
+    --lh-cos-gran: 28px;
+    --fs-cos: 16px;
+    --lh-cos: 24px;
+    --fs-marca: 72px;
+
+    --marge: 48px;
+    --marge-nav: 52px;
+    --col-quadern: 240px;
+
+    --nav-alcada: 92px;
+    --logo-amplada: 174px;
+    --logo-alcada: 30px;
+    --franja-padding-block: 10px;
+    --franja-alcada: 64px;
+    --portada-pt: var(--space-48);
+    --portada-pb: var(--space-48);
+    --portada-alcada-min: 660px;
+    --portada-il-lustracio: 452px;
+    --il-lustracio-servei: 252px;
+    --logotip-amplada: 194px;
+    --logotip-alcada: 104px;
+  }
+}
+
+/* Columna del cuaderno a 300 desde 1200 (provisional, Prompt §4) */
+@media (min-width: 1200px) {
+  :root {
+    --col-quadern: 300px;
+  }
+}
+
+/* 3. Base --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--nav-alcada); /* anclas bajo la nav sticky (Agencia, Accesibilidad) */
+}
+
+body {
+  margin: 0;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, figure, blockquote, dl, dd, address {
+  margin: 0;
+}
+
+address {
+  font-style: normal;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+/* Listas con clase: sin viñetas ni sangría */
+:where(ul[class], ol[class]) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background-color: var(--bg-accent);
+  color: var(--text-on-accent);
+}
+
+/* 4. Tipografía ------------------------------------------------------------------
+   Los estilos de texto del Figma. ÚNICO lugar con font-size, line-height y letter-spacing.
+   Cada estilo fija también peso y mayúsculas, para que una variante @d lo sustituya entero. */
+body {
+  font-family: var(--font-family);
+  font-size: var(--fs-cos);
+  line-height: var(--lh-cos);
+  font-weight: var(--pes-regular);
+}
+
+h1, h2, h3, h4, h5, h6,
+button {
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+}
+
+.t-portada,
+.t-titol,
+.t-subtitol,
+.t-entradeta,
+.t-cos-gran,
+.t-cos,
+.t-etiqueta,
+.t-interficie,
+.t-marca {
+  text-transform: none;
+}
+
+.t-portada {
+  font-size: var(--fs-portada);
+  line-height: var(--lh-portada);
+  letter-spacing: var(--ls-portada);
+  font-weight: var(--pes-regular);
+}
+
+.t-titol {
+  font-size: var(--fs-titol);
+  line-height: var(--lh-titol);
+  letter-spacing: var(--ls-titol);
+  font-weight: var(--pes-regular);
+}
+
+.t-subtitol {
+  font-size: var(--fs-subtitol);
+  line-height: var(--lh-subtitol);
+  letter-spacing: var(--ls-subtitol);
+  font-weight: var(--pes-regular);
+}
+
+.t-entradeta {
+  font-size: var(--fs-entradeta);
+  line-height: var(--lh-entradeta);
+  letter-spacing: var(--ls-entradeta);
+  font-weight: var(--pes-regular);
+}
+
+.t-cos-gran {
+  font-size: var(--fs-cos-gran);
+  line-height: var(--lh-cos-gran);
+  letter-spacing: 0;
+  font-weight: var(--pes-regular);
+}
+
+.t-cos {
+  font-size: var(--fs-cos);
+  line-height: var(--lh-cos);
+  letter-spacing: 0;
+  font-weight: var(--pes-regular);
+}
+
+.t-etiqueta {
+  font-size: var(--fs-etiqueta);
+  line-height: var(--lh-etiqueta);
+  letter-spacing: var(--ls-etiqueta);
+  font-weight: var(--pes-mitja);
+}
+
+/* Etiqueta en mayúsculas («Titulars Seccions» del Figma) */
+.t-etiqueta--majuscules {
+  text-transform: uppercase;
+}
+
+.t-interficie {
+  font-size: var(--fs-interficie);
+  line-height: var(--lh-interficie);
+  letter-spacing: 0;
+  font-weight: var(--pes-mitja);
+}
+
+.t-marca {
+  font-size: var(--fs-marca);
+  line-height: var(--lh-marca);
+  letter-spacing: var(--ls-portada);
+  font-weight: var(--pes-regular);
+}
+
+/* Variantes @d: el texto cambia de estilo desde 1024 (el Figma usa otro estilo en desktop).
+   Solo existen las que pide el diseño; se añade una nueva aquí, nunca en un componente. */
+@media (min-width: 1024px) {
+  .t-entradeta\@d {
+    font-size: var(--fs-entradeta);
+    line-height: var(--lh-entradeta);
+    letter-spacing: var(--ls-entradeta);
+    font-weight: var(--pes-regular);
+    text-transform: none;
+  }
+
+  .t-cos\@d {
+    font-size: var(--fs-cos);
+    line-height: var(--lh-cos);
+    letter-spacing: 0;
+    font-weight: var(--pes-regular);
+    text-transform: none;
+  }
+
+  .t-etiqueta\@d {
+    font-size: var(--fs-etiqueta);
+    line-height: var(--lh-etiqueta);
+    letter-spacing: var(--ls-etiqueta);
+    font-weight: var(--pes-mitja);
+    text-transform: none;
+  }
+}
+
+/* 5. Tinta: color de texto transversal --------------------------------------------- */
+.tinta-ocre {
+  color: var(--text-accent-muted);
+}
+
+/* F04 · Título en ocre al 50 % en desktop (sin color nuevo). En móvil, al 100 % como la captura */
+@media (min-width: 1024px) {
+  .tinta-ocre--atenuada {
+    opacity: 0.5;
+  }
+}
+
+.tinta-secundaria {
+  color: var(--text-secondary);
+}
+
+.tinta-accent {
+  color: var(--text-accent);
+}
+
+/* 6. Layout -------------------------------------------------------------------- */
+.contenidor {
+  width: 100%;
+  max-width: calc(var(--contingut-max) + 2 * var(--marge));
+  margin-inline: auto;
+  padding-inline: var(--marge);
+}
+
+/* Cuaderno: columna izquierda (índice, etiquetas, lista) + panel. 300 + 48 + 996 a 1440.
+   En móvil, una columna: lo de la izquierda queda encima. */
+.quadern {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.quadern__lateral,
+.quadern__panell {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .quadern {
+    grid-template-columns: var(--col-quadern) minmax(0, 1fr);
+    column-gap: var(--gap-quadern);
+  }
+}
+
+/* Sección: ritmo vertical de la agencia (F07) */
+.seccio {
+  padding-block: var(--seccio-pt) var(--seccio-pb);
+}
+
+.seccio--pagina {
+  background-color: var(--bg-page);
+}
+
+.seccio--superficie {
+  background-color: var(--bg-surface);
+}
+
+.seccio--fosca {
+  background-color: var(--bg-inverse);
+  color: var(--text-inverse);
+  --focus-color: var(--text-inverse);  /* F02 */
+  --cercle-tinta: var(--text-inverse);
+}
+
+.seccio--pb-gran {
+  padding-bottom: var(--seccio-pb-gran);
+}
+
+/* Cabecera de sección: título y, si hay, una acción (en desktop, a la derecha) */
+.seccio__capcalera {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-32);
+}
+
+.seccio__intro {
+  max-width: var(--mesura-text);
+  margin-top: var(--seccio-intro-gap);
+}
+
+.seccio__cos {
+  margin-top: var(--seccio-gap);
+}
+
+.seccio__peu {
+  margin-top: var(--seccio-gap);
+}
+
+@media (min-width: 1024px) {
+  .seccio__capcalera {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Rejilla de piezas iguales. Móvil → desktop:
+   --xifres 2 → 4 (gap 20 / 48) · --persones 2 → 5 (gap 16 / 48) · --logotips 3 → 6 (gap 16) */
+.reixa {
+  display: grid;
+  grid-template-columns: repeat(var(--reixa-columnes, 2), minmax(0, 1fr));
+  column-gap: var(--reixa-gap, var(--space-16));
+  row-gap: var(--reixa-gap-fila, var(--space-32));
+}
+
+.reixa--xifres {
+  --reixa-gap: var(--space-20);
+  --reixa-gap-fila: var(--space-32);
+}
+
+.reixa--persones {
+  --reixa-gap-fila: var(--space-32);
+}
+
+.reixa--logotips {
+  --reixa-columnes: 3;
+  --reixa-gap-fila: var(--space-16);
+}
+
+@media (min-width: 1024px) {
+  .reixa--xifres {
+    --reixa-columnes: 4;
+    --reixa-gap: var(--space-48);
+  }
+
+  .reixa--persones {
+    --reixa-columnes: 5;
+    --reixa-gap: var(--space-48);
+    --reixa-gap-fila: var(--space-48);
+  }
+
+  .reixa--logotips {
+    --reixa-columnes: 6;
+    --reixa-gap-fila: var(--space-48);
+  }
+}
+
+/* 7. Componentes ------------------------------------------------------------------ */
+
+/* 7.1 Icono del sprite (assets/svg/icones.svg). Toma el color del texto. */
+.icona {
+  display: block;
+  flex: none;
+  width: var(--icona-mida, var(--icona-xl));
+  height: var(--icona-mida, var(--icona-xl));
+}
+
+/* Misma flecha en otra dirección (Agencia, Iconos: izquierda, arriba, abajo) */
+.icona--esquerra {
+  transform: rotate(180deg);
+}
+
+/* 7.2 Círculo de icono (v2): XL 44, MD 30, SM 20; contorno de 1 px del color del texto */
+.cercle {
+  --cercle-mida: var(--cercle-xl);
+  --icona-mida: var(--icona-xl);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--cercle-mida);
+  height: var(--cercle-mida);
+  border: var(--linia) solid currentColor;
+  border-radius: var(--radius-pill);
+  background-color: var(--cercle-fons, transparent);
+  color: var(--cercle-tinta, var(--text-primary));
+}
+
+.cercle--md {
+  --cercle-mida: var(--cercle-md);
+  --icona-mida: var(--icona-md);
+}
+
+.cercle--sm {
+  --cercle-mida: var(--cercle-sm);
+  --icona-mida: var(--icona-sm);
+}
+
+/* Relleno amarillo: flechas destacadas */
+.cercle--groc {
+  --cercle-fons: var(--bg-accent);
+  --cercle-tinta: var(--text-primary);
+  border-color: var(--bg-accent);
+}
+
+/* Sobre fondo oscuro: contorno y dibujo claros */
+.cercle--invers {
+  --cercle-tinta: var(--text-white);
+}
+
+/* 7.3 Botón pill (v2 / Botó): 44 de alto, 9 × 18, texto Cos. Se ajusta a su texto, nunca a todo el ancho */
+.boto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--boto-alcada);
+  padding: var(--boto-padding-block) var(--boto-padding-inline);
+  border: var(--linia) solid var(--boto-vora, transparent);
+  border-radius: var(--radius-pill);
+  background-color: var(--boto-fons, transparent);
+  color: var(--boto-tinta, var(--text-primary));
+  text-align: center;
+  white-space: nowrap;
+}
+
+.boto--fosc {
+  --boto-fons: var(--bg-inverse);
+  --boto-vora: var(--bg-inverse);
+  --boto-tinta: var(--text-white);
+}
+
+.boto--groc {
+  --boto-fons: var(--bg-accent);
+  --boto-vora: var(--bg-accent);
+  --boto-tinta: var(--text-on-accent);
+}
+
+/* Contorno: botones de la navegación y «Copiar enllaç» */
+.boto--contorn {
+  --boto-vora: var(--border-strong);
+  --boto-tinta: var(--text-primary);
+}
+
+/* Claro sobre oscuro: botón del pie */
+.boto--clar {
+  --boto-fons: var(--bg-page);
+  --boto-vora: var(--bg-page);
+  --boto-tinta: var(--text-legacy);
+}
+
+/* Blanco sobre oscuro: botón de una sección oscura */
+.boto--blanc {
+  --boto-fons: var(--bg-white);
+  --boto-vora: var(--bg-white);
+  --boto-tinta: var(--text-legacy);
+}
+
+/* 7.4 Botón + flecha: pill seguido de un círculo de 44 a 2 px. Todo es un único enlace. */
+.boto-fletxa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--boto-fletxa-gap);
+  max-width: 100%;
+  border-radius: var(--radius-pill);
+}
+
+.boto-fletxa > .boto {
+  min-width: 0;
+  white-space: normal;          /* a 320 px el texto puede partir antes que desbordar */
+}
+
+/* 7.5 Navegación: sticky, 92 / 72 de alto, logo 174 × 30 (80 % en móvil) */
+.capcalera {
+  position: sticky;
+  top: 0;
+  z-index: var(--capa-nav);
+  background-color: var(--bg-page);
+}
+
+.capcalera__interior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  max-width: calc(var(--contingut-max) + 2 * var(--marge));
+  height: var(--nav-alcada);
+  margin-inline: auto;
+  padding-inline: var(--marge-nav);
+}
+
+.capcalera__marca {
+  display: block;
+  flex: none;
+  color: var(--bg-feature);     /* palabra del logo en #222223, como el SVG original */
+}
+
+.capcalera__logo {
+  width: var(--logo-amplada);
+  height: var(--logo-alcada);
+}
+
+.capcalera__accions {
+  display: none;
+  gap: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .capcalera__accions {
+    display: flex;
+  }
+
+  .capcalera__menu {
+    display: none;
+  }
+}
+
+/* 7.6 Menú móvil: <dialog> a pantalla completa, fondo bg-page, sin divisores entre enlaces (F03) */
+.menu-mobil {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.menu-mobil[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-mobil::backdrop {
+  background-color: var(--bg-page);
+}
+
+.menu-mobil__capcalera {
+  flex: none;
+  border-bottom: var(--linia) solid var(--border-tinta-20);
+}
+
+.menu-mobil__llista {
+  flex: 1 0 auto;
+  padding: var(--space-16) var(--marge) 0;
+}
+
+.menu-mobil__enllac {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-block: var(--space-20);
+}
+
+.menu-mobil__peu {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-24) var(--marge) var(--space-32);
+}
+
+@media (min-width: 1024px) {
+  .menu-mobil {
+    display: none;
+  }
+}
+
+/* 7.7 Franja destacada: toda la franja es un enlace. Amarilla por defecto; --fosca para Monogràfic.
+   Móvil: etiqueta encima del título y solo la flecha. Desktop: una fila de 64 con botón + flecha. */
+.franja {
+  display: block;
+  background-color: var(--bg-accent);
+  color: var(--text-primary);
+  --boto-fons: var(--bg-inverse);
+  --boto-vora: var(--bg-inverse);
+  --boto-tinta: var(--text-accent);
+}
+
+.franja--fosca {
+  background-color: var(--bg-feature);
+  color: var(--text-accent);
+  --boto-fons: var(--bg-accent);
+  --boto-vora: var(--bg-accent);
+  --boto-tinta: var(--bg-feature);
+  --focus-color: var(--text-inverse); /* F02 */
+}
+
+.franja__interior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  min-height: var(--franja-alcada);
+  padding-block: var(--franja-padding-block);
+}
+
+.franja__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.franja__separador,
+.franja__boto {
+  display: none;
+}
+
+.franja__accio {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--boto-fletxa-gap);
+}
+
+/* Solo la primera franja activa en móvil (A09) */
+.franja + .franja {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .franja + .franja {
+    display: block;
+  }
+
+  .franja__text {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--space-20);
+  }
+
+  .franja__separador,
+  .franja__boto {
+    display: inline-flex;
+  }
+}
+
+/* 7.8 Portada (hero): texto + ilustración. Desktop: 764 + 48 + 532, la entradilla y la acción abajo.
+   El fondo bg-page llega hasta la sección siguiente (F06). */
+.portada {
+  padding-block: var(--portada-pt) var(--portada-pb);
+  background-color: var(--bg-page);
+}
+
+.portada__interior {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.portada__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: var(--portada-alcada-min);
+}
+
+.portada__titol {
+  margin-top: var(--space-8);
+}
+
+.portada__intro {
+  margin-top: var(--space-28);
+}
+
+.portada__accio {
+  margin-top: var(--space-28);
+}
+
+.portada__il-lustracio {
+  width: var(--portada-il-lustracio);
+  margin-top: var(--space-28);
+}
+
+@media (min-width: 1024px) {
+  .portada__interior {
+    grid-template-columns: minmax(0, 764fr) minmax(0, 532fr);
+    column-gap: var(--gap-quadern);
+  }
+
+  .portada__titol {
+    margin-top: var(--space-16);
+  }
+
+  .portada__intro {
+    margin-top: auto;
+    padding-top: var(--space-48);
+  }
+
+  .portada__accio {
+    margin-top: calc(var(--space-48) + var(--space-32));
+  }
+
+  .portada__il-lustracio {
+    align-self: center;
+    justify-self: center;
+    margin-top: 0;
+  }
+}
+
+/* 7.9 Pestañas: lista vertical + panel en desktop; acordeón en móvil (cerrado por defecto, sin autocierre).
+   Sin JS todo queda abierto. El mismo marcado sirve a las dos vistas (framework.js). */
+.pestanyes__llista,
+.pestanyes__il-lustracions {
+  display: none;
+}
+
+.pestanyes__element:not(.pestanyes__element--obert) + .pestanyes__element .pestanyes__capcalera {
+  border-top: var(--linia) solid var(--border-default);
+}
+
+.pestanyes__boto {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding-block: var(--space-28);
+}
+
+/* La primera cabecera queda a la distancia de sección (seccio__cos) */
+.pestanyes__element:first-child .pestanyes__boto {
+  padding-top: 0;
+}
+
+.pestanyes__nom {
+  flex: 1;
+  padding: var(--boto-padding-block) var(--space-16);
+  border-radius: var(--radius-pill);
+}
+
+.pestanyes__element--obert .pestanyes__nom {
+  background-color: var(--bg-accent);
+}
+
+.pestanyes__boto .icona--menys,
+.pestanyes__element--obert .pestanyes__boto .icona--mes {
+  display: none;
+}
+
+.pestanyes__element--obert .pestanyes__boto .icona--menys {
+  display: block;
+}
+
+.pestanyes__titol {
+  display: none;
+}
+
+.pestanyes__cos {
+  padding-bottom: var(--space-28);
+}
+
+.pestanyes__il-lustracio {
+  width: var(--il-lustracio-servei);
+  margin: var(--space-48) auto 0;
+}
+
+.pestanyes__bloc {
+  margin-top: var(--space-48);
+}
+
+.pestanyes__bloc > .t-etiqueta {
+  margin-bottom: var(--space-16);
+}
+
+/* Con JS, en móvil se pliega lo que no está abierto */
+.pestanyes--js .pestanyes__element:not(.pestanyes__element--obert) .pestanyes__cos {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .pestanyes--js .pestanyes__llista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .pestanyes__pestanya {
+    padding: var(--space-12) var(--space-20);
+    border-radius: var(--radius-pill);
+  }
+
+  .pestanyes__pestanya[aria-selected="true"] {
+    background-color: var(--bg-accent);
+  }
+
+  .pestanyes--js .pestanyes__il-lustracions {
+    display: grid;
+    place-items: center;
+    margin-top: var(--space-48);
+  }
+
+  .pestanyes__il-lustracions > img {
+    width: var(--il-lustracio-servei);
+  }
+
+  .pestanyes__il-lustracions > img:not(.pestanyes__il-lustracio--activa) {
+    display: none;
+  }
+
+
+  .pestanyes__capcalera,
+  .pestanyes__cos > .pestanyes__il-lustracio {
+    display: none;
+  }
+
+  .pestanyes__titol {
+    display: block;
+  }
+
+  .pestanyes__descripcio {
+    margin-top: var(--space-12);
+  }
+
+  .pestanyes__cos {
+    padding-bottom: 0;
+  }
+
+  /* Con JS solo se ve el panel activo; sin JS se ven todos, uno debajo de otro */
+  .pestanyes--js .pestanyes__element:not(.pestanyes__element--obert) .pestanyes__cos {
+    display: block;
+  }
+
+  .pestanyes--js .pestanyes__element:not(.pestanyes__element--actiu) {
+    display: none;
+  }
+}
+
+/* 7.10 Lista numerada con divisores (01., 02.…). Una columna en móvil; dos en desktop (A16, reparto automático) */
+.llista-numerada {
+  counter-reset: element;
+}
+
+.llista-numerada__element {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-20);
+  padding-block: var(--space-12);
+  border-bottom: var(--linia) solid var(--border-tinta-12);
+  break-inside: avoid;
+  counter-increment: element;
+}
+
+.llista-numerada__element::before {
+  content: counter(element, decimal-leading-zero) ".";
+  font-variant-numeric: tabular-nums;   /* cifras de igual ancho: el texto de todos los elementos arranca en la misma línea */
+}
+
+@media (min-width: 1024px) {
+  .llista-numerada {
+    columns: 2;
+    column-gap: var(--space-48);
+  }
+
+  .llista-numerada__element {
+    padding-block: var(--space-16);
+    border-bottom-color: var(--border-default);
+  }
+}
+
+/* 7.11 Carrusel (F11): en móvil, tarjetas de 280 con scroll-snap, la siguiente asoma, sin barra,
+   sin flechas ni autoplay. En desktop, rejilla de 3 (gap 32). */
+.carrusel {
+  display: grid;
+  grid-auto-columns: var(--carrusel-targeta);
+  grid-auto-flow: column;
+  gap: var(--carrusel-gap);
+  margin-inline: calc(-1 * var(--marge));
+  padding-inline: var(--marge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--marge);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carrusel::-webkit-scrollbar {
+  display: none;
+}
+
+.carrusel > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 1024px) {
+  .carrusel {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-32);
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}
+
+/* 7.12 Tarjeta: foto recortada por el centro (F12), flecha amarilla MD abajo a la derecha, etiqueta y título */
+.targeta {
+  display: block;
+}
+
+.targeta__imatge {
+  position: relative;
+  display: block;
+  aspect-ratio: 280 / 180;
+  background-color: var(--bg-muted);
+}
+
+.targeta__imatge > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.targeta__fletxa {
+  position: absolute;
+  right: var(--space-8);
+  bottom: var(--space-8);
+}
+
+.targeta__etiqueta,
+.targeta__titol {
+  display: block;               /* la tarjeta entera es un enlace: sus partes pueden ser <span> */
+}
+
+.targeta__etiqueta {
+  margin-top: var(--space-16);
+}
+
+.targeta__titol {
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .targeta__imatge {
+    aspect-ratio: 311 / 190;
+  }
+
+  .targeta__etiqueta {
+    margin-top: var(--space-24);
+  }
+}
+
+/* 7.13 Xifra: dada grande con su texto y una flecha (círculo amarillo MD en móvil, XL en desktop) */
+.xifra {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.xifra__text {
+  margin-top: var(--space-8);
+}
+
+.xifra__enllac {
+  margin-top: var(--space-16);
+  border-radius: var(--radius-pill);
+}
+
+.xifra__enllac > .cercle {
+  --cercle-mida: var(--cercle-md);
+  --icona-mida: var(--icona-md);
+}
+
+@media (min-width: 1024px) {
+  .xifra__enllac {
+    margin-top: var(--space-24);
+  }
+
+  .xifra__enllac > .cercle {
+    --cercle-mida: var(--cercle-xl);
+    --icona-mida: var(--icona-xl);
+  }
+}
+
+/* 7.14 Persona: foto con el mismo encuadre (230 × 269), nombre y LinkedIn (F09: solo LinkedIn) */
+.persona__foto {
+  aspect-ratio: 230 / 269;
+  background-color: var(--bg-muted);
+}
+
+.persona__foto > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.persona__peu {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+
+/* El icono mide 20: la zona tocable se amplía a 44 sin mover el dibujo (Agencia, Accesibilidad) */
+.persona__xarxa {
+  position: relative;
+  flex: none;
+  margin-top: var(--space-4);
+  border-radius: var(--radius-pill);
+  --icona-mida: var(--cercle-sm);
+}
+
+.persona__xarxa::after {
+  content: "";
+  position: absolute;
+  inset: calc((var(--cercle-sm) - var(--cercle-xl)) / 2);
+}
+
+/* 7.15 Logotipo de red: atenuado (escala de grises) y fundido con el fondo (E08) */
+.logotip {
+  display: grid;
+  place-items: center;
+  height: var(--logotip-alcada);
+}
+
+.logotip > img {
+  max-width: min(100%, var(--logotip-amplada));
+  max-height: var(--logotip-alcada);   /* explícito: el % no resuelve dentro de la celda */
+  object-fit: contain;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+}
+
+/* 7.16 Pie: oscuro; contacto, cuatro grupos de enlaces y «raons.coop» */
+.peu {
+  padding: var(--peu-pt) var(--peu-padding-inline) var(--peu-pb);
+  background-color: var(--bg-inverse);
+  color: var(--text-white);
+  --focus-color: var(--text-inverse); /* F02 */
+  --cercle-tinta: var(--text-white);
+}
+
+.peu__interior {
+  max-width: calc(var(--contingut-max) + 2 * (var(--marge) - var(--peu-padding-inline)));
+  margin-inline: auto;
+}
+
+.peu__superior {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.peu__contacte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+.peu__enllacos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-20);
+  row-gap: var(--space-28);
+}
+
+.peu__grup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.peu__marca {
+  margin-top: var(--space-32);
+}
+
+@media (min-width: 1024px) {
+  .peu__superior {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--space-48);
+  }
+
+  .peu__contacte {
+    flex: none;
+  }
+
+  /* Los cuatro grupos se reparten el ancho (≈116 entre grupos a 1440, como el Figma) y,
+     si la pantalla es menor, se acercan hasta el mínimo de 32 en vez de partir líneas. */
+  .peu__enllacos {
+    display: flex;
+    flex: 0 1 var(--peu-enllacos-amplada);
+    justify-content: space-between;
+    gap: var(--space-32);
+    margin-top: var(--space-16);
+  }
+
+  .peu__marca {
+    margin-top: var(--space-48);
+  }
+}
+
+/* 7.17 Visor de proyecto: <dialog> único.
+   Móvil: hoja que sube desde abajo (12 px de fondo oscuro arriba, radio 16, asa 40 × 4), barras fijas arriba y abajo.
+   Desktop: ventana de 1208 × 804 (se ajusta a la pantalla), radio 32, dos columnas, texto con scroll propio. */
+.visor {
+  position: fixed;
+  inset: var(--visor-marge-superior) 0 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-16) var(--radius-16) 0 0;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.visor[open] {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
+.visor::backdrop {
+  background-color: var(--bg-inverse);
+}
+
+.visor__nansa {
+  width: var(--visor-nansa-amplada);
+  height: var(--visor-nansa-alcada);
+  margin: var(--space-8) auto 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--border-default);
+}
+
+.visor__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: var(--space-12) var(--marge);
+  border-bottom: var(--linia) solid var(--border-default);
+}
+
+.visor__barra .visor__dades {
+  display: none;
+}
+
+.visor__tancar {
+  flex: none;
+  border-radius: var(--radius-pill);
+}
+
+.visor__cos {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.visor__projecte {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-24) var(--marge);
+}
+
+.visor__projecte[hidden] {
+  display: none;
+}
+
+.visor__servei {
+  display: none;
+}
+
+.visor__subtitol {
+  margin-top: var(--space-8);
+}
+
+.visor__imatge {
+  aspect-ratio: 390 / 260;
+  margin: var(--space-24) calc(-1 * var(--marge)) 0;
+  background-color: var(--bg-muted);
+}
+
+.visor__imatge > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;            /* F14: nunca se deforma */
+}
+
+.visor__dades {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16) var(--space-20);
+  margin-top: var(--space-24);
+  padding-bottom: var(--space-24);
+  border-bottom: var(--linia) solid var(--border-default);
+}
+
+.visor__dada > dt {
+  margin-bottom: var(--space-4);
+}
+
+.visor__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  margin-top: var(--space-24);
+}
+
+.visor__cita {
+  padding-left: var(--space-16);
+  border-left: var(--linia-cita) solid var(--bg-accent);
+}
+
+.visor__cita > footer {
+  margin-top: var(--space-8);
+}
+
+.visor__peu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: var(--space-12) var(--marge);
+  border-top: var(--linia) solid var(--border-default);
+  background-color: var(--bg-surface);
+}
+
+.visor__navegacio {
+  display: flex;
+  gap: var(--boto-fletxa-gap);
+}
+
+.visor__navegacio > button {
+  border-radius: var(--radius-pill);
+}
+
+/* Bloquea el scroll de la página con el menú o el visor abiertos */
+.te-menu-obert,
+.te-visor-obert {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visor[open] {
+    animation: visor-puja var(--durada-visor) var(--corba-visor);
+  }
+}
+
+@keyframes visor-puja {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 1024px) {
+  .visor {
+    inset: 0;
+    width: min(var(--visor-amplada), 100% - 2 * var(--marge));
+    height: min(var(--visor-alcada), 100% - 2 * var(--space-48));
+    margin: auto;
+    padding: var(--space-48) var(--space-32);
+    border-radius: var(--radius-32);
+  }
+
+  .visor[open] {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    animation: none;
+  }
+
+  .visor__nansa,
+  .visor__comptador,
+  .visor__projecte > .visor__dades {
+    display: none;
+  }
+
+  .visor__barra {
+    align-items: flex-start;
+    padding: 0 0 var(--space-24);
+  }
+
+  .visor__barra .visor__dades {
+    display: flex;
+    gap: calc(var(--space-48) + var(--space-12));
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .visor__cos {
+    overflow: hidden;
+  }
+
+  .visor__projecte {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: var(--space-48);
+    height: 100%;
+    padding: var(--space-32) 0;
+  }
+
+  .visor__cap,
+  .visor__imatge {
+    grid-column: 1;
+  }
+
+  .visor__servei {
+    display: block;
+    margin-bottom: var(--space-16);
+  }
+
+  .visor__subtitol {
+    margin-top: var(--space-24);
+  }
+
+  .visor__imatge {
+    align-self: end;
+    aspect-ratio: 540 / 260;
+    margin: var(--space-32) 0 0;
+  }
+
+  .visor__text {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    padding-right: var(--space-24);
+    overflow-y: auto;
+    scrollbar-color: var(--border-default) transparent;
+    scrollbar-width: thin;
+  }
+
+  .visor__text::-webkit-scrollbar {
+    width: var(--visor-indicador);
+  }
+
+  .visor__text::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-pill);
+    background-color: var(--border-default);
+  }
+
+  .visor__cita {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .visor__peu {
+    padding: var(--space-24) 0 0;
+  }
+}
+
+/* 8. Estados (provisionales, DESIGN §6) ------------------------------------------------
+   Hover: botones claros y círculos de flecha pasan a amarillo; enlaces de texto, subrayado.
+   Fosc y Groc no cambian. Foco: contorno de 2 px a 2 px, claro sobre oscuro (F02). */
+@media (hover: hover) {
+  .boto--contorn:hover,
+  .boto--clar:hover,
+  .boto--blanc:hover,
+  .boto-fletxa:hover > .boto--clar,
+  .boto-fletxa:hover > .boto--blanc {
+    --boto-fons: var(--bg-accent);
+    --boto-vora: var(--bg-accent);
+    --boto-tinta: var(--text-on-accent);
+  }
+
+  .boto-fletxa:hover > .cercle:not(.cercle--groc),
+  .menu-mobil__enllac:hover > .cercle,
+  .visor__tancar:hover > .cercle,
+  .visor__navegacio > button:hover > .cercle {
+    --cercle-fons: var(--bg-accent);
+    --cercle-tinta: var(--text-primary);
+    border-color: var(--bg-accent);
+  }
+
+  .franja:hover .franja__titol,
+  .targeta:hover .targeta__titol,
+  .peu__grup a:hover,
+  .pestanyes__pestanya:hover {
+    text-decoration: underline;
+  }
+}
+
+:focus-visible {
+  outline: var(--focus-amplada) solid var(--focus-color);
+  outline-offset: var(--focus-separacio);
+}
+
+/* La franja ocupa todo el ancho: el contorno va hacia dentro */
+.franja:focus-visible {
+  outline-offset: calc(-2 * var(--focus-amplada));
+}
+
+/* El panel de pestañas recibe foco (tabpanel) */
+.pestanyes__cos:focus-visible {
+  outline-offset: var(--space-4);
+}
+
+/* 9. Accesibilidad -------------------------------------------------------------------- */
+.visualment-amagat {
+  position: absolute;
+  width: var(--linia);
+  height: var(--linia);
+  margin: calc(-1 * var(--linia));
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
