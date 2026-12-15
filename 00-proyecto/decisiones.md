@@ -10,6 +10,7 @@
 - 2026-12-15 · D10 · Se siguen todos los pasos de LMB, sin saltar ninguno. La información del paquete se pasa a los documentos LMB, para que no falte nada al hacer framework, diseño y desarrollo.
 - 2026-12-15 · D08 · El proyecto se versiona con git (`22MW/raons`). Commits y push, solo con orden.
 - 2026-12-15 · D09 · El diseño y los textos los ha confirmado el cliente y se respetan tal cual. No se añade nada al diseño ni a los textos: ni colores, ni secciones, ni campos, ni funciones, ni animaciones (amplía Paquete §2). Cualquier decisión que no esté en el paquete o en este documento se pregunta a Misha antes de hacerla.
+- 2026-12-15 · R03 · Si Misha dice que sigue mirando o comentando, no se lanza ni se continúa nada hasta su «ya está», también en modo sin parar. Amplía la regla 3 de 22MW; regla general, para llevar a `lmb`.
 
 ## Entorno
 
