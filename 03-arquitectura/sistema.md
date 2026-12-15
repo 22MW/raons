@@ -84,9 +84,9 @@ Segunda incertidumbre: **la Home pintada dentro de la URL de cada proyecto** (A0
 
 Cabecera cambiante en Monogràfics y PDF automático de cada memoria (Paquete §1): entran, pero **no se diseña ni se construye nada** hasta que Misha fije su alcance. El campo `pdf` de la Memòria cubre hoy un PDF subido a mano.
 
-## 9. Propuestas nuevas (para decidir, no aplicadas)
+## 9. Decisiones A15–A18 (cerradas el 2026-12-15 en [decisiones.md](../00-proyecto/decisiones.md))
 
 - **A15 · Contexto del visor fuera de un servicio.** Contador y anterior/siguiente recorren la lista del bloque que lo abre: la del servicio en la Home, la de la memoria en la Memòria; por URL directa, la del servicio del proyecto. Un proyecto que no esté en ninguna lista se abre solo, sin contador ni flechas.
 - **A16 · «Què oferim» en dos columnas.** El reparto se calcula solo (primera columna con la mitad, redondeando arriba), sin campo; el 5 + 3 de Participació ciutadana del Figma pasa a 4 + 4 si no sale solo con CSS (como F13 · Sin forzar los cortes del Figma).
 - **A17 · Anterior/siguiente en los extremos.** En Memòria y «Altres monogràfics», en círculo como el visor (F05); con un solo elemento, la navegación no se pinta.
-- **A18 · Destinos internos sin fijar.** «Serveis» del pie → `/#que-fem`; «Totes les memòries» → `/transparencia/#memories` (ancla de la agencia); CTA «Explica'ns el teu projecte» → `mailto:` al email de opciones.
+- **A18 · Destinos internos.** «Serveis» del pie → `/#que-fem`; «Totes les memòries» → `/transparencia/#memories` (ancla de la agencia); CTA «Explica'ns el teu projecte» → `mailto:` al email de opciones.

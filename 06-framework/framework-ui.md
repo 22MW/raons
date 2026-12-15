@@ -2,7 +2,7 @@
 
 # Cómo se maqueta con el framework de Raons
 
-Este framework es la única fuente de estilos del sitio (D11 · Autoridad de estilos, propuesta). Traslada el Figma sin cambiarlo (D09 · Nada se añade al diseño).
+Este framework es la única fuente de estilos del sitio (D11 · Autoridad de estilos). Traslada el Figma sin cambiarlo (D09 · Nada se añade al diseño).
 
 **Archivos:**
 - [framework.css](framework.css): fuentes, tokens, base, tipografía, tinta, layout, componentes, estados y accesibilidad, en ese orden.

@@ -22,7 +22,7 @@ Reglas comunes (Agencia «Layout»): desktop 1440, margen 48, columna izquierda 
 | Franja destacada | Bajo la nav: etiqueta, título, botón + flecha; toda la franja es enlace. Amarilla (Article) y oscura (Monogràfic) | Solo la primera franja activa (A09 · Dos franjas en desktop): etiqueta encima, solo flecha | `658:2656`, `661:6700`, `686:9637` · E02 |
 | Pie | Oscuro: «Parlem del vostre projecte» + botón «Escriu-nos a hola@raons.coop»; 4 columnas (dirección y teléfono · LinkedIn, WhatsApp, Newsletter · secciones · legales); «raons.coop» 72 px | Apilado; enlaces 2 × 2; «raons.coop» 56 px | `661:6602`, `686:9880` · E09 |
 
-`[pendiente]` Destino del CTA «Explica'ns el teu projecte»: propuesta A18 · Destinos internos sin fijar (`mailto:` al email de opciones; sin formularios, Prompt §1). «Newsletter»: **A12 · Destino de «Newsletter», abierta**; mientras tanto el enlace del pie no lleva a ningún sitio (ver [seo-tecnico.md](seo-tecnico.md)).
+Destino del CTA «Explica'ns el teu projecte»: `mailto:` al email de opciones (A18 · Destinos internos; sin formularios, Prompt §1). «Newsletter»: **A12 · Destino de «Newsletter», abierta**; mientras tanto el enlace del pie no lleva a ningún sitio (ver [seo-tecnico.md](seo-tecnico.md)).
 
 ---
 
@@ -71,13 +71,13 @@ Notas: comportamiento según Prompt §5.3 y §9 (todo cerrado, varios abiertos a
 **Pantallas:** desktop `658:4886` · móvil `715:1786`.
 
 1. **Foto de cabecera** a sangre (1440 × 600; móvil 390 × 260).
-2. **Barra sticky** — «Totes les memòries» (destino `[pendiente]`, propuesta A18 · Destinos internos: `/transparencia/#memories`) · «PDF» + descarga.
+2. **Barra sticky** — «Totes les memòries» (`/transparencia/#memories`, A18 · Destinos internos) · «PDF» + descarga.
 3. **01 Benvinguda** (`658:4915` · `715:1812`) — etiqueta, título, texto, centrado.
 4. **02 Dades** (`658:4921` · `715:1818`) — 8 gráficos (7 donuts, 1 barras) en 2 filas de 4 (móvil 2 columnas), con el dato también en texto; se dibujan desde `valors` (A10).
 5. **Bloque A «Monogràfic de l'any»** (`658:4989` · `715:1885`, oscuro) y **Bloque B «Reflexió de l'any»** (`658:5000` · `715:1894`, claro) — siempre los dos (Prompt §9).
 6. **04 Projectes destacats** (`658:5012` · `715:1903`) — 3 tarjetas que abren el visor.
 7. **05 Fites de l'any** (`658:5036` · `715:1923`) — imagen + 4 hitos numerados.
-8. **Navegación entre memorias** — anterior · siguiente («Memoria 2024 / Memoria 2026»); extremos y memoria única: propuesta A17.
+8. **Navegación entre memorias** — anterior · siguiente («Memoria 2024 / Memoria 2026»); extremos y memoria única: A17 · Anterior/siguiente en los extremos.
 9. **06 Gràcies** (`658:5075` · `715:1959`) — solo si está activado en esa memoria.
 10. **07 Pie** (`658:5079` · `715:1963`).
 
@@ -116,7 +116,7 @@ E16. Discrepancias (manda el Figma): la agencia dice «Compartir» al final en m
 4. **04 Contingut destacat** (solo si hay: `658:5623` · `715:1707`) — oscuro: etiqueta, título, texto, «Llegir l'article», imagen vertical 420 × 520 (móvil horizontal).
 5. **Continguts** (`658:5431` / `658:5639` · `715:1717`) — piezas en 2 columnas (móvil 1): tipo (Article, Entrevista, Eina oberta, Vídeo, Guia), título, autoría.
 6. **Recursos per continuar** (mismo nodo desktop · `715:1726`) — filas: título, texto, formato (PDF · páginas) e icono. Máximo 6–8.
-7. **Altres monogràfics** — franja amarilla: anterior · siguiente, por el orden manual (A13); extremos: propuesta A17.
+7. **Altres monogràfics** — franja amarilla: anterior · siguiente, por el orden manual (A13); extremos: A17 · Anterior/siguiente en los extremos.
 8. **07 Pie** (`661:6552` / `661:6527` · `715:1762`).
 
 E17. La capa «06 · Arxiu visual · eliminat» (`658:5539`, `658:5747`) no se construye.
@@ -145,4 +145,4 @@ Propuesta: título y cuerpo con los estilos de texto ya existentes (los del cuer
 | Tablet 768–1199 (Prompt §4) | Provisional (Prompt §4, pendiente de la agencia) | Móvil hasta 1023 px; desktop desde 1024 (R02), columna izquierda a 240 px hasta 1199. No crea composiciones nuevas |
 | Hover y foco (Prompt §4) | Provisional, más F02 | Botones claros y círculos de flecha con relleno amarillo; enlaces subrayados; foco de 2 px `ink/900` a 2 px y **claro sobre fondos oscuros** (F02 · Foco claro sobre oscuro) |
 | `/butlleti-electronic/` y «Newsletter» | **Abierto** (A12 · Destino de «Newsletter») | Se pregunta a Raons. Hoy la página tiene un formulario de Ninja Forms, que choca con «Sin formularios» (Prompt §1). Opciones en [seo-tecnico.md](seo-tecnico.md) |
-| Contexto del visor, columnas de «Què oferim», extremos de anterior/siguiente, destinos internos | Propuestas A15–A18 | En [sistema.md](sistema.md) §9 |
+| Contexto del visor, columnas de «Què oferim», extremos de anterior/siguiente, destinos internos | Cerradas A15–A18 (2026-12-15) | En [sistema.md](sistema.md) §9 |

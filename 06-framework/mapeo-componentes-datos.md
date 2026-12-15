@@ -30,5 +30,5 @@ De dónde saca cada componente del [framework](framework-ui.md) sus datos en el 
 ## Pendientes de este mapeo
 
 - **A12 · Destino de «Newsletter»:** abierta. Hasta decidirlo, el enlace no se pinta.
-- **A15 · Contexto del visor fuera de un servicio** y **A18 · Destinos internos:** propuestas. El mapeo las sigue tal cual.
+- **A15 · Contexto del visor fuera de un servicio** y **A18 · Destinos internos:** cerradas el 2026-12-15. El mapeo las sigue tal cual.
 - **A21 · Franjas: todo editable desde Opciones:** etiqueta, texto, texto del botón y URL son campos; ya no sale nada fijo de un `tipus`.

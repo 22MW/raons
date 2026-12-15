@@ -97,7 +97,7 @@ Ver [framework-ui.md](../06-framework/framework-ui.md) §5.
 
 **Destinos de los enlaces:**
 - **A01 · Tarjetas:** son enlaces reales a `/projectes/[slug]/`. Con JS abren el visor; sin JS, navegan.
-- **A18 · Destinos internos:** es una propuesta y se usa como provisional. El CTA lleva al `mailto:` de opciones y «Serveis» a `/#que-fem`. En el HTML están marcados con `[pendiente A18]`.
+- **A18 · Destinos internos:** cerrada el 2026-12-15. El CTA lleva al `mailto:` de opciones y «Serveis» a `/#que-fem`. Los comentarios `[pendiente A18]` del HTML quedan por limpiar en la próxima tarea de maqueta.
 - **A12 · Newsletter:** sin destino (`#`), marcado con `[pendiente A12]`.
 - **A15 · Contexto del visor fuera de un servicio:** no se aplica. Las tarjetas de la Home siempre están dentro de un servicio.
 - **Sin destino (`#`) en el paquete:** «Catàleg Serveis PDF», los LinkedIn y WhatsApp del pie y los círculos de Trajectòria.

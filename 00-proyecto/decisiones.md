@@ -31,6 +31,7 @@
 - 2026-12-15 · A03 · Rank Math gratuito, único responsable de títulos, metadescripciones, canonical, schema, sitemap y robots.
 - 2026-12-15 · A04 · Redirecciones en Rank Math (si no importa el CSV, Redirection). Nunca en `.htaccess`.
 - 2026-12-15 · A14 · Se permiten los bots de buscadores y de IA. Sin `llms.txt`.
+- 2026-12-15 · A18 · Destinos internos: «Serveis» del pie → `/#que-fem`; «Totes les memòries» → `/transparencia/#memories`; CTA «Explica'ns el teu projecte» → `mailto:` con el email de opciones.
 
 ## Técnica
 
@@ -40,6 +41,7 @@
 - Paquete §3 · Inter 400 y 500 alojada en el servidor (woff2), sin servicios de terceros.
 - 2026-12-15 · A05 · Plugins de apoyo: Safe SVG y Yoast Duplicate Post.
 - 2026-12-15 · A13 · Orden manual: orden nativo en Monogràfic y Document; campo `ordre` en Grup de documents.
+- 2026-12-15 · A19 · Comentarios cerrados en todo el sitio (deducido de «Sin formularios», Paquete §1).
 
 ## Diseño
 
@@ -66,6 +68,8 @@
 - 2026-12-15 · F13 · No se fuerzan los cortes de línea del Figma: los textos se editarán.
 - 2026-12-15 · F14 · La foto del visor desktop no se deforma: el estiramiento del Figma es un fallo.
 - 2026-12-15 · H03 · Un solo hover en toda la web, definido una vez en el framework: el icono invierte fondo y dibujo; si el resultado coincide con el fondo de la zona, va sin relleno, con borde y dibujo del color contrario. En un botón con texto e icono solo cambia el icono; un botón sin icono se invierte él mismo; los enlaces de texto se subrayan. La agencia no diseñó el hover; esta regla sustituye su propuesta provisional.
+- 2026-12-15 · D11 · Autoridad de estilos: `06-framework/framework.css` es la única fuente de estilos (ruta D04); el tema WordPress lo carga tal cual, sin `theme.json` de estilos ni CSS propio por plantilla.
+- 2026-12-15 · F15–F31 · Las medidas del Figma que no encajan en la escala se ajustan al estilo o token más cercano, como están en [framework-ui.md](../06-framework/framework-ui.md) §10.
 
 ## Contenido
 
@@ -77,6 +81,7 @@
 - 2026-12-15 · A11 · La cabecera del listado de Monogràfics se edita en opciones generales.
 - 2026-12-15 · F09b · Equipo: icono de LinkedIn y, a su lado, la flecha ↗ del Figma. La flecha es dibujo, dentro del mismo enlace a LinkedIn. Sustituye a F09.
 - 2026-12-15 · F10 · Un solo texto para desktop y móvil cuando el Figma los da distintos: la versión completa («Ajuntament de Tarragona», «novembre 2022 - novembre 2023», «Municipal»).
+- 2026-12-15 · A16 · «Què oferim» en dos columnas que se reparten solas, sin campo; el 5 + 3 de Participació puede salir 4 + 4 (como F13).
 
 ## Transparència
 
@@ -91,3 +96,6 @@
 - 2026-12-15 · A10 · Gráficos de la Memòria dibujados desde un subcampo `valors` con las cifras de cada segmento.
 - Paquete §9 · Proyectos de la Memòria: mismo visor único que los de la Home.
 - Paquete §9 · Monogràfics: el botón «Monogràfics» de la cabecera pasa a «Home». Listado y 2 plantillas (con y sin destacado). Recursos propios de cada monogràfic (6–8).
+- 2026-12-15 · A15 · El visor recorre la lista del bloque que lo abre (servicio o memoria); por URL directa, la del servicio del proyecto; un proyecto sin lista se abre solo, sin contador ni flechas.
+- 2026-12-15 · A17 · Anterior/siguiente de Memòria y «Altres monogràfics» en círculo, como el visor (F05); con un solo elemento no se pinta.
+- 2026-12-15 · A20 · Si los valores del gráfico de la Memòria no se pueden leer, el gráfico no se dibuja y el dato queda en texto.
