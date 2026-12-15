@@ -1,6 +1,6 @@
 # Contexto de identidad visual · Raons
 
-> **Vigente · 2026-12-15 · Sustituye a la versión del 2026-12-15 (modo sin parar anterior), que no siguió la plantilla de la skill.** Skill `revisar-identidad-visual`, cargada y aplicada por el Jefe con el rol de Creativo (T1 de plan del modo sin parar del 2026-12-15, ya cerrado).
+> **Vigente · 2026-12-15 · Sustituye a la versión del 2026-12-15 (modo sin parar anterior), que no siguió la plantilla de la skill.** Skill `revisar-identidad-visual`, cargada y aplicada por el Jefe con el rol de Creativo (T1 de plan del modo sin parar del 2026-12-15, ya cerrado). **Validado por Misha el 2026-12-15**, con H03 y F09b al día.
 
 ## Fuentes revisadas
 
@@ -32,9 +32,9 @@
 | Elemento | Estado | Uso permitido |
 | --- | --- | --- |
 | Propuesta de tablet de la agencia (móvil hasta 1023, desktop desde 1024, columna 240 hasta 1199) | Orientativo | Se aplica como provisional hasta que la agencia lo cierre |
-| Hover y foco de la agencia | Orientativo | Provisional; foco claro sobre oscuro (F02) |
+| Hover y foco de la agencia | Sustituido | El hover lo fija H03 · Un solo hover en toda la web; el foco sigue la propuesta, claro sobre oscuro (F02) |
 | Aspecto de la web actual | Prescindible | Ninguno; la identidad nueva la sustituye entera |
-| Flecha ↗ junto a LinkedIn en el equipo | Prescindible | No se pone (F09 · Equipo: solo LinkedIn) |
+| Flecha ↗ junto a LinkedIn en el equipo | Oficial | Se pone, en el mismo enlace (F09b · LinkedIn con la flecha ↗) |
 
 ## Elementos ausentes
 

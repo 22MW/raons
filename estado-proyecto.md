@@ -28,7 +28,7 @@
 | Estructura de cada plantilla | [wireframes.md](03-arquitectura/wireframes.md) |
 | Tema, plugins, rutas, redirecciones | [stack.md](03-arquitectura/stack.md) y [diagnostico-entorno.md](03-arquitectura/diagnostico-entorno.md) |
 | Metadatos, schema, sitemap, 301 | [seo-tecnico.md](03-arquitectura/seo-tecnico.md) |
-| Colores, tipografía, rejilla, componentes | [05-diseno/DESIGN.md](05-diseno/DESIGN.md) (borrador), [identidad](05-diseno/contexto-identidad-visual.md) y [dirección de arte](05-diseno/direccion-arte.md); valores en [tokens.css](00-proyecto/raons-figma-ia/tokens/tokens.css) |
+| Colores, tipografía, rejilla, componentes | [05-diseno/DESIGN.md](05-diseno/DESIGN.md) (validado, versión 3), [identidad](05-diseno/contexto-identidad-visual.md) y [dirección de arte](05-diseno/direccion-arte.md); valores en [tokens.css](00-proyecto/raons-figma-ia/tokens/tokens.css) |
 | Textos e imágenes | `textos-completos/`, `imagenes/_indice-imagenes.md` y `svg/` del [paquete](00-proyecto/raons-figma-ia/) |
 | Maqueta de la Home (piloto) | [07-maquetacion/home.md](07-maquetacion/home.md) y [home.html](07-maquetacion/home.html) (se ve con `python3 -m http.server 8000` en la raíz → http://localhost:8000/07-maquetacion/home.html) |
 | Framework visual (guía de maquetación, tokens, componentes) | [06-framework/framework-ui.md](06-framework/framework-ui.md), [framework.css](06-framework/framework.css) y [demo](06-framework/demo-guia-estilo.html) |
@@ -36,7 +36,7 @@
 
 ## Punto de control
 
-- Hito actual: Home piloto rehecha con las skills de LMB (2026-12-15) en [07-maquetacion/home.html](07-maquetacion/home.html), sobre el framework de [06-framework/](06-framework/): revisión de fidelidad independiente y sus correcciones, cambios de Misha (F09b, A21) y un solo hover en toda la web (H03). Checkpoint visual: Misha lo revisó en la sesión; falta su visto bueno formal como piloto.
+- Hito actual: Home piloto rehecha con las skills de LMB (2026-12-15) en [07-maquetacion/home.html](07-maquetacion/home.html), sobre el framework de [06-framework/](06-framework/): revisión de fidelidad independiente y sus correcciones, cambios de Misha (F09b, A21) y un solo hover en toda la web (H03). Checkpoint visual: **visto bueno de Misha a la Home como piloto (2026-12-15)**. Contrato visual validado: [DESIGN.md](05-diseno/DESIGN.md) versión 3, con identidad y dirección de arte (2026-12-15).
 - Estado: `en_curso`.
 - Última decisión relevante: H03 · Un solo hover en toda la web (2026-12-15); antes, D11 · Autoridad de estilos (`framework.css`, único) y A15–A21 cerradas.
 
@@ -44,7 +44,7 @@
 
 - Vigente: [00-proyecto/raons-figma-ia/](00-proyecto/raons-figma-ia/), el paquete congelado del Figma «Raons Site» (15/12/2026). Manda el Figma sobre la documentación de la agencia.
 - Vigentes del proyecto: [síntesis](00-proyecto/descubrimiento.md) y [primera versión](00-proyecto/primera-version.md) (`RAONS-WEB-V1`, acordada el 2026-12-15) y [auditoría de negocio](01-consultoria/auditoria-negocio.md) (validada el 2026-12-15) y [palabras clave](02-estrategia/keywords.csv), [URLs](02-estrategia/planificacion-urls.csv) e [inventario de la web actual](00-proyecto/auditoria-web-existente/inventario-urls.csv) (2026-12-15).
-- Arquitectura en [03-arquitectura/](03-arquitectura/): decisiones A01–A21 cerradas. Diseño en [05-diseno/](05-diseno/): identidad y dirección de arte hechas; [DESIGN.md](05-diseno/DESIGN.md) sigue en **borrador** (contrato visual sin validar).
+- Arquitectura en [03-arquitectura/](03-arquitectura/): decisiones A01–A21 cerradas. Diseño en [05-diseno/](05-diseno/): identidad, dirección de arte y [DESIGN.md](05-diseno/DESIGN.md) (versión 3) **validados** el 2026-12-15.
 
 ## Entorno
 
@@ -55,8 +55,8 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
-- Acción segura: (1) visto bueno de Misha a la Home como piloto; (2) validar [DESIGN.md](05-diseno/DESIGN.md) (de borrador a validado, skill `gestionar-contrato-visual`); (3) después, el resto de maquetas (paso 19 de [plan-recorrido-lmb.md](temp/plan-recorrido-lmb.md)).
-- Responsable: Jefe para (1) y (2), con el criterio del Creativo; el desarrollador para (3). Antes de lanzarlo se pregunta modelo y esfuerzo.
+- Acción segura: el resto de maquetas HTML para enseñarlas a Raons (paso 19 de [plan-recorrido-lmb.md](temp/plan-recorrido-lmb.md)), en modo sin parar (`/lmb-sin-parar`). Antes, decidir qué se hace con la actualización de LMB sin commit (git limpio).
+- Responsable: el desarrollador, con `crear-maqueta-template`; modelo y esfuerzo se fijan en el plan del modo sin parar.
 - Necesita: tu orden para cada paso.
 
 ## Bloqueos
