@@ -143,11 +143,22 @@
   --gap-quadern: 48px;
   --mesura-text: 804px;         /* ancho de las entradillas de sección (Agencia, Home) */
   --lectura-pt: var(--space-28);  /* de la nav a «Compartir» en el artículo (715:1472); desktop 48, Figma 40 (F33) */
+  --obertura-pt: var(--space-28); /* de la nav al título de la cabecera de página (Monogràfics 715:1597 ~31, 715:1680 ~26); desktop 80 */
+  --obertura-tall: 50%;           /* el color de la cabecera cubre la imagen hasta aquí (715:1680: 115 de 230); desktop 352 de 560 */
+  --compacta-pt: var(--space-32); /* lista bajo una cabecera de color (listado de monogràfics, 715:1597); desktop 40 (658:5245) */
+  --compacta-pb: var(--space-48); /* desktop 56 */
+  --blocs-espai: 40px;            /* arriba de los bloques con etiqueta del monogràfic (715:1680: 39); desktop 72 (658:5579) */
+  --blocs-entre: var(--space-48); /* entre Continguts y Recursos (715:1680: 47); desktop 96 (658:5579 y 658:5387: 96) */
+  --blocs-fi: var(--space-48);    /* bajo el último bloque (715:1680: 49); desktop 72 */
+  --blocs-espai-gran: var(--space-48); /* bloque oscuro «Contingut destacat» (715:1680: 40 y 48); desktop 120 */
+  --blocs-inici: 40px;            /* primer bloque tras la cabecera con imagen (715:1680: 36); desktop 96 (658:5579: 95) */
 
   /* 2.10 Medidas de componentes (Agencia, Componentes e Imágenes) */
   --nav-alcada: 72px;
   --logo-amplada: 139px;        /* 80 % de 174 × 30 */
   --logo-alcada: 24px;
+  --logo-compacte-amplada: 125px; /* logo junto al nombre de sección («/ monogràfics», 715:1598); desktop 174 */
+  --logo-compacte-alcada: 22px;
   --boto-alcada: 44px;
   --boto-padding-block: 9px;
   --boto-padding-inline: 18px;
@@ -171,6 +182,11 @@
   --carrusel-gap: var(--space-16);
   --carrusel-media: 260px;      /* medios en 3 columnas del artículo en móvil, gap 12 (Agencia, Carruseles) */
   --llista-index: calc(var(--space-48) + var(--space-4)); /* lista «Claus»: el texto arranca a 52 del número (658:5106, 715:1472) */
+  --targeta-fila-imatge: 150px;   /* miniatura 150 × 104 de las piezas de Continguts (658:5579, 715:1680) */
+  --targeta-fila-text: 10rem;     /* el texto nunca baja de 160: si no cabe (320, 1024), encoge la miniatura */
+  --targeta-llista-imatge: 300px; /* foto 300 × 200 del listado de monogràfics en desktop (658:5245; Agencia, Imágenes) */
+  --destacat-imatge: 420px;       /* imagen vertical 420 × 520 del contenido destacado en desktop (658:5579) */
+  --destacat-imatge-max: 45%;     /* como mucho, el 45 % del panel: a 1024 el texto conserva su medida */
   --logotip-amplada: 92px;
   --logotip-alcada: 56px;
   --visor-amplada: 1208px;
@@ -225,6 +241,17 @@
     --marge-nav: 52px;
     --col-quadern: 240px;
     --lectura-pt: var(--space-48); /* Figma 40 (658:5106): token más cercano (F33) */
+    --obertura-pt: 80px;           /* 658:5245 y 658:5387 */
+    --obertura-tall: 62.86%;       /* 352 de 560 (658:5387, 658:5579) */
+    --compacta-pt: 40px;
+    --compacta-pb: 56px;
+    --blocs-espai: 72px;
+    --blocs-entre: 96px;
+    --blocs-fi: 72px;
+    --blocs-espai-gran: 120px;
+    --blocs-inici: 96px;
+    --logo-compacte-amplada: 174px;
+    --logo-compacte-alcada: 30px;
 
     --nav-alcada: 92px;
     --logo-amplada: 174px;
@@ -432,6 +459,14 @@ button {
 /* Variantes @d: el texto cambia de estilo desde 1024 (el Figma usa otro estilo en desktop).
    Solo existen las que pide el diseño; se añade una nueva aquí, nunca en un componente. */
 @media (min-width: 1024px) {
+  .t-subtitol\@d {
+    font-size: var(--fs-subtitol);
+    line-height: var(--lh-subtitol);
+    letter-spacing: var(--ls-subtitol);
+    font-weight: var(--pes-regular);
+    text-transform: none;
+  }
+
   .t-entradeta\@d {
     font-size: var(--fs-entradeta);
     line-height: var(--lh-entradeta);
@@ -485,6 +520,23 @@ button {
   color: var(--text-accent);
 }
 
+/* Texto sobre amarillo y etiquetas de bloque del monogràfic en desktop (658:5245, 658:5579: #3b351c) */
+.tinta-sobre-accent {
+  color: var(--text-on-accent);
+}
+
+/* Tinta que cambia desde 1024 (el Figma la cambia en desktop): etiquetas ocre en móvil y oscuras en desktop,
+   «Monogràfic de l’any» amarillo en móvil y ocre en desktop (715:1680 frente a 658:5579) */
+@media (min-width: 1024px) {
+  .tinta-ocre\@d {
+    color: var(--text-accent-muted);
+  }
+
+  .tinta-sobre-accent\@d {
+    color: var(--text-on-accent);
+  }
+}
+
 /* 6. Layout -------------------------------------------------------------------- */
 .contenidor {
   width: 100%;
@@ -518,6 +570,22 @@ button {
   }
 }
 
+/* Etiquetado: la etiqueta del lateral queda encima del bloque en móvil, a 16 (715:1680); en desktop, a su lado */
+.quadern--etiquetat {
+  row-gap: var(--space-16);
+}
+
+/* Lateral solo en desktop: el Figma móvil no lo pinta (etiqueta del listado de monogràfics, 715:1597) */
+.quadern__lateral--desktop {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .quadern__lateral--desktop {
+    display: block;
+  }
+}
+
 /* Sección: ritmo vertical de la agencia (F07) */
 .seccio {
   padding-block: var(--seccio-pt) var(--seccio-pb);
@@ -541,6 +609,35 @@ button {
 
 .seccio--pb-gran {
   padding-bottom: var(--seccio-pb-gran);
+}
+
+/* Ritmos propios (cambian solo los tokens de la sección):
+   --compacta: lista bajo una cabecera de color (listado de monogràfics: 32 / 48 móvil, 40 / 56 desktop)
+   --blocs: bloques con etiqueta uno tras otro (Continguts y Recursos, 658:5579): 40 / 48 / 48 móvil, 72 / 96 / 72 desktop
+   --blocs-gran: bloque oscuro destacado (120 arriba y abajo en desktop)
+   --blocs-inici: primer bloque tras una cabecera con imagen («Sobre aquest monogràfic») */
+.seccio--compacta {
+  --seccio-pt: var(--compacta-pt);
+  --seccio-pb: var(--compacta-pb);
+}
+
+.seccio--blocs {
+  --seccio-pt: var(--blocs-espai);
+  --seccio-pb: var(--blocs-fi);
+}
+
+.seccio--blocs > * + * {
+  margin-top: var(--blocs-entre);
+}
+
+.seccio--blocs-gran {
+  --seccio-pt: var(--blocs-espai-gran);
+  --seccio-pb: var(--blocs-espai-gran);
+}
+
+.seccio--blocs-inici {
+  --seccio-pt: var(--blocs-inici);
+  --seccio-pb: var(--seccio-gap);
 }
 
 /* Cabecera de sección: título y, si hay, una acción (en desktop, a la derecha) */
@@ -601,6 +698,18 @@ button {
   --reixa-gap-fila: var(--seccio-gap);
 }
 
+/* Files: piezas en fila que llevan su propio divisor (Continguts del monogràfic). 1 → 2 × 474, gap 48, sin hueco entre filas */
+.reixa--files {
+  --reixa-columnes: 1;
+  --reixa-gap-fila: 0;
+}
+
+/* Apilada: una pieza debajo de otra (listado de monogràfics). 24 en móvil, 96 en desktop (658:5245) */
+.reixa--apilada {
+  --reixa-columnes: 1;
+  --reixa-gap-fila: var(--space-24);
+}
+
 @media (min-width: 1024px) {
   .reixa--xifres {
     --reixa-columnes: 4;
@@ -621,6 +730,15 @@ button {
 
   .reixa--parella {
     --reixa-columnes: 2;   /* 2 × 490, gap 16 (658:5106) */
+  }
+
+  .reixa--files {
+    --reixa-columnes: 2;
+    --reixa-gap: var(--space-48);
+  }
+
+  .reixa--apilada {
+    --reixa-gap-fila: calc(2 * var(--space-48));
   }
 }
 
@@ -676,6 +794,11 @@ button {
   --cercle-tinta: var(--text-white);
 }
 
+/* Contorno y dibujo amarillos sobre oscuro: flecha de «Llegir l’article» del contenido destacado (658:5579) */
+.cercle--accent {
+  --cercle-tinta: var(--text-accent);
+}
+
 /* 7.3 Botón pill (v2 / Botó): 44 de alto, 9 × 18, texto Cos. Se ajusta a su texto, nunca a todo el ancho */
 .boto {
   display: inline-flex;
@@ -701,6 +824,13 @@ button {
   --boto-fons: var(--bg-accent);
   --boto-vora: var(--bg-accent);
   --boto-tinta: var(--text-on-accent);
+}
+
+/* Oscuro con texto amarillo: anterior · siguiente de «Altres monogràfics» (658:5387), como el botón de la franja amarilla */
+.boto--fosc-accent {
+  --boto-fons: var(--bg-inverse);
+  --boto-vora: var(--bg-inverse);
+  --boto-tinta: var(--text-accent);
 }
 
 /* Contorno: botones de la navegación y «Copiar enllaç» */
@@ -765,6 +895,23 @@ button {
 .capcalera__logo {
   width: var(--logo-amplada);
   height: var(--logo-alcada);
+}
+
+/* Sobre una zona amarilla los cubos del logo van en la tinta de la palabra (658:5248) */
+.zona-groga .capcalera__marca {
+  --logo-cubs: currentColor;
+}
+
+/* Logo + nombre de sección («/ monogràfics», 658:5248 y 715:1598). El logo va más pequeño en móvil (125 × 22);
+   si no cabe en una línea (320), el nombre pasa debajo del logo dentro de la misma altura */
+.capcalera__identitat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-12);
+  min-width: 0;
+  --logo-amplada: var(--logo-compacte-amplada);
+  --logo-alcada: var(--logo-compacte-alcada);
 }
 
 .capcalera__accions {
@@ -1243,6 +1390,87 @@ button {
 
   .targeta__etiqueta {
     margin-top: var(--space-24);
+  }
+}
+
+/* Partes opcionales: columna de texto (__cos), descripción (__text), autoría (__autoria) y flecha bajo el texto (__accio) */
+.targeta__cos,
+.targeta__text,
+.targeta__autoria {
+  display: block;
+  min-width: 0;
+}
+
+.targeta__text,
+.targeta__autoria {
+  margin-top: var(--space-8);
+}
+
+.targeta__accio {
+  display: grid;
+  margin-top: var(--space-16);
+}
+
+@media (min-width: 1024px) {
+  .targeta__text {
+    margin-top: var(--space-16);
+  }
+
+  .targeta__accio {
+    margin-top: var(--space-24);
+  }
+}
+
+/* Fila: miniatura 150 × 104 a la izquierda y texto a 24, con divisor ocre encima y 24 arriba y abajo.
+   Igual en móvil y desktop (piezas de Continguts, 658:5579 y 715:1680) */
+.targeta--fila {
+  display: grid;
+  grid-template-columns: minmax(0, var(--targeta-fila-imatge)) minmax(var(--targeta-fila-text), 1fr);
+  column-gap: var(--space-24);
+  align-items: start;
+  padding-block: var(--space-24);
+  border-top: var(--linia) solid var(--text-accent-muted);
+}
+
+.targeta--fila .targeta__imatge {
+  aspect-ratio: 150 / 104;
+}
+
+.targeta--fila .targeta__etiqueta {
+  margin-top: 0;
+}
+
+/* Llista: en móvil, tarjeta con foto 350 × 210 arriba y divisor debajo; en desktop, fila con foto 300 × 200
+   y texto a 48, sin divisor (listado de monogràfics, 658:5245 y 715:1597) */
+.targeta--llista {
+  padding-bottom: var(--space-28);
+  border-bottom: var(--linia) solid var(--border-tinta-20);
+}
+
+.targeta--llista .targeta__imatge {
+  aspect-ratio: 350 / 210;
+}
+
+.targeta--llista .targeta__titol {
+  margin-top: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .targeta--llista {
+    display: grid;
+    grid-template-columns: var(--targeta-llista-imatge) minmax(0, 1fr);
+    column-gap: var(--gap-quadern);
+    align-items: start;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .targeta--llista .targeta__imatge {
+    aspect-ratio: 300 / 200;
+  }
+
+  .targeta--llista .targeta__titol {
+    margin-top: 0;
   }
 }
 
@@ -1831,6 +2059,211 @@ button {
   }
 }
 
+/* 7.22 Obertura: cabecera de página con el color de su zona (.zona-groga = color de edición del monogràfic).
+   Texto en el panel del cuaderno; con imagen (--imatge), el color corta la imagen a --obertura-tall
+   (mitad en móvil, 352 de 560 en desktop; 715:1680, 658:5387) y debajo sigue el papel a todo el ancho */
+.obertura {
+  padding-block: var(--obertura-pt) var(--seccio-pb);
+}
+
+.obertura--imatge {
+  padding-bottom: 0;
+}
+
+.obertura__entradeta {
+  margin-top: var(--space-12);
+}
+
+.obertura__imatge {
+  position: relative;
+  isolation: isolate;
+  margin-top: var(--space-16);
+  aspect-ratio: 350 / 230;
+}
+
+.obertura__imatge > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;            /* F12 */
+  background-color: var(--bg-muted);
+}
+
+/* Papel bajo el corte, de borde a borde de la pantalla: sombra sin desenfoque (solo relleno) recortada a su alto,
+   como la cabecera de .lectura */
+.obertura__imatge::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--obertura-tall) 0 0;
+  background-color: var(--bg-page);
+  box-shadow: 0 0 0 100vmax var(--bg-page);
+  clip-path: inset(0 -100vmax);
+}
+
+@media (min-width: 1024px) {
+  .obertura__entradeta {
+    margin-top: var(--space-28);
+  }
+
+  .obertura__imatge {
+    margin-top: var(--space-32);
+    aspect-ratio: 996 / 560;
+  }
+}
+
+/* 7.23 Destacat: contenido destacado (imagen + etiqueta, título, entradilla y botón + flecha).
+   Móvil: imagen horizontal 350 × 260 arriba. Desktop: texto a la izquierda e imagen vertical 420 × 520 a 48 (658:5579) */
+.destacat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.destacat__imatge {
+  aspect-ratio: 350 / 260;
+  background-color: var(--bg-muted);
+}
+
+.destacat__imatge > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;            /* F12 */
+}
+
+.destacat__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.destacat__etiqueta {
+  margin-top: var(--space-16);
+}
+
+.destacat__titol {
+  margin-top: var(--space-12);
+}
+
+.destacat__entradeta {
+  margin-top: var(--space-8);
+}
+
+.destacat__accio {
+  margin-top: var(--space-20);
+}
+
+@media (min-width: 1024px) {
+  .destacat {
+    grid-template-columns: minmax(0, 1fr) min(var(--destacat-imatge), var(--destacat-imatge-max));
+    column-gap: var(--space-48);
+    align-items: start;
+  }
+
+  .destacat__imatge {
+    grid-column: 2;
+    grid-row: 1;
+    aspect-ratio: 420 / 520;
+  }
+
+  .destacat__text {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .destacat__etiqueta {
+    margin-top: 0;
+  }
+
+  .destacat__titol {
+    margin-top: var(--space-16);
+  }
+
+  .destacat__entradeta {
+    margin-top: var(--space-24);
+  }
+
+  .destacat__accio {
+    margin-top: var(--space-48);
+  }
+}
+
+/* 7.24 Recurso: fila enlazada con título, formato + icono a la derecha y descripción debajo.
+   Divisor debajo: tinta al 20 % en móvil, ocre en desktop (715:1680, 658:5579). La primera fila arranca sin aire */
+.recurs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-16);
+  align-items: start;
+  padding-block: var(--space-24) var(--space-16);
+  border-bottom: var(--linia) solid var(--border-tinta-20);
+}
+
+li:first-child > .recurs {
+  padding-top: 0;
+}
+
+.recurs__titol {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.recurs__accio {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center;
+  gap: var(--boto-fletxa-gap);
+}
+
+.recurs__text {
+  grid-column: 1 / -1;
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .recurs {
+    padding-bottom: var(--space-24);
+    border-bottom-color: var(--text-accent-muted);
+  }
+
+  .recurs__text {
+    grid-column: 1;
+  }
+}
+
+/* Pastilla: formato de un archivo («PDF», «ZIP»). Oscura, 30 de alto como el círculo MD, texto en Etiqueta */
+.pastilla {
+  display: inline-flex;
+  align-items: center;
+  height: var(--cercle-md);
+  padding-inline: var(--space-12);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-inverse);
+  color: var(--text-inverse);
+}
+
+/* 7.25 Anterior · siguiente: franja con dos botones + flecha (A17, en círculo; con un solo elemento no se pinta).
+   Móvil: a la izquierda, en dos líneas si no caben (24 arriba y abajo). Desktop: centrados, 96 arriba y abajo (658:5387) */
+.anterior-seguent {
+  padding-block: var(--space-24);
+}
+
+.anterior-seguent__llista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .anterior-seguent {
+    padding-block: calc(2 * var(--space-48));
+  }
+
+  .anterior-seguent__llista {
+    justify-content: center;
+  }
+}
+
 /* 8. Estados (provisionales, DESIGN §6) ------------------------------------------------
    H03 · Hover: el icono se invierte (su fondo y su dibujo se intercambian). En un botón con texto e icono
    solo cambia el icono; un botón sin icono hace él mismo la inversión. Si el fondo nuevo coincide con la zona,
@@ -1879,8 +2312,16 @@ button {
   --invers-tinta: var(--zona-fosc-tinta, var(--boto-fons));
 }
 
+/* Contorno amarillo sobre oscuro: se rellena de amarillo con el dibujo oscuro */
+.cercle--accent {
+  --invers-fons: var(--text-accent);
+  --invers-vora: var(--text-accent);
+  --invers-tinta: var(--bg-inverse);
+}
+
 /* Relleno oscuro con dibujo claro (botón Fosc e iconos con relleno propio, como LinkedIn): pasa a claro */
 .boto--fosc,
+.boto--fosc-accent,
 .icona {
   --invers-fons: var(--zona-clar);
   --invers-vora: var(--zona-clar-tinta, var(--bg-white));
@@ -1904,6 +2345,7 @@ button {
 
   .franja:hover .franja__titol,
   .targeta:hover .targeta__titol,
+  .recurs:hover .recurs__titol,
   .peu__grup a:hover,
   .lectura__cos a:hover,
   .pestanyes__pestanya:hover {

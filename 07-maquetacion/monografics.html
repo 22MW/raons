@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Monogràfics · Raons Públiques</title>
+  <!-- Maqueta del listado de Monogràfics /monografics/ (T3 del plan sin parar, crear-maqueta-template).
+       Vigente · 2026-12-15. Figma 658:5245 (desktop) y 715:1597 (móvil).
+       Solo clases de ../06-framework/framework.css y su JS (C4, R01, D11): sin CSS ni JS propio. Documentación: monografics.md.
+       Se sirve por http desde la raíz del proyecto: rutas absolutas /06-framework/ y /00-proyecto/raons-figma-ia/.
+       data-camp = campo futuro de 03-arquitectura/arquitectura-datos.md (E18 · Listado de monogràfics; E01, E09, E17).
+       Textos del paquete tal cual. Orden de los monogràfics: el del Figma (orden manual, A13). -->
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="/06-framework/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/06-framework/framework.css">
+</head>
+<body>
+
+  <!-- E01 · Navegación Monogràfics (menú nativo «Monogràfics»: Transparència + Home, Paquete §9). El listado va en el amarillo
+       de la colección (658:5245) -->
+  <header class="capcalera zona-groga">
+    <div class="capcalera__interior">
+      <div class="capcalera__identitat">
+        <a class="capcalera__marca" href="/" aria-label="Raons, inici">
+          <svg class="capcalera__logo" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#logo"></use></svg>
+        </a>
+        <p class="capcalera__seccio t-entradeta t-subtitol@d">/ monogràfics</p>
+      </div>
+      <nav class="capcalera__accions" aria-label="Principal">
+        <a class="boto boto--contorn t-cos" href="/transparencia/">Transparència</a>
+        <a class="boto boto--contorn t-cos" href="/">Home</a>
+      </nav>
+      <button class="boto boto--contorn t-cos capcalera__menu" type="button" aria-controls="menu-mobil" aria-expanded="false" data-menu-obrir>Menú</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- E18 · 01 Capçalera (658:5246 · 715:1598): etiqueta y presentación de la colección (Opcions › Monogràfics).
+         El Figma no pinta título: el h1 queda solo para lectores de pantalla; la etiqueta, solo en desktop (el móvil no la pinta) -->
+    <section class="obertura zona-groga" aria-labelledby="monografics-titol">
+      <div class="contenidor quadern">
+        <h1 class="visualment-amagat" id="monografics-titol">Monogràfics</h1>
+        <p class="quadern__lateral quadern__lateral--desktop t-etiqueta t-etiqueta--majuscules tinta-sobre-accent" data-camp="opcions.monografics_etiqueta">Una col·lecció editorial de Raons</p>
+        <div class="quadern__panell">
+          <p class="t-titol" data-camp="opcions.monografics_presentacio">Monogràfics és un producte editorial independent per explorar, des de múltiples formats, qüestions que travessen l’arquitectura, la participació i la vida col·lectiva.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- E18 · 02 Llista de monogràfics (658:5260 · 715:1601): todos los publicados, por el orden manual (A13).
+         Imagen destacada, título, subtítulo y flecha; toda la pieza enlaza al monogràfic -->
+    <div class="seccio seccio--compacta">
+      <div class="contenidor quadern">
+        <ul class="quadern__panell reixa reixa--apilada" data-camp="monografics">
+          <li>
+            <a class="targeta targeta--llista" href="/monografics/habitar-en-comu/" data-camp="monografic.permalink">
+              <span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/monografic-1-habitar-en-comu.jpg" width="855" height="359" alt="" data-camp="monografic.imatge_destacada"></span>
+              <span class="targeta__cos">
+                <h2 class="targeta__titol t-titol" data-camp="monografic.post_title">Habitar en comú</h2>
+                <span class="targeta__text t-cos t-entradeta@d" data-camp="monografic.subtitol">Pràctiques, conflictes i possibilitats de construir habitatge com una infraestructura col·lectiva.</span>
+                <span class="targeta__accio" aria-hidden="true"><span class="cercle"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="targeta targeta--llista" href="/monografics/la-ciutat-que-cuida/">
+              <span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/monografic-2-la-ciutat-que-cuida.jpg" width="1180" height="786" alt="" loading="lazy"></span>
+              <span class="targeta__cos">
+                <h2 class="targeta__titol t-titol">La ciutat que cuida</h2>
+                <span class="targeta__text t-cos t-entradeta@d">Com canvien els espais urbans quan posem les cures al centre de les decisions.</span>
+                <span class="targeta__accio" aria-hidden="true"><span class="cercle"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="targeta targeta--llista" href="/monografics/deliberar/">
+              <span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/monografic-3-deliberar.jpg" width="800" height="561" alt="" loading="lazy"></span>
+              <span class="targeta__cos">
+                <h2 class="targeta__titol t-titol">Deliberar</h2>
+                <span class="targeta__text t-cos t-entradeta@d">Metodologies, límits i aprenentatges per prendre decisions públiques complexes.</span>
+                <span class="targeta__accio" aria-hidden="true"><span class="cercle"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="targeta targeta--llista" href="/monografics/jugar-el-barri/">
+              <span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/monografic-4-jugar-el-barri.jpg" width="800" height="567" alt="" loading="lazy"></span>
+              <span class="targeta__cos">
+                <h2 class="targeta__titol t-titol">Jugar el barri</h2>
+                <span class="targeta__text t-cos t-entradeta@d">Infància, espai públic i dret a participar en la transformació dels entorns quotidians.</span>
+                <span class="targeta__accio" aria-hidden="true"><span class="cercle"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="targeta targeta--llista" href="/monografics/transicions-de-proximitat/">
+              <span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/monografic-5-transicions-de-proximitat.jpg" width="700" height="394" alt="" loading="lazy"></span>
+              <span class="targeta__cos">
+                <h2 class="targeta__titol t-titol">Transicions de proximitat</h2>
+                <span class="targeta__text t-cos t-entradeta@d">Respostes comunitàries davant els reptes ambientals, energètics i socials.</span>
+                <span class="targeta__accio" aria-hidden="true"><span class="cercle"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="targeta targeta--llista" href="/monografics/espais-en-disputa/">
+              <span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/monografic-6-espais-en-disputa.jpg" width="450" height="300" alt="" loading="lazy"></span>
+              <span class="targeta__cos">
+                <h2 class="targeta__titol t-titol">Espais en disputa</h2>
+                <span class="targeta__text t-cos t-entradeta@d">Conflictes d’ús, negociació i construcció col·lectiva de l’espai públic.</span>
+                <span class="targeta__accio" aria-hidden="true"><span class="cercle"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- E09 · 07 Pie (Opcions › Contacte; menús «Peu» y «Legal»). Igual que la Home -->
+  <footer class="peu">
+    <div class="peu__interior">
+      <div class="peu__superior">
+        <div class="peu__contacte">
+          <p class="t-etiqueta">Parlem del vostre projecte</p>
+          <a class="boto-fletxa" href="mailto:hola@raons.coop" data-camp="contacte.email"><span class="boto boto--clar t-cos">Escriu-nos a hola@raons.coop</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+        </div>
+        <div class="peu__enllacos t-cos t-etiqueta@d">
+          <address class="peu__grup">
+            <span data-camp="contacte.adreca">Carrer de la Concòrdia 30<br>Barcelona</span>
+            <span data-camp="contacte.telefon">931 814 025</span>
+          </address>
+          <ul class="peu__grup">
+            <li><a href="#" data-camp="contacte.linkedin">LinkedIn</a></li>
+            <li><a href="#" data-camp="contacte.whatsapp">Canal de WhatsApp</a></li>
+            <!-- [pendiente A12 · Destino de «Newsletter»] sin destino hasta que Raons diga con qué envían el boletín -->
+            <li><a href="#" data-camp="contacte.newsletter">Newsletter</a></li>
+          </ul>
+          <ul class="peu__grup">
+            <li><a href="/#que-fem">Serveis</a></li>
+            <li><a href="/transparencia/">Transparència</a></li>
+            <li><a href="/monografics/">Monogràfics</a></li>
+          </ul>
+          <ul class="peu__grup">
+            <li><a href="/politica-de-privadesa/">Privacitat</a></li>
+            <li><a href="/avis-legal/">Avís legal</a></li>
+            <li><a href="/politica-de-cookies/">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="peu__marca t-marca tinta-accent">raons.coop</p>
+    </div>
+  </footer>
+
+  <!-- E01 + E09 · Menú móvil con el menú «Monogràfics»: Transparència y Home (Paquete §9: «desktop y menú mobile») -->
+  <dialog class="menu-mobil" id="menu-mobil" aria-label="Menú">
+    <div class="capcalera menu-mobil__capcalera">
+      <div class="capcalera__interior">
+        <a class="capcalera__marca" href="/" aria-label="Raons, inici">
+          <svg class="capcalera__logo" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#logo"></use></svg>
+        </a>
+        <button class="boto boto--contorn t-cos" type="button" data-menu-tancar>Tancar</button>
+      </div>
+    </div>
+    <ul class="menu-mobil__llista">
+      <li><a class="menu-mobil__enllac t-titol" href="/transparencia/">Transparència<span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a></li>
+      <li><a class="menu-mobil__enllac t-titol" href="/">Home<span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a></li>
+    </ul>
+    <div class="menu-mobil__peu">
+      <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Parlem del vostre projecte</p>
+      <a class="boto-fletxa" href="mailto:hola@raons.coop" data-camp="contacte.email"><span class="boto boto--fosc t-cos">Explica’ns el teu projecte</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+      <p class="t-cos"><span data-camp="contacte.email">hola@raons.coop</span> · <span data-camp="contacte.telefon">931 814 025</span></p>
+    </div>
+  </dialog>
+
+  <script src="/06-framework/assets/js/framework.js"></script>
+</body>
+</html>

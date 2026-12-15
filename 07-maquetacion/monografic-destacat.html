@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Habitar en comú · Monogràfics · Raons Públiques</title>
+  <!-- Maqueta del Monogràfic CON contenido destacado /monografics/[nom]/ (T3 del plan sin parar, crear-maqueta-template).
+       Vigente · 2026-12-15. Figma 658:5579 (desktop) y 715:1680 (móvil).
+       Solo clases de ../06-framework/framework.css y su JS (C4, R01, D11): sin CSS ni JS propio. Documentación: monografics.md.
+       Se sirve por http desde la raíz del proyecto: rutas absolutas /06-framework/ y /00-proyecto/raons-figma-ia/.
+       data-camp = campo futuro de 03-arquitectura/arquitectura-datos.md (E17 · Monogràfics; E01, E09, E16, E20).
+       Textos del paquete tal cual, con sus erratas de relleno («Lora què significa…», «habitate», «Contingut destacat I»). -->
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="/06-framework/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/06-framework/framework.css">
+</head>
+<body>
+
+  <!-- E01 · Navegación Monogràfics (menú nativo «Monogràfics»: Transparència + Home, Paquete §9). Color de edición: groc
+       (monografic.color_edicio, único valor del paquete; otros colores [pendiente], Prompt §10) -->
+  <header class="capcalera zona-groga" data-camp="monografic.color_edicio">
+    <div class="capcalera__interior">
+      <div class="capcalera__identitat">
+        <a class="capcalera__marca" href="/" aria-label="Raons, inici">
+          <svg class="capcalera__logo" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#logo"></use></svg>
+        </a>
+        <p class="capcalera__seccio t-entradeta t-subtitol@d">/ monogràfics</p>
+      </div>
+      <nav class="capcalera__accions" aria-label="Principal">
+        <a class="boto boto--contorn t-cos" href="/transparencia/">Transparència</a>
+        <a class="boto boto--contorn t-cos" href="/">Home</a>
+      </nav>
+      <button class="boto boto--contorn t-cos capcalera__menu" type="button" aria-controls="menu-mobil" aria-expanded="false" data-menu-obrir>Menú</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- E17 · 01 Capçalera (658:5601 · 715:1700): título, subtítulo e imagen; el color de edición corta la imagen -->
+    <section class="obertura obertura--imatge zona-groga" aria-labelledby="monografic-titol">
+      <div class="contenidor quadern">
+        <div class="quadern__panell">
+          <h1 class="t-portada" id="monografic-titol" data-camp="monografic.post_title">Habitar en comú</h1>
+          <p class="obertura__entradeta t-entradeta t-subtitol@d" data-camp="monografic.subtitol">Pràctiques, conflictes i possibilitats de construir habitatge com una infraestructura col·lectiva.</p>
+          <figure class="obertura__imatge">
+            <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/memoria-cercle-de-persones-hero.jpg" width="996" height="560" alt="" data-camp="monografic.imatge_destacada">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- E17 · 02 Presentació (658:5616 · 715:1704). Etiqueta fija (E20) -->
+    <section class="seccio seccio--blocs-inici" aria-labelledby="sobre-titol">
+      <div class="contenidor quadern quadern--etiquetat">
+        <h2 class="quadern__lateral t-etiqueta t-etiqueta--majuscules tinta-ocre tinta-sobre-accent@d" id="sobre-titol">Sobre aquest monogràfic</h2>
+        <div class="quadern__panell">
+          <p class="t-subtitol" data-camp="monografic.presentacio">Habitar en comú explora què significa compartir recursos, espais, responsabilitats i decisions quan l’habitatge deixa de ser només una suma de cases. Lora què significa compartir recursos, espais, responsabilitats i decisions quan l'habitate deixa de ser només una suma de cases.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- E17 · 04 Contingut destacat · Opció A (article) (658:5623 · 715:1707). Solo si hay destacat_article; si no, el bloque
+         no se pinta (monografic.html). El título, la entradilla y la imagen salen del artículo relacionado (E16) -->
+    <section class="seccio seccio--fosca seccio--blocs-gran" aria-labelledby="destacat-titol">
+      <div class="contenidor quadern quadern--etiquetat">
+        <h2 class="quadern__lateral t-etiqueta t-etiqueta--majuscules tinta-accent" id="destacat-titol">Contingut destacat I</h2>
+        <div class="quadern__panell destacat">
+          <figure class="destacat__imatge">
+            <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-3-protegim-escoles.jpg" width="420" height="520" alt="" loading="lazy" data-camp="monografic.destacat_article.imatge_destacada">
+          </figure>
+          <div class="destacat__text">
+            <p class="destacat__etiqueta t-etiqueta t-etiqueta--majuscules tinta-accent tinta-ocre@d" data-camp="monografic.destacat_etiqueta">Monogràfic de l’any</p>
+            <h3 class="destacat__titol t-titol tinta-accent" data-camp="monografic.destacat_article.post_title">La casa no acaba a la porta</h3>
+            <p class="destacat__entradeta t-cos-gran t-entradeta@d" data-camp="monografic.destacat_article.post_excerpt">Com es redefineixen la intimitat, les cures i la responsabilitat quan una part de l’habitatge és compartida.</p>
+            <!-- [pendiente: URL del artículo destacado; no está en el paquete] -->
+            <a class="boto-fletxa destacat__accio" href="#" data-camp="monografic.destacat_article.permalink"><span class="boto boto--groc t-cos">Llegir l’article</span><span class="cercle cercle--accent" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E17 · Continguts y Recursos per continuar (658:5639 · 715:1717 y 715:1726): dos bloques con etiqueta -->
+    <div class="seccio seccio--blocs">
+      <!-- Continguts: repeater monografic.continguts (article → post, tipus). 2 columnas en desktop, 1 en móvil.
+           [pendiente: URLs de los artículos; no están en el paquete] -->
+      <section class="contenidor quadern quadern--etiquetat" aria-labelledby="continguts-titol">
+        <h2 class="quadern__lateral t-etiqueta t-etiqueta--majuscules tinta-ocre tinta-sobre-accent@d" id="continguts-titol">Continguts</h2>
+        <ul class="quadern__panell reixa reixa--files" data-camp="monografic.continguts">
+          <li>
+            <a class="targeta targeta--fila" href="#">
+              <span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/monografic-recurs-miniatura.jpg" width="150" height="104" alt="" loading="lazy"><span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="targeta__cos">
+                <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="continguts.tipus">Article</span>
+                <span class="targeta__titol t-subtitol t-entradeta@d" data-camp="continguts.article.post_title">La casa no acaba a la porta</span>
+                <span class="targeta__autoria t-etiqueta tinta-secundaria" data-camp="continguts.article.autoria">Laia Puig</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="targeta targeta--fila" href="#">
+              <span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/memoria-fites-cartell.jpg" width="150" height="104" alt="" loading="lazy"><span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="targeta__cos">
+                <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Entrevista</span>
+                <span class="targeta__titol t-subtitol t-entradeta@d">Com sostenim els conflictes?</span>
+                <span class="targeta__autoria t-etiqueta tinta-secundaria">Conversa amb Marc Serra</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="targeta targeta--fila" href="#">
+              <span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-3-protegim-escoles.jpg" width="150" height="104" alt="" loading="lazy"><span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="targeta__cos">
+                <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Eina oberta</span>
+                <span class="targeta__titol t-subtitol t-entradeta@d">Mapa de cures i espais compartits</span>
+                <span class="targeta__autoria t-etiqueta tinta-secundaria">Equip Raons</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="targeta targeta--fila" href="#">
+              <span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-1-poum-tarragona.jpg" width="150" height="104" alt="" loading="lazy"><span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="targeta__cos">
+                <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Article</span>
+                <span class="targeta__titol t-subtitol t-entradeta@d">Cooperatives d’habitatge en cessió d’ús</span>
+                <span class="targeta__autoria t-etiqueta tinta-secundaria">Oriol Agulló</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="targeta targeta--fila" href="#">
+              <span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/memoria-patis-entrevista.jpg" width="150" height="104" alt="" loading="lazy"><span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="targeta__cos">
+                <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Vídeo</span>
+                <span class="targeta__titol t-subtitol t-entradeta@d">Tres llars, un pati</span>
+                <span class="targeta__autoria t-etiqueta tinta-secundaria">Renata Pasero</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="targeta targeta--fila" href="#">
+              <span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/monografic-3-deliberar.jpg" width="150" height="104" alt="" loading="lazy"><span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="targeta__cos">
+                <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Guia</span>
+                <span class="targeta__titol t-subtitol t-entradeta@d">Guia per a assemblees de veïnat</span>
+                <span class="targeta__autoria t-etiqueta tinta-secundaria">Equip Raons</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Recursos per continuar: repeater monografic.recursos (máx. 8). Archivo → formato + descarga; URL → ↗.
+           Las páginas (pagines) no salen en el Figma y no se pintan. [pendiente: archivos y URL; no están en el paquete] -->
+      <section class="contenidor quadern quadern--etiquetat" aria-labelledby="recursos-titol">
+        <h2 class="quadern__lateral t-etiqueta t-etiqueta--majuscules tinta-ocre tinta-sobre-accent@d" id="recursos-titol">Recursos per continuar</h2>
+        <ul class="quadern__panell" data-camp="monografic.recursos">
+          <li>
+            <a class="recurs" href="#" data-camp="recursos.fitxer">
+              <span class="recurs__titol t-entradeta" data-camp="recursos.titol">Guia de governança</span>
+              <span class="recurs__accio"><span class="pastilla t-etiqueta" data-camp="recursos.format">PDF</span><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-sobre-accent@d" data-camp="recursos.descripcio">Com prendre decisions i repartir responsabilitats en un projecte d’habitatge compartit.</span>
+            </a>
+          </li>
+          <li>
+            <a class="recurs" href="#">
+              <span class="recurs__titol t-entradeta">Bibliografia comentada</span>
+              <span class="recurs__accio"><span class="pastilla t-etiqueta">PDF</span><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-sobre-accent@d">Lectures clau sobre habitatge cooperatiu, comentades per l’equip.</span>
+            </a>
+          </li>
+          <li>
+            <a class="recurs" href="#" data-camp="recursos.url">
+              <span class="recurs__titol t-entradeta">Directori de projectes</span>
+              <span class="recurs__accio"><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa-diagonal"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-sobre-accent@d">Iniciatives d’habitatge en comú a Catalunya i arreu.</span>
+            </a>
+          </li>
+          <li>
+            <a class="recurs" href="#">
+              <span class="recurs__titol t-entradeta">Kit de conversa</span>
+              <span class="recurs__accio"><span class="pastilla t-etiqueta">ZIP</span><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-sobre-accent@d">Fitxes per obrir la conversa en una assemblea o un taller.</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- E17 · Altres monogràfics: anterior · siguiente por el orden manual (A13), en círculo (A17); con un solo monogràfic
+         no se pinta. Títulos del Figma (en el listado el orden es otro: lo dará WordPress) -->
+    <nav class="anterior-seguent zona-groga" aria-label="Altres monogràfics">
+      <ul class="contenidor anterior-seguent__llista">
+        <li><a class="boto-fletxa" href="/monografics/la-ciutat-que-cuida/" rel="prev"><span class="cercle" aria-hidden="true"><svg class="icona icona--esquerra" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span><span class="boto boto--fosc-accent t-cos"><span class="visualment-amagat">Monogràfic anterior: </span>La ciutat que cuida</span></a></li>
+        <li><a class="boto-fletxa" href="/monografics/deliberar/" rel="next"><span class="boto boto--fosc-accent t-cos"><span class="visualment-amagat">Monogràfic següent: </span>Deliberar</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <!-- E09 · 07 Pie (Opcions › Contacte; menús «Peu» y «Legal»). Igual que la Home -->
+  <footer class="peu">
+    <div class="peu__interior">
+      <div class="peu__superior">
+        <div class="peu__contacte">
+          <p class="t-etiqueta">Parlem del vostre projecte</p>
+          <a class="boto-fletxa" href="mailto:hola@raons.coop" data-camp="contacte.email"><span class="boto boto--clar t-cos">Escriu-nos a hola@raons.coop</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+        </div>
+        <div class="peu__enllacos t-cos t-etiqueta@d">
+          <address class="peu__grup">
+            <span data-camp="contacte.adreca">Carrer de la Concòrdia 30<br>Barcelona</span>
+            <span data-camp="contacte.telefon">931 814 025</span>
+          </address>
+          <ul class="peu__grup">
+            <li><a href="#" data-camp="contacte.linkedin">LinkedIn</a></li>
+            <li><a href="#" data-camp="contacte.whatsapp">Canal de WhatsApp</a></li>
+            <!-- [pendiente A12 · Destino de «Newsletter»] sin destino hasta que Raons diga con qué envían el boletín -->
+            <li><a href="#" data-camp="contacte.newsletter">Newsletter</a></li>
+          </ul>
+          <ul class="peu__grup">
+            <li><a href="/#que-fem">Serveis</a></li>
+            <li><a href="/transparencia/">Transparència</a></li>
+            <li><a href="/monografics/">Monogràfics</a></li>
+          </ul>
+          <ul class="peu__grup">
+            <li><a href="/politica-de-privadesa/">Privacitat</a></li>
+            <li><a href="/avis-legal/">Avís legal</a></li>
+            <li><a href="/politica-de-cookies/">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="peu__marca t-marca tinta-accent">raons.coop</p>
+    </div>
+  </footer>
+
+  <!-- E01 + E09 · Menú móvil con el menú «Monogràfics»: Transparència y Home (Paquete §9: «desktop y menú mobile») -->
+  <dialog class="menu-mobil" id="menu-mobil" aria-label="Menú">
+    <div class="capcalera menu-mobil__capcalera">
+      <div class="capcalera__interior">
+        <a class="capcalera__marca" href="/" aria-label="Raons, inici">
+          <svg class="capcalera__logo" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#logo"></use></svg>
+        </a>
+        <button class="boto boto--contorn t-cos" type="button" data-menu-tancar>Tancar</button>
+      </div>
+    </div>
+    <ul class="menu-mobil__llista">
+      <li><a class="menu-mobil__enllac t-titol" href="/transparencia/">Transparència<span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a></li>
+      <li><a class="menu-mobil__enllac t-titol" href="/">Home<span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a></li>
+    </ul>
+    <div class="menu-mobil__peu">
+      <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Parlem del vostre projecte</p>
+      <a class="boto-fletxa" href="mailto:hola@raons.coop" data-camp="contacte.email"><span class="boto boto--fosc t-cos">Explica’ns el teu projecte</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+      <p class="t-cos"><span data-camp="contacte.email">hola@raons.coop</span> · <span data-camp="contacte.telefon">931 814 025</span></p>
+    </div>
+  </dialog>
+
+  <script src="/06-framework/assets/js/framework.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · No sustituye a nada** (nuevo en T4).
+> **Vigente · 2026-12-15 · No sustituye a nada** (nuevo en T4; filas de Monogràfics en T3 del plan sin parar).
 
 # Mapeo de componentes y datos
 
@@ -26,6 +26,15 @@ De dónde saca cada componente del [framework](framework-ui.md) sus datos en el 
 | `.reixa--logotips` + `.logotip` · Home | Opciones · Home | `xarxes`: `logo`, `nom`, `enllac` | `<img alt="nom">`; con `enllac`, el logo es un enlace | Sin `logo`, la fila no se pinta |
 | `.peu` · todas | Opciones · Contacte + menús «Peu» y «Legal» | `email`, `adreca`, `telefon`, `linkedin`, `whatsapp`, `newsletter` | Botón `mailto:` «Escriu-nos a [email]»; `adreca` con sus saltos de línea; enlaces `.t-cos t-etiqueta@d` | Cada enlace sin URL no se pinta. `newsletter`: A12, abierta (sin destino) |
 | `.peu__marca` · todas | — | Texto fijo «raons.coop» | `.t-marca tinta-accent` | Siempre |
+| `.capcalera.zona-groga` · Monogràfics | Menú nativo «Monogràfics» | Enlaces del menú (Transparència, Home) | `.boto--contorn`; `__seccio` «/ monogràfics» fijo; fondo según `color_edicio` (hoy solo amarillo, `.zona-groga`) | Mismo menú en `.menu-mobil` (Paquete §9) |
+| `.obertura` · `/monografics/` | Opciones · Monogràfics | `monografics_etiqueta`, `monografics_presentacio` (A11) | Etiqueta en `__lateral--desktop` (solo desktop); presentación `.t-titol` | Sin etiqueta, no se pinta |
+| `.targeta--llista` · `/monografics/` | Monogràfic (todos, por «Ordre», A13) | título, `subtitol`, imagen destacada, URL | Título `.t-titol`, `subtitol` `.t-cos t-entradeta@d`; foto `cover` | Sin imagen: fondo `--bg-muted` |
+| `.obertura--imatge` · Monogràfic | Monogràfic | título, `subtitol`, imagen destacada, `color_edicio` | Título `.t-portada`, `subtitol` `.t-entradeta t-subtitol@d` | Sin imagen: caja en `--bg-muted` |
+| «Sobre aquest monogràfic» · Monogràfic | Monogràfic | `presentacio` | `.t-subtitol`; etiqueta fija | Vacío, no se pinta |
+| `.destacat` · Monogràfic | Monogràfic → Article | `destacat_article` (título, extracto, imagen destacada, URL), `destacat_etiqueta` | Título `.t-titol`; extracto `.t-cos-gran t-entradeta@d`; botón «Llegir l’article» fijo | Sin `destacat_article`, el bloque no se pinta (plantilla sin destacado). Sin `destacat_etiqueta`, no hay etiqueta |
+| `.targeta--fila` · Monogràfic | Monogràfic → Article | `continguts`: `article` (título, imagen destacada, `autoria`, URL) y `tipus` | `tipus` en etiqueta ocre; título `.t-subtitol t-entradeta@d`; `autoria` `.t-etiqueta tinta-secundaria` | Sin `autoria`, no se pinta |
+| `.recurs` · Monogràfic | Monogràfic | `recursos` (máx. 8): `titol`, `descripcio`, `fitxer` o `url`, `format` | Con `fitxer`: `.pastilla` con `format` + icono `descarrega`, enlace al archivo. Con `url`: icono `fletxa-diagonal` | Sin `format`, no hay pastilla. `pagines` no se pinta (el Figma no la muestra) |
+| `.anterior-seguent` · Monogràfic | Monogràfic (vecinos por «Ordre», en círculo, A17) | título y URL del anterior y del siguiente | `.boto--fosc-accent` con texto oculto «Monogràfic anterior/següent:» | Con un solo monogràfic, no se pinta |
 
 ## Pendientes de este mapeo
 

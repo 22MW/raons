@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · Sustituye a la versión del mismo día anterior a las legales.** Framework hecho de nuevo en T4 (skill `crear-framework-ui`) y ajustado en T5 al maquetar la [Home](../07-maquetacion/home.md): `.t-cos-gran@d`, alto de la ilustración del hero en móvil, cinco espacios medidos en el Figma y, en T7, las cuatro correcciones de la revisión de fidelidad: logos que llenan su caja, divisor del visor a sangre, aire de las cifras y `--seccio-cos-gap` (detalle en [home.md](../07-maquetacion/home.md), «Evolución del framework»). Ampliado en el plan sin parar, T1 · Maqueta del Artículo: `.lectura`, `.compartir`, `.media`, `.cita`, `.llista-numerada--lectura`, `.carrusel--media`, `.reixa--parella`, `.capcalera--superficie@d`, «Copiar enllaç» en el JS, títulos que parten una palabra larga y F33–F40 (detalle en [article.md](../07-maquetacion/article.md), «Evolución del framework»). Ampliado en T2 · Legales y 404: negrita a 500, lateral opcional del cuaderno, `.lectura--text`, hover de los enlaces del texto y relleno bajo el pie (detalle en [legal.md](../07-maquetacion/legal.md), «Evolución del framework»).
+> **Vigente · 2026-12-15 · Sustituye a la versión del mismo día anterior a Monogràfics.** Framework hecho de nuevo en T4 (skill `crear-framework-ui`) y ajustado en T5 al maquetar la [Home](../07-maquetacion/home.md): `.t-cos-gran@d`, alto de la ilustración del hero en móvil, cinco espacios medidos en el Figma y, en T7, las cuatro correcciones de la revisión de fidelidad: logos que llenan su caja, divisor del visor a sangre, aire de las cifras y `--seccio-cos-gap` (detalle en [home.md](../07-maquetacion/home.md), «Evolución del framework»). Ampliado en el plan sin parar, T1 · Maqueta del Artículo: `.lectura`, `.compartir`, `.media`, `.cita`, `.llista-numerada--lectura`, `.carrusel--media`, `.reixa--parella`, `.capcalera--superficie@d`, «Copiar enllaç» en el JS, títulos que parten una palabra larga y F33–F40 (detalle en [article.md](../07-maquetacion/article.md), «Evolución del framework»). Ampliado en T2 · Legales y 404: negrita a 500, lateral opcional del cuaderno, `.lectura--text`, hover de los enlaces del texto y relleno bajo el pie (detalle en [legal.md](../07-maquetacion/legal.md), «Evolución del framework»). Ampliado en T3 · Monogràfics: navegación con nombre de sección sobre amarillo, `.obertura`, `.destacat`, `.recurs`, `.pastilla`, `.anterior-seguent`, tarjetas `--fila` y `--llista`, ritmos de sección propios, `.quadern--etiquetat`, `.cercle--accent`, `.boto--fosc-accent`, tintas sobre amarillo y F41–F53 (detalle en [monografics.md](../07-maquetacion/monografics.md), «Evolución del framework»).
 
 # Cómo se maqueta con el framework de Raons
 
@@ -39,13 +39,14 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 | Derivados | `--border-tinta-20`, `--border-tinta-12` | Tinta con transparencia (`color-mix`), de la agencia: no son colores nuevos |
 | Espacio | `--space-4/8/12/16/20/24/28/32/48` | Escala del Figma |
 | Sección | `--seccio-pt` 56→80, `--seccio-pb` 64→96, `--seccio-pb-gran` 64→120, `--seccio-gap` 32→48, `--seccio-intro-gap` 16→24 | F07 · Ritmo de sección |
+| Ritmos propios | `--compacta-pt/pb` 32/48→40/56, `--blocs-espai` 40→72, `--blocs-entre` 48→96, `--blocs-fi` 48→72, `--blocs-espai-gran` 48→120, `--blocs-inici` 40→96, `--obertura-pt` 28→80, `--obertura-tall` 50 %→62,86 % | Monogràfics (658:5245, 658:5579, 715:1680): los usan los modificadores de `.seccio` y `.obertura` |
 | Pie | `--peu-pt/pb` 48→64, `--peu-padding-inline` marge→64, `--peu-enllacos-amplada` 762 | |
 | Radios y líneas | `--radius-16`, `--radius-32`, `--radius-pill`; `--linia` 1px, `--linia-cita` 3px | Sin sombras ni degradados |
 | Foco | `--focus-amplada` 2px, `--focus-separacio` 2px, `--focus-color` | F02 · Foco claro sobre oscuro: las zonas oscuras cambian `--focus-color` |
 | Zona | `--zona-contrari`, `--zona-revers`, `--zona-fosc`, `--zona-clar`, `--zona-clar-tinta` (y `--zona-fosc-tinta` en las oscuras) | H03 · lo que cada fondo dice a la inversión del hover; clara por defecto |
 | Letra | `--fs-*`, `--lh-*`, `--ls-*`, `--pes-regular` 400, `--pes-mitja` 500 | Solo los usa la sección 4 del CSS |
 | Layout | `--contingut-max` 1344, `--marge` 20→48, `--marge-nav` 20→52, `--col-quadern` 300 (240 de 1024 a 1199), `--gap-quadern` 48, `--mesura-text` 804 | |
-| Piezas | `--nav-alcada`, `--logo-*`, `--boto-*`, `--cercle-*`, `--icona-*`, `--franja-*`, `--portada-*`, `--carrusel-*` (y `--carrusel-media` 260), `--logotip-*`, `--visor-*`, `--lectura-pt` 28→48, `--llista-index` 52 | Medidas de componente, móvil → desktop |
+| Piezas | `--nav-alcada`, `--logo-*` (y `--logo-compacte-*` 125 × 22 → 174 × 30), `--boto-*`, `--cercle-*`, `--icona-*`, `--franja-*`, `--portada-*`, `--carrusel-*` (y `--carrusel-media` 260), `--logotip-*`, `--visor-*`, `--lectura-pt` 28→48, `--llista-index` 52, `--targeta-fila-imatge` 150, `--targeta-fila-text` 10rem, `--targeta-llista-imatge` 300, `--destacat-imatge` 420 (como mucho `--destacat-imatge-max` 45 %) | Medidas de componente, móvil → desktop. `--logo-cubs` (sin valor por defecto) pinta los cubos del logo: sobre `.zona-groga`, en la tinta de la palabra |
 | Capas | `--capa-nav` 10, `--capa-lateral` 1 | Orden de apilado: la navegación y la columna sticky del artículo |
 
 ## 3. Estilos de texto
@@ -64,12 +65,12 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 
 - **Interlineado de los fluidos:** es una proporción (1,0556 en Portada desktop), no un clamp. Así las líneas nunca se pisan entre 390 y 1023.
 - **Letter-spacing en em** (F01 · Tracking en %), así que escala con el tamaño.
-- **Variantes `@d`:** `.t-entradeta@d`, `.t-cos-gran@d`, `.t-cos@d` y `.t-etiqueta@d` cambian de estilo desde 1024.
+- **Variantes `@d`:** `.t-subtitol@d`, `.t-entradeta@d`, `.t-cos-gran@d`, `.t-cos@d` y `.t-etiqueta@d` cambian de estilo desde 1024.
   - Ejemplo: `class="t-cos-gran t-entradeta@d"` es Cos Gran en móvil y Entradeta en desktop.
   - En el CSS se escribe `.t-entradeta\@d`.
 - **Palabras largas:** `.t-portada`, `.t-titol` y `.t-subtitol` llevan `overflow-wrap: break-word`. Solo parte una palabra que no cabe en la línea (por ejemplo, «interdepartamentalment» a 320); no cambia ningún corte normal (F13).
 - **Negrita:** `strong` y `b` van a 500 (`--pes-mitja`): Inter solo tiene 400 y 500 (DESIGN §3).
-- **Color del texto:** `.tinta-secundaria`, `.tinta-accent` y `.tinta-ocre`. La variante `.tinta-ocre--atenuada` es el ocre al 50 % desde 1024 (F04 · «Què fem» atenuado).
+- **Color del texto:** `.tinta-secundaria`, `.tinta-accent`, `.tinta-ocre` y `.tinta-sobre-accent` (`--text-on-accent`, el de las etiquetas sobre amarillo). La variante `.tinta-ocre--atenuada` es el ocre al 50 % desde 1024 (F04 · «Què fem» atenuado). `.tinta-ocre@d` y `.tinta-sobre-accent@d` cambian el color desde 1024 (etiquetas del monogràfic: ocre en móvil, tinta sobre amarillo en desktop).
 
 ## 4. Layout
 
@@ -77,28 +78,30 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 - **`.seccio`:** una franja de página con su ritmo vertical.
   - Fondo: `--pagina`, `--superficie` o `--fosca`. `--fosca` ya pone el foco claro y los círculos claros.
   - Espacio: `--pb-gran` para los 120 de abajo.
+  - Ritmos propios: `--compacta` (lista bajo una cabecera de color), `--blocs` (bloques con etiqueta seguidos: arriba, entre ellos y abajo), `--blocs-gran` (bloque oscuro destacado) y `--blocs-inici` (primer bloque tras una cabecera con imagen). Solo cambian `--seccio-pt/pb`.
   - Partes: `__capcalera` (título + acción a los lados), `__intro` (entradilla a 804), `__cos` y `__peu`.
 - **`.quadern`:** columna lateral de 240/300 y panel (`__lateral`, `__panell`). Una sola columna por debajo de 1024. El lateral es opcional: el panel siempre va en su columna (páginas legales).
+  - `--etiquetat`: la etiqueta del lateral queda encima del bloque en móvil, a 16. `__lateral--desktop`: lateral que el móvil no pinta.
 - **`.reixa`:** rejilla de columnas iguales. Se maneja con variables:
   - `--reixa-columnes`, `--reixa-gap`, `--reixa-gap-fila`.
-  - Variantes: `--xifres` (2 → 4), `--persones` (2 → 5), `--logotips` (3 → 6) y `--parella` (1 → 2, para dos piezas a medias; apiladas en móvil a la distancia de bloque).
+  - Variantes: `--xifres` (2 → 4), `--persones` (2 → 5), `--logotips` (3 → 6), `--parella` (1 → 2, para dos piezas a medias; apiladas en móvil a la distancia de bloque), `--files` (1 → 2 × 474, gap 48, sin hueco entre filas: cada pieza lleva su divisor) y `--apilada` (una debajo de otra, 24 → 96).
 
 ## 5. Componentes y variantes
 
 | Componente | Clases | Para qué |
 | --- | --- | --- |
 | Icono | `.icona` (+ `--esquerra`) + `<use href="…/icones.svg#nombre">` | `fletxa`, `fletxa-diagonal`, `tancar`, `descarrega`, `mes`, `menys`, `linkedin`, `logo`. Color por `currentColor` |
-| Círculo | `.cercle` + `--md` (30), `--sm` (20), `--groc`, `--invers` | Flecha o icono en círculo de 44 |
-| Botón | `.boto` + `--fosc`, `--groc`, `--contorn`, `--clar`, `--blanc` | Pill de 44 que se ajusta al texto. Lleva `.t-cos` |
+| Círculo | `.cercle` + `--md` (30), `--sm` (20), `--groc`, `--invers`, `--accent` | Flecha o icono en círculo de 44. `--accent`: contorno y flecha amarillos sobre oscuro (bloque destacado) |
+| Botón | `.boto` + `--fosc`, `--groc`, `--contorn`, `--clar`, `--blanc`, `--fosc-accent` | Pill de 44 que se ajusta al texto. Lleva `.t-cos`. `--fosc-accent`: oscuro con texto amarillo (anterior · siguiente) |
 | Botón con flecha | `.boto-fletxa` > `.boto` + `.cercle` | Pill y círculo a 2 px, un solo enlace |
-| Navegación | `.capcalera` (`__interior`, `__marca`, `__logo`, `__accions`, `__menu`) + `--superficie@d` | Sticky; «Menú» por debajo de 1024. `--superficie@d`: fondo superficie desde 1024, para seguir una cabecera de página en superficie (Artículo) |
+| Navegación | `.capcalera` (`__interior`, `__marca`, `__logo`, `__identitat`, `__seccio`, `__accions`, `__menu`) + `--superficie@d` | Sticky; «Menú» por debajo de 1024. `--superficie@d`: fondo superficie desde 1024, para seguir una cabecera de página en superficie (Artículo). Con `.zona-groga`, fondo amarillo y cubos del logo en tinta. `__identitat` agrupa logo (125 × 22 → 174 × 30) y nombre de sección `__seccio` («/ monogràfics», Entradeta → Subtítol); a 320 el nombre pasa bajo el logo |
 | Menú móvil | `dialog.menu-mobil` (`__capcalera`, `__llista`, `__enllac`, `__peu`) | Pantalla completa, sin divisores (F03) |
 | Franja | `.franja` (+ `--fosca`) | Aviso con enlace; en móvil solo la primera (A09) |
 | Portada | `.portada` (`__interior`, `__text`, `__titol`, `__intro`, `__accio`, `__il-lustracio`) | Hero de texto + ilustración |
 | Pestañas | `.pestanyes` + `.pestanyes__element` (+ `--actiu`, `--obert`) | Pestañas en desktop, acordeón en móvil. `[data-pestanyes]` activa el JS |
 | Lista numerada | `.llista-numerada` > `__element` (+ `--lectura`) | 01., 02.… con divisores; dos columnas automáticas en desktop (A16). `--lectura`: una columna, 32 arriba y abajo, texto a 52 del número y línea solo entre elementos (lista «Claus» del artículo) |
 | Carrusel | `ul.carrusel` (+ `--media`) | F11 · Carrusel móvil: 280, gap 16, scroll-snap, sin barra ni flechas. En desktop, 3 columnas. `--media`: medios en 3 columnas del artículo, 260 con gap 12 en móvil y gap 16 en desktop |
-| Tarjeta | `a.targeta` (`__imatge`, `__fletxa`, `__etiqueta`, `__titol`) | Proyecto. Foto en cover (F12) |
+| Tarjeta | `a.targeta` (`__imatge`, `__fletxa`, `__etiqueta`, `__titol`, `__cos`, `__text`, `__autoria`, `__accio`) + `--fila`, `--llista` | Proyecto. Foto en cover (F12). `--fila`: miniatura 150 × 104 y texto a 24, divisor ocre encima (Continguts); si el texto no cabe en 160, encoge la miniatura. `--llista`: foto 350 × 210 arriba y divisor debajo en móvil, fila con foto 300 × 200 y texto a 48 en desktop (listado de monogràfics) |
 | Cifra | `.xifra` (`__text`, `__enllac`) | Dato grande con texto y flecha |
 | Persona | `.persona` (`__foto`, `__peu`, `__xarxa`) | Foto 230 × 269, nombre y LinkedIn con la flecha ↗ (`cercle--sm` + `fletxa-diagonal`) en el mismo enlace, a `--persona-xarxa-gap` (F09, F09b) |
 | Logotipo | `.logotip` | Logo en gris y fundido con el fondo |
@@ -108,6 +111,11 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 | Compartir | `.compartir` > `__llista` | Etiqueta y botones de contorno (LinkedIn, Copiar enllaç): fila en móvil, columna en desktop |
 | Media | `figure.media` > `__marc` > `img` + `__peu` (+ `--destacada`, `--video`, `--mitja`, `--terc`) | Imagen o vídeo con pie, en la proporción del Figma con la foto en cover (F12). Base 350 × 210 → 996 × 520; `--destacada` a sangre 390 × 220 → 996 × 560; `--video` → 996 × 560; `--mitja` → 490 × 300; `--terc` 260 × 160 → 321 × 220. Sin foto, la caja queda en `--bg-muted` |
 | Cita | `figure.cita` > `blockquote` + `__autoria` | Cita destacada entre dos líneas, texto en Subtítol y atribución en etiqueta |
+| Obertura | `section.obertura` (+ `--imatge`; `__entradeta`, `__imatge`) | Cabecera de página en el color de su zona (`.zona-groga`). `--imatge`: título, subtítulo e imagen; el color corta la imagen a media altura (50 % → 62,86 %) y sigue a todo el ancho (monogràfic) |
+| Destacat | `.destacat` (`__imatge`, `__text`, `__etiqueta`, `__titol`, `__entradeta`, `__accio`) | Contenido destacado dentro de una `.seccio--fosca`: imagen arriba en móvil; texto e imagen vertical 420 × 520 a la derecha en desktop |
+| Recurso | `a.recurs` (`__titol`, `__accio`, `__text`) | Fila de recurso descargable o enlace: título, formato + icono a la derecha y descripción debajo; divisor tinta 20 en móvil y ocre en desktop |
+| Pastilla | `.pastilla` | Formato del archivo (PDF, ZIP): pill oscura de 30 de alto |
+| Anterior · siguiente | `nav.anterior-seguent` > `__llista` | Banda con los dos vecinos (círculo + botón `--fosc-accent`); centrada en desktop |
 | Accesibilidad | `.visualment-amagat` | Texto solo para lectores de pantalla |
 
 **Estados** (DESIGN §6, provisionales):
@@ -116,7 +124,7 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
   - Si el fondo nuevo coincide con la zona, va sin relleno, con borde y dibujo del color contrario (sobre oscuro, blancos).
   - Botón con texto e icono (`.boto-fletxa`, franjas): solo cambia el icono. Botón sin icono (`a.boto`, `button.boto`): se invierte él mismo. LinkedIn también (el sprite recibe `--icona-fons/vora/tinta`).
   - La zona la declara su fondo con los tokens `--zona-*` (2.13): clara por defecto; `.zona-groga` y la franja amarilla; `.zona-fosca`, `.seccio--fosca`, `.peu` y `.franja--fosca`, oscuras. Cada pieza dice qué hace con `--invers-*`. Casos: sección «Hover» de la [demo](demo-guia-estilo.html).
-  - Enlaces de texto: subrayado (pie, tarjetas, franjas y enlaces del cuerpo de lectura, `.lectura__cos a`). En reposo, un enlace dentro de un párrafo no se distingue: pendiente de decisión ([legal.md](../07-maquetacion/legal.md) §7).
+  - Enlaces de texto: subrayado (pie, tarjetas, recursos, franjas y enlaces del cuerpo de lectura, `.lectura__cos a`). En reposo, un enlace dentro de un párrafo no se distingue: pendiente de decisión ([legal.md](../07-maquetacion/legal.md) §7).
 - **Foco:** contorno de 2 a 2 px con `--focus-color`.
 - **Estado de página:** `.te-menu-obert` y `.te-visor-obert` bloquean el scroll. Las pone el JS.
 
@@ -171,10 +179,10 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 
 ## 9. Límites
 
-- **Construido solo lo que usan la Home, el visor, el Artículo, las legales y la 404.** No están:
-  - la navegación de Monogràfics;
+- **Construido solo lo que usan la Home, el visor, el Artículo, las legales, la 404 y Monogràfics.** No están:
   - los radios 8 y 12;
-  - los componentes de Transparència, Memòria y Monogràfic;
+  - los componentes de Transparència y Memòria;
+  - de Monogràfics: colores de edición distintos del amarillo (solo hay `.zona-groga`; los demás, [pendiente] Prompt §10), las páginas del recurso (`pagines`, el Figma no las pinta) y la cabecera del menú móvil en el color de la edición (no está dibujada);
   - del Artículo: «03 Final» (categoría y compartir al pie), el reproductor de vídeo y su icono, y el aviso «Copiat» (pendientes de decisión, ver [article.md](../07-maquetacion/article.md));
   - de las legales: tabla (las de la política de cookies no se copian, ver [legal.md](../07-maquetacion/legal.md) §4) y lista con viñetas propia (usa la del navegador).
   - Se añadirán al maquetar esas plantillas, con esta misma guía.
@@ -214,3 +222,16 @@ Se usa el estilo más cercano (R01). Cada uno se resuelve con «vale el estilo»
 | F38 | Cita del artículo en móvil | 24/30 | Subtítol 22 (como F18) |
 | F39 | Cabecera → cuerpo del artículo en desktop | 40 | `--seccio-gap` 48 |
 | F40 | Espacio final del artículo en móvil | 78 | `--seccio-pb-gran` 64 + 32 del último elemento = 96 |
+| F41 | Nombre de sección de la navegación en móvil («/ monogràfics») | 17 | Entradeta 18 |
+| F42 | Logo → «/ monogràfics» | 14 y dos espacios antes del texto (desktop) | `--space-12` y un espacio |
+| F43 | Presentación del listado de monogràfics en móvil | 26/32 | Títol 28/31,5 (una línea más) |
+| F44 | Cabecera del listado en móvil | arriba 31, abajo 52 | `--obertura-pt` 28 y `--seccio-pb` 64 |
+| F45 | Subtítulo del monogràfic en móvil | 17 | Entradeta 18 |
+| F46 | Texto de «Sobre aquest monogràfic» en móvil | 20/28 | Subtítol 22 (como F35) |
+| F47 | Espacios de «Sobre aquest monogràfic» en móvil | etiqueta → texto 12, abajo 43 | 16 (`.quadern--etiquetat`) y `--seccio-gap` 32 |
+| F48 | Bloque destacado en móvil | arriba 40, etiqueta → imagen 20 | `--blocs-espai-gran` 48 y 16 |
+| F49 | Títulos de Continguts en móvil | 24/31 | Subtítol 22/26 |
+| F50 | Títulos de Recursos en móvil | 20 | Entradeta 18 |
+| F51 | Etiqueta → primer recurso en móvil | 25 | 16 (`.quadern--etiquetat`) |
+| F52 | Relleno lateral de la pastilla de formato | 14 | `--space-12` |
+| F53 | Flecha sobre la miniatura de Continguts | a 10 de la esquina | 8, como la tarjeta de la Home |
