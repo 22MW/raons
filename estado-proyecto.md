@@ -54,8 +54,8 @@
 
 ## Siguiente paso
 
-- Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
-- Acción segura: el resto de maquetas HTML para enseñarlas a Raons (paso 19 de [plan-recorrido-lmb.md](temp/plan-recorrido-lmb.md)), en modo sin parar (`/lmb-sin-parar`). Antes, decidir qué se hace con la actualización de LMB sin commit (git limpio).
+- Git en GitHub (`22MW/raons`, rama `main`): al día el 2026-12-15, con la actualización de LMB 22mw 1.20 y el contrato visual validado.
+- Acción segura: el resto de maquetas HTML para enseñarlas a Raons (paso 19 de [plan-recorrido-lmb.md](temp/plan-recorrido-lmb.md)), en modo sin parar (`/lmb-sin-parar`).
 - Responsable: el desarrollador, con `crear-maqueta-template`; modelo y esfuerzo se fijan en el plan del modo sin parar.
 - Necesita: tu orden para cada paso.
 
