@@ -184,6 +184,14 @@
 
   /* 2.12 Foco (DESIGN §6, provisional; F02 claro sobre oscuro) */
   --focus-color: var(--border-strong);
+
+  /* 2.13 Zona (H03): lo que cada fondo dice a la inversión del hover (§8). Por defecto, zona clara
+     (papel, superficie, blanco). Las zonas amarilla y oscura cambian estos valores en §8. */
+  --zona-contrari: var(--text-primary);   /* el color contrario a la zona */
+  --zona-revers: var(--text-white);       /* dibujo sobre --zona-contrari */
+  --zona-fosc: var(--bg-inverse);         /* relleno al pasar a oscuro */
+  --zona-clar: transparent;               /* relleno al pasar a claro: coincide con la zona, va sin relleno… */
+  --zona-clar-tinta: var(--text-primary); /* …con borde y dibujo contrarios a la zona */
 }
 
 /* Desktop desde 1024 (provisional, Prompt §4). Único punto de cambio de valores. */
@@ -499,13 +507,12 @@ button {
   background-color: var(--bg-surface);
 }
 
-.seccio--fosca {
+.seccio--fosca,
+.zona-fosca {
   background-color: var(--bg-inverse);
   color: var(--text-inverse);
   --focus-color: var(--text-inverse);  /* F02 */
   --cercle-tinta: var(--text-inverse);
-  --cercle-invertit-tinta: var(--text-white);   /* H01: círculo amarillo al pasar el ratón, sobre oscuro */
-  --cercle-invertit-vora: var(--text-white);
 }
 
 .seccio--pb-gran {
@@ -798,10 +805,14 @@ button {
 
 /* 7.7 Franja destacada: toda la franja es un enlace. Amarilla por defecto; --fosca para Monogràfic.
    Móvil: etiqueta encima del título y solo la flecha. Desktop: una fila de 64 con botón + flecha. */
-.franja {
-  display: block;
+.franja,
+.zona-groga {
   background-color: var(--bg-accent);
   color: var(--text-primary);
+}
+
+.franja {
+  display: block;
   --boto-fons: var(--bg-inverse);
   --boto-vora: var(--bg-inverse);
   --boto-tinta: var(--text-accent);
@@ -1585,36 +1596,74 @@ button {
 }
 
 /* 8. Estados (provisionales, DESIGN §6) ------------------------------------------------
-   Hover: botones claros y círculos de flecha pasan a amarillo; enlaces de texto, subrayado.
-   Fosc y Groc no cambian. Foco: contorno de 2 px a 2 px, claro sobre oscuro (F02). */
+   H03 · Hover: el icono se invierte (su fondo y su dibujo se intercambian). En un botón con texto e icono
+   solo cambia el icono; un botón sin icono hace él mismo la inversión. Si el fondo nuevo coincide con la zona,
+   va sin relleno, con borde y dibujo del color contrario a la zona. Enlaces de texto: subrayado.
+   Foco: contorno de 2 px a 2 px, claro sobre oscuro (F02). */
+
+/* Zonas: cada fondo declara su caso (2.13). Clara por defecto en :root */
+.franja,
+.zona-groga {
+  --zona-clar: var(--bg-white);         /* el blanco no coincide con el amarillo */
+  --zona-clar-tinta: initial;
+}
+
+.seccio--fosca,
+.zona-fosca,
+.peu,
+.franja--fosca {
+  --zona-contrari: var(--text-white);
+  --zona-revers: var(--bg-inverse);
+  --zona-fosc: transparent;             /* el oscuro coincide con la zona: sin relleno… */
+  --zona-fosc-tinta: var(--text-white); /* …borde y dibujo blancos */
+  --zona-clar: var(--bg-white);
+  --zona-clar-tinta: initial;
+}
+
+/* Qué hace cada pieza al invertirse. Contorno (por defecto): se rellena del contrario de la zona */
+.cercle,
+.boto {
+  --invers-fons: var(--zona-contrari);
+  --invers-vora: var(--zona-contrari);
+  --invers-tinta: var(--zona-revers);
+}
+
+/* Relleno amarillo o claro con dibujo oscuro: pasa a oscuro con el dibujo de su relleno */
+.cercle--groc {
+  --invers-fons: var(--zona-fosc);
+  --invers-vora: var(--zona-fosc-tinta, var(--bg-inverse));
+  --invers-tinta: var(--zona-fosc-tinta, var(--cercle-fons));
+}
+
+.boto--groc,
+.boto--clar,
+.boto--blanc {
+  --invers-fons: var(--zona-fosc);
+  --invers-vora: var(--zona-fosc-tinta, var(--bg-inverse));
+  --invers-tinta: var(--zona-fosc-tinta, var(--boto-fons));
+}
+
+/* Relleno oscuro con dibujo claro (botón Fosc e iconos con relleno propio, como LinkedIn): pasa a claro */
+.boto--fosc,
+.icona {
+  --invers-fons: var(--zona-clar);
+  --invers-vora: var(--zona-clar-tinta, var(--bg-white));
+  --invers-tinta: var(--zona-clar-tinta, var(--bg-inverse));
+}
+
 @media (hover: hover) {
-  .boto--contorn:hover,
-  .boto--clar:hover,
-  .boto--blanc:hover,
-  .boto-fletxa:hover > .boto--clar,
-  .boto-fletxa:hover > .boto--blanc {
-    --boto-fons: var(--bg-accent);
-    --boto-vora: var(--bg-accent);
-    --boto-tinta: var(--text-on-accent);
+  :is(a, button):hover .cercle,
+  .boto:is(a, button):hover {
+    background-color: var(--invers-fons);
+    border-color: var(--invers-vora);
+    color: var(--invers-tinta);
   }
 
-  .boto-fletxa:hover > .cercle:not(.cercle--groc),
-  .menu-mobil__enllac:hover > .cercle,
-  .visor__tancar:hover > .cercle,
-  .visor__navegacio > button:hover > .cercle {
-    --cercle-fons: var(--bg-accent);
-    --cercle-tinta: var(--text-primary);
-    border-color: var(--bg-accent);
-  }
-
-  /* H01 · Al pasar el ratón, el círculo hace lo contrario de su estado normal.
-     El de contorno se rellena de amarillo (regla de arriba); el amarillo se vacía:
-     sin relleno, borde y dibujo del contexto (--cercle-invertit-*; por defecto borde tinta y flecha amarilla). */
-  .xifra__enllac:hover > .cercle--groc,
-  .targeta:hover .cercle--groc {
-    --cercle-fons: transparent;
-    --cercle-tinta: var(--cercle-invertit-tinta, var(--bg-accent));
-    border-color: var(--cercle-invertit-vora, var(--text-primary));
+  /* El icono con relleno propio recibe la inversión dentro del sprite (--icona-fons, --icona-vora, --icona-tinta) */
+  :is(a, button):hover > .icona {
+    --icona-fons: var(--invers-fons);
+    --icona-vora: var(--invers-vora);
+    --icona-tinta: var(--invers-tinta);
   }
 
   .franja:hover .franja__titol,

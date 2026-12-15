@@ -39,6 +39,7 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 | Pie | `--peu-pt/pb` 48→64, `--peu-padding-inline` marge→64, `--peu-enllacos-amplada` 762 | |
 | Radios y líneas | `--radius-16`, `--radius-32`, `--radius-pill`; `--linia` 1px, `--linia-cita` 3px | Sin sombras ni degradados |
 | Foco | `--focus-amplada` 2px, `--focus-separacio` 2px, `--focus-color` | F02 · Foco claro sobre oscuro: las zonas oscuras cambian `--focus-color` |
+| Zona | `--zona-contrari`, `--zona-revers`, `--zona-fosc`, `--zona-clar`, `--zona-clar-tinta` (y `--zona-fosc-tinta` en las oscuras) | H03 · lo que cada fondo dice a la inversión del hover; clara por defecto |
 | Letra | `--fs-*`, `--lh-*`, `--ls-*`, `--pes-regular` 400, `--pes-mitja` 500 | Solo los usa la sección 4 del CSS |
 | Layout | `--contingut-max` 1344, `--marge` 20→48, `--marge-nav` 20→52, `--col-quadern` 300 (240 de 1024 a 1199), `--gap-quadern` 48, `--mesura-text` 804 | |
 | Piezas | `--nav-alcada`, `--logo-*`, `--boto-*`, `--cercle-*`, `--icona-*`, `--franja-*`, `--portada-*`, `--carrusel-*`, `--logotip-*`, `--visor-*` | Medidas de componente, móvil → desktop |
@@ -100,7 +101,12 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 | Accesibilidad | `.visualment-amagat` | Texto solo para lectores de pantalla |
 
 **Estados** (DESIGN §6, provisionales):
-- **Hover**, solo con ratón: Contorn, Clar y Blanc pasan a amarillo; los enlaces de texto se subrayan. El círculo hace lo contrario de su estado normal (H01): el de contorno se rellena de amarillo y el amarillo (`.cercle--groc` en cifras y tarjetas) se vacía, con borde y dibujo de `--cercle-invertit-tinta` / `--cercle-invertit-vora` (por defecto flecha amarilla y borde tinta; blancos en `.seccio--fosca`).
+- **Hover** (H03), solo con ratón, una sola regla en §8 del CSS:
+  - El icono se invierte: su fondo y su dibujo se intercambian. Amarillo con flecha negra → negro con flecha amarilla; contorno o blanco → negro con flecha blanca.
+  - Si el fondo nuevo coincide con la zona, va sin relleno, con borde y dibujo del color contrario (sobre oscuro, blancos).
+  - Botón con texto e icono (`.boto-fletxa`, franjas): solo cambia el icono. Botón sin icono (`a.boto`, `button.boto`): se invierte él mismo. LinkedIn también (el sprite recibe `--icona-fons/vora/tinta`).
+  - La zona la declara su fondo con los tokens `--zona-*` (2.13): clara por defecto; `.zona-groga` y la franja amarilla; `.zona-fosca`, `.seccio--fosca`, `.peu` y `.franja--fosca`, oscuras. Cada pieza dice qué hace con `--invers-*`. Casos: sección «Hover» de la [demo](demo-guia-estilo.html).
+  - Enlaces de texto: subrayado.
 - **Foco:** contorno de 2 a 2 px con `--focus-color`.
 - **Estado de página:** `.te-menu-obert` y `.te-visor-obert` bloquean el scroll. Las pone el JS.
 

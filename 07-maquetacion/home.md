@@ -113,7 +113,7 @@ Ver [framework-ui.md](../06-framework/framework-ui.md) §5.
 | F06 · Hero hasta «Què fem» | El beige llega hasta «Què fem», sin franja blanca, con el botón dentro |
 | F07 · Ritmo de sección | Ritmo medido del Figma |
 | F09 / F09b · LinkedIn con ↗ | Equipo: icono de LinkedIn y la flecha ↗ al lado, dentro del mismo enlace (la flecha es dibujo) |
-| H01 · Hover al revés | El círculo amarillo de Trajectòria y de las tarjetas se vacía al pasar el ratón: borde y flecha blancos sobre oscuro; borde tinta y flecha amarilla sobre foto |
+| H03 · Hover: el icono se invierte | Una sola regla del framework para toda la Home: el icono intercambia fondo y dibujo (sin relleno si coincide con la zona); en botón con texto solo cambia el icono. Sustituye a H01 y resuelve H02 (la flecha amarilla de las tarjetas va ahora sobre negro) |
 | F11 · Carrusel móvil | Tarjetas de 280, gap 16 |
 | F12 / F14 · Fotos en cover | Centradas, sin deformar |
 | F13 · Sin saltos forzados | Ningún `<br>` en los textos. El único es la dirección postal |

@@ -56,7 +56,13 @@
     .demo-tipos { display: grid; gap: var(--space-32); }
     .demo-tipo { display: grid; gap: var(--space-8); }
     .demo-icona { display: grid; justify-items: center; gap: var(--space-8); }
-    .demo-fosc { padding: var(--space-24); background-color: var(--bg-inverse); color: var(--text-inverse); --focus-color: var(--text-inverse); --cercle-tinta: var(--text-inverse); }
+    .demo-fons { padding: var(--space-24); }
+    .demo-fons > * + * { margin-top: var(--space-16); }
+    .demo-fons--paper { background-color: var(--bg-page); }
+    .demo-fons--blanc { background-color: var(--bg-white); }
+    .demo-hover { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-16); }
+    .demo-hover .demo-fila { gap: var(--space-16); }
+    .demo-enllac-icona { display: inline-flex; border-radius: var(--radius-pill); }
     .demo-radis { display: flex; flex-wrap: wrap; gap: var(--space-24); }
     .demo-radi { display: grid; gap: var(--space-8); }
     .demo-radi__mostra { width: calc(var(--space-48) * 2); height: calc(var(--space-48) * 2); border: var(--linia) solid var(--border-strong); }
@@ -228,7 +234,7 @@
           <a class="boto boto--contorn t-cos" href="#">Contorn</a>
           <a class="boto-fletxa" href="#"><span class="boto boto--fosc t-cos">Boto amb fletxa</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
         </div>
-        <div class="demo-fosc demo-fila">
+        <div class="zona-fosca demo-fons demo-fila">
           <a class="boto boto--clar t-cos" href="#">Clar</a>
           <a class="boto boto--blanc t-cos" href="#">Blanc</a>
           <a class="boto-fletxa" href="#"><span class="boto boto--blanc t-cos">Transparència</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
@@ -252,6 +258,60 @@
           <li class="demo-icona"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></span><span class="t-etiqueta">#linkedin</span></li>
         </ul>
         <p class="demo-nota t-cos" lang="es"><code>.boto</code> + <code>--fosc</code> · <code>--groc</code> · <code>--contorn</code> · <code>--clar</code> · <code>--blanc</code>; <code>.boto-fletxa</code> = pill + círculo a 2 px; <code>.cercle</code> + <code>--md</code> · <code>--sm</code> · <code>--groc</code> · <code>--invers</code>; <code>.icona</code> + <code>--esquerra</code>. Iconos: sprite <code>assets/svg/icones.svg</code>, color por <code>currentColor</code>.</p>
+      </div>
+    </section>
+
+    <!-- 3b. Hover (H03): un solo comportamiento -->
+    <section class="demo-bloc" aria-labelledby="demo-hover">
+      <div class="contenidor">
+        <h2 class="t-subtitol" id="demo-hover" lang="es">Hover: el icono se invierte (H03)</h2>
+        <p class="demo-nota t-cos" lang="es">Al pasar el ratón, el icono intercambia su fondo y su dibujo: amarillo con flecha negra → negro con flecha amarilla; contorno o blanco → negro con flecha blanca. Si el fondo nuevo coincide con la zona, va sin relleno, con borde y dibujo del color contrario (sobre oscuro, blancos). Botón con texto e icono: solo cambia el icono. Botón sin icono: se invierte él mismo. Enlaces de texto: subrayado. La zona la declaran <code>.zona-groga</code>, <code>.zona-fosca</code>, <code>.seccio--fosca</code>, <code>.peu</code> y <code>.franja--fosca</code>; el resto es zona clara.</p>
+        <div class="demo-hover">
+        <div class="demo-fons demo-fons--paper" data-zona="paper">
+          <p class="t-etiqueta" lang="es">Papel</p>
+          <div class="demo-fila">
+            <a class="boto boto--contorn t-cos" href="#">Contorn</a>
+            <a class="boto boto--fosc t-cos" href="#">Fosc</a>
+            <a class="boto boto--groc t-cos" href="#">Groc</a>
+            <a class="boto-fletxa" href="#"><span class="boto boto--fosc t-cos">Amb fletxa</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+            <a class="demo-enllac-icona" href="#" aria-label="Fletxa de contorn"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+            <a class="demo-enllac-icona" href="#" aria-label="Fletxa groga"><span class="cercle cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+            <a class="persona__xarxa" href="#" aria-label="LinkedIn"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg><span class="cercle cercle--sm" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa-diagonal"></use></svg></span></a>
+          </div>
+        </div>
+        <div class="demo-fons demo-fons--blanc" data-zona="blanc">
+          <p class="t-etiqueta" lang="es">Blanco</p>
+          <div class="demo-fila">
+            <a class="boto boto--contorn t-cos" href="#">Contorn</a>
+            <a class="boto boto--fosc t-cos" href="#">Fosc</a>
+            <a class="boto boto--groc t-cos" href="#">Groc</a>
+            <a class="boto-fletxa" href="#"><span class="boto boto--fosc t-cos">Amb fletxa</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+            <a class="demo-enllac-icona" href="#" aria-label="Fletxa de contorn"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+            <a class="demo-enllac-icona" href="#" aria-label="Fletxa groga"><span class="cercle cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+            <a class="persona__xarxa" href="#" aria-label="LinkedIn"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg><span class="cercle cercle--sm" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa-diagonal"></use></svg></span></a>
+          </div>
+        </div>
+        <div class="zona-groga demo-fons" data-zona="groc">
+          <p class="t-etiqueta" lang="es">Amarillo</p>
+          <div class="demo-fila">
+            <a class="boto boto--contorn t-cos" href="#">Contorn</a>
+            <a class="boto boto--fosc t-cos" href="#">Fosc</a>
+            <a class="boto-fletxa" href="#"><span class="boto boto--fosc t-cos">Amb fletxa</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+            <a class="demo-enllac-icona" href="#" aria-label="Fletxa de contorn"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+          </div>
+        </div>
+        <div class="zona-fosca demo-fons" data-zona="fosc">
+          <p class="t-etiqueta" lang="es">Oscuro</p>
+          <div class="demo-fila">
+            <a class="boto boto--groc t-cos" href="#">Groc</a>
+            <a class="boto boto--clar t-cos" href="#">Clar</a>
+            <a class="boto boto--blanc t-cos" href="#">Blanc</a>
+            <a class="boto-fletxa" href="#"><span class="boto boto--blanc t-cos">Amb fletxa</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+            <a class="demo-enllac-icona" href="#" aria-label="Fletxa de contorn"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+            <a class="demo-enllac-icona" href="#" aria-label="Fletxa groga"><span class="cercle cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+          </div>
+        </div>
+        </div>
       </div>
     </section>
 
