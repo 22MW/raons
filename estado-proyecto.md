@@ -55,7 +55,7 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
-- Acción segura: preparar y lanzar el modo sin parar que rehace con las skills LMB lo que se hizo sin ellas o a medias (identidad y dirección, `arquitectura-sistema`, framework con R01/R02/C3/C4, Home, revisiones y tareas del staging N05–N07). Plan en [temp/plan-rehacer-con-skills.md](temp/plan-rehacer-con-skills.md). Todas las decisiones cerradas (2026-12-15) salvo A12 · Destino de «Newsletter», que se pregunta a Raons. Motor de `auditar-ui` instalado.
+- Acción segura: modo sin parar en marcha ([plan](temp/sin-parar-2026-12-15-rehacer.md)). Hechos T1 (diseño con sus skills, `DESIGN.md` v2), T2 (`arquitectura-sistema`, [sistema.md](03-arquitectura/sistema.md)) y T3 (staging N05–N07). Sigue T4: framework desde cero en `06-framework/`.
 - Responsable: Estratega (en la sesión principal, con `/lmb-recargar estratega`).
 - Aparte, cuando se decida: preparar el staging (enlaces permanentes, `.htaccess`, API y MCP de Novamira). Lo hace el subagente desarrollador; antes se pregunta modelo y esfuerzo.
 - Necesita: tu orden para cada paso.
