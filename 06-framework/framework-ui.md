@@ -9,12 +9,13 @@ Primera versión del framework (skill `crear-framework-ui`, ruta trasladada D04)
 | Archivo | Qué es | Pasa al tema |
 | --- | --- | --- |
 | [framework.css](../web/maquetas/assets/css/framework.css) | Fuentes, tokens, base, tipografía, layout, componentes, foco y hover | Sí, tal cual (`themes/raons/assets/css/`) |
-| [framework.js](../web/maquetas/assets/js/framework.js) | Menú móvil (`<dialog>`) | Sí |
+| [framework.js](../web/maquetas/assets/js/framework.js) | Menú móvil (`<dialog>`), servicios de «Què fem» (pestañas / acordeón) y visor de proyecto | Sí |
 | [icones.svg](../web/maquetas/assets/svg/icones.svg) | Sprite de iconos (solo la flecha) | Sí |
 | `assets/fonts/inter-400.woff2`, `inter-500.woff2` | Inter 4.1, licencia [OFL](../web/maquetas/assets/fonts/Inter-LICENSE.txt) | Sí |
 | [framework-demo.html](../web/maquetas/framework-demo.html) | Demo con tokens, tipografía y componentes | No |
 | [demo.css](../web/maquetas/assets/css/demo.css), [demo.js](../web/maquetas/assets/js/demo.js) | Solo para la demo (`.demo-*`, `?menu=obert`) | No |
-| `web/maquetas/_capturas/` | Capturas de la demo | No |
+| [home.html](../web/maquetas/home.html) | Maqueta piloto de la Home con el visor ([home.md](../07-maquetacion/home.md)) | Se traslada a PHP |
+| `web/maquetas/_capturas/` | Capturas de la demo y de la Home | No |
 
 Las rutas son relativas (`../fonts/`, `assets/svg/icones.svg#fletxa`), así que la misma estructura vale en las maquetas y en el tema ([stack.md](../03-arquitectura/stack.md), estructura `web/`).
 
@@ -25,7 +26,7 @@ Las rutas son relativas (`../fonts/`, `assets/svg/icones.svg#fletxa`), así que 
 - **Color:** los 20 de [tokens.css](../00-proyecto/raons-figma-ia/tokens/tokens.css), con el mismo nombre y valor. Se añaden dos derivados: `--border-ink-20` y `--border-ink-12` (tinta al 20 % y al 12 %, divisores móviles de la agencia).
 - **Espaciado:** 4 · 8 · 16 · 24 · 32 · 48; en móvil, 12 · 20 · 28; y 64 para el pie.
 - **Radios:** 8 · 12 · 16 · 32 · 999.
-- **Layout:** `--contingut-max` 1344; `--marge` 20/48; `--marge-nav` 20/52; `--col-quadern` 300 (240 entre 1024 y 1199); `--gap-quadern` 48; `--nav-alcada` 72/92; ritmo de sección `--seccio-pt` 48→80 y `--seccio-pb` 56→96.
+- **Layout:** `--contingut-max` 1344; `--marge` 20/48; `--marge-nav` 20/52; `--col-quadern` 300 (240 entre 1024 y 1199); `--gap-quadern` 48; `--nav-alcada` 72/92; ritmo de sección `--seccio-pt` 52→72 y `--seccio-pb` 64→96, **medido en la Home** (la agencia decía 48–56/80 y 56–64/96–120; manda la captura).
 - **Breakpoints:** solo dos, y solo para cambios de comportamiento: 1024 (móvil → desktop, provisional del Prompt §4) y 1200 (columna de 240 → 300).
 
 ### Tipografía (fluida entre 390 y 1440)
@@ -68,14 +69,32 @@ Los nombres de los tokens no cambian. Solo cambia el valor, con la evidencia ano
 | Menú móvil | `dialog.menu-mobil` (`__capcalera`, `__llista`, `__enllac`, `__peu`, `__etiqueta`) | Divisor de tinta al 20 % bajo la cabecera; sin divisores entre enlaces (así es la captura, aunque la agencia los cita); enlaces 32/38 −1px |
 | Franja destacada | `.franja` (+ `--fosca`), `__interior`, `__text`, `__etiqueta`, `__guio`, `__titol`, `__accio`, `__boto` | Desktop 64 en una línea; móvil 82 con la etiqueta encima y solo la flecha. Texto en tinta (no `text-on-accent`). Pill oscura con texto amarillo; en la oscura (`bg-feature`), pill amarilla con texto `#222223` |
 | Pie | `.peu`, `__interior`, `__superior`, `__contacte`, `__etiqueta`, `__text`, `__enllacos`, `__grup`, `__enllac`, `__marca` | Texto blanco puro; enlaces 12/16 +2 % en desktop y 14/20 en móvil; bloque de enlaces de 759 px con `space-between`; «raons.coop» 72/56 |
+| Hueco de recurso | `.hueco` + `--cercle`, `--xl`, `--md`, `--sm` | **Provisional.** Borde discontinuo con una palabra (logo, `desc.`, `més`, `menys`, `cerrar`, `in`) donde falta un SVG. Se retira al llegar los iconos |
+| Flecha en espejo | `.icona--esquerra` | **Provisional.** La flecha de «anterior» del visor, reflejada por CSS hasta tener la del frame de iconos |
+| Variantes de botón | `.boto--blanc`, `.boto-fletxa--40` | «Transparència» de Trajectòria: pill blanca de 40 + círculo de 44 |
+| Título de sección | `.titol-seccio` (+ `--ocre`, `--atenuat`), `.capcalera-seccio`, `.intro-seccio`, `.seccio--pb-gran` | Estilo 1 Portada. `--atenuat` = **F04** (ver abajo). Intro 804 de ancho. `--pb-gran`: 120 abajo en desktop (Un equip plural) |
+| Franja solo desktop | `.franja--nomes-desktop` | **[pendiente E02]** La Home móvil enseña una sola franja |
+| Hero | `.hero`, `__interior`, `__context`, `__titol`, `__intro`, `__cta`, `__il-lustracio` | 764 + 532 en desktop; la CTA sobresale 25 px del hero, como en la captura |
+| Servicios | `.serveis` (+ `--js`), `__pestanyes`, `__il-lustracions`, `__il-lustracio` (+ `--activa`); `.pestanya`; `.servei` (+ `--actiu`, `--obert`), `__capcalera`, `__boto`, `__nom`, `__cos`, `__titol`, `__descripcio`, `__il-lustracio` | Desktop: pestañas de 300 (activa en pill amarilla 19/28) e ilustración en un marco de 300 debajo. Móvil: acordeón, nombre 19/24 en pill de 44, descripción 17/26 (medida) |
+| Què oferim | `.oferim`, `__etiqueta`, `__llista`, `__element` (+ `--salt`) | Numeración `01.` por CSS. Desktop: 2 columnas (CSS `columns`) de filas de 61; móvil: filas de 47. `--salt` fuerza el salto de columna |
+| Tarjeta de proyecto | `.projectes`, `__etiqueta`, `__llista`; `.projecte-targeta`, `__imatge`, `__fletxa`, `__client`, `__titol` | Imagen de 190 con `cover`, círculo MD amarillo a 9 px; 3 × 311 en desktop, apiladas en móvil |
+| Cifras | `.xifres`, `.xifra`, `__valor`, `__text`, `__enllac` | 4 × 300 en desktop, 2 × 2 en móvil; cifra 72/76 → 48/52 amarilla |
+| Personas | `.persones`, `.persona`, `__foto`, `__peu`, `__nom`, `__xarxes` | 5 × 230 (foto 230 × 269) en desktop, 2 en móvil; nombre en `text-secondary` |
+| Logos de redes | `.xarxes`, `.xarxa`, `__logo` | 6 columnas de 104 de alto en desktop, 3 de 56 en móvil; `mix-blend-mode: multiply` para fundir el blanco del logo con el fondo, como en la captura |
+| Visor de proyecto | `dialog.visor`, `__nansa`, `__barra`, `__comptador`, `__dades-capcalera`, `__tancar`, `__cos`, `__projecte`, `__cap`, `__servei`, `__titol`, `__subtitol`, `__imatge`, `__dades`, `__dada`, `__text`, `__cita`, `__peu`, `__navegacio`; `.te-visor-obert` | Desktop: ventana de 1208 × 804, radio 32, 2 columnas (548 + 540) que se estrechan por debajo de 1440. Móvil: hoja a 12 px del borde, radio 16, barras fijas arriba y abajo, subida de 300 ms (nada con movimiento reducido) |
+| Marcador de pendiente | `.pendent` | Texto `[pendiente: …]` en gris e itálica en las maquetas; no pasa al tema |
 
-Sin transiciones ni animaciones: ninguna está diseñada salvo el visor y los acordeones (pendientes de sus maquetas). `prefers-reduced-motion` anula cualquier animación futura.
+Sin transiciones ni animaciones salvo la subida de la hoja del visor en móvil (300 ms, ease-out; Prompt §9). Los acordeones no se animan: no hay diseño. `prefers-reduced-motion` anula cualquier animación.
+
+**F04 · «Què fem» en ocre al 50 % (provisional, pendiente de Misha).** El título se ve `#d2c47b` en desktop: es `--text-accent-muted` con `opacity: 0.5`, solo desde 1024 (en móvil va al 100 %). Clase `.titol-seccio--atenuat`; no hay token nuevo.
 
 ## Estados e interacción (provisional, DESIGN.md §6)
 
 - **Hover:** Contorn y Clar pasan a amarillo; el círculo de flecha, a amarillo; los enlaces de texto y del pie, subrayado. Fosc y Groc no cambian.
 - **Foco:** contorno de 2 px a 2 px en tinta. **Añadido necesario:** sobre fondos oscuros (pie, franja oscura, `.seccio--fosca`) el contorno es claro (`--text-inverse`), porque la tinta no se vería. En la franja el contorno va hacia dentro (−4 px), porque ocupa todo el ancho. Pendiente de confirmar.
 - **Menú móvil:** `showModal()` (foco atrapado por el navegador y Esc nativo), `aria-expanded` en «Menú», cierre con «Tancar», Esc o al elegir un enlace, scroll bloqueado (`.te-menu-obert`) y foco devuelto a «Menú». Se cierra solo si la ventana pasa a desktop.
+- **Servicios:** sin JS se ve todo. Con JS, en desktop son pestañas (`tablist` vertical, flechas arriba/abajo, Inicio/Fin, activación al mover; el panel es `tabpanel` con foco) y en móvil un acordeón cerrado por defecto y sin autocierre (Prompt §9), con `aria-expanded`.
+- **Visor:** cada tarjeta es un enlace real a `/projectes/[slug]/`. Con JS abre el `<dialog>` (`showModal()`, foco en «Tancar»), pone esa URL con `pushState`, y se cierra con «Tancar», Esc o el botón atrás; el foco vuelve a la tarjeta. Anterior / siguiente recorren en círculo los proyectos del servicio desde el que se abrió. «Copiar enllaç» copia la URL sin aviso visible. `?projecte=[slug]` lo abre al cargar.
 - Anclas bajo la nav sticky: `scroll-padding-top: var(--nav-alcada)`.
 
 ## Comprobación (2026-12-15)
@@ -100,4 +119,6 @@ Servidor local y Chrome headless por DevTools con viewport real (390 y 320 inclu
 7. **Interlineado móvil** de Títol y Subtítol: derivado, sin dato de la agencia.
 8. A 320 px, el botón del pie parte su texto en dos líneas. No hay diseño a ese ancho.
 9. Enlaces de LinkedIn, WhatsApp y Newsletter: sin URL en el paquete (`#`). La CTA del menú móvil apunta a `mailto:` como el pie: pendiente de confirmar.
-10. «Què fem» desktop se ve en ocre al 50 % (`#d2c47b` medido). Se resuelve en la maqueta de la Home, no como token nuevo.
+10. **F04** · «Què fem» en ocre al 50 %: resuelto con `.titol-seccio--atenuat` (provisional, pendiente de Misha).
+11. **Medidas sin estilo del Figma:** nombre del servicio en móvil (19/24), descripción en móvil (17/26), cita del visor en móvil (22/30), título del visor en móvil (32/36). Son medidas de la captura; confirmar si deben ser estilos.
+12. **Inter frente al Figma:** en algunos títulos de 40–72 px y entradetas nuestro texto sale entre un 0,8 y un 1,5 % más estrecho que en las capturas (a 16 px coincide). Cambia algún corte de línea; ver [home.md](../07-maquetacion/home.md).

@@ -127,9 +127,10 @@
   --gap-quadern: 48px;
   --nav-alcada: 72px;
 
-  /* Ritmo de sección: 48→80 arriba, 56→96 abajo (Agencia, Rejilla) */
-  --seccio-pt: clamp(48px, 36.11px + 3.048vw, 80px);
-  --seccio-pb: clamp(56px, 41.14px + 3.81vw, 96px);
+  /* Ritmo de sección medido en las capturas de la Home: 52→72 arriba, 64→96 abajo.
+     (La agencia dice 48–56/80 y 56–64/96–120; manda la captura. Ver framework-ui.md) */
+  --seccio-pt: clamp(52px, 44.57px + 1.905vw, 72px);
+  --seccio-pb: clamp(64px, 52.11px + 3.048vw, 96px);
 
   /* Componentes */
   --boto-alcada: 44px;
@@ -777,6 +778,964 @@ address {
   .peu__marca {
     margin-top: 43px;             /* medido en la captura 1440 */
   }
+}
+
+/* 6.9 Huecos de assets pendientes (logo, iconos sin SVG). Provisional: se retira al llegar los SVG. */
+.hueco {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border: 1px dashed currentColor;
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: var(--ls-etiqueta);
+  text-align: center;
+}
+
+.hueco--cercle {
+  border-radius: var(--radius-pill);
+}
+
+.hueco--xl { width: var(--cercle-xl); height: var(--cercle-xl); }
+.hueco--md { width: var(--cercle-md); height: var(--cercle-md); }
+.hueco--sm { width: var(--cercle-sm); height: var(--cercle-sm); }
+
+/* Variante del sprite: misma flecha en espejo (anterior / atrás). Provisional hasta el frame de iconos. */
+.icona--esquerra {
+  transform: scaleX(-1);
+}
+
+/* [pendiente E02] La franja oscura solo aparece en desktop (la Home móvil 686:9619 muestra una) */
+.franja--nomes-desktop {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .franja--nomes-desktop {
+    display: block;
+  }
+}
+
+/* 6.10 Variantes de botón medidas en la Home */
+.boto--blanc {                    /* «Transparència» de Trajectòria: pill blanca sobre oscuro */
+  background-color: var(--bg-white);
+  border-color: var(--bg-white);
+  color: var(--text-legacy);
+}
+
+.boto-fletxa--40 {                /* pill de 40 + círculo de 44 (Trajectòria 658:2793 y 686:9762) */
+  --boto-alcada: 40px;
+}
+
+.boto-fletxa:hover > .boto--blanc {
+  background-color: var(--bg-accent);
+  border-color: var(--bg-accent);
+  color: var(--text-on-accent);
+}
+
+/* 6.11 Título de sección (estilo 1 Portada) */
+.titol-seccio {
+  font-size: var(--fs-portada);
+  line-height: var(--lh-portada);
+  letter-spacing: var(--ls-portada);
+  font-weight: 400;
+}
+
+.titol-seccio--ocre {
+  color: var(--text-accent-muted);
+}
+
+/* F04 · «Què fem» en ocre al 50 % en desktop (medido #d2c47b). Provisional, pendiente de Misha. */
+@media (min-width: 1024px) {
+  .titol-seccio--atenuat {
+    opacity: 0.5;
+  }
+}
+
+.capcalera-seccio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-32);
+}
+
+@media (min-width: 1024px) {
+  .capcalera-seccio {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.intro-seccio {
+  max-width: 804px;
+  margin-top: 22px;
+  font-size: var(--fs-entradeta);
+  line-height: var(--lh-entradeta);
+  letter-spacing: var(--ls-entradeta);
+}
+
+@media (min-width: 1024px) {
+  .intro-seccio {
+    margin-top: var(--space-32);
+  }
+}
+
+.seccio--pb-gran {                /* Un equip plural: 120 abajo en desktop */
+  padding-bottom: clamp(64px, 43.2px + 5.333vw, 120px);
+}
+
+/* 6.12 Hero de la Home (658:2664 · 686:9642) */
+.hero {
+  padding-top: var(--space-32);
+  padding-bottom: 41px;
+}
+
+.hero__interior {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero__context {
+  font-size: clamp(16px, 13.03px + 0.762vw, 24px);
+  line-height: clamp(24px, 21.4px + 0.667vw, 31px);
+  letter-spacing: var(--ls-entradeta);
+}
+
+.hero__titol {
+  max-width: 340px;               /* 686:9619 corta en 4 líneas: caja entre 339 y 349 px medida */
+  margin-top: var(--space-8);
+}
+
+.hero__intro {
+  margin-top: 31px;
+}
+
+.hero__cta {
+  justify-self: start;
+  margin-top: 26px;
+}
+
+.hero__il-lustracio {
+  width: 320px;
+  max-width: 100%;
+  margin-top: 27px;
+  padding: 27px;                  /* 320 de marco con el dibujo a 266 (captura 686:9619) */
+}
+
+.hero__il-lustracio img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-top: 40px;
+    padding-bottom: 0;
+  }
+
+  .hero__interior {
+    grid-template-columns: minmax(0, 764fr) minmax(0, 532fr);
+    column-gap: var(--gap-quadern);
+  }
+
+  .hero__titol {
+    max-width: none;
+    margin-top: var(--space-12);
+  }
+
+  .hero__intro {
+    margin-top: 171px;            /* intro en y 702 de 658:2636 */
+  }
+
+  .hero__cta {
+    margin-top: 86px;
+    margin-bottom: -25px;         /* en la captura el botón sobresale 25 px del hero ([pendiente] confirmar) */
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero__il-lustracio {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    justify-self: center;
+    width: 452px;
+    margin-top: 108px;
+    padding: 0;
+  }
+}
+
+/* 6.13 Servicios «Què fem»: pestañas verticales en desktop, acordeón en móvil (Agencia; Prompt §9) */
+.que-fem {
+  padding-top: 44px;
+  padding-bottom: 40px;
+}
+
+.serveis {
+  row-gap: 0;                     /* la columna lateral está vacía en móvil */
+  margin-top: 12px;
+}
+
+.serveis__pestanyes,
+.serveis__il-lustracions {
+  display: none;
+}
+
+.pestanya {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 26px;
+  background-color: transparent;
+  font-size: 19px;
+  line-height: 28px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pestanya[aria-selected="true"] {
+  background-color: var(--bg-accent);
+}
+
+.pestanya:hover {
+  text-decoration: underline;
+}
+
+.servei + .servei .servei__capcalera {
+  border-top: 1px solid var(--border-ink-20);
+}
+
+.servei__boto {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  padding: var(--space-16) 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.servei__nom {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 19px;                /* medido en 686:9619: 19 px en una pill de 44 */
+  line-height: 24px;
+}
+
+.servei--obert .servei__nom {
+  background-color: var(--bg-accent);
+}
+
+.servei__titol,
+.servei__il-lustracio-lateral {
+  display: none;
+}
+
+/* Sin JS todo queda visible; con JS (.serveis--js) el acordeón móvil se pliega */
+@media (max-width: 1023.98px) {
+  .serveis--js .servei:not(.servei--obert) .servei__cos {
+    display: none;
+  }
+}
+
+.servei__cos {
+  padding-bottom: var(--space-16);
+}
+
+.servei__descripcio {
+  margin-top: 11px;
+  font-size: 17px;                /* medido en 686:9619 (17/26); no es un estilo de texto del Figma */
+  line-height: 26px;
+}
+
+.servei__il-lustracio {
+  display: grid;
+  place-items: center;
+  margin-top: 86px;               /* medido en 686:9619 */
+}
+
+.servei__il-lustracio img {
+  width: 266px;
+}
+
+.servei__boto .icona--menys,
+.servei--obert .servei__boto .icona--mes {
+  display: none;
+}
+
+.servei--obert .servei__boto .icona--menys {
+  display: inline-grid;
+}
+
+@media (min-width: 1024px) {
+  .que-fem {
+    padding-top: 91px;
+    padding-bottom: 78px;
+  }
+
+  .serveis {
+    margin-top: 36px;
+  }
+
+  .serveis--js .serveis__pestanyes {
+    display: block;
+    margin-top: 6px;
+  }
+
+  .serveis--js .serveis__il-lustracions {
+    display: grid;
+    place-items: center;
+    height: 300px;
+    margin-top: var(--space-48);
+  }
+
+  .serveis__il-lustracio:not(.serveis__il-lustracio--activa) {
+    display: none;
+  }
+
+  .servei__capcalera,
+  .servei__il-lustracio {
+    display: none;
+  }
+
+  .servei__cos {
+    padding-bottom: 0;
+  }
+
+  .serveis--js .servei:not(.servei--actiu) .servei__cos {
+    display: none;
+  }
+
+  .servei + .servei {
+    margin-top: var(--space-64);  /* solo sin JS, cuando se ven todos */
+  }
+
+  .serveis--js .servei + .servei {
+    margin-top: 0;
+  }
+
+  .servei__titol {
+    display: block;
+  }
+
+  .servei__il-lustracio img {
+    width: auto;
+  }
+
+  .servei__descripcio {
+    margin-top: var(--space-16);
+    font-size: var(--fs-entradeta);
+    line-height: var(--lh-entradeta);
+    letter-spacing: var(--ls-entradeta);
+  }
+}
+
+/* Lista «Què oferim»: numeración 01. por CSS (arquitectura-datos: repeater `que_oferim`) */
+.oferim {
+  margin-top: 58px;
+}
+
+.oferim__etiqueta,
+.projectes__etiqueta {
+  color: var(--text-accent-muted);
+}
+
+.oferim__llista {
+  margin-top: 10px;
+  counter-reset: oferim;
+}
+
+.oferim__element {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  padding-block: 11px;
+  border-bottom: 1px solid var(--border-ink-12);
+  font-size: var(--fs-cos-gran);
+  line-height: var(--lh-cos-gran);
+  counter-increment: oferim;
+  break-inside: avoid;
+}
+
+.oferim__element::before {
+  content: counter(oferim, decimal-leading-zero) ".";
+}
+
+/* Salto de columna manual (Participació ciutadana 686:9400 reparte 5 + 3). [pendiente] cómo se decide en PHP */
+.oferim__element--salt {
+  break-before: column;
+}
+
+@media (min-width: 1024px) {
+  .oferim {
+    margin-top: 40px;
+  }
+
+  .oferim__llista {
+    margin-top: 22px;
+    columns: 2;
+    column-gap: var(--gap-quadern);
+  }
+
+  .oferim__element {
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding-block: 16px;
+    border-bottom-color: var(--border-default);
+  }
+}
+
+/* Proyectos relacionados: tarjetas que abren el visor (enlace real a /projectes/[slug]/) */
+.projectes {
+  margin-top: 30px;
+}
+
+.projectes__llista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-16);
+  margin-top: var(--space-12);
+}
+
+.projecte-targeta {
+  display: block;
+  text-decoration: none;
+}
+
+.projecte-targeta__imatge {
+  position: relative;
+  display: block;
+  height: 190px;
+}
+
+.projecte-targeta__imatge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.projecte-targeta__fletxa {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+}
+
+.projecte-targeta__client,
+.projecte-targeta__titol {
+  display: block;
+}
+
+.projecte-targeta__client {
+  margin-top: 22px;
+  color: var(--text-accent-muted);
+}
+
+.projecte-targeta__titol {
+  margin-top: var(--space-8);
+}
+
+.projecte-targeta:hover .projecte-targeta__titol {
+  text-decoration: underline;
+}
+
+@media (min-width: 1024px) {
+  .projectes {
+    margin-top: 54px;
+  }
+
+  .projectes__llista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-32);
+    margin-top: var(--space-20);
+  }
+}
+
+/* 6.14 Cifras (Trajectòria 658:2793 · 686:9762): 4 × 300 en desktop, 2 × 2 en móvil */
+.xifres {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-16);
+  row-gap: 21px;
+  margin-top: 38px;
+}
+
+.xifra__valor {
+  font-size: clamp(48px, 39.09px + 2.286vw, 72px);
+  line-height: clamp(52px, 43.09px + 2.286vw, 76px);
+  letter-spacing: var(--ls-portada);
+  color: var(--text-accent);
+}
+
+.xifra__text {
+  margin-top: 13px;
+  font-size: var(--fs-cos);
+  line-height: var(--lh-cos);
+}
+
+.xifra__enllac {
+  display: flex;
+  width: fit-content;
+  margin-top: var(--space-8);
+  border-radius: var(--radius-pill);
+}
+
+.xifra__enllac .cercle {
+  width: var(--cercle-md);
+  height: var(--cercle-md);
+}
+
+.xifres + .boto-fletxa {
+  margin-top: 35px;
+}
+
+@media (min-width: 1024px) {
+  .xifres {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gap-quadern);
+    margin-top: 64px;
+  }
+
+  .xifra__text {
+    margin-top: 18px;
+    font-size: var(--fs-cos-gran);
+    line-height: var(--lh-cos-gran);
+  }
+
+  .xifra__enllac {
+    margin-top: 14px;
+  }
+
+  .xifra__enllac .cercle {
+    width: var(--cercle-xl);
+    height: var(--cercle-xl);
+  }
+
+  .xifres + .boto-fletxa {
+    margin-top: 63px;
+  }
+}
+
+/* 6.15 Personas (Un equip plural 658:2819 · 686:9784): 5 × 230 en desktop, 2 en móvil */
+.persones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-16);
+  row-gap: 26px;
+  margin-top: var(--space-28);
+}
+
+.persona__foto {
+  width: 100%;
+  aspect-ratio: 230 / 269;
+  object-fit: cover;
+}
+
+.persona__peu {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: 28px;               /* filas de 262 / 274 en 686:9619 */
+  margin-top: var(--space-12);
+}
+
+.persona__nom {
+  font-size: var(--fs-cos);
+  line-height: 20px;
+  color: var(--text-secondary);
+}
+
+.persona__xarxes {
+  display: flex;
+  gap: 2px;
+  flex: none;
+}
+
+.persones + .boto-fletxa {
+  margin-top: 34px;
+}
+
+@media (min-width: 1024px) {
+  .persones {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: var(--gap-quadern);
+    row-gap: 38px;
+    margin-top: 56px;
+  }
+
+  .persona__peu {
+    min-height: 0;
+    margin-top: 18px;
+  }
+
+  .persona__nom {
+    font-size: var(--fs-cos-gran);
+    line-height: var(--lh-cos-gran);
+  }
+
+  .persones + .boto-fletxa {
+    margin-top: 54px;
+  }
+}
+
+/* 6.16 Logos de redes (Formem part 658:2891 · 686:9855): 6 × 211 (gap 16) en desktop, 3 en móvil */
+.xarxes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--space-16);
+  row-gap: 39px;
+  margin-top: 42px;
+  padding-bottom: 13px;           /* 77 bajo los logos en 686:9619 */
+}
+
+.xarxa {
+  display: grid;
+  place-items: center;
+  height: 56px;
+}
+
+.xarxa__logo {
+  mix-blend-mode: multiply;       /* el blanco del logo se funde con el fondo, como en 658:2891 */
+  width: 100%;
+  max-width: 92px;
+  height: 100%;
+  max-height: 56px;
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  .xarxes {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 62px;
+    margin-top: 99px;
+    padding-bottom: var(--space-64); /* 160 bajo los logos en 658:2636 */
+  }
+
+  .xarxa {
+    height: 104px;
+  }
+
+  .xarxa__logo {
+    max-width: 194px;
+    max-height: 104px;
+  }
+}
+
+/* 6.17 Visor de proyecto: <dialog> (pop-up desktop 658:2942; hoja móvil 686:9963 / 686:9936) */
+.visor {
+  inset: 12px 0 0;
+  width: 100%;
+  max-width: none;
+  height: calc(100dvh - 12px);
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-16) var(--radius-16) 0 0;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.visor[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.visor::backdrop {
+  background-color: var(--bg-inverse);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visor[open] {
+    animation: visor-puja 300ms ease-out;
+  }
+}
+
+@keyframes visor-puja {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.visor__nansa {
+  flex: none;
+  width: 40px;
+  height: 4px;
+  margin: 8px auto 0;
+  border-radius: 2px;
+  background-color: var(--border-default);
+}
+
+.visor__barra {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: 12px var(--marge);
+  border-bottom: 1px solid var(--border-ink-20);
+}
+
+.visor__comptador {
+  color: var(--text-accent-muted);
+}
+
+.visor__dades-capcalera {
+  display: none;
+}
+
+.visor__tancar,
+.visor__navegacio button {
+  display: flex;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+}
+
+.visor__navegacio {
+  display: flex;
+  gap: 2px;
+}
+
+.visor__navegacio button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.visor__cos {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.visor__cap {
+  padding: 21px var(--marge) 0;
+}
+
+.visor__servei {
+  display: none;
+  color: var(--text-accent-muted);
+}
+
+.visor__titol {
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: -1px;
+}
+
+.visor__subtitol {
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 25px;
+}
+
+.visor__imatge {
+  width: 100%;
+  height: 260px;
+  margin-top: 27px;
+  object-fit: cover;
+}
+
+.visor__dades {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16);
+  padding: 28px var(--marge) 18px;
+  border-bottom: 1px solid var(--border-ink-20);
+}
+
+.visor__dada dt {
+  color: var(--text-accent-muted);
+}
+
+.visor__dada dd {
+  margin-top: var(--space-4);
+  font-size: var(--fs-cos);
+  line-height: 21px;
+}
+
+.visor__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding: 30px var(--marge) var(--space-32);
+  font-size: 16px;
+  line-height: 25px;
+}
+
+.visor__cita {
+  margin-top: var(--space-4);
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--bg-accent);
+}
+
+.visor__cita p {
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: -0.22px;
+}
+
+.visor__cita footer {
+  margin-top: 10px;
+  color: var(--text-accent-muted);
+}
+
+.visor__peu {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px var(--marge) 20px;
+  border-top: 1px solid var(--border-ink-20);
+}
+
+@media (min-width: 1024px) {
+  .visor {
+    inset: 0;
+    width: min(1208px, 100vw - 2 * var(--marge));
+    height: min(804px, 100dvh - 2 * var(--marge));
+    margin: auto;
+    padding: 48px 32px 36px;
+    border-radius: var(--radius-32);
+  }
+
+  .visor[open] {
+    animation: none;
+  }
+
+  .visor__nansa,
+  .visor__comptador {
+    display: none;
+  }
+
+  .visor__barra {
+    align-items: flex-start;
+    padding: 0 0 23px;
+    border-bottom-color: var(--border-default);
+  }
+
+  .visor__dades-capcalera {
+    display: block;
+  }
+
+  .visor__dades-capcalera .visor__dades {
+    display: flex;
+    gap: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .visor__dades-capcalera .visor__dada {
+    min-width: 314px;
+  }
+
+  .visor__dades-capcalera dd {
+    margin-top: 2px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .visor__cos {
+    display: flex;
+    overflow: hidden;
+  }
+
+  .visor__projecte:not([hidden]) {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 548fr) minmax(0, 540fr); /* 548 + 56 + 540 a 1440 */
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "cap text" "imatge text";
+    column-gap: 56px;
+    min-height: 0;
+    padding-block: 37px 36px;     /* etiqueta en y 201 y foto hasta 711 en 658:2942 */
+  }
+
+  .visor__projecte > .visor__dades {
+    display: none;
+  }
+
+  .visor__cap {
+    grid-area: cap;
+    padding: 0 0 0 8px;
+  }
+
+  .visor__servei {
+    display: block;
+  }
+
+  .visor__titol {
+    margin-top: var(--space-12);
+    font-size: var(--fs-titol);
+    line-height: var(--lh-titol);
+    letter-spacing: var(--ls-titol);
+  }
+
+  .visor__subtitol {
+    margin-top: var(--space-20);
+    font-size: var(--fs-entradeta);
+    line-height: var(--lh-entradeta);
+    letter-spacing: var(--ls-entradeta);
+  }
+
+  .visor__imatge {
+    grid-area: imatge;
+    align-self: end;
+    width: calc(100% - 8px);
+    height: min(260px, 100%);
+    margin: 0 0 0 8px;
+  }
+
+  .visor__text {
+    grid-area: text;
+    gap: var(--space-24);
+    min-height: 0;
+    margin-right: -22px;
+    padding: 2px 22px 0 0;
+    overflow-y: auto;
+    font-size: var(--fs-cos);
+    line-height: var(--lh-cos);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-default) transparent;
+  }
+
+  .visor__cita {
+    margin-top: 13px;
+    padding: 0;
+    border-left: 0;
+  }
+
+  .visor__cita p {
+    font-size: var(--fs-subtitol);
+    line-height: var(--lh-subtitol);
+    letter-spacing: var(--ls-subtitol);
+  }
+
+  .visor__cita footer {
+    margin-top: 3px;
+  }
+
+  .visor__peu {
+    padding: 24px 0 0;
+    border-top-color: var(--border-default);
+  }
+}
+
+/* Bloquea el scroll de la página con el visor abierto */
+.te-visor-obert {
+  overflow: hidden;
+}
+
+/* Marcador visible de contenido pendiente en las maquetas (se retira al cargar contenido real) */
+.pendent {
+  color: var(--text-secondary);
+  font-style: italic;
 }
 
 /* 7. Interacción y accesibilidad ----------------------------------------------
