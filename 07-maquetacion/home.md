@@ -128,9 +128,10 @@ Las medidas son de las capturas a 1440 y a 390 con el servicio 1 abierto.
 
 | Desviación | Causa |
 | --- | --- |
-| «Què fem» desktop +82, con el título 59 más abajo | F06 + F07: el beige llega a 976 y la sección suma su padding superior de 80 |
+| «Què fem» desktop +66, con el título 58 más abajo | F06 + F07: el beige llega a 976 y la sección suma su padding superior de 80 |
 | Formem part 704 frente a 832 (móvil 691 / 787) | Tokens de sección. F29 para Misha |
-| Trajectòria 600 frente a 624; su pill es de 44 frente a 40 | Tokens; F25 |
+| Pill de Trajectòria de 44 frente a 40 | F25 |
+| Visor móvil: el divisor de Dates / Client a 662 frente a 670 | Título y foto quedan 8–12 más arriba (título del visor, F19) |
 | Què fem móvil abierto 2259 frente a 2772 | Carrusel (F11) en lugar de tarjetas apiladas |
 | Texto de cifras y nombres del equipo en móvil: Cos 15/22 frente a 14/20 | Estilo más cercano (R01). F30 |
 | Nombre y descripción del servicio en móvil, una línea más | F16 y F17 |
@@ -140,7 +141,7 @@ Las medidas son de las capturas a 1440 y a 390 con el servicio 1 abierto.
 | Ilustración de Participació sin arcos (`686:9400`) e ilustración móvil de Urbanisme (`686:9652`) | No están en el paquete. Se usa la que hay. Hueco para la agencia |
 | Acordeón cerrado frente a abierto en la captura | Paquete §9. Captura comparable: `home-390-servei-obert` |
 
-**Alto total:** 5181 frente a 5248 a 1440.
+**Alto total:** 5189 frente a 5248 a 1440 (tras T7).
 
 ## 7. Pendientes y supuestos
 
@@ -157,6 +158,7 @@ Las medidas son de las capturas a 1440 y a 390 con el servicio 1 abierto.
   - F29 · Espacios de «Formem part»;
   - F30 · Texto de cifras y nombres del equipo en móvil;
   - F31 · Botón del hero en el primer pantallazo de escritorio;
+  - F32 · Logo de XES en alta resolución (el archivo de 68 × 68 se ve borroso ampliado a 104);
   - los P1 de contraste (ocre de 12 px y F04).
 - **Abiertos de arquitectura:**
   - A12 · Destino de «Newsletter»;
@@ -175,6 +177,15 @@ Todo lo que faltaba se ha añadido al framework (C4). Esta plantilla no tiene de
 | Ilustración del hero móvil 320 × 318 (caja 320 × 266) | Token `--portada-il-lustracio-alcada` (266 móvil, `auto` desktop); `object-fit: contain`; margen 56 |
 | Filas del acordeón demasiado altas | `.pestanyes__boto` con `padding-block` de 16 (filas de 102 con dos líneas) |
 | Espacios de cifra y persona en móvil | `.xifra__enllac` a 12 en móvil y `.persona__peu` a 8 en móvil y 16 en desktop |
+
+**T7 · Correcciones de la revisión de fidelidad (T6).** Medidas en tinta frente a `658:2636` y `686:9963`; detalle en el [informe](qa/home/informe.md) §7.
+
+| Corrección | Cambio |
+| --- | --- |
+| Logos que no llenan su caja (XES 68 frente a 104) | `.logotip > img` con `width` y `height` de la caja y `contain`: llenan 194 × 104 y amplían. En móvil no cambia |
+| Divisor de Dates / Client del visor móvil en 20–369 | `.visor__dades` a sangre: margen `-var(--marge)` y relleno `var(--marge)`, como la imagen |
+| Trajectòria: título → cifras 70, texto → círculo 32, círculo → botón 48 | `.reixa--xifres` con `padding-block: var(--space-16)` y `.xifra__enllac` a `var(--space-16)` en desktop |
+| Què fem: cabecera → pestañas 16 de más; ilustración 23 alta | `--seccio-cos-gap` nuevo (`.seccio__cos` lo usa; `.quadern` lo pone a `var(--space-32)`) e ilustración a `calc(var(--space-48) + var(--space-24))` |
 
 Documentado en [framework-ui.md](../06-framework/framework-ui.md): cabecera y lista `@d`.
 

@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · Sustituye a la versión de T4 del mismo día.** Framework hecho de nuevo en T4 (skill `crear-framework-ui`) y ajustado en T5 al maquetar la [Home](../07-maquetacion/home.md): `.t-cos-gran@d`, alto de la ilustración del hero en móvil y cinco espacios medidos en el Figma (detalle en [home.md](../07-maquetacion/home.md), «Evolución del framework»).
+> **Vigente · 2026-12-15 · Sustituye a la versión de T4 del mismo día.** Framework hecho de nuevo en T4 (skill `crear-framework-ui`) y ajustado en T5 al maquetar la [Home](../07-maquetacion/home.md): `.t-cos-gran@d`, alto de la ilustración del hero en móvil, cinco espacios medidos en el Figma y, en T7, las cuatro correcciones de la revisión de fidelidad: logos que llenan su caja, divisor del visor a sangre, aire de las cifras y `--seccio-cos-gap` (detalle en [home.md](../07-maquetacion/home.md), «Evolución del framework»).
 
 # Cómo se maqueta con el framework de Raons
 
@@ -131,6 +131,7 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 1. Elige la sección por su fondo (`--pagina`, `--superficie` o `--fosca`).
 2. Pon el título con su estilo `.t-*`. La jerarquía `h1`–`h6` la decide el contenido, no el tamaño.
 3. Monta el cuerpo con un componente existente. Si no existe, para y pide el componente.
+   - La distancia cabecera → cuerpo es `--seccio-gap`. Un componente que en el Figma va a otra distancia la fija con `--seccio-cos-gap` (el cuaderno de pestañas, 32 en desktop) o con su propio aire (las cifras, 16 arriba y abajo en desktop).
 4. Comprueba a 320, 390, 1024 y 1440: sin scroll horizontal y con foco visible.
 
 ## 7. Cómo se crea una variante
@@ -185,3 +186,4 @@ Se usa el estilo más cercano (R01). Cada uno se resuelve con «vale el estilo»
 | F29 | Espacios de «Formem part» | entradilla → logos ~98, entre filas ~61 (móvil ~39), abajo ~162 | `--seccio-gap` 48, filas 48 (móvil 16), `--seccio-pb` 96: banda de 704 frente a 832 |
 | F30 | Cifras de Trajectòria (texto) y nombres del equipo en móvil | 14/20 | Cos 15/22 (Cos Gran desde 1024) |
 | F31 | Botón del hero en el primer pantallazo de escritorio | en 1440 × 900 queda a 884–928 (como el Figma, F06) | sin cambio: medio botón queda bajo el pliegue; en 1366 × 768 no se ve |
+| F32 | Logo de XES en alta resolución | caja de 104 × 104 | el archivo es de 68 × 68 y al ampliarlo se ve borroso: hace falta XES en alta resolución o SVG (doc de la agencia, línea 760) |

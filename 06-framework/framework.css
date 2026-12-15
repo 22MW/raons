@@ -481,6 +481,7 @@ button {
   .quadern {
     grid-template-columns: var(--col-quadern) minmax(0, 1fr);
     column-gap: var(--gap-quadern);
+    --seccio-cos-gap: var(--space-32);   /* cabecera → pestañas: 100 del título a la pestaña, como 658:2636 */
   }
 }
 
@@ -522,7 +523,7 @@ button {
 }
 
 .seccio__cos {
-  margin-top: var(--seccio-gap);
+  margin-top: var(--seccio-cos-gap, var(--seccio-gap));   /* un componente puede fijar su distancia con --seccio-cos-gap */
 }
 
 .seccio__peu {
@@ -564,6 +565,7 @@ button {
   .reixa--xifres {
     --reixa-columnes: 4;
     --reixa-gap: var(--space-48);
+    padding-block: var(--space-16);   /* 16 más de aire arriba y abajo: título → cifras 86 y círculo → botón 64 (658:2636) */
   }
 
   .reixa--persones {
@@ -1011,7 +1013,7 @@ button {
   .pestanyes--js .pestanyes__il-lustracions {
     display: grid;
     place-items: center;
-    margin-top: var(--space-48);
+    margin-top: calc(var(--space-48) + var(--space-24));   /* última pestaña → ilustración 106 de tinta (658:2636) */
   }
 
   .pestanyes__il-lustracions > img {
@@ -1187,7 +1189,7 @@ button {
 
 @media (min-width: 1024px) {
   .xifra__enllac {
-    margin-top: var(--space-24);
+    margin-top: var(--space-16);   /* texto → círculo 24 de tinta, como el Figma */
   }
 
   .xifra__enllac > .cercle {
@@ -1245,8 +1247,8 @@ button {
 }
 
 .logotip > img {
-  max-width: min(100%, var(--logotip-amplada));
-  max-height: var(--logotip-alcada);   /* explícito: el % no resuelve dentro de la celda */
+  width: min(100%, var(--logotip-amplada));   /* llena la caja (194 × 104 en desktop) y amplía si el archivo es menor */
+  height: var(--logotip-alcada);              /* explícito: el % no resuelve dentro de la celda */
   object-fit: contain;
   filter: grayscale(1);
   mix-blend-mode: multiply;
@@ -1415,8 +1417,8 @@ button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-16) var(--space-20);
-  margin-top: var(--space-24);
-  padding-bottom: var(--space-24);
+  margin: var(--space-24) calc(-1 * var(--marge)) 0;   /* divisor a sangre, de borde a borde (686:9963) */
+  padding: 0 var(--marge) var(--space-24);
   border-bottom: var(--linia) solid var(--border-default);
 }
 

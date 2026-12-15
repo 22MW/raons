@@ -123,3 +123,33 @@ Diales: DESIGN_VARIANCE 1, MOTION_INTENSITY 1–2, VISUAL_DENSITY 4. Taste está
 - Fidelidad independiente (`revisar-fidelidad-visual`) en una sesión nueva, con estas capturas y las del Figma.
 - CWV, texto ampliado, otros navegadores y lector de pantalla: en staging, con el tema.
 - P1 de contraste y F29–F31: en [framework-ui.md](../../../06-framework/framework-ui.md) §10.
+
+## 7. T7 · Correcciones de la revisión de fidelidad (T6), 2026-12-15
+
+Medidas en tinta sobre las capturas (Chrome headless) frente al Figma `658:2636` (1440) y `686:9963` (visor 390). Cambios solo con tokens; detalle en [home.md](../../home.md) §8.
+
+| Punto | Antes | Después | Figma |
+| --- | --- | --- | --- |
+| Logos 1440: XES | 68 × 68 | 104 × 104 | 104 × 104 |
+| Logos 1440: Coop57 (tinta) | 109 de ancho | 125 × 30 | 124 × 30 |
+| Logos 1440: el resto de la fila 1 | 176 × 51, 181 × 24, 159 × 76, 65 × 90 | igual | 177 × 51, 183 × 25, 160 × 76, 64 × 90 |
+| Logos 390 | igual al Figma | sin cambio (±1 px) | |
+| Visor 390: divisor bajo Dates / Client | x 20–369, y 662 | x 0–389, y 662 | x 0–389, y 670 |
+| Trajectòria: título → cifras | 71 | 87 | 87 |
+| Trajectòria: texto → círculo | 15 | 7 | 8 |
+| Trajectòria: círculo → botón | 49 | 65 | 66 |
+| Trajectòria: alto de banda | 600 | 624 | 624 |
+| Què fem: título → pestaña activa | 115 | 99 | 100 |
+| Què fem: última pestaña → ilustración | 83 | 107 | 106 |
+
+Los números de Trajectòria son de la primera columna (texto en dos líneas). Por eso difieren de los de la revisión, que cuenta otra columna; la diferencia corregida es la misma (+16, −8, +16).
+
+**Comprobado tras T7:**
+- Sin scroll horizontal y con consola limpia a 320, 390, 768, 1024, 1200, 1440 y 1920.
+- Visor a 390 con teclado: abre, cambia la URL, Esc cierra y devuelve el foco a la tarjeta.
+- 4 `clamp()` reales, ningún px nuevo, 0 `style=`.
+- `design-qa` por URL a 390 × 844 (9 hallazgos) y 1440 × 900 (22): los mismos de la sección 4, sin hallazgos nuevos. El JSON de la fuente no se ha repetido; el HTML no ha cambiado.
+
+**Capturas regeneradas:** `home-1440.jpg`, `home-1024.jpg`, `home-390.jpg` (solo ±1 px en un logo) y `visor-390.png`. Las demás no cambian con estas correcciones.
+
+**Pendiente:** F32 · Logo de XES en alta resolución. El archivo de 68 × 68 ampliado a 104 se ve borroso; hace falta en alta resolución o en SVG (doc de la agencia, línea 760).
