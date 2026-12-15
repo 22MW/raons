@@ -2,7 +2,7 @@
 
 > **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Memoria breve: dónde estamos y qué sigue. No es un historial.
 >
-> **Última revisión de la documentación:** 2026-12-15.
+> **Última revisión de la documentación:** 2026-12-15 (cierre del modo sin parar).
 
 ## Proyecto
 
@@ -36,7 +36,7 @@
 
 ## Punto de control
 
-- Hito actual: URLs planificadas (2026-12-15): 10 tipos de URL en la web nueva y 355 URLs de la web actual inventariadas (7 se mantienen, 346 se redirigen, `/butlleti-electronic/` pendiente). En marcha el modo sin parar ([plan](temp/sin-parar-2026-12-15.md)) hasta la Home piloto. Antes: primera versión de palabras clave guardada (2026-12-15): 44, en catalán, desde el material. Los servicios no tienen página propia: sus palabras clave van al título y la metadescripción de la Home. Antes: auditoría de negocio validada (objetivo: más contactos de administraciones y transparencia fácil de consultar; captación por recomendación y red). Síntesis y primera versión acordadas. Antes: sistema LMB comprobado, git en GitHub, datos del staging en `.env.local` y staging revisado.
+- Hito actual: Home piloto maquetada (2026-12-15) en [web/maquetas/home.html](web/maquetas/home.html), con framework, visor de proyecto y dos revisiones de fidelidad independientes (desktop ±1 px; móvil ±2 px salvo pendientes). Antes, en el mismo modo sin parar: URLs, arquitectura, staging preparado y contrato visual en borrador.
 - Estado: `en_curso`.
 - Última decisión relevante: WordPress en un staging del servidor; el paquete Figma es la fuente de todos los pasos; se conservan las URLs de la web actual; solo SEO técnico.
 
@@ -55,7 +55,7 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
-- En marcha: modo sin parar hasta el 2026-12-16 ([plan](temp/sin-parar-2026-12-15.md)): arquitectura, staging, contrato visual, framework y Home piloto. Después: tu visto bueno visual de la Home antes del resto de maquetas.
+- Acción segura: tu visto bueno visual de la Home piloto (capturas en [web/maquetas/_capturas/](web/maquetas/_capturas/) frente a las del [Figma](00-proyecto/raons-figma-ia/capturas/)) y revisar las decisiones pendientes (N02–N07, A01–A14, F01–F14). Después: resto de maquetas (Transparència, Memòria, Artículo, Monogràfics).
 - Responsable: Estratega (en la sesión principal, con `/lmb-recargar estratega`).
 - Aparte, cuando se decida: preparar el staging (enlaces permanentes, `.htaccess`, API y MCP de Novamira). Lo hace el subagente desarrollador; antes se pregunta modelo y esfuerzo.
 - Necesita: tu orden para cada paso.
