@@ -1,0 +1,206 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x1121 y36] Transparència / Monogràfics
+[x396 y124] Una cooperativa d’iniciativa  / social
+[x62 y153] Fonaments
+[x62 y200] Metodologia
+[x62 y247] Fonaments
+[x62 y294] Memòries
+[x396 y324] Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al  / Registre de Cooperatives de la Generalitat de Catalunya i regulada per la Llei 12/2015, de  / 9 de juliol, de cooperatives de Catalunya.
+[x62 y341] Premis i reconeixements
+[x62 y388] Qui en forma part
+[x62 y435] Com ens governem
+[x396 y457] Origen i història
+[x62 y482] Comptes i recursos
+[x396 y499] L’any 2009, el concurs Racons Públics, organitzat per  / l’Ajuntament de Barcelona i el FAD, proposava triar un racó  / deteriorat a cada districte i convocar propostes per millorar  / l’espai públic. El grup de Cooperació Local d’Arquitectes Sense  / Fronteres va detectar que el concurs es limitava a  / professionals de l’arquitectura, el disseny i l’urbanisme, i que el  / veïnat no s’hi implicava.
+[x918 y499] Per això va néixer l’associació Raons Públiques: un col·lectiu  / d’educadores socials, urbanistes, antropòlogues,  / dissenyadores i arquitectes que va començar a activar els  / barris on es convocava el concurs. L’any 2013 ens vam establir  / a la seu actual del Poble-sec (c. Concòrdia, 30) i el 2015 ens  / vam constituir com a cooperativa.
+[x62 y529] Documents
+[x396 y750] 2009
+[x645 y750] 2013
+[x894 y750] 2015
+[x1143 y750] 2019
+[x396 y816] Naixem com a  / associació
+[x645 y816] Obrim el local del Poble- / sec
+[x894 y816] Ens constituïm com a  / cooperativa
+[x1143 y816] Algo mes
+[x396 y1014] Els nostres fonaments
+[x396 y1096] Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al  / Registre de Cooperatives
+[x811 y1258] Acompanyem comunitats i institucions en processos  / participatius per transformar els espais que compartim.
+[x627 y1268] Missió
+[x811 y1415] Volem barris i ciutats construïts amb les persones, amb més  / capacitat de decisió i cura dels espais comuns.
+[x627 y1426] Visió
+[x811 y1572] Cooperativisme · Treball col·lectiu · Professionalitat i rigor ·  / Sostenibilitat i proximitat · Economia social i solidària.
+[x627 y1582] Valors
+[x396 y1817] La nostra metodologia
+[x396 y1899] La nostra metodologia s’estructura en sis eixos vertebradors, que aporten una mirada  / integral a la vegada que garanteixen els resultats específics de cada projecte
+[x627 y2056] Activació d’agents i  / dinamització
+[x977 y2061] Contingut temporal: Serveix com a guia visual  / mentre s'espera el text o la dada definitiva.
+[x627 y2213] Treball col·laboratiu i de  / co-creació
+[x977 y2218] Contingut temporal: Serveix com a guia visual  / mentre s'espera el text o la dada definitiva.
+[x627 y2370] Coordinació i  / acompanyament
+[x977 y2375] Contingut temporal: Serveix com a guia visual  / mentre s'espera el text o la dada definitiva.
+[x977 y2532] Contingut temporal: Serveix com a guia visual  / mentre s'espera el text o la dada definitiva.
+[x627 y2542] Estratègia de comunicació
+[x627 y2684] Anàlisi i visualització de  / dades
+[x977 y2689] Contingut temporal: Serveix com a guia visual  / mentre s'espera el text o la dada definitiva.
+[x627 y2841] Anàlisi i visualització de  / dades
+[x977 y2846] Contingut temporal: Serveix com a guia visual  / mentre s'espera el text o la dada definitiva.
+[x396 y3123] Memòries
+[x396 y3193] Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al  / Registre de Cooperatives de la Generalitat de Catalunya i regulada per la Llei 12/2015, de  / 9 de juliol, de cooperatives de Catalunya.
+[x420 y3376] Memòria / 2021
+[x653 y3376] Memòria / 2020
+[x893 y3376] Memòria / 2019
+[x1127 y3376] Memòria / 2018
+[x415 y3560] Curriculum Visual PDF
+[x396 y3756] Premis i reconeixements
+[x396 y3838] Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al  / Registre de Cooperatives
+[x396 y3948] 2020  / A ccèssit del Premi Catalunya de Territori Enric Lluch. Societat Catalana
+[x656 y3978] d’Ordenació del Territori. Juntament amb l’Àrea Metropolitana de Barcelona Raons  / va desenvolupar el projecte “Imagina Badia”, un procés participatiu per a  / l’elaboració del Pla d’Acció Local de Badia del Vallès.
+[x656 y4086] 12è Premi Catalunya d’Urbanisme Manuel de Solà Morales. Societat Catalana  / d’Ordenació del Territori. Pla d’Usos de Ciutat Vella de l’Ajuntament de Barcelona.  / Redacció: 300.000 km/s. Procés de participació: Raons.
+[x396 y4227] 2019 / Premi Biennal d ’Arquitectura i Urbanisme Espanyol i Premi S + T + ARTS de la
+[x656 y4257] Comissió Europea del Pla d’usos de Ciutat Vella en el qual els Raons va dissenyar i  / desenvolupar el procés de participació ciutadana.
+[x656 y4337] Premi Barcelona Innovació Educativa en l’àmbit districte conjuntament amb l’afa  / de l’escola Dovella pel projecte «Transformació i cocreació del pati de l’Escola  / Dovella».
+[x396 y4478] 2016 / S eleccionades amb l’AFA Escola Dovella com bona pràctica de participació
+[x656 y4508] comunitària pel projecte “Transformació i cocreació del pati de l’escola Dovella”  / presentat durant les jornades anuals PIADs de 2016 “Feminismes: intervenció en  / la comunitat i el territori”.
+[x396 y4649] 2014 / Premi en la categoria “Iniciatives emprendedores en materia de treball” dels
+[x656 y4679] premis nacionals de joventut 2014. Injuve
+[x656 y4731] Premi Joves Emprenedors Socials. Universidad Europea de Madrid. Youth Action  / Net.
+[x656 y4811] XIII premi Barcelona Associacions per la millor iniciativa de participació ciutadana  / amb el projecte «Fem comunitat transformant el pati de l’escola la Pau».  / Ajuntament de Barcelona
+[x396 y4952] 2012 / G uanyadors ex-aequo, conjuntament amb la cooperativa Lacol, del concurs de les
+[x656 y4982] 16 Portes de Collserola per la proposta «Baixem». Ajuntament de Barcelona
+[x396 y5067] 2010  / Premi Racons Públics 2009-2010 per la proposta «Vies Verdes». FAD i
+[x656 y5097] l’Ajuntament de Barcelona
+[x396 y5312] El nostre equip
+[x396 y5394] Nou persones a l’equip i una xarxa de disset professionals que col·laboren en els  / projectes.
+[x396 y6088] Equip
+[x396 y6143] Som nou persones. L’equip que porta els projectes del dia a dia.
+[x396 y6222] Alicia Calvo / Sociòloga especialitzada en dinamització  / comunitària, gènere i art teràpia
+[x742 y6234] Sòcia
+[x396 y6314] Maria Vila / Experta en gestió administrativa i financera  / d’entitats no lucratives
+[x742 y6326] Sòcia
+[x396 y6406] Maria Barenys / Arquitecta urbanista / Sòcia
+[x396 y6470] Renata Pasero / Arquitecta urbanista / Sòcia
+[x396 y6534] Lucia Zandigiacomi / Perfil pendent de rebre / .
+[x396 y6598] Carlos López / Perfil pendent de rebre / .
+[x396 y6662] Renata Pasero / Arquitecta urbanista / Sòcia
+[x396 y6726] Lucia Zandigiacomi / Perfil pendent de rebre / .
+[x396 y6790] Carlos López / Perfil pendent de rebre / .
+[x396 y6909] Col·laboradores
+[x396 y6964] Disset professionals que s’incorporen als projectes segons el que cada procés necessita.
+[x396 y7043] Alice Lancien / Urbanista especialitzada en metodologia de participació i facilitació de  / grups. Doctoranda a la UAB i la Universitat de Nanterre
+[x396 y7135] David Villota / Formador internacional i catalitzador organitzatiu. Professor convidat al  / Màster en Ecologia Política (UAB)
+[x396 y7227] Dione Escobar / Urbanista, MSc en Disseny Urbà
+[x396 y7291] Anna de Torróntegui / Arquitecta urbanista
+[x396 y7355] Giovanni Roncador / Arquitecte. Cursant Màster d’urbanisme
+[x396 y7419] Irina Lora / Educadora social especialitzada en participació ciutadana i cohesió  / social
+[x396 y7511] Isaac Uyà / Pedagog. Postgrau en Participació ciutadana i comunicació
+[x396 y7575] Javier Fraga / Arquitecte urbanista
+[x396 y7639] Joan Gener / Educador social i dinamitzador cultural i comunitari
+[x396 y7703] Joan Vitòria / Arquitecte especialitzat en projectes de divulgació, educació i  / participació
+[x396 y7795] Jorge Romero / Arquitecte. Màster en energia i medi ambient
+[x396 y7859] Manel Rebordosa / Antropòleg centrat en el desenvolupament, processos participatius i  / TIC. Candidat a doctorat a la UOC / IN3
+[x396 y7951] Marta Pau / Il·lustradora i dissenyadora gràfica
+[x396 y8015] Noemí Herrero / Arquitecta especialitzada en educació i investigació
+[x396 y8079] Núria Morral / Facilitadora de grups. Mediadora comunitària i familiar
+[x396 y8143] Pere Grané / Sociòleg i artista il·lustrador
+[x396 y8207] Senén Roy / Educador social. Màster en Polítiques Socials i Mediació Comunitària
+[x396 y8326] Marc laboral
+[x396 y8381] Les treballadores segueixen el Conveni col·lectiu d’oficines i despatxos, actualitzat l’any  / 2021.
+[x396 y8493] Oficines i despatxos / Conveni
+[x396 y8554] 2021 / Darrera actualització
+[x396 y8668] Com s’entra a ser sòcia
+[x396 y8723] Hi ha dues maneres de formar part de la cooperativa. La sol·licitud es fa per escrit al  / Consell Rector, i la resolució es pot recórrer davant la primera Assemblea General.
+[x396 y8833] Sòcies treballadores / Persones que, a través del seu treball, volen realitzar l’objecte social de  / la cooperativa i tenen la capacitat necessària per fer-ho.
+[x742 y8916] Per a l’admissió cal
+[x742 y8958] 01. / Ajustar-se al que assenyala l’article 6 dels Estatuts.
+[x742 y9019] 02. / Tenir capacitat d’obrar d’acord amb el Codi Civil.
+[x742 y9080] 03. / Superar un període de prova de fins a 6 mesos.
+[x742 y9141] 04. / Subscriure l’aportació obligatòria, desemborsant-ne almenys el  / 25%. La resta, segons la Llei de cooperatives de Catalunya.
+[x396 y9260] Sòcies col·laboradores / Persones físiques o jurídiques que, sense fer l’activitat principal,  / col·laboren en l’objecte social. Voten a l’Assemblea General, però el  / conjunt dels seus vots no pot superar el 10%.
+[x742 y9371] Per a l’admissió cal
+[x742 y9413] 01. / Tenir capacitat d’obrar d’acord amb el Codi Civil.
+[x742 y9474] 02. / Subscriure i desemborsar l’aportació obligatòria que fixen els  / Estatuts.
+[x396 y9685] La nostra organització
+[x396 y9767] Decidim en assemblea. Tres òrgans, tres àrees i un calendari fix de reunions.
+[x396 y9861] Òrgans i àrees
+[x396 y9916] Els Estatuts estableixen que l’Assemblea General i el Consell Rector regeixen,  / administren i representen la cooperativa.
+[x396 y10026] Assemblea General / Totes les persones sòcies. És l’òrgan d’expressió de la voluntat social.
+[x396 y10106] Consell Rector / Òrgan de representació i govern. Estableix les directrius generals  / d’actuació.
+[x396 y10214] ECC / Espai de Coordinació de Cooperativa. Fa el seguiment del Pla estratègic  / amb una persona de cada àrea.
+[x396 y10322] Àrees sobre les quals  / s'organitza la gestió
+[x742 y10327] Comunitat · Acció · Sostenibilitat
+[x396 y10472] Quan ens reunim
+[x396 y10543] Oficines i despatxos / Es revisen propostes de projectes i incidències, i se  / n’aixeca acta.
+[x742 y10555] Dues vegades al  / mes
+[x396 y10651] Assemblea ordinària / Cada tres mesos / Assemblea general ordinària de sòcies per a les  / decisions estratègiques i societàries.
+[x396 y10759] Assemblea oberta / Un cop l’any.  / al juny
+[x926 y10764] Assemblea General oberta a les persones  / treballadores, en horari laboral.
+[x396 y10906] Com es decideix
+[x396 y10977] Majoria simple / Per als acords ordinaris. L’Assemblea General adopta els acords per  / majoria simple dels vots socials presents i representats.
+[x396 y11085] Dues terceres parts / Cal el vot favorable de les dues terceres parts dels vots socials  / assistents en aquests casos:
+[x742 y11168] Supòsits
+[x742 y11210] 01. / Fusió, escissió, dissolució i transformació de la cooperativa.
+[x742 y11271] 02. / Emissió d’obligacions i títols participatius.
+[x742 y11332] 03. / Exigència de noves aportacions obligatòries al capital social.
+[x742 y11393] 04. / Qualsevol modificació dels Estatuts socials.
+[x742 y11454] 05. / Aprovació del Reglament de règim intern.
+[x396 y11545] Ordre del dia / A l’assemblea només es tracten els assumptes fixats a l’ordre del dia,  / amb tres excepcions:
+[x742 y11628] Excepcions
+[x742 y11670] 01. / Convocatòria d’una nova Assemblea General.
+[x742 y11731] 02. / Censura de comptes per part de membres de la cooperativa o  / d’una persona externa.
+[x742 y11820] 03. / Acció de responsabilitat contra membres del Consell Rector o  / revocació d’algun càrrec social.
+[x396 y11939] Assemblees  / extraordinàries
+[x742 y11944] Es convoquen quan cal decidir sobre un aspecte societari d’especial  / interès.
+[x396 y12089] Consell Rector
+[x396 y12144] Representa i governa la cooperativa. Estableix les directrius generals d’actuació, sempre  / subordinades a la política que fixa l’Assemblea General.
+[x396 y12254] Presidència, secretaria i  / tresoreria
+[x926 y12259] La presidència representa la cooperativa i presideix  / els seus òrgans.
+[x742 y12266] Composició
+[x396 y12365] Votació secreta / Elecció / Els càrrecs s’elegeixen entre les persones sòcies,  / amb candidatures individuals.
+[x396 y12473] Meitat més un / Revocació / L’acció de responsabilitat i la revocació d’un càrrec  / requereixen votació secreta i la meitat més un dels  / vots.
+[x396 y12609] Assemblea oberta / Un cop l’any.  / al juny
+[x926 y12614] Assemblea General oberta a les persones  / treballadores, en horari laboral.
+[x396 y12809] Les nostres finances
+[x396 y12891] Finances ètiques, programari de codi obert i contractació pública a la vista.
+[x396 y12986] Triodos Bank
+[x926 y12991] Tots els recursos financers obtinguts dels nostres  / productes i serveis es dipositen en finances  / ètiques.
+[x742 y12998] Finances ètiques
+[x396 y13106] Coop57
+[x926 y13111] Periòdicament utilitzem el seu sistema de préstecs  / per assegurar la liquiditat de l’entitat.
+[x742 y13118] Finances ètiques
+[x396 y13198] Odoo
+[x926 y13203] Sistema de gestió empresarial (ERP) de codi obert i  / sense cost de llicències: comptabilitat i finances,  / vendes, compres, projectes, CRM i control de  / proveïdors i clients.
+[x742 y13210] Gestió
+[x396 y13346] Talaia
+[x926 y13351] Gestoria encarregada de donar suport en les àrees  / de comptabilitat i finances de l’entitat.
+[x742 y13358] Gestió
+[x396 y13517] Subvencions, contractes i convenis
+[x396 y13572] Publiquem la relació de subvencions, contractes i convenis amb administracions  / públiques.
+[x396 y13666] Any / Administració / Concepte / Import
+[x396 y13712] 2022 / Administració / Concepte / Import
+[x396 y13875] Documentació
+[x396 y13957] Tot el paper en un sol lloc: documents de la cooperativa i contractació pública.
+[x396 y14049] Memòries i balanços / Balanç social 2021
+[x1323 y14060] PDF
+[x742 y14117] Balanç social 2020
+[x1323 y14123] PDF
+[x742 y14180] Balanç social 2019
+[x1323 y14186] PDF
+[x742 y14243] Balanç social 2018
+[x1323 y14249] PDF
+[x396 y14365] Documents de la  / cooperativa
+[x742 y14370] Estatuts
+[x1323 y14376] PDF
+[x742 y14433] Pla d’igualtat
+[x1323 y14439] PDF
+[x742 y14496] Declaració de compromís ambiental (ODS)
+[x1323 y14502] PDF
+[x396 y14618] Contractació pública / Subvencions, contractes i convenis amb administracions  / públiques
+[x1323 y14629] PDF
+[x742 y14712] Altra
+[x1323 y14718] PDF
+[x64 y14941] Parlem del vostre projecte
+[x617 y14957] Carrer de la Concòrdia 30 / Barcelona
+[x886 y14957] LinkedIn / Serveis / Privacitat
+[x64 y14981] Canal de WhatsApp / Transparència / Avís legal / 931 814 025 / Newsletter / Monogràfics / Cookies / raons.coop
+[x83 y14984] Escriu-nos a hola@raons.coop

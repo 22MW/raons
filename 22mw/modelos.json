@@ -1,0 +1,18 @@
+{
+  "_nota": "Modelos por defecto al delegar (capa 22MW). Se sobrescribe al actualizar. Para cambiarlos en un proyecto, crea 00-proyecto/modelos.json solo con lo que cambia: ese archivo no se toca nunca.",
+  "preguntar": true,
+  "aviso_conversacion": { "primero": 150000, "cada": 100000 },
+  "roles": {
+    "arquitecto": { "model": "opus", "effort": "high" },
+    "desarrollador": { "model": "sonnet", "effort": "medium" },
+    "desarrollador-delicado": { "model": "opus", "effort": "high" },
+    "busqueda": { "model": "haiku", "effort": "low" }
+  },
+  "esfuerzo": {
+    "E0": { "model": "haiku", "effort": "low", "cuando": "rutina: erratas, formato, buscar" },
+    "E1": { "model": "sonnet", "effort": "medium", "cuando": "implementación clara con verificación" },
+    "E2": { "model": "opus", "effort": "high", "cuando": "arquitectura, muchas dependencias, seguridad, dinero, datos" },
+    "E3": { "model": "opus", "effort": "medium", "cuando": "mirar imágenes o render" },
+    "E4": { "model": "opus", "effort": "high", "cuando": "mucho contexto que mantener coherente" }
+  }
+}

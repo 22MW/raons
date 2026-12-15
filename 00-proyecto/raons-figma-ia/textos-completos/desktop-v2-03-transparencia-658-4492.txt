@@ -1,0 +1,51 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x1121 y36] Transparència / Monogràfics
+[x396 y124] Una cooperativa d’iniciativa  / social
+[x62 y153] Fonaments
+[x62 y200] Metodologia
+[x62 y247] Fonaments
+[x62 y294] Memòries
+[x396 y324] Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al  / Registre de Cooperatives de la Generalitat de Catalunya i regulada per la Llei 12/2015, de  / 9 de juliol, de cooperatives de Catalunya.
+[x62 y341] Premis i reconeixements
+[x62 y388] Qui en forma part
+[x62 y435] Com ens governem
+[x396 y457] Origen i història
+[x62 y482] Comptes i recursos
+[x396 y499] L’any 2009, el concurs Racons Públics, organitzat per  / l’Ajuntament de Barcelona i el FAD, proposava triar un racó  / deteriorat a cada districte i convocar propostes per millorar  / l’espai públic. El grup de Cooperació Local d’Arquitectes Sense  / Fronteres va detectar que el concurs es limitava a  / professionals de l’arquitectura, el disseny i l’urbanisme, i que el  / veïnat no s’hi implicava.
+[x918 y499] Per això va néixer l’associació Raons Públiques: un col·lectiu  / d’educadores socials, urbanistes, antropòlogues,  / dissenyadores i arquitectes que va començar a activar els  / barris on es convocava el concurs. L’any 2013 ens vam establir  / a la seu actual del Poble-sec (c. Concòrdia, 30) i el 2015 ens  / vam constituir com a cooperativa.
+[x62 y529] Documents
+[x396 y750] 2009
+[x645 y750] 2013
+[x894 y750] 2015
+[x1143 y750] 2019
+[x396 y816] Naixem com a  / associació
+[x645 y816] Obrim el local del Poble- / sec
+[x894 y816] Ens constituïm com a  / cooperativa
+[x1143 y816] Algo mes
+[x396 y1014] La nostra metodologia
+[x396 y1084] La nostra metodologia s’estructura en sis eixos vertebradors, que aporten una mirada  / integral a la vegada que garanteixen els resultats específics de cada projecte
+[x396 y1238] Els nostres fonaments
+[x396 y1308] Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al  / Registre de Cooperatives
+[x396 y1494] Memòries
+[x396 y1564] Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al  / Registre de Cooperatives de la Generalitat de Catalunya i regulada per la Llei 12/2015, de  / 9 de juliol, de cooperatives de Catalunya.
+[x420 y1747] Memòria / 2021
+[x653 y1747] Memòria / 2020
+[x893 y1747] Memòria / 2019
+[x1127 y1747] Memòria / 2018
+[x415 y1931] Curriculum Visual PDF
+[x396 y2127] Premis i reconeixements
+[x396 y2197] Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al  / Registre de Cooperatives
+[x396 y2351] El nostre equip
+[x396 y2421] Nou persones a l’equip i una xarxa de disset professionals que  / col·laboren en els projectes.
+[x396 y2575] La nostra organització
+[x396 y2645] Decidim en assemblea. Tres òrgans, tres àrees i un calendari fix de  / reunions.
+[x396 y2799] Les nostres finances
+[x396 y2869] Finances ètiques, programari de codi obert i contractació pública a  / la vista.
+[x396 y3023] Documentació
+[x396 y3093] Tot el paper en un sol lloc: documents de la cooperativa i  / contractació pública.
+[x64 y3267] Parlem del vostre projecte
+[x617 y3283] Carrer de la Concòrdia 30 / Barcelona
+[x886 y3283] LinkedIn / Serveis / Privacitat
+[x64 y3307] Canal de WhatsApp / Transparència / Avís legal / 931 814 025 / Newsletter / Monogràfics / Cookies / raons.coop
+[x83 y3310] Escriu-nos a hola@raons.coop

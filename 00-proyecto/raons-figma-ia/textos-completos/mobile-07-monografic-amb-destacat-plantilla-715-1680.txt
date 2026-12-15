@@ -1,0 +1,44 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x153 y25] / monogràfics / Menú
+[x20 y97] Habitar en comú
+[x20 y156] Pràctiques, conflictes i possibilitats de  / construir habitatge com una  / infraestructura col·lectiva.
+[x20 y516] Sobre aquest monogràfic
+[x20 y545] Habitar en comú explora què  / significa compartir recursos, espais,  / responsabilitats i decisions quan  / l’habitatge deixa de ser només una  / suma de cases. Lora què significa  / compartir recursos, espais, / responsabilitats i decisions quan  / l'habitate deixa de ser només una  / suma de cases.
+[x20 y876] Contingut destacat I
+[x20 y1192] Monogràfic de l’any / La casa no acaba a la  / porta
+[x20 y1292] Com es redefineixen la intimitat, les cures i la  / responsabilitat quan una part de l’habitatge  / és compartida.
+[x39 y1394] Llegir l’article
+[x20 y1514] Continguts
+[x194 y1571] Article / La casa no  / acaba a la  / porta
+[x194 y1696] Laia Puig
+[x194 y1761] Entrevista / Com sostenim  / els conflictes?
+[x194 y1855] Conversa amb Marc Serra
+[x194 y1920] Eina oberta / Mapa de cures  / i espais  / compartits
+[x194 y2045] Equip Raons
+[x194 y2110] Article / Cooperatives  / d’habitatge en  / cessió d’ús
+[x194 y2235] Oriol Agulló
+[x194 y2300] Vídeo / Tres llars, un  / pati
+[x194 y2394] Renata Pasero
+[x194 y2459] Guia / Guia per a  / assemblees de  / veïnat
+[x194 y2584] Equip Raons
+[x20 y2672] Recursos per continuar
+[x20 y2712] Guia de governança / PDF
+[x20 y2749] Com prendre decisions i repartir responsabilitats  / en un projecte d’habitatge compartit.
+[x20 y2833] Bibliografia comentada / PDF
+[x20 y2870] Lectures clau sobre habitatge cooperatiu,  / comentades per l’equip.
+[x20 y2954] Directori de projectes
+[x20 y2991] Iniciatives d’habitatge en comú a Catalunya i  / arreu.
+[x20 y3075] Kit de conversa / ZIP
+[x20 y3112] Fitxes per obrir la conversa en una assemblea o  / un taller.
+[x85 y3256] La ciutat que cuida
+[x39 y3312] Deliberar
+[x20 y3416] Parlem del vostre projecte
+[x39 y3459] Escriu-nos a hola@raons.coop
+[x20 y3531] Carrer de la Concòrdia 30 / Barcelona
+[x233 y3531] LinkedIn
+[x20 y3559] Canal de WhatsApp / 931 814 025 / Newsletter
+[x20 y3635] Serveis / Privacitat
+[x20 y3663] Transparència / Avís legal
+[x20 y3691] Monogràfics / Cookies
+[x20 y3742] raons.coop

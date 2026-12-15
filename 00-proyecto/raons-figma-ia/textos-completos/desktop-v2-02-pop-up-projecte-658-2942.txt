@@ -1,0 +1,12 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x148 y96] Dates / novembre 2022 - novembre 2023
+[x462 y96] Client / Ajuntament
+[x156 y201] Urbanisme participatiu / Procés participatiu  / POUM de Tarragona
+[x752 y203] L’Ajuntament de Tarragona va començar a redactar el nou POUM del  / municipi l’any 2022, que preveia, com a estableix la llei d’urbanisme  / (Decret 1/2010 de la Generalitat de Catalunya), un procés participatiu  / per informar i recollir aportacions per part de les entitats i ciutadania  / interessada.
+[x752 y347] Fomentar i garantir els drets d’informació, iniciativa i participació de  / la ciutadania en tot el procés d’elaboració i tramitació del POUM.
+[x156 y357] Una xarxa de projectes que reforça l’economia  / local i les relacions comunitàries als barris.
+[x752 y419] Desenvolupar un treball d’implicació ciutadana en el marc de la  / redacció de l’avanç del POUM, promovent la màxima participació de  / la població facilitant tota la informació, eines i instruments per fer  / que aquest sigui un procés compartit entre la ciutadania,  / l’administració municipal i els tècnics redactors.
+[x752 y576] “El procés va convertir necessitats  / disperses en una agenda  / compartida.”
+[x752 y693] Participant del projecte
+[x167 y784] Copiar enllaç

@@ -1,0 +1,24 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x348 y-10] Administració deliberativa
+[x20 y8] Urbanisme participatiu
+[x20 y60] Disseny col·laboratiu  / d’equipaments
+[x348 y60] Facilitem espais de treball compartit entre departaments, àrees i administracions per  / reforçar la coordinació interna i la capacitat d’innovació. Acompanyem el disseny de  / polítiques de participació ciutadana i d’estratègies per millorar la convivència a l’espai  / públic.
+[x20 y140] Administració deliberativa
+[x20 y192] Sostenibilitat i ciència  / ciutadana
+[x348 y224] QuÈ oferim
+[x20 y272] Participació ciutadana
+[x348 y278] 01. / Disseny del model de participació de  / l’administració.
+[x870 y278] 05. / Disseny d’estratègies, metodologies i eines de  / participació per a minipúblics
+[x348 y367] 02. / Redacció de reglaa ments i guies de  / participació
+[x870 y367] 06. / Plans estratègics per a la millora de la  / convivència a l’espai públic.
+[x348 y456] 03. / Implantació de plataformes i elaboració de  / plans de participació digital
+[x870 y456] 07. / Acompanyament i millora de la gestió de taules  / de convivència municipal.
+[x348 y545] 04. / Plans estratègics per a la participació inclusiva / 08. / Procés de revisió o d’elaboració de plans i  / ordenances.
+[x348 y672] Projectes relacionats
+[x348 y920] Ajuntament de Tarragona
+[x691 y920] Ajuntament de Barcelona
+[x1033 y920] Consorci d’Educació de Barcelona
+[x348 y944] Procés participatiu POUM de Tarragona
+[x691 y944] Coordinació, dinamització i facilitació de  / les Taules Ciutadanes
+[x1033 y944] Acompanyament procés de co-creació  / Protegim Escoles.

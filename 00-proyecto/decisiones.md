@@ -1,0 +1,52 @@
+# Decisiones del proyecto · Raons
+
+> **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Solo decisiones vigentes del proyecto entero, por bloque. Las superadas pasan a `decisiones-archivo.md`, en este mismo directorio. Fuente del diseño: [paquete Figma](raons-figma-ia/).
+
+## Proyecto y método
+
+- 2026-12-15 · D01 · La web se construye en WordPress, con acceso por SSH, JetEngine y MCP.
+- 2026-12-15 · D02 · El [paquete Figma](raons-figma-ia/) es la fuente de todos los pasos LMB. Los documentos LMB lo citan; no lo copian ni lo rehacen.
+- 2026-12-15 · D08 · El proyecto se versiona con git (`22MW/raons`). Commits y push, solo con orden.
+- Paquete §2 · No inventar nada: ni textos, ni colores, ni secciones, ni campos, ni funciones. Lo que falte se pregunta a Misha.
+
+## Entorno
+
+- 2026-12-15 · D07 · El WordPress de trabajo es un staging en el servidor (`raons.construccio.link`).
+
+## URLs y SEO
+
+- 2026-12-15 · D05 · Se conservan las URLs de la web actual (raons.coop), con redirecciones a la nueva.
+- 2026-12-15 · D06 · Solo SEO técnico, sin estudio de palabras clave.
+- Paquete §1 · Una sola lengua: catalán (`lang="ca"`). Sin formularios.
+
+## Técnica
+
+- Paquete §3 · Tema a medida con plantillas PHP ligeras, sin maquetador visual (sin Elementor, Divi ni Listing Grid).
+- Paquete §3 · CPT, campos, relaciones y repeaters con JetEngine. Si algo no se puede hacer así, se avisa antes de usar código propio.
+- Paquete §3 · Cuerpo del artículo con Gutenberg limitado a los bloques de la lista del paquete.
+- Paquete §3 · Inter 400 y 500 alojada en el servidor (woff2), sin servicios de terceros.
+
+## Diseño
+
+- Paquete §2 · El resultado debe coincidir con las capturas a 1440 y 390 px. Si la agencia y el Figma no coinciden, manda el Figma.
+- Paquete §4 · `bg/inverse` en un único token, para cambiarlo de golpe al petróleo `#0f475d` si se confirma.
+- Paquete §9 · Transparència móvil plegada: vale la versión de la página «Mobile»; la de «Desarrollo» está descartada.
+- Paquete §9 · Acordeones móviles de «Què fem» y Transparència: cerrados por defecto y sin autocierre.
+- Paquete §5.3 · Subapartados de Transparència cerrados con «+» dentro del apartado abierto (manda el Figma).
+
+## Contenido
+
+- Paquete §9 · Erratas corregidas en catalán: trajectòria, Transparència, Monogràfic, Què oferim. Ninguna otra sin preguntar.
+- Paquete §9 · Metodologia, 6.º eje: se copia tal cual y queda marcado como pendiente.
+- Paquete §9 · Equipo: solo LinkedIn como enlace (pendiente de confirmar con la agencia).
+
+## Transparència
+
+- Paquete §5.3 · Dos tipos encadenados, Apartat y Subapartat, con orden numérico, fondo por apartado y formas de fila de una lista cerrada (11).
+- Paquete §5.3 · Formas de fila ampliables sin tocar las demás (una plantilla, sus campos y su miniatura).
+
+## Memòria, Monogràfics y proyectos
+
+- Paquete §9 · Memòria: bloques A y B siempre; «Gràcies» activable en cada memoria.
+- Paquete §9 · Proyectos de la Memòria: mismo visor único que los de la Home.
+- Paquete §9 · Monogràfics: el botón «Monogràfics» de la cabecera pasa a «Home». Listado y 2 plantillas (con y sin destacado). Recursos propios de cada monogràfic (6–8).

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "default_agent": "jefe-proyecto",
+  "mcp": {
+    "bricks-wordpress": {
+      "type": "local",
+      "command": ["npx", "-y", "@automattic/mcp-wordpress-remote@latest"],
+      "environment": {
+        "WP_API_URL": "https://[dominio]/wp-json/mcp/mcp-adapter-default-server",
+        "WP_API_USERNAME": "[usuario_tecnico]",
+        "WP_API_PASSWORD": "[APPLICATION_PASSWORD_SOLO_EN_KILO_LOCAL]"
+      },
+      "enabled": false,
+      "timeout": 10000
+    },
+    "wordpress": {
+      "type": "remote",
+      "url": "https://[dominio]/wp-json/mcp/mcp-adapter-default-server",
+      "headers": {
+        "Authorization": "Basic [BASE64_USUARIO_APPLICATION_PASSWORD]"
+      },
+      "enabled": false
+    },
+    "jetengine": {
+      "type": "remote",
+      "url": "https://[dominio]/wp-json/jet-engine/v1/mcp/",
+      "headers": {
+        "Authorization": "Basic [BASE64_USUARIO_APPLICATION_PASSWORD]"
+      },
+      "enabled": false
+    },
+    "woocommerce": {
+      "type": "remote",
+      "url": "https://[dominio]/wp-json/woocommerce/mcp",
+      "headers": {
+        "X-MCP-API-Key": "[consumer_key]:[consumer_secret]"
+      },
+      "enabled": false
+    },
+    "novamira": {
+      "type": "remote",
+      "url": "https://[dominio]/wp-json/mcp/novamira",
+      "headers": {
+        "Authorization": "Basic [BASE64_USUARIO_APPLICATION_PASSWORD]"
+      },
+      "enabled": false
+    },
+    "crocobuilder": {
+      "type": "remote",
+      "url": "https://[dominio]/wp-json/crocoblocks/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer [clave_generada_en_ajustes_crocobuilder]"
+      },
+      "enabled": false
+    },
+    "n8n": {
+      "type": "remote",
+      "url": "https://[servidor-n8n]/mcp-server/http",
+      "headers": {
+        "Authorization": "Bearer [TOKEN_N8N_CONFIGURADO_EXTERNAMENTE]"
+      },
+      "enabled": false
+    },
+    "modulards": {
+      "type": "remote",
+      "url": "https://mcp.modulards.com/mcp",
+      "enabled": false
+    },
+    "stitch": {
+      "type": "remote",
+      "url": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "[clave_api_stitch]"
+      },
+      "enabled": false
+    }
+  },
+  "skills": {
+    "paths": ["[ruta_local]/bricks-skills/skills"]
+  },
+  "permission": {
+    "wordpress_*": "ask",
+    "jetengine_*": "ask",
+    "woocommerce_*": "ask",
+    "novamira_*": "ask",
+    "crocobuilder_*": "ask",
+    "n8n_*": "ask",
+    "modulards_*": "ask",
+    "stitch_*": "ask",
+    "bricks-wordpress_*": "ask",
+    "bricks-wordpress_bricks-get-design-context": "allow",
+    "bricks-wordpress_bricks-get-mcp-version": "allow",
+    "bricks-wordpress_bricks-execute-php": "ask",
+    "novamira_*execute-php*": "ask",
+    "*delete*": "ask",
+    "*destroy*": "ask"
+  }
+}

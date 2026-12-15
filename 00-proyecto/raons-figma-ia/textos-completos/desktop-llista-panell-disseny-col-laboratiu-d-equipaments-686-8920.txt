@@ -1,0 +1,20 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x348 y-12] Disseny col·laboratiu d’equipaments
+[x20 y6] Urbanisme participatiu
+[x20 y58] Disseny col·laboratiu  / d’equipaments
+[x348 y58] Analitzem les característiques dels edificis i el seu context físic, social, econòmic i  / ambiental. A través de processos participatius, definim programes d’usos que  / responguin a les necessitats reals de la població i aprofitin les possibilitats de cada  / espai.
+[x20 y138] Administració deliberativa
+[x20 y190] Sostenibilitat i ciència  / ciutadana
+[x348 y222] QuÈ oferim
+[x20 y270] Participació ciutadana
+[x348 y276] 01. / Estudi de possibilitats d’edificis / 03. / Estudis de programació.
+[x348 y337] 02. / Processos participatius per la definició del  / programa d’usos de l’edifici.
+[x870 y337] 04. / Avantprojecte
+[x348 y464] Projectes relacionats
+[x348 y712] Ajuntament de Tarragona
+[x691 y712] Ajuntament de Barcelona
+[x1033 y712] Consorci d’Educació de Barcelona
+[x348 y736] Procés participatiu POUM de Tarragona
+[x691 y736] Coordinació, dinamització i facilitació de  / les Taules Ciutadanes
+[x1033 y736] Acompanyament procés de co-creació  / Protegim Escoles.

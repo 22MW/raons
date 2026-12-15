@@ -1,0 +1,71 @@
+# === Secretos ===
+# settings.local.json guarda las credenciales reales (bloque env). Nunca se versiona.
+.claude/settings.local.json
+.env
+.env.*
+# La plantilla sin valores sí se versiona; .env.local (datos reales) nunca
+!.env.example
+# Configuración de Codex con los datos reales (la genera scripts/lmb-env.py codex)
+.codex/config.toml
+*.key
+*.pem
+.vscode/sftp.json
+# Marcador temporal de validación pre-deploy. Nunca se versiona: al hacer checkout
+# Git le pondría la fecha actual y el hook lo daría por vigente.
+.claude/.validar-deploy-ok
+
+# === Capa personal ===
+# Qué capa de capas/ usa esta carpeta (la crea /lmb-iniciar al conectar con el equipo). Es local: nunca se versiona.
+capas/activa.md
+
+# === Configuración MCP ===
+# .mcp.json lo genera scripts/lmb-env.py claude con las credenciales reales: nunca se versiona.
+.mcp.json
+
+# === Documentos de trabajo (planes, comparativas, borradores): se borran al terminar ===
+temp/
+
+# === Backups y empaquetados ===
+*.zip
+# Paquetes de LMB extraídos para revisar una versión nueva
+__Sistema-LMB-*/
+.sync-backups/
+
+# === Dependencias ===
+node_modules/
+# vendor/ global se ignora, excepto los originales de diseño distribuidos con el CORE
+vendor/*
+!vendor/design-skills/
+!vendor/design-skills/**
+
+# === Kilo (locales) ===
+kilo.local.jsonc
+# Respaldos, bloqueos y transacciones del actualizador y de los datos del CORE.
+# La base (.lmb/manifiesto-instalado.json) sí puede versionarse.
+.lmb/respaldos/
+.lmb/update-pending.json
+.lmb-locks/
+.kilo/agent-manager.json
+.kilo/worktrees/
+
+# === Sistema y temporales ===
+.DS_Store
+Thumbs.db
+*.log
+
+# === Archivos locales de máquina/editor ===
+# Nunca contienen nada del proyecto en sí, solo cómo lo abre tu editor
+# o tu SO en esta máquina concreta. No se versionan en ninguna rama.
+*.code-workspace
+.vscode/*
+# La plantilla de SFTP sí se versiona; sftp.json (datos reales) nunca
+!.vscode/sftp.example.json
+
+# === Generados de WordPress (ramas de proyecto) ===
+web/wp-content/uploads/
+web/wp-content/cache/
+web/wp-content/upgrade/
+web/wp-content/backups*/
+
+# NUNCA excluir: .kilo/, .claude/ (salvo settings.local.json), sistema-lmb/,
+# help/, CLAUDE.md, .mcp.example.json, kilo.example.jsonc, vendor/design-skills/

@@ -1,0 +1,143 @@
+# Explicación para humanos de cada elemento de la guía 22MW.
+# Formato: nombre<TAB>grupo<TAB>para qué sirve (una línea, en sencillo).
+# Si Kilo trae una skill nueva sin línea aquí, la guía muestra su descripción técnica marcada «pendiente de explicar».
+# Después de editar: python3 scripts/lmb-guia.py
+jefe-proyecto	Roles	Tu interlocutor. Coordina, resuelve lo sencillo y reparte el trabajo especializado. Es la sesión principal.
+estratega	Roles	Negocio: entiende el proyecto, la oferta, el público, las palabras clave y las URLs. Trabaja conversando contigo.
+creativo	Roles	Imagen: identidad, dirección de arte y contrato visual. Trabaja conversando contigo.
+redactor	Roles	Textos: voz de la marca, contenidos de páginas y piezas para canales. Trabaja conversando contigo.
+arquitecto	Roles	Estructura: datos, stack, wireframes, SEO técnico y automatizaciones. Trabaja solo y te devuelve el resultado.
+desarrollador	Roles	Construye: entorno, framework, maquetas, WordPress, SEO, git y publicación. Trabaja solo y te devuelve el resultado.
+lmb-sesion	Comandos 22MW	Empezar el día o retomar tras un resumen: lee sistema, reglas y estado, y te dice dónde estáis y qué toca.
+lmb-cerrar	Comandos 22MW	Acabar el día: propone apuntar estado, decisiones, limpiar temp/ y commit; aplica solo con tu OK.
+lmb-seguimiento	Comandos 22MW	Saber qué está decidido, qué falta y en qué orden, sin crear listas nuevas.
+lmb-iniciar	Comandos 22MW	Arrancar un proyecto nuevo: revisa la instalación, prepara datos, MCP y git, y empieza la conversación. En tu origen, te guía paso a paso para conectarte con el equipo (help/COMPANEROS.md).
+lmb-update	Comandos 22MW	Traer a tu LMB las novedades de Misha (main) y después ofrecer actualizar tus proyectos. Pregunta antes de cada paso.
+lmb-sin-parar	Comandos 22MW	Dejar trabajando una tarea grande sin estar delante: lo comprueba todo y pide los permisos antes, y con un solo OK trabaja hasta el final con vuelta atrás en cada paso.
+lmb-nuevo	Comandos 22MW	Crear un proyecto nuevo desde tu carpeta base: pregunta dónde y con qué nombre, instala LMB y lo añade a tu lista. Después, /lmb-iniciar dentro del proyecto.
+lmb-actualizar	Comandos 22MW	Poner al día el sistema en un proyecto (o traer a lmb una versión nueva de Kilo), enseñando antes qué cambia.
+lmb-prompt	Comandos 22MW	Contar una tarea a tu manera en varios mensajes y recibir uno o varios prompts listos para otra sesión.
+lmb-migrar	Comandos 22MW	Auditar, limpiar o pasar a producción una web WordPress con datos vivos, con las lecciones de migraciones reales.
+lmb-recargar	Comandos 22MW	Volver a poner delante las normas (Jefe, reglas 22MW y doctrina) cuando la conversación es larga; con un rol (por ejemplo, redactor) carga también ese rol.
+lmb-skill-nueva	Comandos 22MW	Traer una skill de fuera: la revisa, dice si es segura o repite algo y propone dónde instalarla.
+iniciar-proyecto	Empezar y organizar	Orientar el principio de cualquier proyecto: qué es, en qué situación está y qué recorrido toca.
+descubrimiento-proyecto	Empezar y organizar	Entender a fondo una idea o proyecto antes de elegir tecnología: valor, alcance, riesgos y viabilidad.
+incorporar-proyecto-existente	Empezar y organizar	Coger un proyecto o negocio que ya existe y ver su estado real antes de decidir si se mejora, rehace o migra.
+inventario-activos-accesos	Empezar y organizar	Apuntar qué cuentas, dominios y accesos hay, sin pedir contraseñas.
+operar-proyecto	Empezar y organizar	El día a día de un proyecto vivo: preparar y cerrar sesiones, tratar ideas y documentar procedimientos.
+revision-estado	Empezar y organizar	Poner al día estado-proyecto.md: dónde estamos y cuál es el siguiente paso seguro.
+priorizar-proyecto	Empezar y organizar	Decidir qué hacer primero según resultados, dependencias y coste de esperar.
+cambio-alcance	Empezar y organizar	Cambiar algo ya decidido que afecta a varias partes del proyecto, sin romper lo demás.
+elegir-modelo	Empezar y organizar	Elegir qué modelo de IA usar para una tarea según calidad y coste.
+consulta-perfiles	Negocio y estrategia	Preguntar a fichas de clientes tipo («¿qué pensaría de este precio?»), sabiendo que es simulación.
+auditoria-negocio	Negocio y estrategia	Entrevista de consultoría para entender el negocio y sacar conclusiones que guían el proyecto.
+comercial-revision	Negocio y estrategia	Definir la oferta y cómo probarla, y revisar con datos si funciona.
+automatizacion-procesos	Negocio y estrategia	Detectar qué tareas del negocio merece la pena automatizar y cómo.
+keywords	Estructura y SEO	Buscar las palabras clave que busca tu público, cuando el SEO aporta.
+planificacion-urls	Estructura y SEO	Decidir las URLs y la estructura de páginas de la web.
+capturar-urls-existentes	Estructura y SEO	Inventariar las URLs de una web existente antes de cambiarla, para no perder SEO.
+wireframes	Estructura y SEO	Ordenar secciones y jerarquía de cada tipo de página, sin diseñar todavía.
+arquitectura-sistema	Estructura y SEO	Decidir flujos, datos y tecnología de cualquier proyecto (no solo web), con alternativas y riesgos.
+arquitectura-datos	Estructura y SEO	Convertir lo que hay que guardar en CPT, campos, taxonomías y relaciones de WordPress.
+stack-proyecto	Estructura y SEO	Elegir el stack WordPress (tema, plugins, builder) sin solapes.
+seo-tecnico	Estructura y SEO	Definir metadatos, schema, canonical, sitemap y qué bots de IA pueden entrar.
+definir-editabilidad	Estructura y SEO	Acordar qué puede editar cada persona sin romper el diseño, y desde dónde.
+checklist-contenidos	Contenido y textos	Ver de un vistazo qué contenidos hacen falta en cada página y template.
+contenido-pagina	Contenido y textos	Escribir o editar el contenido de páginas concretas y, si se pide, aplicarlo.
+contenido-template	Contenido y textos	Escribir los textos fijos de un template: títulos de sección, botones, etiquetas.
+contenido-dinamico	Contenido y textos	Crear entradas, términos o registros de WordPress con sus campos.
+contenido-editorial	Contenido y textos	Definir la voz de la marca y preparar piezas para varios canales (redes, newsletter…).
+revisar-textos	Contenido y textos	Revisar textos para que suenen naturales, claros y en la voz de la marca (no a IA).
+crear-marca	Diseño visual	Crear nombre e identidad de una marca nueva, o conservar la que ya hay.
+revisar-identidad-visual	Diseño visual	Revisar la identidad que ya existe y fijar qué no se puede tocar antes de diseñar.
+direccion-arte	Diseño visual	Fijar el criterio visual del proyecto (y, si se quiere, el movimiento).
+analisis-visual-referencias	Diseño visual	Filtrar referencias visuales y quedarse solo con lo que encaja en la dirección de arte.
+explorar-diseno	Diseño visual	Comparar 2–3 soluciones visuales cuando hay una duda real.
+seleccionar-flujo-visual	Diseño visual	Elegir cómo se va a producir lo visual y cuál es la única fuente de estilos.
+gestionar-contrato-visual	Diseño visual	Mantener 05-diseno/DESIGN.md, el contrato visual del proyecto.
+preparar-contexto-visual	Diseño visual	Preparar el resumen visual de un template antes de maquetarlo.
+crear-framework-ui	Diseño visual	Crear el framework visual reutilizable (tokens, componentes) desde el contrato aprobado.
+crear-maqueta-template	Diseño visual	Maquetar templates desde wireframe, contenido y framework.
+crear-motion-system	Diseño visual	Convertir la intención de movimiento en animaciones mantenibles.
+integrar-novamira-design	Diseño visual	Sincronizar DESIGN.md con Novamira Design, si se usa.
+preparar-entorno-wordpress	WordPress	Dejar un WordPress listo para trabajar, con sus carpetas propias y canales.
+diagnosticar-entorno-wordpress	WordPress	Ver, sin tocar nada, si un WordPress sirve para el proyecto.
+verificar-wordpress	WordPress	Comparar un WordPress real con lo planificado antes de construir.
+crear-tema-wordpress	WordPress	Crear un tema PHP clásico, solo si el stack lo pide.
+implementar-backend-wordpress	WordPress	Programar la lógica y estructura WordPress (CPT, campos, plugin propio) cuando hace falta.
+implementar-templates-wordpress	WordPress	Construir los templates en WordPress según el diseño aprobado, con piloto y revisión.
+implementar-seo-tecnico	WordPress	Aplicar en WordPress el SEO técnico decidido, sin duplicar el plugin SEO.
+configurar-bricks-abilities	WordPress	Revisar o gobernar el canal de Bricks, si el proyecto usa Bricks.
+wp-gestion-posts	WordPress	Crear o actualizar entradas, páginas y CPT con sus campos.
+wp-gestion-terminos	WordPress	Crear o actualizar términos de una taxonomía.
+wp-gestion-options	WordPress	Leer o cambiar páginas de opciones de JetEngine.
+mantenimiento-wordpress	WordPress	Revisar o hacer el mantenimiento de un WordPress (actualizaciones, estado).
+auditoria-tecnica-wordpress	WordPress	Revisar, sin tocar, el stack y la deuda técnica de un WordPress heredado.
+auditoria-seguridad-wordpress	WordPress	Revisar, sin tocar, señales de seguridad de un WordPress heredado.
+auditar-web-existente	WordPress	Recorrido completo sobre una web existente: foto inicial, cambios autorizados y comprobación.
+preparar-entorno-proyecto	Desarrollo y entorno	Revisar y preparar el entorno de cualquier proyecto (app, CLI, servicio, web).
+configurar-entorno-desarrollo	Desarrollo y entorno	Crear las carpetas locales de web/ que el proyecto necesita, sin estructuras vacías.
+configurar-sincronizacion-archivos	Desarrollo y entorno	Sincronizar archivos con el servidor mientras se desarrolla (no es publicar).
+implementar-incremento	Desarrollo y entorno	Programar una mejora de principio a fin y comprobarla, en cualquier stack.
+gestion-git	Desarrollo y entorno	Hacer commits ordenados y deshacer con seguridad.
+configurar-despliegue-ftp	Publicar	Configurar y probar el canal SFTP/FTP para publicar.
+validar-deploy	Publicar	Comprobar, sin publicar, qué se va a subir y cómo. Obligatorio antes de desplegar.
+desplegar	Publicar	Publicar lo ya validado y comprobar el resultado en el servidor.
+preparar-entorno-n8n	Automatización	Preparar una instancia n8n segura.
+implementar-automatizacion-n8n	Automatización	Crear, arreglar y probar workflows de n8n.
+auditar-ui	Revisión y calidad	Revisar la interfaz ya montada: errores, accesibilidad y diseño genérico.
+revisar-fidelidad-visual	Revisión y calidad	Comparar capturas reales con el diseño aprobado, en una sesión independiente.
+revisar-motion	Revisión y calidad	Revisar las animaciones y proponer mejoras.
+revision-final-proyecto	Revisión y calidad	Cerrar el proyecto revisando cada capa antes de entregar.
+crocoblocks-mcp-operator	Tus skills: CrocoBlocks	Punto de entrada de CrocoBlocks: dice qué skill de CrocoBlocks usar en cada caso.
+desarrollar-con-crocobuilder	Tus skills: CrocoBlocks	Desarrollar una web con CrocoBuilder.
+crocoblocks-builder-qa-publisher	Tus skills: CrocoBlocks	Revisar y publicar lo construido con CrocoBuilder.
+crocoblocks-component-builder-specialist	Tus skills: CrocoBlocks	Crear componentes de CrocoBuilder.
+crocoblocks-design-system-architect	Tus skills: CrocoBlocks	Montar el sistema de diseño en CrocoBuilder.
+crocoblocks-document-composer	Tus skills: CrocoBlocks	Componer documentos (páginas) de CrocoBuilder en JSON.
+crocoblocks-figma-to-builder	Tus skills: CrocoBlocks	Pasar un diseño de Figma a CrocoBuilder.
+crocoblocks-responsive-qa	Tus skills: CrocoBlocks	Revisar el responsive de lo construido.
+crocoblocks-svg-asset-specialist	Tus skills: CrocoBlocks	Preparar SVG para CrocoBuilder.
+crocoblocks-theme-builder-specialist	Tus skills: CrocoBlocks	Crear plantillas del Theme Builder.
+crocoblocks-widget-mapper	Tus skills: CrocoBlocks	Decidir qué widget usar para cada elemento del diseño.
+crocoblocks-wordpress-fonts-matcher	Tus skills: CrocoBlocks	Emparejar las fuentes del diseño con las de WordPress.
+elementor-setup	Tus skills: Elementor	Configuración inicial de Elementor.
+elementor-dev	Tus skills: Elementor	Desarrollar con Elementor.
+precheck-plugin	Tus skills: Plugins	Antes de tocar un plugin: confirma cuál, su ruta y su repo, lee su memoria _dev y fija el alcance (scope lock).
+auditar-plugin	Tus skills: Plugins	Conocer a fondo un plugin traído o desconocido: estructura, versión, hooks, AJAX, REST, cron y riesgos.
+diagnosticar-bug	Tus skills: Plugins	Encontrar la causa de un error, warning o fatal con pruebas antes de arreglar nada.
+crear-plugin	Tus skills: Plugins	Crear un plugin nuevo desde cero, instalable y vacío, con su repo y su memoria _dev, en web/wp-content/plugins/.
+plan-backend-plugin	Tus skills: Plugins	Planificar el admin de un plugin: ajustes, menús, pestañas, formularios y AJAX.
+22mw-back	Tus skills: Plugins	Admin de plugin siempre con el 22MW Admin Kit: la copia maestra está aquí, en lmb, y cada plugin lleva la suya.
+extender-woocommerce	Tus skills: Plugins	Extender WooCommerce con sus APIs y hooks, sin rehacer productos, pedidos ni pagos.
+validar-cambio	Tus skills: Plugins	Validar un cambio de plugin: qué se probó, qué no, riesgos y mínimos de seguridad (nonces, escaping, capabilities).
+preparar-release	Tus skills: Plugins	Sacar una versión: número, changelog, comprobaciones y ZIP limpio en dist/.
+screen-doc	Tus skills: General	Hacer capturas de pantalla, solas o dentro de las guías: pregunta qué, para qué, tamaño, entorno e idioma, hace unas de prueba para tu OK y después todas.
+gestionar-memoria	Tus skills: Plugins	Llevar la memoria _dev de cada plugin: contexto activo, roadmap y decisiones, sin repetir investigación.
+actualizar-lmb.sh	Scripts	Instala o actualiza el sistema en un proyecto (o trae a lmb un CORE nuevo de Kilo). Enseña el plan y hace copia de seguridad. Lo usa /lmb-actualizar.
+lmb-global.sh	Scripts	Guarda qué carpeta es tu origen de LMB en este ordenador y la lista de tus proyectos (en ~/.lmb/config.json). Busca proyectos con LMB, los añade o quita, y hace que «actualiza todos» sepa cuáles son. Lo usa /lmb-iniciar.
+lmb-skills.sh	Scripts	Conecta las skills de Kilo, tus comandos y skills-proyecto/ para que Claude y Codex las vean. Se ejecuta solo al actualizar.
+lmb-env.py	Scripts	Lee .env.local y genera la configuración privada: .mcp.json (Claude), SFTP y comprobaciones de WordPress (check-wp).
+modelo-subagente.py	Scripts	Hook de Claude: no deja lanzar al Arquitecto ni al Desarrollador sin elegir modelo. Los modelos por defecto están en 22mw/modelos.json; un proyecto los cambia en 00-proyecto/modelos.json (también el modo sin preguntar).
+jefe-codigo.py	Scripts	Hook de Claude: si el Jefe va a editar código o maquetación, te pide permiso; eso lo hace el desarrollador. Deja pasar los cambios literales (un texto, un valor) y lo de temp/.
+git-orden.py	Scripts	Hook de Claude: pide permiso antes de cualquier commit o push.
+rol-subagente.py	Scripts	Hook de Claude: al lanzar al Arquitecto o al Desarrollador, le entrega su rol entero de Kilo.
+aviso-largo.py	Scripts	Hook de Claude: cuando la conversación se alarga (150.000 tokens y cada 100.000 más, en 22mw/modelos.json), pregunta si recargar las normas o cerrar y abrir otra.
+punto-control.py	Scripts	Hook de Claude: cuando vuelve un subagente, tras un commit, push o subida, recuerda poner al día el estado y los pendientes. No escribe nada.
+lmb-base.mjs	Scripts	Puente con el actualizador de Kilo: registra y comprueba la «base» (huellas) del sistema instalado. Lo usa actualizar-lmb.sh.
+lmb-guia.py	Scripts	Genera esta guía a partir de los archivos del sistema y de 22mw/guia/explicaciones.tsv.
+recordatorio.sh	Scripts	El aviso automático para que Claude y Codex no olviden que están en LMB (al empezar, tras un resumen y en cada mensaje).
+guardian-deploy.py	Scripts	Vigila los comandos de Claude: bloquea subidas inseguras (la raíz, .env, claves, .git, .claude, node_modules…), pregunta antes de publicar _dev y pide permiso para los wp que cambian WordPress. Se ajusta por proyecto en 00-proyecto/guardian.json.
+panel de Kilo	Kilo	Panel web local del proyecto (node tools/proyecto-local.mjs panel). Pensado para Kilo; en Claude y Codex no se usa.
+proyecto-local.mjs	Kilo	Herramienta de Kilo para iniciar, actualizar y recuperar el sistema en un proyecto. La usan nuestros scripts por debajo.
+lmb-encargos	Kilo	Comando de Kilo: tareas preparadas en el panel que Kilo ejecuta desde una cola. No se usa en Claude ni Codex.
+lmb-consultar-perfiles	Kilo	Comando de Kilo para consultar perfiles. En Claude y Codex se pide directamente la skill consulta-perfiles.
+MCP de Kilo (lmb-server)	Kilo	Servidor MCP para el panel de Kilo. Decidido no usarlo en Claude ni Codex.
+design-qa	Kilo	Herramienta de revisión visual que usan las skills auditar-ui y revisar-fidelidad-visual.
+guia/index.html	Kilo	La guía oficial de LMB (del autor, para Kilo). Se sobrescribe con cada versión: la tuya es esta.
+# Reglas de LMB (AGENTS.md) que chocan con las tuyas: lmb:TEXTO_QUE_APARECE_EN_LA_REGLA<TAB>Choque<TAB>qué regla tuya manda y cómo queda.
+lmb:Cualquier agente puede editar los archivos locales necesarios	Choque	Manda tu regla 1: cada cambio se propone y espera tu orden en el último mensaje.
+lmb:La petición define el alcance	Choque	Manda tu regla 1: pedir «aplica» no basta para todo; cada cambio se dice antes y espera orden.
+lmb:Guía proactiva	Choque	Manda tu regla 9: una recomendación resumida en pocas líneas; ventajas, inconvenientes y detalle, solo si lo pides.
+lmb:Una autorización vigente cubre sus subpasos	Choque	Manda tu regla 1: varios pasos seguidos solo si dices «haz todo el plan».
+lmb:Explica antes de dar por sabido	Choque	Matiz de tu regla 8: explicar sí, pero corto y sencillo, sin jerga.

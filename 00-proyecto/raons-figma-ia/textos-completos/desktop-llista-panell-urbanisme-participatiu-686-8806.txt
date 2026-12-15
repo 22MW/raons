@@ -1,0 +1,25 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x348 y-4] Urbanisme participatiu
+[x20 y14] Urbanisme participatiu
+[x20 y66] Disseny col·laboratiu  / d’equipaments
+[x348 y66] Combinem factors socials, econòmics, ambientals i físics per abordar la planificació  / territorial des d’una mirada integral. Facilitem el diàleg entre administracions, agents i  / ciutadania per analitzar necessitats, explorar alternatives i construir solucions  / compartides.
+[x20 y146] Administració deliberativa
+[x20 y198] Sostenibilitat i ciència  / ciutadana
+[x348 y230] QuÈ oferim
+[x20 y278] Participació ciutadana
+[x348 y284] 01. / Plans d’Ordenació Urbanística Municipa / 07. / Agendes Urbanes Locals
+[x348 y345] 02. / Modificacions de planejament / 08. / Agendes 2030 Locals
+[x348 y406] 03. / Plans Directors Urbanístics / 09. / Estratègies de Desenvolupament Urbà  / Sostenible i Integrat (EDUSI)
+[x348 y467] 04. / Plans Especials i Plans de Millora Urbana
+[x870 y495] 10. / Diagnosis i Estratègies urbanes (DIES)
+[x348 y528] 05. / Projectes d’urbanització
+[x870 y556] 11. / Assessorament en Plans de barri
+[x348 y589] 06. / Disseny d’espais de joc infantil
+[x348 y688] Projectes relacionats
+[x348 y936] Ajuntament de Tarragona
+[x691 y936] Ajuntament de Barcelona
+[x1033 y936] Consorci d’Educació de Barcelona
+[x348 y960] Procés participatiu POUM de Tarragona
+[x691 y960] Coordinació, dinamització i facilitació de  / les Taules Ciutadanes
+[x1033 y960] Acompanyament procés de co-creació  / Protegim Escoles.

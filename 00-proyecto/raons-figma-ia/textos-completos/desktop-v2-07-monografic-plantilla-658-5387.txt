@@ -1,0 +1,36 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x234 y26] /  monogràfics / Transparència / Home
+[x396 y164] Habitar en comú
+[x396 y279] Pràctiques, conflictes i possibilitats de construir habitatge com una  / infraestructura col·lectiva.
+[x48 y1043] Sobre aquest monogràfic / Habitar en comú explora què significa compartir recursos, espais,  / responsabilitats i decisions quan l’habitatge deixa de ser només  / una suma de cases. Lora què significa compartir recursos, espais, / responsabilitats i decisions quan l'habitate deixa de ser només una  / suma de cases.
+[x48 y1354] Continguts
+[x570 y1379] Article / La casa no acaba a la  / porta
+[x1092 y1379] Entrevista / Com sostenim els  / conflictes?
+[x570 y1473] Laia Puig
+[x1092 y1473] Conversa amb Marc Serra
+[x570 y1538] Eina oberta / Mapa de cures i espais  / compartits
+[x1092 y1538] Article / Cooperatives d’habitatge  / en cessió d’ús
+[x570 y1632] Equip Raons
+[x1092 y1632] Oriol Agulló
+[x570 y1697] Vídeo / Tres llars, un pati
+[x1092 y1697] Guia / Guia per a assemblees de  / veïnat
+[x570 y1760] Renata Pasero
+[x1092 y1791] Equip Raons
+[x48 y1927] Recursos per continuar / Guia de governança
+[x1323 y1935] PDF
+[x396 y1968] Com prendre decisions i repartir responsabilitats en un projecte d’habitatge compartit.
+[x396 y2039] Bibliografia comentada
+[x1323 y2047] PDF
+[x396 y2080] Lectures clau sobre habitatge cooperatiu, comentades per l’equip.
+[x396 y2151] Directori de projectes
+[x396 y2192] Iniciatives d’habitatge en comú a Catalunya i arreu.
+[x396 y2263] Kit de conversa
+[x1327 y2271] ZIP
+[x396 y2304] Fitxes per obrir la conversa en una assemblea o un taller.
+[x590 y2531] La ciutat que cuida / Deliberar
+[x64 y2723] Parlem del vostre projecte
+[x617 y2739] Carrer de la Concòrdia 30 / Barcelona
+[x886 y2739] LinkedIn / Serveis / Privacitat
+[x64 y2763] Canal de WhatsApp / Transparència / Avís legal / 931 814 025 / Newsletter / Monogràfics / Cookies / raons.coop
+[x83 y2766] Escriu-nos a hola@raons.coop

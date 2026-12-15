@@ -1,0 +1,36 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x1121 y36] Transparència / Monogràfics
+[x48 y132] Compartir
+[x67 y124] Copiar enllaç / Títol — Com podem impulsar  / les metodologies deliberatives  / en el món local?
+[x67 y176] LinkedIn
+[x396 y378] 4 de novembre de 2024 / Raons
+[x396 y447] Entradeta — Assemblees ciutadanes, jurats o panells ciutadans…  / cada vegada hi ha més administracions que es plantegen impulsar  / mètodes deliberatius, però hi ha molts dubtes sobre com dur-los a  / terme i quins recursos requereixen.
+[x396 y1220] La deliberació al món local · Imatge: @claratanit
+[x396 y1276] Cos de text — Des de Raons, arran de la nostra experiència en la dinamització de  / l’Assemblea Ciutadana pel Clima de Barcelona i de l’Assemblea Ciutadana pel Clima de  / Catalunya, ens hem proposat obrir un espai de reflexió entre equips tècnics  / d’administracions públiques i professionals de la participació.
+[x396 y1448] Cos de text — El 15 d’octubre de 2024, al Canòdrom de Barcelona, en el marc del Fòrum  / sobre Deliberació, Creativitat i Democràcia, vam organitzar una jornada per intercanviar  / idees i experiències sobre aquestes metodologies.
+[x396 y2121] Presentació de la sessió · Fundació Platoniq
+[x396 y2185] Subtìtol  — El repte de la diversitat
+[x396 y2225] Cos de text — Actualment els processos participatius en l’àmbit local tenen el repte  / d’ampliar la diversitat de persones que participen i de tractar temàtiques que queden al  / calaix per por al conflicte o per manca de consens.
+[x396 y2938] Vídeo · Oliver Escobar sobre processos deliberatius
+[x396 y3002] Cos de text — Tot seguit vam compartir una taula rodona amb diferents expertes que  / van relatar la seva experiència en la implementació de metodologies deliberatives.
+[x396 y3644] Taula rodona · Fundació Platoniq
+[x396 y3740] Cita o idea clau — “Cal donar temps a la deliberació i abordar  / dilemes polítics concrets.”
+[x396 y3833] Idea compartida a la taula rodona
+[x396 y3930] Cos de text — Durant la taula rodona van aparèixer preguntes sobre com implementar  / adequadament aquestes metodologies. Les participants van destacar la necessitat de  / donar temps a la deliberació, abordar dilemes polítics concrets, crear comissions  / politico-tècniques i garantir que les solucions siguin aplicables.
+[x396 y4332] Intervenció 1 · Nom de l’experta · Fundació Platoniq / Intervenció 2 · Nom de l’experta · Fundació Platoniq / Intervenció 3 · Nom de l’experta · Fundació Platoniq
+[x396 y4396] Cos de text — Després d’escoltar les persones expertes vam dur a terme un tastet  / d’experiència deliberativa amb les persones assistents.
+[x396 y4816] Intervenció 1 · Nom de l’experta · Fundació Platoniq / Intervenció 2 · Nom de l’experta · Fundació Platoniq
+[x396 y5412] Taules de debat sobre deliberació en el món local
+[x396 y5476] Cos de text — A través de les taules de treball es van definir fortaleses, oportunitats i  / necessitats dels processos deliberatius en el món local.
+[x396 y5586] Subtìtol  — Conclusions / Subtìtol B — Claus per impulsar processos  / deliberatius en el món local
+[x396 y5790] 01. / Llistat  — Les recomanacions ciutadanes han de constituir un conjunt de valors  / acceptats per les participants i servir de base per desplegar polítiques públiques.
+[x396 y5917] 02. Llistat  — Cal definir un dilema polític concret, que afecti les participants, generi  / controvèrsia i s’hagi d’abordar de manera complexa.
+[x396 y6044] 03. Llistat  — És necessari disposar d’una comissió politico-tècnica i d’un mecanisme  / regulat que asseguri la implementació i continuïtat dels resultats.
+[x396 y6171] 04. Llistat  — L’impuls del procés ha de ser divers i estar definit entre agents públics i  / socials.
+[x396 y6298] 05. Llistat  — Cal sistematitzar l’avaluació per crear coneixement i recollir tant les  / discrepàncies com els consensos ciutadans.
+[x64 y6576] Parlem del vostre projecte
+[x617 y6592] Carrer de la Concòrdia 30 / Barcelona
+[x886 y6592] LinkedIn / Serveis / Privacitat
+[x64 y6616] Canal de WhatsApp / Transparència / Avís legal / 931 814 025 / Newsletter / Monogràfics / Cookies / raons.coop
+[x83 y6619] Escriu-nos a hola@raons.coop

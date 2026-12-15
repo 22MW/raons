@@ -1,0 +1,125 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x1121 y36] Transparència / Monogràfics
+[x396 y124] Una cooperativa d’iniciativa  / social
+[x62 y153] Fonaments
+[x62 y200] Metodologia
+[x62 y247] Fonaments
+[x62 y294] Memòries
+[x396 y324] Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al  / Registre de Cooperatives de la Generalitat de Catalunya i regulada per la Llei 12/2015, de  / 9 de juliol, de cooperatives de Catalunya.
+[x62 y341] Premis i reconeixements
+[x62 y388] Qui en forma part
+[x62 y435] Com ens governem
+[x396 y457] Origen i història
+[x62 y482] Comptes i recursos
+[x396 y499] L’any 2009, el concurs Racons Públics, organitzat per  / l’Ajuntament de Barcelona i el FAD, proposava triar un racó  / deteriorat a cada districte i convocar propostes per millorar  / l’espai públic. El grup de Cooperació Local d’Arquitectes Sense  / Fronteres va detectar que el concurs es limitava a  / professionals de l’arquitectura, el disseny i l’urbanisme, i que el  / veïnat no s’hi implicava.
+[x918 y499] Per això va néixer l’associació Raons Públiques: un col·lectiu  / d’educadores socials, urbanistes, antropòlogues,  / dissenyadores i arquitectes que va començar a activar els  / barris on es convocava el concurs. L’any 2013 ens vam establir  / a la seu actual del Poble-sec (c. Concòrdia, 30) i el 2015 ens  / vam constituir com a cooperativa.
+[x62 y529] Documents
+[x396 y750] 2009
+[x645 y750] 2013
+[x894 y750] 2015
+[x1143 y750] 2019
+[x396 y816] Naixem com a  / associació
+[x645 y816] Obrim el local del Poble- / sec
+[x894 y816] Ens constituïm com a  / cooperativa
+[x1143 y816] Algo mes
+[x396 y1014] Els nostres fonaments
+[x396 y1096] Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al  / Registre de Cooperatives
+[x811 y1258] Acompanyem comunitats i institucions en processos  / participatius per transformar els espais que compartim.
+[x627 y1268] Missió
+[x811 y1415] Volem barris i ciutats construïts amb les persones, amb més  / capacitat de decisió i cura dels espais comuns.
+[x627 y1426] Visió
+[x811 y1572] Cooperativisme · Treball col·lectiu · Professionalitat i rigor ·  / Sostenibilitat i proximitat · Economia social i solidària.
+[x627 y1582] Valors
+[x396 y1817] La nostra metodologia
+[x396 y1899] La nostra metodologia s’estructura en sis eixos vertebradors, que aporten una mirada  / integral a la vegada que garanteixen els resultats específics de cada projecte
+[x627 y2056] Activació d’agents i  / dinamització
+[x977 y2061] Contingut temporal: Serveix com a guia visual  / mentre s'espera el text o la dada definitiva.
+[x627 y2213] Treball col·laboratiu i de  / co-creació
+[x977 y2218] Contingut temporal: Serveix com a guia visual  / mentre s'espera el text o la dada definitiva.
+[x627 y2370] Coordinació i  / acompanyament
+[x977 y2375] Contingut temporal: Serveix com a guia visual  / mentre s'espera el text o la dada definitiva.
+[x977 y2532] Contingut temporal: Serveix com a guia visual  / mentre s'espera el text o la dada definitiva.
+[x627 y2542] Estratègia de comunicació
+[x627 y2684] Anàlisi i visualització de  / dades
+[x977 y2689] Contingut temporal: Serveix com a guia visual  / mentre s'espera el text o la dada definitiva.
+[x627 y2841] Anàlisi i visualització de  / dades
+[x977 y2846] Contingut temporal: Serveix com a guia visual  / mentre s'espera el text o la dada definitiva.
+[x396 y3123] Memòries
+[x396 y3193] Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al  / Registre de Cooperatives de la Generalitat de Catalunya i regulada per la Llei 12/2015, de  / 9 de juliol, de cooperatives de Catalunya.
+[x420 y3376] Memòria / 2021
+[x653 y3376] Memòria / 2020
+[x893 y3376] Memòria / 2019
+[x1127 y3376] Memòria / 2018
+[x415 y3560] Curriculum Visual PDF
+[x396 y3756] Premis i reconeixements
+[x396 y3838] Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al  / Registre de Cooperatives
+[x396 y3948] 2020  / A ccèssit del Premi Catalunya de Territori Enric Lluch. Societat Catalana
+[x656 y3978] d’Ordenació del Territori. Juntament amb l’Àrea Metropolitana de Barcelona Raons  / va desenvolupar el projecte “Imagina Badia”, un procés participatiu per a  / l’elaboració del Pla d’Acció Local de Badia del Vallès.
+[x656 y4086] 12è Premi Catalunya d’Urbanisme Manuel de Solà Morales. Societat Catalana  / d’Ordenació del Territori. Pla d’Usos de Ciutat Vella de l’Ajuntament de Barcelona.  / Redacció: 300.000 km/s. Procés de participació: Raons.
+[x396 y4227] 2019 / Premi Biennal d ’Arquitectura i Urbanisme Espanyol i Premi S + T + ARTS de la
+[x656 y4257] Comissió Europea del Pla d’usos de Ciutat Vella en el qual els Raons va dissenyar i  / desenvolupar el procés de participació ciutadana.
+[x656 y4337] Premi Barcelona Innovació Educativa en l’àmbit districte conjuntament amb l’afa  / de l’escola Dovella pel projecte «Transformació i cocreació del pati de l’Escola  / Dovella».
+[x396 y4478] 2016 / S eleccionades amb l’AFA Escola Dovella com bona pràctica de participació
+[x656 y4508] comunitària pel projecte “Transformació i cocreació del pati de l’escola Dovella”  / presentat durant les jornades anuals PIADs de 2016 “Feminismes: intervenció en  / la comunitat i el territori”.
+[x396 y4649] 2014 / Premi en la categoria “Iniciatives emprendedores en materia de treball” dels
+[x656 y4679] premis nacionals de joventut 2014. Injuve
+[x656 y4731] Premi Joves Emprenedors Socials. Universidad Europea de Madrid. Youth Action  / Net.
+[x656 y4811] XIII premi Barcelona Associacions per la millor iniciativa de participació ciutadana  / amb el projecte «Fem comunitat transformant el pati de l’escola la Pau».  / Ajuntament de Barcelona
+[x396 y4952] 2012 / G uanyadors ex-aequo, conjuntament amb la cooperativa Lacol, del concurs de les
+[x656 y4982] 16 Portes de Collserola per la proposta «Baixem». Ajuntament de Barcelona
+[x396 y5067] 2010  / Premi Racons Públics 2009-2010 per la proposta «Vies Verdes». FAD i
+[x656 y5097] l’Ajuntament de Barcelona
+[x396 y5312] El nostre equip
+[x396 y5394] Nou persones a l’equip i una xarxa de disset professionals que col·laboren en els  / projectes.
+[x396 y6088] Equip
+[x396 y6191] Col·laboradores
+[x396 y6294] Marc laboral
+[x396 y6397] Com s’entra a ser sòcia
+[x396 y6553] La nostra organització
+[x396 y6635] Decidim en assemblea. Tres òrgans, tres àrees i un calendari fix de reunions.
+[x396 y6729] Òrgans i àrees
+[x396 y6832] Quan ens reunim
+[x396 y6935] Com es decideix
+[x396 y7038] Consell Rector
+[x396 y7194] Les nostres finances
+[x396 y7276] Finances ètiques, programari de codi obert i contractació pública a la vista.
+[x396 y7371] Triodos Bank
+[x926 y7376] Tots els recursos financers obtinguts dels nostres  / productes i serveis es dipositen en finances  / ètiques.
+[x742 y7383] Finances ètiques
+[x396 y7491] Coop57
+[x926 y7496] Periòdicament utilitzem el seu sistema de préstecs  / per assegurar la liquiditat de l’entitat.
+[x742 y7503] Finances ètiques
+[x396 y7583] Odoo
+[x926 y7588] Sistema de gestió empresarial (ERP) de codi obert i  / sense cost de llicències: comptabilitat i finances,  / vendes, compres, projectes, CRM i control de  / proveïdors i clients.
+[x742 y7595] Gestió
+[x396 y7731] Talaia
+[x926 y7736] Gestoria encarregada de donar suport en les àrees  / de comptabilitat i finances de l’entitat.
+[x742 y7743] Gestió
+[x396 y7902] Subvencions, contractes i convenis
+[x396 y8058] Documentació
+[x396 y8140] Tot el paper en un sol lloc: documents de la cooperativa i contractació pública.
+[x396 y8232] Memòries i balanços / Balanç social 2021
+[x1323 y8243] PDF
+[x742 y8300] Balanç social 2020
+[x1323 y8306] PDF
+[x742 y8363] Balanç social 2019
+[x1323 y8369] PDF
+[x742 y8426] Balanç social 2018
+[x1323 y8432] PDF
+[x396 y8548] Documents de la  / cooperativa
+[x742 y8553] Estatuts
+[x1323 y8559] PDF
+[x742 y8616] Pla d’igualtat
+[x1323 y8622] PDF
+[x742 y8679] Declaració de compromís ambiental (ODS)
+[x1323 y8685] PDF
+[x396 y8801] Contractació pública / Subvencions, contractes i convenis amb administracions  / públiques
+[x1323 y8812] PDF
+[x742 y8895] Altra
+[x1323 y8901] PDF
+[x64 y9124] Parlem del vostre projecte
+[x617 y9140] Carrer de la Concòrdia 30 / Barcelona
+[x886 y9140] LinkedIn / Serveis / Privacitat
+[x64 y9164] Canal de WhatsApp / Transparència / Avís legal / 931 814 025 / Newsletter / Monogràfics / Cookies / raons.coop
+[x83 y9167] Escriu-nos a hola@raons.coop

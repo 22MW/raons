@@ -1,0 +1,81 @@
+{
+  "_nota": "Ejemplo de screen-doc con dos casos inventados. Se copia como config.json en temp/capturas-<tarea>/ y se deja solo lo que sirva (un caso, sin «casos») o se elige con --caso. Las claves que empiezan por _ son notas: no hacen nada. Sin credenciales: el usuario de pruebas está en el .env del lanzador base. Opciones: ver README.md de esta carpeta.",
+  "casos": {
+    "plugin-wordpress": {
+      "_nota": "Plugin en el escritorio de WordPress con el 22MW Admin Kit: día y noche alternando, capturas en inglés (cambia el idioma del usuario de pruebas y lo devuelve), un trozo con cortes y un paso a paso al final.",
+      "entorno": "local",
+      "sitio": { "url": "https://misitio.local", "login": true },
+      "salida": ".",
+      "idioma": { "navegador": "en-US" },
+      "tamanos": [
+        { "nombre": "escritorio", "ancho": 1500, "alto": 810, "escala": 2 }
+      ],
+      "tema": { "modos": "alternar" },
+      "adminKit": { "activo": true },
+      "wordpress": {
+        "activo": true,
+        "barra": 32,
+        "sinBarra": true,
+        "menuPlegadoFijo": true,
+        "quitarPie": true,
+        "idiomaUsuario": { "cambiarA": "en_US" },
+        "opcionesQueSeDevuelven": ["mi_plugin_asistente"],
+        "baseDatos": {
+          "_nota": "Rutas de este ordenador. Con mysql, la clave va en un archivo privado (defaultsFile) o en la variable MYSQL_PWD, nunca aquí. También vale «metodo»: «wp-cli» con «ruta» (carpeta de WordPress) y, si hace falta, «wp» y «entorno».",
+          "metodo": "mysql",
+          "mysql": "/ruta/a/mysql/bin/mysql",
+          "socket": "/ruta/al/mysqld.sock",
+          "usuario": "root",
+          "base": "local",
+          "prefijo": "wp_"
+        }
+      },
+      "limpieza": {
+        "tapar": ["input[name*=license]"],
+        "difuminar": []
+      },
+      "prueba": ["panel-arriba", "ajustes-tarjeta", "paso-guardar-1"],
+      "pantallas": [
+        { "id": "panel-arriba", "url": "/wp-admin/admin.php?page=mi-plugin&tab=resumen", "zona": { "tipo": "arriba" } },
+        { "id": "panel-guia", "url": "/wp-admin/admin.php?page=mi-plugin&tab=resumen", "zona": { "tipo": "arriba" },
+          "abrir": { "selector": "[data-doc-open]", "espera": ".vf-modal" } },
+        { "id": "estadisticas-grafico", "url": "/wp-admin/admin.php?page=mi-plugin&tab=estadisticas&desde=2025-12-14&hasta=2026-12-14",
+          "zona": { "selector": ".vf-app__main .vf-card", "primerNivel": true, "contiene": "canvas", "cortes": ["canvas"] }, "max": 2 },
+        { "id": "ajustes-tarjeta", "url": "/wp-admin/admin.php?page=mi-plugin&tab=ajustes",
+          "zona": { "selector": ".vf-app__main .vf-card", "primerNivel": true, "indice": 1 }, "max": 2 },
+        { "id": "paso-guardar-1", "paso": 1, "url": "/wp-admin/admin.php?page=mi-plugin&tab=ajustes",
+          "zona": { "tipo": "centro", "elemento": { "texto": "Save changes", "donde": ".vf-app" } },
+          "marca": { "texto": "Save changes", "donde": ".vf-app" } },
+        { "id": "paso-guardar-2", "paso": 2, "url": "/wp-admin/admin.php?page=mi-plugin&tab=ajustes",
+          "_nota": "Ventana de confirmar: se abre, se captura y no se acepta (los envíos están bloqueados).",
+          "abrir": { "texto": "Reset", "donde": ".vf-app", "espera": ".vf-modal" },
+          "marca": { "selector": ".vf-modal .vf-button--primary" } }
+      ]
+    },
+    "web-publica": {
+      "_nota": "Parte pública de una web, sin entrar: escritorio y móvil (cada uno en su subcarpeta), sin día y noche, con el aviso de cookies oculto y la cabecera fija.",
+      "entorno": "staging",
+      "sitio": { "url": "https://staging.ejemplo.com", "login": false },
+      "salida": ".",
+      "idioma": { "navegador": "es-ES" },
+      "tamanos": [
+        { "nombre": "escritorio", "ancho": 1500, "alto": 810, "escala": 2 },
+        { "nombre": "movil", "ancho": 390, "alto": 844, "escala": 2, "movil": true }
+      ],
+      "tema": { "modos": "ninguno" },
+      "cabeceraFija": "header.site-header",
+      "limpieza": {
+        "ocultar": [".cookie-banner"],
+        "difuminar": [".widget-terceros"],
+        "nombreUsuario": null
+      },
+      "medir": { "apartados": [{ "titulo": "h2", "contenedor": "main section", "nombre": "section" }] },
+      "prueba": ["inicio", "servicios"],
+      "pantallas": [
+        { "id": "inicio", "url": "/", "zona": { "tipo": "arriba" } },
+        { "id": "servicios", "url": "/servicios/", "zona": { "selector": "main section", "indice": 1 }, "max": 2 },
+        { "id": "contacto", "url": "/contacto/", "zona": { "selector": "main section", "contiene": "form" }, "max": 1 }
+      ]
+    }
+  }
+}

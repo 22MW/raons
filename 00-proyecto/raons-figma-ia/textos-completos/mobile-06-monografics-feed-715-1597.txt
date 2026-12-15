@@ -1,0 +1,25 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x153 y25] / monogràfics / Menú
+[x20 y103] Monogràfics és un producte  / editorial independent per  / explorar, des de múltiples  / formats, qüestions que  / travessen l’arquitectura, la  / participació i la vida  / col·lectiva.
+[x20 y630] Habitar en comú
+[x20 y669] Pràctiques, conflictes i possibilitats de construir  / habitatge com una infraestructura col·lectiva.
+[x20 y1045] La ciutat que cuida
+[x20 y1084] Com canvien els espais urbans quan posem les  / cures al centre de les decisions.
+[x20 y1460] Deliberar
+[x20 y1499] Metodologies, límits i aprenentatges per prendre  / decisions públiques complexes.
+[x20 y1875] Jugar el barri
+[x20 y1914] Infància, espai públic i dret a participar en la  / transformació dels entorns quotidians.
+[x20 y2290] Transicions de proximitat
+[x20 y2329] Respostes comunitàries davant els reptes  / ambientals, energètics i socials.
+[x20 y2705] Espais en disputa
+[x20 y2744] Conflictes d’ús, negociació i construcció  / col·lectiva de l’espai públic.
+[x20 y2970] Parlem del vostre projecte
+[x39 y3013] Escriu-nos a hola@raons.coop
+[x20 y3085] Carrer de la Concòrdia 30 / Barcelona
+[x233 y3085] LinkedIn
+[x20 y3113] Canal de WhatsApp / 931 814 025 / Newsletter
+[x20 y3189] Serveis / Privacitat
+[x20 y3217] Transparència / Avís legal
+[x20 y3245] Monogràfics / Cookies
+[x20 y3296] raons.coop

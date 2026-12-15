@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía 22MW · Sistema LMB</title>
+<!-- No editar index.html: se genera con python3 scripts/lmb-guia.py desde esta plantilla. -->
+<style>
+:root {
+  color-scheme: dark;
+  --fondo: #0b0b0d; --superficie: #141416; --superficie-2: #1c1c1f;
+  --tinta: #f4f4f5; --tinta-suave: #a2a2aa; --borde: #34343b;
+  --acento: #ffce00; --sobre-acento: #151515; --aviso: #ffd98a;
+  --radio: 12px; --lateral: 280px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--fondo); color: var(--tinta);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { text-decoration-color: var(--acento); }
+code { font: .9em/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--superficie-2);
+  border: 1px solid var(--borde); border-radius: 6px; padding: .1em .4em; overflow-wrap: anywhere; }
+h1, h2, h3 { letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 0 0 .6rem; }
+h2 { font-size: 1.5rem; margin: 0 0 .4rem; }
+h3 { font-size: 1.05rem; margin: 0; }
+p { margin: 0 0 .8rem; max-width: 72ch; }
+ul, ol { margin: 0 0 .8rem; padding-left: 1.2rem; }
+li { margin-bottom: .3rem; }
+::selection { background: var(--acento); color: var(--sobre-acento); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
+
+/* Lateral */
+.lateral { position: fixed; inset: 0 auto 0 0; width: var(--lateral); overflow-y: auto;
+  background: var(--superficie); border-right: 1px solid var(--borde); padding: 1.2rem 1rem 2rem; }
+.marca { display: flex; align-items: baseline; gap: .5rem; font-weight: 700; font-size: 1.15rem; text-decoration: none; margin-bottom: .2rem; }
+.marca b { color: var(--acento); }
+.version { color: var(--tinta-suave); font-size: .8rem; margin-bottom: 1rem; }
+.buscar { width: 100%; padding: .6rem .75rem; border-radius: 10px; border: 1px solid var(--borde);
+  background: var(--fondo); color: var(--tinta); font: inherit; }
+.buscar::placeholder { color: var(--tinta-suave); }
+.pista { color: var(--tinta-suave); font-size: .78rem; margin: .35rem 0 1rem; }
+.menu a { display: block; padding: .32rem .6rem; border-radius: 8px; text-decoration: none; color: var(--tinta-suave); font-size: .95rem; }
+.menu a:hover, .menu a.activo { background: var(--superficie-2); color: var(--tinta); }
+.menu a.activo { box-shadow: inset 3px 0 0 var(--acento); }
+.menu .titulo { margin: 1rem 0 .4rem; padding: .9rem .6rem 0; border-top: 1px solid var(--borde);
+  font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--acento); }
+.menu .titulo:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.menu .fila { display: flex; align-items: center; gap: .2rem; }
+.menu .fila a { flex: 1; }
+.menu .abrir { flex: none; width: 1.8rem; height: 1.8rem; border: 0; border-radius: 8px; background: none; cursor: pointer;
+  color: var(--tinta-suave); font-size: .8rem; transition: transform .15s; }
+.menu .abrir:hover { background: var(--superficie-2); color: var(--tinta); }
+.menu .abrir[aria-expanded="true"] { transform: rotate(90deg); color: var(--acento); }
+.menu .submenu { margin: .1rem 0 .35rem .85rem; padding-left: .35rem; border-left: 1px solid var(--borde); }
+.menu .sub { font-size: .86rem; color: #8b8b93; padding: .25rem .6rem; }
+.menu .sub.activo { box-shadow: inset 2px 0 0 var(--acento); }
+
+/* Contenido */
+main { margin-left: var(--lateral); padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; max-width: 1100px; }
+section { padding: 1.4rem 0 1.8rem; border-bottom: 1px solid var(--borde); }
+.entradilla { color: var(--tinta-suave); font-size: 1.08rem; }
+.etiqueta { color: var(--acento); font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; margin: 0 0 .3rem; }
+.capas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; margin: 1rem 0; }
+.capa { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem; }
+.capa h3 { color: var(--acento); margin-bottom: .3rem; }
+.capa p { font-size: .93rem; margin: 0; color: var(--tinta-suave); }
+.recorrido { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem 1.1rem; margin: .7rem 0; }
+.recorrido h3 { margin-bottom: .4rem; }
+.recorrido ol { margin: 0; }
+.grupo-titulo { margin: 1.4rem 0 .6rem; font-size: 1.05rem; color: var(--tinta-suave); }
+.fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .7rem; }
+.ficha { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: .85rem 1rem; }
+.ficha:hover { border-color: #4a4a52; }
+.ficha h3 code { background: none; border: 0; padding: 0; color: var(--acento); font-size: 1rem; }
+.ficha .humano { margin: .35rem 0 .45rem; }
+.ficha .pendiente { color: var(--aviso); font-size: .85rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .3rem; }
+.chip { font-size: .74rem; padding: .1rem .5rem; border-radius: 999px; background: var(--superficie-2); border: 1px solid var(--borde); color: var(--tinta-suave); }
+.chip.acento { color: var(--sobre-acento); background: var(--acento); border-color: var(--acento); }
+details { margin-top: .45rem; font-size: .86rem; color: var(--tinta-suave); }
+summary { cursor: pointer; }
+details p { margin: .4rem 0 0; }
+.reglas { list-style: none; padding: 0; }
+.reglas > li { background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px; padding: .55rem .8rem; margin-bottom: .45rem; }
+.reglas .n { color: var(--acento); font-weight: 700; margin-right: .4rem; }
+.aviso-choque { background: rgba(255, 206, 0, .08); border: 1px solid rgba(255, 206, 0, .35); border-radius: 10px; padding: .55rem .8rem; }
+.reglas > li.choca { border-color: rgba(255, 206, 0, .55); }
+.choque { display: block; margin-top: .35rem; color: var(--aviso); font-size: .9rem; }
+.resultados { color: var(--tinta-suave); margin: 0 0 1rem; }
+.vacio { color: var(--tinta-suave); }
+mark { background: var(--acento); color: var(--sobre-acento); border-radius: 3px; padding: 0 .1em; }
+/* En pocas palabras, pestañas, desplegables y tabla */
+.corto { background: rgba(255, 206, 0, .06); border-left: 3px solid var(--acento); border-radius: 0 10px 10px 0; padding: .6rem .9rem; margin: .6rem 0 1rem; max-width: 80ch; }
+.corto b:first-child { color: var(--acento); }
+.pestanas { display: flex; flex-wrap: wrap; gap: .35rem; margin: .8rem 0 .2rem; }
+.pestanas button { font: inherit; font-size: .9rem; cursor: pointer; padding: .4rem .8rem; border-radius: 999px;
+  border: 1px solid var(--borde); background: var(--superficie); color: var(--tinta-suave); }
+.pestanas button:hover { color: var(--tinta); }
+.pestanas button[aria-selected="true"] { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); font-weight: 600; }
+.acordeon details { background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px; padding: .6rem .9rem; margin: 0 0 .5rem; font-size: 1rem; color: var(--tinta); }
+.acordeon summary { font-weight: 600; }
+.acordeon summary .chip { margin-left: .4rem; font-weight: 400; }
+.acordeon details p, .acordeon details ul { margin: .5rem 0 0; color: var(--tinta-suave); }
+.tabla { width: 100%; border-collapse: collapse; margin: .6rem 0 1.2rem; font-size: .95rem; }
+.tabla th, .tabla td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+.tabla th { color: var(--tinta-suave); font-weight: 600; font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; }
+.novedades li { margin-bottom: .5rem; }
+.novedades .chip { margin-right: .5rem; }
+.docs { display: flex; flex-wrap: wrap; gap: .4rem; }
+/* Guía LMB dentro */
+#vista-lmb .aviso-choque { margin-bottom: .6rem; display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; justify-content: space-between; }
+#marco-lmb { width: 100%; height: calc(100vh - 8.5rem); border: 1px solid var(--borde); border-radius: var(--radio); background: #000; }
+main.ancho { max-width: none; }
+/* Partes de la guía, prompts y plegables de referencia */
+.menu .titulo-aparte { margin-top: 1.4rem; }
+.menu .parte { display: flex; align-items: center; gap: .5rem; width: 100%; margin: .1rem 0; padding: .45rem .6rem; border: 0; border-radius: 8px; background: none;
+  cursor: pointer; font: inherit; font-size: .98rem; font-weight: 600; text-align: left; color: var(--tinta-suave); }
+.menu .parte:hover { background: var(--superficie-2); color: var(--tinta); }
+.menu .parte .flecha { font-size: .7rem; transition: transform .15s; }
+.menu .menu-parte.activa .parte { color: var(--tinta); box-shadow: inset 3px 0 0 var(--acento); }
+.menu .menu-parte.activa .parte .flecha { transform: rotate(90deg); color: var(--acento); }
+.menu .secciones { margin: .1rem 0 .5rem .85rem; padding-left: .35rem; border-left: 1px solid var(--borde); }
+.ficha { scroll-margin-top: 4.5rem; }
+.partes { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .4rem; margin: -2rem calc(-1 * clamp(1rem, 4vw, 3rem)) 1rem;
+  padding: .7rem clamp(1rem, 4vw, 3rem); background: rgba(11, 11, 13, .92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--borde); }
+.partes button { font: inherit; font-size: .92rem; cursor: pointer; padding: .45rem 1rem; border-radius: 999px;
+  border: 1px solid var(--borde); background: var(--superficie); color: var(--tinta-suave); }
+.partes button:hover { color: var(--tinta); }
+.partes button[aria-current="page"] { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); font-weight: 600; }
+.prompts { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: .8rem; }
+.prompt { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: .9rem 1rem; display: flex; flex-direction: column; gap: .5rem; }
+.prompt h3 { color: var(--acento); }
+.prompt p { margin: 0; color: var(--tinta-suave); font-size: .93rem; }
+.prompt pre { margin: 0; flex: 1; background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; padding: .7rem .8rem; overflow-x: auto; }
+.prompt pre code { background: none; border: 0; padding: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .86rem; line-height: 1.5; }
+.boton { align-self: flex-start; font: inherit; font-size: .88rem; cursor: pointer; padding: .35rem .9rem; border-radius: 999px;
+  border: 1px solid var(--acento); background: none; color: var(--acento); }
+.boton:hover, .boton.hecho { background: var(--acento); color: var(--sobre-acento); }
+.plegable { background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px; padding: .6rem .9rem; margin: 0 0 .5rem; font-size: 1rem; color: var(--tinta); }
+.plegable > summary { font-weight: 600; }
+.plegable > summary .chip { margin-left: .4rem; font-weight: 400; }
+.plegable[open] > summary { margin-bottom: .7rem; }
+.reglas .sub-reglas { list-style: disc; margin: .4rem 0 0; padding-left: 1.1rem; color: var(--tinta-suave); font-size: .93rem; }
+.res-bloque { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: .85rem 1rem; }
+.res-bloque p { margin: .35rem 0 0; font-size: .93rem; color: var(--tinta-suave); }
+.res-bloque h3 a { text-decoration: none; }
+.res-bloque h3 a:hover { color: var(--acento); }
+@media (max-width: 860px) {
+  .lateral { position: static; width: auto; border-right: 0; border-bottom: 1px solid var(--borde); }
+  .menu { display: flex; flex-wrap: wrap; gap: .2rem; } .menu .submenu, .menu .titulo, .menu .abrir, .menu .parte { display: none; }
+  main { margin-left: 0; }
+  .menu .menu-parte, .menu .secciones { display: contents; }
+  .menu .secciones[hidden] { display: none; }
+  .pista { display: none; }
+  .partes { top: 0; }
+  .partes button { padding: .4rem .75rem; font-size: .88rem; }
+  .prompts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<aside class="lateral">
+  <a class="marca" href="#inicio"><b>22MW</b> <span>· Sistema LMB</span></a>
+  <div class="version" id="version"></div>
+  <input id="buscar" class="buscar" type="search" placeholder="Buscar: deploy, textos, wordpress…" aria-label="Buscar en la guía" autocomplete="off">
+  <p class="pista">Pulsa <code>/</code> para buscar. Busca en nombres, explicaciones y descripciones técnicas.</p>
+  <nav class="menu" id="menu" aria-label="Secciones">
+    <div class="menu-parte" data-parte="empezar"><button type="button" class="parte" data-ir="empezar" aria-expanded="false"><span class="flecha">▶</span> Empezar</button>
+      <div class="secciones" hidden>
+      <a href="#inicio">Cómo funciona</a>
+      <a href="#companeros">Compañeros: cómo empezar</a></div></div>
+    <div class="menu-parte" data-parte="dia"><button type="button" class="parte" data-ir="dia" aria-expanded="false"><span class="flecha">▶</span> Día a día</button>
+      <div class="secciones" hidden>
+      <a href="#recorridos">Recorridos típicos</a>
+      <a href="#prompts">Prompts preparados</a>
+      <a href="#solo">Qué pasa solo y qué no</a>
+      <a href="#problemas">Problemas frecuentes</a></div></div>
+    <div class="menu-parte" data-parte="reglas"><button type="button" class="parte" data-ir="reglas" aria-expanded="false"><span class="flecha">▶</span> Reglas</button>
+      <div class="secciones" hidden>
+      <a href="#reglas">Tus reglas</a>
+      <a href="#reglas-lmb">Reglas de LMB</a></div></div>
+    <div class="menu-parte" data-parte="referencia"><button type="button" class="parte" data-ir="referencia" aria-expanded="false"><span class="flecha">▶</span> Referencia</button>
+      <div class="secciones" hidden>
+      <a href="#roles">Roles</a>
+      <a href="#comandos">Comandos</a>
+      <div class="fila"><a href="#skills">Skills de LMB</a><button class="abrir" type="button" aria-expanded="false" aria-controls="sub-skills" aria-label="Ver grupos de skills">▶</button></div>
+      <div class="submenu" id="sub-skills" hidden><div id="menu-grupos"></div></div>
+      <a href="#propias">Tus skills</a>
+      <a href="#scripts">Scripts</a>
+      <a href="#kilo">Cosas de Kilo</a></div></div>
+    <div class="menu-parte" data-parte="novedades"><button type="button" class="parte" data-ir="novedades" aria-expanded="false"><span class="flecha">▶</span> Novedades</button>
+      <div class="secciones" hidden>
+      <a href="#novedades">Novedades 22MW</a></div></div>
+    <div class="titulo titulo-aparte">Guía LMB (Kilo)</div>
+    <div class="fila"><a href="#lmb" data-lmb="">Abrir aquí</a><button class="abrir" type="button" aria-expanded="false" aria-controls="sub-lmb" aria-label="Ver apartados de la guía LMB">▶</button></div>
+    <div class="submenu" id="sub-lmb" hidden>
+    <a class="sub" href="#lmb" data-lmb="titulo-casos">Tres maneras de entrar</a>
+    <a class="sub" href="#lmb" data-lmb="titulo-recorrido">El recorrido</a>
+    <a class="sub" href="#lmb" data-lmb="titulo-uso">Uso diario</a>
+    <a class="sub" href="#lmb" data-lmb="titulo-agentes">Los seis agentes</a>
+    <a class="sub" href="#lmb" data-lmb="titulo-pedir">Cómo pedir bien</a>
+    <a class="sub" href="#lmb" data-lmb="titulo-ayuda">Problemas (Kilo)</a>
+    </div>
+  </nav>
+</aside>
+
+<main id="contenido">
+  <nav class="partes" id="partes" aria-label="Partes de la guía">
+    <button type="button" data-parte="empezar" aria-current="page">Empezar</button>
+    <button type="button" data-parte="dia">Día a día</button>
+    <button type="button" data-parte="reglas">Reglas</button>
+    <button type="button" data-parte="referencia">Referencia</button>
+    <button type="button" data-parte="novedades">Novedades</button>
+  </nav>
+  <div id="vista-busqueda" hidden>
+    <h2>Resultados</h2>
+    <p class="resultados" id="contador"></p>
+    <div class="fichas" id="resultados"></div>
+  </div>
+
+  <div id="vista-lmb" hidden>
+    <p class="aviso-choque"><span>Esta es la guía de LMB, escrita para <b>Kilo</b>. En Claude y Codex se usan los comandos <code>/lmb-*</code> y <b>mandan tus reglas</b>.</span>
+      <span><a href="#inicio" id="volver-lmb">← Volver a la guía 22MW</a> · <a href="../../guia/index.html" target="_blank" rel="noopener">Abrir aparte</a></span></p>
+    <iframe id="marco-lmb" title="Guía LMB" loading="lazy"></iframe>
+  </div>
+
+  <div id="vista-guia">
+    <section id="inicio" data-parte="empezar">
+      <p class="etiqueta">Guía 22MW</p>
+      <h1>Qué hay, para qué sirve y qué escribir.</h1>
+      <p class="entradilla">LMB es un método para llevar proyectos (webs, negocio, contenido) con IA, por fases y con decisiones apuntadas. 22MW es tu forma de trabajar encima: tus reglas, tus comandos y tus skills. Funciona igual en Claude y en Codex.</p>
+      <div class="capas">
+        <div class="capa"><h3>CORE de Kilo</h3><p><code>sistema-lmb/</code>, <code>.kilo/</code>, <code>AGENTS.md</code>… El método, los roles y las skills. Lo escribe el autor de LMB: aquí <b>no se toca</b>, llega con cada versión.</p></div>
+        <div class="capa"><h3>Capa 22MW</h3><p><code>22mw/</code>, <code>CLAUDE.md</code>, <code>.claude/</code>, <code>.codex/</code>, <code>scripts/</code>. Tus reglas, comandos, recordatorio y scripts. Se mejora en <code>lmb</code> y se copia a los proyectos.</p></div>
+        <div class="capa"><h3>Tu proyecto</h3><p><code>web/</code>, carpetas de fase, <code>estado-proyecto.md</code>, <code>.env.local</code>. El trabajo de verdad. Ninguna actualización lo toca.</p></div>
+      </div>
+      <p><b>La lógica:</b> hablas siempre con el <b>Jefe de Proyecto</b>. Él lee el estado, decide quién hace cada cosa (un rol) y con qué receta (una skill). Lo importante se apunta en <code>estado-proyecto.md</code> y en las decisiones, para que la próxima sesión no empiece de cero. Tus reglas mandan sobre LMB: nada se cambia sin tu orden.</p>
+      <p><b>Cómo se pide algo:</b> escribe un comando (<code>/lmb-sesion</code>) o pídelo con tus palabras («revisa los textos de la home»). Si sabes la skill, puedes nombrarla («usa <code>revisar-textos</code>»). Ejemplos de cómo pedir bien: en la <a href="#lmb" data-lmb="titulo-pedir">guía LMB</a>.</p>
+      <p class="corto"><b>En pocas palabras:</b> un proyecto = una carpeta. Abres Claude o Codex en ella, empiezas con <code>/lmb-sesion</code> y acabas con <code>/lmb-cerrar</code>. Lo que se decide se apunta solo; lo que se cambia, con tu «ok».</p>
+      <p><b>Documentos de ayuda</b> (en <code>help/</code>, se abren como texto):</p>
+      <div class="docs">
+        <a class="chip" href="../../help/INSTALAR.md">INSTALAR: instalar y plantilla</a>
+        <a class="chip" href="../../help/ACTUALIZACIONES.md">ACTUALIZACIONES: versiones y proyectos</a>
+        <a class="chip" href="../../help/PLUGINS.md">PLUGINS: espacio de plugins</a>
+        <a class="chip" href="../../help/MIGRACION.md">MIGRACION: piezas y protecciones</a>
+        <a class="chip" href="../../help/PRUEBA.md">PRUEBA: comprobar una instalación</a>
+      </div>
+    </section>
+
+    <section id="companeros" data-parte="empezar">
+      <p class="etiqueta">Compañeros</p>
+      <h2>Cómo empezar si te pasan LMB.</h2>
+      <p class="corto"><b>En pocas palabras:</b> te descargas LMB, abres Claude y escribes <code>/lmb-iniciar</code>. Te guía paso a paso: en cada paso te explica qué hace, te pregunta y, si dices sí, lo hace. Nada se hace solo.</p>
+      <h3>Qué necesitas antes</h3><ol>
+        <li><b>Cuenta de GitHub</b> (github.com). Es donde está guardado LMB. Pasa tu usuario a Misha.</li>
+        <li><b>git</b>, el programa que descarga LMB y guarda tus cambios. Compruébalo en Terminal con <code>git --version</code>; si no sale una versión, en Mac: <code>xcode-select --install</code>.</li>
+        <li><b>Claude</b> (Claude Code), en Terminal o en VS Code.</li></ol>
+      <h3>Instalar, paso a paso</h3><ol>
+        <li>Misha te invita al repositorio. Acepta la invitación del correo.</li>
+        <li>Descomprime el zip de LMB que te pasa Misha y abre esa carpeta en Claude.</li>
+        <li>Escribe <code>/lmb-iniciar</code>. Comprueba lo que tienes, te dice lo que falta y te pregunta cada paso: descargar LMB de GitHub, tu nombre, tu rama y tu carpeta, y subirlo.</li>
+        <li>Al final te dice qué se ha hecho y qué te queda. La carpeta del zip ya no hace falta.</li></ol>
+      <h3>Qué te queda</h3><ol>
+        <li><b>Tu rama</b>, <code>equipo/tu-nombre</code>: tu copia de LMB. <code>main</code> solo la cambia Misha.</li>
+        <li><b>Tu carpeta</b>, <code>capas/tu-nombre/</code>: tus reglas y skills. Se suman a las de 22MW y mandan en lo que cambies.</li>
+        <li><b>Novedades:</b> cuando Misha avise, escribe <code>/lmb-update</code>. Te cuenta qué hay nuevo, pregunta si lo trae y después si actualiza tus proyectos. Si algo choca, para y te dice que avises a Misha.</li></ol>
+      <h3>Lo que hace Misha</h3><ol>
+        <li>Pedirte tu usuario de GitHub e invitarte: <code>22MW/lmb</code> → Settings → Collaborators → Add people.</li>
+        <li>Pasarte el zip y avisarte cuando haya novedades.</li></ol>
+      <p>Si prefieres hacerlo a mano: <a href="../../help/COMPANEROS.md">help/COMPANEROS.md</a>. Nunca pongas contraseñas ni tokens en el chat.</p>
+    </section>
+
+    <section id="recorridos" data-parte="dia">
+      <p class="etiqueta">Recorridos típicos</p>
+      <h2>Si quieres hacer esto, haz esto.</h2>
+      <p class="corto"><b>En pocas palabras:</b> elige lo que quieres hacer y sigue los pasos. Lo que se escribe entre comillas se le dice tal cual a Claude o Codex.</p>
+      <div class="pestanas" role="tablist" id="pestanas-recorridos">
+        <button role="tab" aria-selected="true" aria-controls="r-nuevo">Proyecto nuevo</button>
+        <button role="tab" aria-selected="false" aria-controls="r-dia">Día a día</button>
+        <button role="tab" aria-selected="false" aria-controls="r-encargar">Encargar a otra sesión</button>
+        <button role="tab" aria-selected="false" aria-controls="r-actualizar">Actualizar</button>
+        <button role="tab" aria-selected="false" aria-controls="r-ordenador">Otro ordenador</button>
+        <button role="tab" aria-selected="false" aria-controls="r-plugins">Plugins</button>
+        <button role="tab" aria-selected="false" aria-controls="r-publicar">Publicar</button>
+        <button role="tab" aria-selected="false" aria-controls="r-migrar">Web con datos vivos</button>
+        <button role="tab" aria-selected="false" aria-controls="r-skill">Skill nueva</button>
+      </div>
+      <div class="recorrido" role="tabpanel" id="r-nuevo"><h3>Empezar un proyecto nuevo</h3><ol>
+        <li>Desde <code>lmb</code>: «instala el sistema en RUTA» (<code>/lmb-actualizar</code> con la ruta). O copia la carpeta <code>_plantilla-lmb</code>.</li>
+        <li>Abre Claude o Codex en el proyecto y escribe <code>/lmb-iniciar</code>.</li>
+        <li>Conversa con el Jefe (y el Estratega) hasta acordar la primera versión.</li></ol></div>
+      <div class="recorrido" role="tabpanel" id="r-dia" hidden><h3>El día a día</h3><ol>
+        <li>Al empezar: <code>/lmb-sesion</code>. Te dice dónde estáis, qué queda pendiente y qué toca.</li>
+        <li>Una tarea pequeña cada vez. Lo nuevo que pidas a mitad se apunta para la siguiente.</li>
+        <li>Al acabar cada tarea, contestas los pendientes (<code>1 sí, 2 no</code>).</li>
+        <li>Al acabar el día: <code>/lmb-cerrar</code>. Para saber cómo va todo: <code>/lmb-seguimiento</code>.</li></ol></div>
+      <div class="recorrido" role="tabpanel" id="r-encargar" hidden><h3>Encargar una tarea a otra sesión</h3><ol>
+        <li><code>/lmb-prompt</code> y cuéntala a tu manera, en varios mensajes.</li>
+        <li>Di «genera». Copia el prompt (o los prompts, por fases) en una sesión nueva.</li></ol></div>
+      <div class="recorrido" role="tabpanel" id="r-actualizar" hidden><h3>Actualizar el sistema</h3><ol>
+        <li><b>Todos los proyectos:</b> en <code>lmb</code>, «actualiza todos». Enseña la lista con la versión de cada uno; eliges cuáles y se hacen de uno en uno, con copia de seguridad.</li>
+        <li><b>Uno solo:</b> en el proyecto, <code>/lmb-actualizar</code>.</li>
+        <li><b>Si eres compañero:</b> en tu LMB, <code>/lmb-update</code>. Trae las novedades de Misha y después ofrece actualizar tus proyectos.</li>
+        <li><b>Versión nueva de Kilo:</b> en <code>lmb</code>, <code>/lmb-actualizar</code> con la ruta del paquete, en una rama nueva; probar en la copia de un proyecto y llevar a <code>main</code>.</li></ol>
+        <p>Detalle: <a href="../../help/ACTUALIZACIONES.md">help/ACTUALIZACIONES.md</a>.</p></div>
+      <div class="recorrido" role="tabpanel" id="r-ordenador" hidden><h3>Instalar en otro ordenador</h3><ol>
+        <li>Haz un zip de <code>_plantilla-lmb</code> (ya lleva la última versión) y cópialo.</li>
+        <li>Para un proyecto nuevo: descomprime, cambia el nombre de la carpeta y <code>/lmb-iniciar</code>.</li>
+        <li>Para actualizar proyectos de ese ordenador: desde la plantilla, <code>scripts/actualizar-lmb.sh RUTA</code>. Funciona sin el git de <code>lmb</code>.</li></ol>
+        <p>Detalle: <a href="../../help/INSTALAR.md">help/INSTALAR.md</a>.</p></div>
+      <div class="recorrido" role="tabpanel" id="r-plugins" hidden><h3>Trabajar con plugins</h3><ol>
+        <li>Un espacio de plugins es un proyecto LMB con un sitio de Local; cada plugin con su git, su URL y su <code>_dev</code>.</li>
+        <li>Espacio nuevo: sitio en Local → «instala LMB en RUTA» desde <code>lmb</code> → <code>00-proyecto/guardian.json</code> con <code>{"web": "app/public"}</code>.</li>
+        <li>Pide en palabras («revisa AuthGate», «crea un plugin para…»): empieza siempre por <code>precheck-plugin</code>.</li></ol>
+        <p>Qué skill usar en cada momento: <a href="../../help/PLUGINS.md">help/PLUGINS.md</a>.</p></div>
+      <div class="recorrido" role="tabpanel" id="r-publicar" hidden><h3>Publicar una web</h3><ol>
+        <li><code>validar-deploy</code>: enseña qué se sube y cómo, sin subir nada.</li>
+        <li><code>desplegar</code>: sube solo lo validado y lo comprueba. El guardián bloquea subidas peligrosas.</li></ol></div>
+      <div class="recorrido" role="tabpanel" id="r-migrar" hidden><h3>Web existente con datos vivos</h3><ol>
+        <li><code>/lmb-migrar</code>: auditoría, limpieza en staging, comparación y traspaso con vuelta atrás.</li></ol></div>
+      <div class="recorrido" role="tabpanel" id="r-skill" hidden><h3>Traer una skill que has encontrado</h3><ol>
+        <li><code>/lmb-skill-nueva</code> con la ruta de la carpeta: la revisa y te propone dónde instalarla.</li></ol></div>
+    </section>
+
+    <section id="prompts" data-parte="dia">
+      <p class="etiqueta">Prompts preparados</p>
+      <h2>Texto listo para pegar.</h2>
+      <p class="corto"><b>En pocas palabras:</b> pulsa «Copiar» y pégalo en Claude o Codex. Cambia solo lo que va en mayúsculas (como <code>RUTA</code>). Están en <code>22mw/guia/prompts.md</code>.</p>
+      <div class="prompts" id="lista-prompts"></div>
+    </section>
+
+    <section id="solo" data-parte="dia">
+      <p class="etiqueta">Qué pasa solo y qué no</p>
+      <h2>Cuándo se guarda cada cosa.</h2>
+      <p class="corto"><b>En pocas palabras:</b> ningún programa escribe tus documentos. Lo hace Claude o Codex siguiendo tus reglas, y unos avisos automáticos se lo recuerdan en el momento justo. Tú lo ves en la última línea de cada respuesta: <code>— Apuntado: 2 · Estado: al día</code>.</p>
+      <table class="tabla">
+        <thead><tr><th>Momento</th><th>Qué se actualiza</th><th>¿Te pregunta?</th></tr></thead>
+        <tbody>
+          <tr><td>Sale algo mientras habláis</td><td><code>temp/decisiones-pendientes.md</code></td><td>No. Te lo dice en una línea</td></tr>
+          <tr><td><b>Punto de control:</b> vuelve un subagente, se sube algo, commit, push o git nuevo</td><td><code>estado-proyecto.md</code> y la documentación que toque</td><td>No. Te dice qué cambió</td></tr>
+          <tr><td>Termina una tarea («Tarea terminada»)</td><td>Pendientes → <code>00-proyecto/decisiones.md</code></td><td>Sí: contestas <code>1 sí, 2 no</code></td></tr>
+          <tr><td>Acabas el día: <code>/lmb-cerrar</code></td><td>Repaso, decisiones superadas al archivo, siguiente paso</td><td>Sí</td></tr>
+          <tr><td>Cada 7 días</td><td>Limpieza de <code>temp/</code> y documentos terminados</td><td>Sí</td></tr>
+          <tr><td>Guardar en git o subir</td><td>Commit, push y deploy</td><td>Solo si lo ordenas</td></tr>
+        </tbody>
+      </table>
+      <h3 class="grupo-titulo">Lo que vigila solo</h3>
+      <div class="acordeon">
+        <details><summary>Recordatorio de LMB <span class="chip">Claude y Codex</span></summary>
+          <p>Al abrir la sesión y en cada mensaje recuerda: eres el Jefe, mandan tus reglas, nada sin orden, decisiones a pendientes, estado al día y la última línea de estado. Archivo: <code>22mw/hooks/recordatorio.sh</code>. En Codex hay que aprobarlo una vez con <code>/hooks</code>.</p></details>
+        <details><summary>Punto de control <span class="chip">Claude</span></summary>
+          <p>Cuando vuelve el Arquitecto o el Desarrollador, tras un commit, push o una subida, le recuerda a Claude que ponga al día el estado y los pendientes antes de seguir. No escribe nada: solo avisa. Solo actúa si el proyecto tiene <code>estado-proyecto.md</code>. En Codex queda la regla 10.</p></details>
+        <details><summary>Guardián de deploy y WP-CLI <span class="chip">Claude</span></summary>
+          <ul><li><b>Bloquea</b> subir la raíz, algo de fuera de la web, <code>.env</code>, claves, <code>.git</code>, <code>.claude</code>, <code>.kilo</code>, <code>.vscode</code> y <code>node_modules</code>.</li>
+            <li><b>Pregunta</b> si la subida lleva <code>_dev</code> (memoria de plugins). Git no se ve afectado.</li>
+            <li><b>Pide permiso</b> con la ventana de Claude para los <code>wp</code> que cambian WordPress, también por SSH.</li>
+            <li>Cada proyecto lo ajusta en <code>00-proyecto/guardian.json</code>: <code>{"_dev": "preguntar|bloquear|permitir", "wpcli": "preguntar|no", "web": "web"}</code>.</li></ul></details>
+        <details><summary>Modelo al delegar <span class="chip">Claude</span></summary>
+          <p>No deja lanzar al Arquitecto ni al Desarrollador sin elegir modelo: primero te lo propone en una línea. Por defecto en <code>22mw/modelos.json</code>; cada proyecto lo cambia en <code>00-proyecto/modelos.json</code> (con <code>"preguntar": false</code> no pregunta). En Codex se propone el esfuerzo, por regla.</p></details>
+        <details><summary>CORE protegido <span class="chip">Claude</span></summary>
+          <p>Claude no puede editar <code>sistema-lmb/</code>, <code>.kilo/</code>, <code>vendor/</code>, <code>tools/</code>, <code>guia/</code> ni <code>AGENTS.md</code>. Las mejoras del método llegan con una versión nueva de Kilo.</p></details>
+      </div>
+      <h3 class="grupo-titulo">Lo que no hace solo</h3>
+      <ul><li>Commits, push, deploys y borrar: solo con tu orden.</li>
+        <li>Actualizar los proyectos: desde <code>lmb</code> con «actualiza todos» o <code>/lmb-actualizar</code>.</li>
+        <li>Una sesión abierta antes de actualizar sigue con las reglas viejas: ciérrala y ábrela.</li></ul>
+    </section>
+
+    <section id="problemas" data-parte="dia">
+      <p class="etiqueta">Problemas frecuentes</p>
+      <h2>Si algo no va, mira aquí.</h2>
+      <p class="corto"><b>En pocas palabras:</b> casi siempre es una sesión abierta antes de actualizar, un aviso del guardián o un acceso de skills roto. Los problemas de Kilo están en la <a href="#lmb" data-lmb="titulo-ayuda">guía LMB</a>.</p>
+      <div class="acordeon">
+        <details><summary>No apunta nada, o se pierde lo hablado</summary>
+          <p>Mira la última línea de la respuesta («— Estado: …»): dice si el estado está al día. Si la sesión se abrió antes de actualizar, ciérrala y ábrela. Si no, pídele «cierra la tarea» o usa <code>/lmb-cerrar</code>.</p></details>
+        <details><summary>No salen las skills o los comandos <code>/lmb-*</code></summary>
+          <p>Comprueba los accesos con <code>scripts/lmb-skills.sh --comprobar .</code> y, si fallan, rehazlos con <code>scripts/lmb-skills.sh .</code>. Después, sesión nueva.</p></details>
+        <details><summary>Error 401 de WordPress</summary>
+          <p>Antes de culpar a un plugin de seguridad: <code>python3 scripts/lmb-env.py check-wp</code>. Suele ser la contraseña de aplicación de <code>.env.local</code>.</p></details>
+        <details><summary>Sale una ventana de permiso con <code>wp</code> o al subir archivos</summary>
+          <p>Es el guardián: ese <code>wp</code> cambia WordPress o la subida lleva <code>_dev</code>. Aprueba o no. Para no preguntar más en ese proyecto: <code>00-proyecto/guardian.json</code>.</p></details>
+        <details><summary>Me bloquea una subida</summary>
+          <p>El mensaje dice por qué. Lo normal: falta <code>--exclude .git</code>, se sube algo fuera de la web o una carpeta interna. Si la web no está en <code>web/</code> (por ejemplo, Local), pon <code>"web": "app/public"</code> en <code>00-proyecto/guardian.json</code>.</p></details>
+        <details><summary>Al delegar me pide el modelo</summary>
+          <p>Es a propósito: propone modelo y esfuerzo y espera tu OK. Para que use el de por defecto sin preguntar: <code>{"preguntar": false}</code> en <code>00-proyecto/modelos.json</code>.</p></details>
+        <details><summary>En Codex no aparece el recordatorio</summary>
+          <p>Codex pide aprobar los hooks una vez por proyecto: escribe <code>/hooks</code> y apruébalos.</p></details>
+        <details><summary>¿Qué versión tengo?</summary>
+          <p>La de este proyecto, arriba a la izquierda (y en <code>22mw/VERSION</code>). La de todos: en <code>lmb</code>, «actualiza todos» enseña la lista sin cambiar nada.</p></details>
+      </div>
+    </section>
+
+    <section id="reglas" data-parte="reglas">
+      <p class="etiqueta">Tus reglas</p>
+      <h2>Mandan sobre LMB.</h2>
+      <p>Están en <code>22mw/REGLAS.md</code> y se cargan solas en Claude y Codex, con un recordatorio en cada mensaje.</p>
+      <ul class="reglas" id="lista-reglas"></ul>
+    </section>
+
+    <section id="reglas-lmb" data-parte="reglas">
+      <p class="etiqueta">Reglas de LMB</p>
+      <h2>Las del método, para todos los roles.</h2>
+      <p class="aviso-choque">Si chocan con las tuyas, <b>mandan las tuyas</b>. Las que chocan van marcadas.</p>
+      <p>Están en <code>AGENTS.md</code> (CORE de Kilo) y se actualizan con cada versión.</p>
+      <div id="lista-reglas-lmb"></div>
+    </section>
+
+    <section id="roles" data-parte="referencia"><p class="etiqueta">Roles</p><h2>Quién hace qué.</h2>
+      <p>Seis roles. Tres conversan contigo en la sesión principal; dos trabajan solos y te devuelven el resultado.</p>
+      <div class="fichas" id="lista-roles"></div></section>
+
+    <section id="comandos" data-parte="referencia"><p class="etiqueta">Comandos</p><h2>Escribe <code>/</code> y el nombre.</h2>
+      <p>Están en <code>22mw/comandos/</code>. Funcionan igual en Claude y en Codex.</p>
+      <div class="fichas" id="lista-comandos"></div></section>
+
+    <section id="skills" data-parte="referencia"><p class="etiqueta">Skills de LMB</p><h2>Las recetas de cada trabajo.</h2>
+      <p>Vienen con Kilo (<code>.kilo/skills/</code>). El Jefe elige la que toca; tú también puedes pedirla por su nombre.</p>
+      <div id="lista-skills"></div></section>
+
+    <section id="propias" data-parte="referencia"><p class="etiqueta">Tus skills</p><h2>Para stacks concretos.</h2>
+      <p>En <code>22mw/skills/</code>. El pack de <b>plugins</b> está conectado en todos los proyectos y se usa cuando la tarea es de un plugin. CrocoBlocks y Elementor no se activan solas: se instalan cuando un proyecto las necesita (en tu usuario o en <code>skills-proyecto/</code>).</p>
+      <div id="lista-propias"></div></section>
+
+    <section id="scripts" data-parte="referencia"><p class="etiqueta">Scripts</p><h2>Lo que hace el trabajo mecánico.</h2>
+      <p>En <code>scripts/</code> y <code>22mw/hooks/</code>. Casi nunca hay que lanzarlos a mano: los usan los comandos.</p>
+      <div class="fichas" id="lista-scripts"></div></section>
+
+    <section id="kilo" data-parte="referencia"><p class="etiqueta">Cosas de Kilo</p><h2>Qué es y si se usa aquí.</h2>
+      <div class="fichas" id="lista-kilo"></div></section>
+
+    <section id="novedades" data-parte="novedades">
+      <p class="etiqueta">Novedades 22MW</p>
+      <h2>Qué ha cambiado en tu capa.</h2>
+      <p class="corto"><b>En pocas palabras:</b> la versión de LMB es la de Kilo; la de 22MW es la tuya y sube con cada mejora. Se saca sola de los commits de <code>lmb</code>.</p>
+      <ul class="novedades" id="lista-novedades"></ul>
+    </section>
+
+  </div>
+</main>
+
+<script>
+const DATOS = /*DATOS*/null;
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const norm = (t) => String(t ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const PARTES = { empezar: "Empezar", dia: "Día a día", reglas: "Reglas", referencia: "Referencia", novedades: "Novedades" };
+const SECCION_TIPO = { "Rol": "roles", "Comando": "comandos", "Skill LMB": "skills", "Tu skill": "propias", "Script": "scripts", "Kilo": "kilo" };
+const NOMBRE_ROL = { "jefe-proyecto": "Jefe", estratega: "Estratega", creativo: "Creativo", redactor: "Redactor", arquitecto: "Arquitecto", desarrollador: "Desarrollador" };
+
+function marcar(texto, q) {
+  const t = esc(texto);
+  if (!q) return t;
+  const i = norm(t).indexOf(norm(q));
+  return i < 0 ? t : t.slice(0, i) + "<mark>" + t.slice(i, i + q.length) + "</mark>" + t.slice(i + q.length);
+}
+
+function ficha(f, q = "") {
+  const nombre = f.tipo === "Comando" ? "/" + f.nombre : f.nombre;
+  const chips = [];
+  if (q) chips.push(`<span class="chip acento">${esc(f.tipo)}</span>`);
+  if (f.modo) chips.push(`<span class="chip">${esc(f.modo)}</span>`);
+  (f.roles || []).forEach((r) => chips.push(`<span class="chip">${esc(NOMBRE_ROL[r] || r)}</span>`));
+  if (q && f.grupo) chips.push(`<span class="chip">${esc(f.grupo)}</span>`);
+  const humano = f.humano
+    ? `<p class="humano">${marcar(f.humano, q)}</p>`
+    : `<p class="humano pendiente">Pendiente de explicar. ${marcar(f.tecnica, q)}</p>`;
+  const extra = [];
+  if (f.tecnica && f.humano) extra.push(`<p>${marcar(f.tecnica, q)}</p>`);
+  if (f.skills && f.skills.length) extra.push(`<p><b>Skills que nombra:</b> ${f.skills.map(esc).join(", ")}</p>`);
+  if (f.ruta) extra.push(`<p><code>${esc(f.ruta)}</code></p>`);
+  return `<article class="ficha"${q ? "" : ` id="f-${slug(f.tipo)}-${slug(f.nombre)}"`}><h3><code>${marcar(nombre, q)}</code></h3>${humano}
+    ${chips.length ? `<div class="meta">${chips.join("")}</div>` : ""}
+    ${q && SECCION_TIPO[f.tipo] ? `<p class="humano"><a href="#f-${slug(f.tipo)}-${slug(f.nombre)}">Ver en Referencia</a></p>` : ""}
+    ${extra.length ? `<details><summary>Más detalle</summary>${extra.join("")}</details>` : ""}</article>`;
+}
+
+function plegable(titulo, n, contenido, id = "") {
+  return `<details class="plegable"${id ? ` id="${id}"` : ""}><summary>${esc(titulo)} <span class="chip">${n}</span></summary>${contenido}</details>`;
+}
+function porGrupos(lista, cont, menu) {
+  const grupos = {};
+  lista.forEach((f) => (grupos[f.grupo] ||= []).push(f));
+  const pos = (g) => { const i = DATOS.orden_grupos.indexOf(g); return i < 0 ? 999 : i; };
+  const orden = Object.keys(grupos).sort((a, b) => pos(a) - pos(b));
+  cont.innerHTML = orden.map((g) => plegable(g, grupos[g].length, `<div class="fichas">${grupos[g].map((f) => ficha(f)).join("")}</div>`, "g-" + slug(g))).join("");
+  if (menu) menu.innerHTML = orden.map((g) => `<a class="sub" href="#g-${slug(g)}">${esc(g)}</a>`).join("");
+}
+const fichasPlegables = (lista, titulo) => plegable(titulo, lista.length, `<div class="fichas">${lista.map((f) => ficha(f)).join("")}</div>`);
+
+function pintar() {
+  $("#version").textContent = `LMB ${DATOS.version || "?"} · 22MW ${DATOS.version_22mw || "?"} · guía ${DATOS.generada}`;
+  $("#lista-novedades").innerHTML = (DATOS.novedades || []).map((n) => `<li><span class="chip acento">${esc(n.version)}</span>${esc(n.texto)} <span class="chip">${esc(n.fecha)}</span></li>`).join("") || `<li class="vacio">Sin novedades registradas.</li>`;
+  const fmt = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+  const propios = {};
+  DATOS.reglas.forEach((r) => (propios[r.bloque] ||= []).push(r));
+  $("#lista-reglas").outerHTML = Object.entries(propios).map(([b, rs]) => `<h3 class="grupo-titulo">${esc(b)}</h3><ul class="reglas">${
+    rs.map((r) => `<li id="regla-${r.n}"><span class="n">${r.n}</span>${fmt(r.texto)}${(r.items || []).length ? `<ul class="sub-reglas">${r.items.map((i) => `<li>${fmt(i)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul>`).join("");
+  $("#lista-prompts").innerHTML = (DATOS.prompts || []).map((p) => `<article class="prompt" id="p-${slug(p.titulo)}"><h3>${esc(p.titulo)}</h3><p>${esc(p.para)}</p>
+    <pre><code>${esc(p.texto)}</code></pre><button type="button" class="boton" data-copiar>Copiar</button></article>`).join("") || `<p class="vacio">Sin prompts: añade alguno en 22mw/guia/prompts.md.</p>`;
+  const bloques = {};
+  DATOS.reglas_lmb.forEach((r) => (bloques[r.bloque] ||= []).push(r));
+  $("#lista-reglas-lmb").innerHTML = Object.entries(bloques).map(([b, rs]) => `<h3 class="grupo-titulo">${esc(b)}</h3><ul class="reglas">${
+    rs.map((r) => `<li class="${r.choque ? "choca" : ""}"><span class="n">L${r.n}</span>${fmt(r.texto)}${r.choque ? `<span class="choque">⚠ ${esc(r.choque)}</span>` : ""}</li>`).join("")}</ul>`).join("");
+  $("#lista-roles").outerHTML = fichasPlegables(DATOS.roles, `Ver los ${DATOS.roles.length} roles`);
+  $("#lista-comandos").outerHTML = fichasPlegables(DATOS.comandos, `Ver los ${DATOS.comandos.length} comandos`);
+  porGrupos(DATOS.skills, $("#lista-skills"), $("#menu-grupos"));
+  porGrupos(DATOS.propias, $("#lista-propias"));
+  const sc = DATOS.otros.filter((f) => f.tipo === "Script"), ki = DATOS.otros.filter((f) => f.tipo === "Kilo");
+  $("#lista-scripts").outerHTML = fichasPlegables(sc, `Ver los ${sc.length} scripts`);
+  $("#lista-kilo").outerHTML = fichasPlegables(ki, `Ver las ${ki.length} cosas de Kilo`);
+}
+
+const TODO = () => [...DATOS.roles, ...DATOS.comandos, ...DATOS.skills, ...DATOS.propias, ...DATOS.otros];
+
+// Índice del texto de la guía (se lee del HTML ya pintado, una sola vez)
+let indiceCache = null;
+function indice() {
+  if (indiceCache) return indiceCache;
+  indiceCache = [];
+  let k = 0;
+  const sel = [":scope > p", ":scope > ol", ":scope > ul:not(.reglas):not(.novedades)", ".recorrido", ".acordeon details", ".prompt", ".capa",
+    "table tr", "ul.reglas > li", ".novedades li"].join(",");
+  document.querySelectorAll("#vista-guia section").forEach((sec) => {
+    if (sec.dataset.parte === "referencia") return;           // sus fichas se buscan en los datos
+    const h2 = sec.querySelector("h2")?.textContent || "";
+    sec.querySelectorAll(sel).forEach((el) => {
+      if (el.closest(".ficha, .fichas")) return;
+      const texto = el.textContent.replace(/\s+/g, " ").trim();
+      if (!texto) return;
+      const previo = el.previousElementSibling;
+      const titulo = el.querySelector("h3, summary")?.textContent.trim()
+        || (el.tagName === "TR" && el.cells[0]?.textContent.trim())
+        || (previo && /^H3$/.test(previo.tagName) ? previo.textContent.trim() : "")
+        || (el.matches("li") ? "Regla " + (el.querySelector(".n")?.textContent || "") : "") || h2;
+      if (!el.id) el.id = "b-" + (++k);
+      indiceCache.push({ id: el.id, parte: sec.dataset.parte, seccion: sec.querySelector(".etiqueta")?.textContent || "", titulo, texto, norm: norm(titulo + " " + texto) });
+    });
+  });
+  return indiceCache;
+}
+
+function buscar(q) {
+  q = q.trim();
+  $("#vista-busqueda").hidden = !q;
+  $("#vista-guia").hidden = !!q;
+  if (q) { $("#vista-lmb").hidden = true; $("#contenido").classList.remove("ancho"); }
+  if (!q) return;
+  const nq = norm(q);
+  const bloques = indice().filter((b) => b.norm.includes(nq)).slice(0, 40);
+  const res = TODO().filter((f) => norm([f.nombre, f.humano, f.tecnica, f.grupo, f.modo].join(" ")).includes(nq));
+  const total = bloques.length + res.length;
+  $("#contador").textContent = total ? `${total} resultado${total > 1 ? "s" : ""} para «${q}»` : "";
+  const html = bloques.map((b) => {
+    const i = Math.max(0, norm(b.texto).indexOf(nq));
+    const frag = (i > 70 ? "…" : "") + b.texto.slice(Math.max(0, i - 70), i + q.length + 110) + (i + q.length + 110 < b.texto.length ? "…" : "");
+    return `<article class="res-bloque"><div class="meta"><span class="chip acento">${esc(PARTES[b.parte])}</span><span class="chip">${esc(b.seccion)}</span></div>
+      <h3><a href="#${b.id}">${marcar(b.titulo, q)}</a></h3><p>${marcar(frag, q)}</p></article>`;
+  }).join("") + res.map((f) => ficha(f, q)).join("");
+  $("#resultados").innerHTML = total ? html : `<p class="vacio">Nada con «${esc(q)}». Prueba con otra palabra.</p>`;
+  window.scrollTo(0, 0);
+}
+
+pintar();
+const caja = $("#buscar");
+const inicial = new URLSearchParams(location.search).get("q");
+if (inicial) { caja.value = inicial; buscar(inicial); }
+caja.addEventListener("input", () => buscar(caja.value));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== caja) { e.preventDefault(); caja.focus(); }
+  if (e.key === "Escape" && document.activeElement === caja) { caja.value = ""; buscar(""); }
+});
+// Pestañas de recorridos
+document.querySelectorAll("[role=tablist]").forEach((lista) => {
+  const tabs = [...lista.querySelectorAll("[role=tab]")];
+  const activar = (t) => tabs.forEach((x) => {
+    const sel = x === t; x.setAttribute("aria-selected", sel); x.tabIndex = sel ? 0 : -1;
+    document.getElementById(x.getAttribute("aria-controls")).hidden = !sel;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => activar(t));
+    t.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; activar(n); n.focus(); }
+    });
+  });
+});
+
+// Guía LMB dentro del panel
+const RUTA_LMB = "../../guia/index.html";
+function verLmb(ancla) {
+  const marco = $("#marco-lmb");
+  const url = RUTA_LMB + (ancla ? "#" + ancla : "");
+  if (marco.getAttribute("src") !== url) marco.setAttribute("src", url);
+  $("#vista-lmb").hidden = false; $("#vista-guia").hidden = true; $("#vista-busqueda").hidden = true;
+  $("#contenido").classList.add("ancho");
+  marcarActivo((a) => a.dataset.lmb === (ancla || ""));
+  window.scrollTo(0, 0);
+}
+function verGuia() {
+  $("#vista-lmb").hidden = true; $("#vista-guia").hidden = !!caja.value.trim();
+  $("#contenido").classList.remove("ancho");
+}
+// Partes de la guía: solo se ve una; el menú lateral enseña sus secciones
+function mostrarParte(p) {
+  document.querySelectorAll("#vista-guia > section[data-parte]").forEach((x) => { x.hidden = x.dataset.parte !== p; });
+  document.querySelectorAll(".menu-parte").forEach((x) => {
+    const on = x.dataset.parte === p;
+    x.classList.toggle("activa", on);
+    x.querySelector(".secciones").hidden = !on;
+    x.querySelector(".parte").setAttribute("aria-expanded", on);
+  });
+  document.querySelectorAll("#partes button").forEach((x) => { x.toggleAttribute("aria-current", x.dataset.parte === p); if (x.dataset.parte === p) x.setAttribute("aria-current", "page"); });
+}
+function irA(id, empujar = true) {
+  const el = document.getElementById(id);
+  if (!el) return false;
+  if (caja.value) { caja.value = ""; buscar(""); }
+  if (!$("#vista-lmb").hidden) verGuia();
+  const sec = el.closest("[data-parte]");
+  if (sec) mostrarParte(sec.dataset.parte);
+  for (let n = el; n && n !== document.body; n = n.parentElement) {
+    if (n.tagName === "DETAILS") n.open = true;
+    if (n.getAttribute("role") === "tabpanel") document.querySelector(`[aria-controls="${n.id}"]`)?.click();
+  }
+  el.scrollIntoView();
+  if (empujar) history.pushState(null, "", "#" + id);
+  return true;
+}
+function elegirParte(p) {
+  if (caja.value) { caja.value = ""; buscar(""); }
+  if (!$("#vista-lmb").hidden) verGuia();
+  mostrarParte(p);
+  const primera = document.querySelector(`#vista-guia > section[data-parte="${p}"]`);
+  history.pushState(null, "", "#" + primera.id);
+  window.scrollTo(0, 0);
+  marcarActivo((a) => a.dataset.lmb === undefined && a.getAttribute("href") === "#" + primera.id);
+}
+$("#partes").addEventListener("click", (e) => { const b = e.target.closest("button[data-parte]"); if (b) elegirParte(b.dataset.parte); });
+$("#menu").addEventListener("click", (e) => { const b = e.target.closest("button.parte"); if (b) elegirParte(b.dataset.ir); });
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-lmb]");
+  if (a) { e.preventDefault(); if (caja.value) { caja.value = ""; buscar(""); } verLmb(a.dataset.lmb); return; }
+  const b = e.target.closest('a[href^="#"]');
+  if (b && irA(decodeURIComponent(b.getAttribute("href").slice(1)))) { e.preventDefault(); return; }
+  const c = e.target.closest("[data-copiar]");
+  if (c) copiar(c);
+});
+window.addEventListener("popstate", () => { if (!irA(decodeURIComponent(location.hash.slice(1)), false)) mostrarParte("empezar"); });
+
+// Botón Copiar de los prompts
+function copiar(boton) {
+  const texto = boton.parentElement.querySelector("code").textContent;
+  const listo = () => { boton.textContent = "Copiado"; boton.classList.add("hecho"); setTimeout(() => { boton.textContent = "Copiar"; boton.classList.remove("hecho"); }, 1600); };
+  const alternativa = () => {
+    const t = document.createElement("textarea"); t.value = texto; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    try { document.execCommand("copy") ? listo() : (boton.textContent = "Selecciona y copia a mano"); } catch { boton.textContent = "Selecciona y copia a mano"; }
+    t.remove();
+  };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(texto).then(listo, alternativa); else alternativa();
+}
+
+// Submenús plegables
+function plegar(boton, abrir) {
+  boton.setAttribute("aria-expanded", abrir);
+  document.getElementById(boton.getAttribute("aria-controls")).hidden = !abrir;
+}
+document.querySelectorAll(".menu .abrir").forEach((b) => {
+  b.addEventListener("click", () => plegar(b, b.getAttribute("aria-expanded") !== "true"));
+  b.previousElementSibling.addEventListener("click", () => plegar(b, true));
+});
+function marcarActivo(test) {
+  enlaces.forEach((a) => {
+    const on = test(a); a.classList.toggle("activo", on);
+    const sub = on && a.closest(".submenu");
+    if (sub) plegar(document.querySelector(`[aria-controls="${sub.id}"]`), true);
+  });
+}
+
+const enlaces = [...document.querySelectorAll(".menu a")];
+const obs = new IntersectionObserver((ents) => ents.forEach((en) => {
+  if (en.isIntersecting && $("#vista-lmb").hidden && !en.target.hidden) marcarActivo((a) => a.dataset.lmb === undefined && a.getAttribute("href") === "#" + en.target.id);
+}), { rootMargin: "-20% 0px -70% 0px" });
+document.querySelectorAll("#vista-guia section, #vista-guia .plegable[id]").forEach((s) => obs.observe(s));
+
+// Arranque: la parte de la ancla de la URL, o Empezar
+mostrarParte("empezar");
+if (location.hash && !inicial) irA(decodeURIComponent(location.hash.slice(1)), false);
+</script>
+</body>
+</html>

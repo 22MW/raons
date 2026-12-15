@@ -1,0 +1,766 @@
+Raons · Web — documentación para
+desarrollo (desktop y mobile)
+ ​Dec 1, 2026 · ​mich
+
+
+
+Alcance
+Este documento describe el diseño completo de raons.coop en desktop (1440 px) y
+mobile (390 px) para montarlo en WordPress. El diseño está en el Figma Raons Site:
+desktop en la página Desarrollo (frames v2 · …) y mobile en la página Mobile. Si el
+documento y el Figma no coinciden, manda el Figma.
+
+
+ Pantalla               Desktop                           Mobile
+
+ Home                   v2 · 01 Home + paneles de         Mobile · 01 Home
+                        servicio (1, 2, 3, 4, 5)
+
+ Menú                   Enlaces en la nav                 Mobile · 00 Menú obert
+
+ Proyecto               v2 · 02 Pop-up projecte           Viewport · Scroll completo
+
+ Transparència          Cerrada · Un apartado abierto ·   Cerrada · Todo desplegado ·
+                        Todo abierto                      Índice Menu_Nav
+
+ Memòria anual          v2 · 04 Memòria 2025              Mobile · 04 Memòria 2025
+
+ Artículo               v2 · 05 Article                   Mobile · 05 Article
+
+ Monogràfics            v2 · 06 Monogràfics · feed        Mobile · 06 Monogràfics · feed
+ (listado)
+
+ Monogràfic             Plantilla · Con destacado         Con destacado
+
+
+    Los componentes base están en el frame v2 · Components del Figma: botón (Groc /
+    Fosc), círculo de icono (XL / MD / SM), iconos, ítem de monogràfic, apartado plegado y
+    fila de Transparència.
+    Los textos marcados como Cos de text —, Títol — o Contingut temporal son de relleno.
+    Los proyectos de ejemplo dentro de los servicios también.
+    Las capas que llevan (antic) en el nombre son versiones descartadas: no se
+    programan.
+
+
+
+
+                                                                                        Page 1 of 16
+Tokens de diseño
+Todo sale de las variables y estilos de texto del Figma (Raons / Primitives, Raons / Semantic
+· visual, Raons / Dimensions y estilos Raons v2). Conviene llevarlos tal cual a variables CSS
+(o a theme.json ) con los mismos nombres.
+
+
+Color
+
+ Token semántico      Primitivo    Hex           Uso
+
+ bg/page              paper/100    #f7f4e9       Fondo de página y nav
+
+ bg/surface           paper/050    #fffdf7       Secciones alternas, apartados, pop-up
+
+ bg/muted             paper/200    #eeeadd       Fondos suaves
+
+ bg/inverse           ink/900      #29271d       Bloques oscuros: trayectoria, memòries,
+                                                 footer, fondo del pop-up
+
+ bg/accent            yellow/500   #ffcb08       Franja destacada, estado activo, nav de
+                                                 monogràfics
+
+ text/primary         ink/900      #29271d       Texto principal
+
+ text/secondary       ink/500      #686354       Texto secundario, nombres del equipo
+
+ text/on-accent       ink/800      #3b351c       Texto sobre amarillo
+
+ text/inverse         paper/050    #fffdf7       Texto sobre fondo oscuro
+
+ text/accent          yellow/500   #ffcb08       Cifras y títulos sobre fondo oscuro
+
+ text/accent-         yellow/700   #a78b00       Títulos de apartado, etiquetas, «Què fem»
+ muted
+
+ border/default       paper/400    #d6d0bc       Divisores
+
+ border/strong        ink/900      #29271d       Contorno de botones e iconos
+
+
+En mobile los divisores de listas usan ink/900 al 20 % (entre apartados) y al 12 % (entre
+filas). Se pueden unificar con border/default.
+
+
+Tipografía
+Una sola familia: Inter, pesos Regular (400) y Medium (500). En mobile los tamaños bajan
+según esta tabla; entre 390 y 1440 px se recomienda escalar con clamp() .
+
+
+
+
+                                                                                           Page 2 of 16
+ Estilo         Desktop (tamaño /          Mobile                Uso
+ Figma          interlineado, tracking)
+
+ 1 Portada      72 / 76 px, −2 %           40 / 43 px, −1 %      Titular hero, títulos de
+                                           (H1 de página: 36)    sección de la home, H1
+
+ 2 Títol        48 / 54 px, −1,5 %         28–32 px, −1 %        Títulos de apartado y panel
+
+ 3 Subtítol     32 / 38 px, −1 %           22–26 px              Subapartados, entradilla de
+                                                                 artículo, citas
+
+ 4              24 / 31 px, −0,5 %         18 / 26 px (20 en     Intros de sección y página
+ Entradeta                                 artículo)
+
+ 7 Cos Gran     19 / 28 px                 16 / 24 px            Listas de servicios, filas,
+                                                                 cuerpo de artículo (17 px)
+
+ 5 Cos          16 / 24 px                 15 / 22 px            Texto pequeño,
+                                                                 descripciones, botones (16)
+
+ 6 Etiqueta     12 / 16 px Medium, +2 %    igual                 Etiquetas; en mayúsculas en
+                                                                 Titulars Seccions
+
+ Marca          72 px                      56 px                 «raons.coop»
+ footer
+
+
+
+Espaciado y radios
+     Escala (Raons / Dimensions): 4 · 8 · 16 · 24 · 32 · 48 px. En mobile también se usan 12, 20
+     y 28.
+     Radios: 8 y 16 px; 32 px en el pop-up de desktop; 12 px en las tarjetas de memòries; 999
+     px en botones e iconos.
+
+ :root {
+     --paper-050: #fffdf7; --paper-100: #f7f4e9; --paper-200: #eeeadd; --paper-
+ 400: #d6d0bc;
+     --ink-500: #686354; --ink-800: #3b351c; --ink-900: #29271d;
+     --yellow-500: #ffcb08; --yellow-700: #a78b00;
+     --space-4: 4px; --space-8: 8px; --space-16: 16px; --space-24: 24px; --
+ space-32: 32px; --space-48: 48px;
+     --radius-8: 8px; --radius-16: 16px; --radius-pill: 999px;
+     --fs-portada: clamp(40px, 28.1px + 3.05vw, 72px);
+     --fs-titol: clamp(28px, 20.6px + 1.9vw, 48px);
+     --fs-subtitol: clamp(22px, 18.3px + 0.95vw, 32px);
+     --fs-entradeta: clamp(18px, 15.8px + 0.57vw, 24px);
+ }
+
+
+
+
+                                                                                            Page 3 of 16
+Layout y breakpoints
+Desktop está diseñado a 1440 px, con 48 px de margen y un patrón de dos columnas (300
++ 996 px). Mobile está a 390 px, en una sola columna y con 20 px de margen. La franja de
+tablet no está diseñada.
+
+
+ Rango            Layout                                               Margen lateral
+
+ ≥ 1200 px        Desktop. Contenido máx. 1344 px centrado; a partir   48 px (52 en la nav)
+                  de 1440 px solo crece el margen
+
+ 768–1199 px      Sin diseño. Propuesta en Puntos abiertos             —
+
+ < 768 px         Mobile, fluido entre 320 y 767 px                    20 px
+
+
+
+Rejilla desktop
+    Patrón principal: columna izquierda de 300 px + 48 px de gap + panel de 996 px. La
+    columna izquierda lleva etiquetas de sección, la lista de servicios, la columna
+    «Compartir» del artículo o el índice fijo de Transparència.
+    Hero de la home: texto de 764 px + 48 px + ilustración de 532 px.
+    Rejillas de tarjetas:
+           Cifras de trayectoria y datos de la memòria: 4 columnas de 300 px, gap 48.
+           Equipo (home): 5 columnas de 230 px, gap 48.
+           Logos de redes: 6 columnas de 211 px, gap 16.
+           Proyectos relacionados (dentro del panel): 3 columnas de 311 px, gap 32.
+           Proyectos de la memòria: 3 columnas de 427 px.
+           Contenidos de monogràfic y «Què oferim»: 2 columnas de 474 px, gap 48.
+    Secciones: padding vertical de 80 px arriba y 96–120 px abajo.
+
+
+Qué cambia en mobile
+    Todo pasa a una columna. La columna izquierda de 300 px desaparece y su contenido
+    se reubica: la etiqueta encima del bloque, «Compartir» al final del artículo y el índice de
+    Transparència como botón flotante.
+    Rejillas: cifras, equipo, memòries y datos pasan a 2 columnas (gap 16–20 px); los logos,
+    a 3.
+    Proyectos relacionados y vídeos de expertas pasan a carrusel horizontal.
+    Secciones: padding vertical de 48–56 px arriba y 56–64 px abajo.
+
+
+
+
+                                                                                          Page 4 of 16
+Componentes
+Diez componentes cubren todo el sitio. Para cada uno: cómo es en desktop y qué cambia
+en mobile.
+
+
+Botones e iconos
+   Botón pill (v2 / Botó, estilos Groc y Fosc): radio 999, 44 px de alto, padding 9 × 18 px,
+   texto 16 px. Se ajusta a su texto: nunca ocupa todo el ancho.
+   Botón + flecha: pill seguido de un círculo de 44 px a 2 px.
+   Círculo de icono (v2): XL 44 px, MD 30 px, SM 20 px. Contorno de 1 px; relleno amarillo
+   en las flechas destacadas.
+   Iconos (Icons): plus, minus, close, flechas (derecha, izquierda, arriba, abajo, diagonal),
+   descarga, LinkedIn. Exportar en SVG.
+   Estados hover y foco: no están diseñados. Ver Puntos abiertos.
+
+
+Navegación
+   Desktop: 92 px de alto, padding 24 × 52 px, fondo bg/page, sticky. Logo (174 × 30) a la
+   izquierda; botones Transparència y Monogràfics a la derecha.
+   Mobile: 72 px, padding 14 × 20 px, sticky. Logo al 80 % y botón «Menú».
+   Variante monogràfics: fondo amarillo y «/ monogràfics» junto al logo (32 px en
+   desktop, 17 px en mobile). En desktop los botones son Transparència y Home.
+
+
+Menú mobile
+   Capa a pantalla completa, fondo bg/page. El botón pasa a «Tancar».
+   Solo dos enlaces: Transparència y Monogràfics, en 32 px, con flecha XL y divisor.
+   Abajo: «Parlem del vostre projecte», CTA «Explica’ns el teu projecte» y email · teléfono.
+   Se cierra con «Tancar», con Esc o al elegir un enlace. Bloquea el scroll de la página
+   mientras está abierto.
+
+
+Franja destacada
+   Barra amarilla bajo la nav: etiqueta («Article»), título y botón + flecha. Toda la franja es
+   enlace.
+   Desktop: 64 px de alto, padding 10 × 48 px, texto 16 px en una línea.
+   Mobile: etiqueta encima del título (15 px), solo la flecha a la derecha.
+   Solo se muestra cuando hay algo que anunciar. La de monogràfic es igual, con fondo
+   oscuro, y no se muestra por defecto.
+
+
+
+
+                                                                                         Page 5 of 16
+Servicios (home)
+   Desktop: pestañas verticales. A la izquierda, la lista de cinco servicios (300 px, 19 px);
+   el activo lleva fondo amarillo. A la derecha, el panel del servicio activo: título 48 px,
+   descripción 24 px, «Què oferim» (lista numerada en dos columnas) y «Projectes
+   relacionats» (3 tarjetas). Debajo de la lista, una ilustración de 300 × 300. Cada servicio
+   tiene su panel en el Figma.
+   Mobile: acordeón. Cabecera «1 — Urbanisme participatiu» (19 px, +/−); abierta, con
+   fondo amarillo. El servicio 1 abierto por defecto. Propuesta: uno abierto a la vez y scroll
+   a su cabecera al abrirlo.
+   En ambos: el número va al mismo tamaño que el título, con el formato «1 — Título».
+   Botón «Catàleg Serveis PDF».
+
+
+Apartados plegables (Transparència)
+   Apartado (v2 / Apartat transparència · plegat): título en text/accent-muted + círculo
+   XL (+/−) + descripción. Título de 48 px en desktop y 28 px en mobile. Todos cerrados
+   por defecto; se pueden abrir varios.
+   Subapartado: título de 32 px en desktop y 22 px en mobile, círculo MD, divisor
+   superior. Abierto cuando el apartado se abre.
+   Fila (v2 / Fila transparència): en desktop es una tabla de 2–4 columnas (nombre ·
+   etiqueta · descripción). En mobile se apila: nombre 18 px, etiqueta 12 px, descripción 15
+   px en gris, divisor y 14 px de padding vertical.
+   Memòries no se pliega: siempre visible.
+   Cada apartado tiene ancla (#fonaments, #equip…); si se llega con ancla, se abre. «Més
+   sobre l’equip» (home) apunta a #equip.
+
+
+Índice de Transparència
+   Desktop: lista fija en la columna izquierda (263 px, x = 48), sticky durante el scroll. El
+   apartado activo, en pill amarilla.
+   Mobile (Menu_Nav): círculo amarillo de 40 px con icono de menú, fijo abajo a la
+   izquierda. Al tocarlo se despliega una columna de chips de 32 px (oscuros; el activo,
+   amarillo). Al elegir uno: scroll al apartado, se abre y el índice se cierra.
+   En ambos el estado activo sigue al scroll. Chips: Fonaments, Metodologia, Memòries,
+   Premis i reconeixements, Qui en forma part, Com ens governem, Comptes i recursos,
+   Documents.
+
+
+
+
+                                                                                         Page 6 of 16
+Visor de proyecto
+    Desktop (pop-up): fondo bg/inverse a pantalla completa. Ventana de 1208 × 804 px
+    (se ajusta a la pantalla), radio 32, padding 48 × 32 px. Arriba: datos (Dates, Client;
+    Àmbit y Ubicació solo si hay dato) y cerrar. Centro, dos columnas de 540 px: categoría,
+    título 48 px, subtítulo 24 px e imagen a la izquierda; texto, cita 32 px y su atribución a la
+    derecha, con scroll interno e indicador de 8 px. Abajo: «Copiar enllaç» y anterior /
+    siguiente.
+    Mobile (hoja a pantalla completa): sube desde abajo (≈300 ms, ease-out) y deja 12 px
+    de fondo oscuro arriba. Esquinas superiores con radio 16 y asa de 40 × 4 px. Barra
+    superior fija («Projecte 1 de 3 · Servicio» + cerrar) y barra inferior fija («Copiar enllaç» +
+    anterior / siguiente). Orden: título 32 px, subtítulo, imagen a sangre 390 × 260, datos
+    en dos columnas, texto y cita con línea amarilla de 3 px a la izquierda.
+    En ambos: URL propia por proyecto; el botón atrás cierra; anterior / siguiente recorre
+    los proyectos del mismo servicio; Esc cierra.
+
+
+Carruseles (solo mobile)
+    Proyectos relacionados: tarjetas de 280 px, gap 16; la siguiente asoma por la derecha.
+    Vídeos de expertas del artículo: 260 px, gap 12.
+    Scroll-snap horizontal, sin barra visible, sin flechas ni autoplay.
+
+
+Barras sticky secundarias
+    Memòria: bajo la nav, con «Totes les memòries» (flecha atrás) a la izquierda y «PDF» +
+    descarga a la derecha. En desktop y en mobile.
+    Artículo (solo desktop): la columna «Compartir» (LinkedIn, Copiar enllaç) es sticky a
+    la izquierda. En mobile va al final del artículo.
+
+
+Footer
+    Desktop: fondo oscuro, padding 64 px. Arriba: «Parlem del vostre projecte» + botón
+    «Escriu-nos a hola@raons.coop» a la izquierda; cuatro columnas de enlaces (dirección
+    y teléfono · redes · secciones · legales) a la derecha. Abajo, «raons.coop» en 72 px
+    amarillo.
+    Mobile: todo apilado. Enlaces en rejilla 2 × 2 en 14 px y «raons.coop» en 56 px.
+
+
+Páginas
+Seis plantillas más el visor de proyecto. Cada tabla da el orden de las secciones de arriba
+abajo; todas empiezan con la nav y acaban con el footer.
+
+
+
+
+                                                                                           Page 7 of 16
+Home
+
+ Sección         Desktop                                   Mobile
+
+ Franja          Opcional                                  Opcional
+ destacada
+
+ Hero            Contexto 24 px, titular 72 px, intro 24   Igual apilado (40 / 18 px); la
+                 px, CTA «Explica’ns el teu projecte»;     ilustración (320 px) va debajo del
+                 ilustración a la derecha                  CTA
+
+ Què fem         Título 72 px ocre + «Catàleg Serveis      Título 40 px; acordeón; botón PDF
+                 PDF»; pestañas + panel                    al final
+
+ Trajectòria     Fondo oscuro, 4 cifras de 72 px en        2 × 2, cifras de 48 px
+                 una fila, botón «Transparència»
+
+ Un equip        Intro + 9 fotos en 5 columnas (230 ×      2 columnas, fotos de 167 × 196
+ plural          269), nombre e iconos LinkedIn /
+                 enlace; botón «Més sobre l’equip»
+
+ Formem part     Intro + logos en 6 columnas               3 columnas
+
+
+
+Visor de proyecto
+Ver el componente Visor de proyecto. Se abre desde las tarjetas de proyectos
+relacionados y de la memòria.
+
+
+Transparència
+
+ Sección               Desktop                               Mobile
+
+ Hero                  Título 72 px, intro, «Origen i        Una columna; línea de tiempo
+                       història» en dos columnas, línea      vertical
+                       de tiempo horizontal (años de 48
+                       px)
+
+ Els nostres           Misión, visión y valores: dibujo      Dibujo 72 px
+ fonaments             124 px + título + texto
+
+ La nostra             Seis ejes, mismo patrón               Igual
+ metodologia
+
+
+
+
+                                                                                            Page 8 of 16
+ Sección                Desktop                              Mobile
+
+ Memòries               Bloque oscuro siempre visible, lo    Tarjetas en 2 × 2 (radio 12)
+                        más arriba posible; 4 tarjetas
+                        amarillas (año + flecha) en fila;
+                        botón «Currículum Visual PDF»
+
+ Premis i               Año + premios en viñetas             Año encima, texto debajo
+ reconeixements
+
+ El nostre equip        Foto de grupo; subapartados          Filas apiladas
+                        Equip, Col·laboradores, Marc
+                        laboral, Com s’entra a ser sòcia
+                        (tablas)
+
+ La nostra              Òrgans i àrees, Quan ens reunim,     Filas apiladas
+ organització           Com es decideix, Consell Rector
+                        (tablas y listas numeradas)
+
+ Les nostres            Cuatro entidades + tabla             Fichas: año e importe arriba,
+ finances               Subvencions (Any · Administració     administración y concepto
+                        · Concepte · Import)                 debajo
+
+ Documentació           Tres grupos; cada documento          Igual, una fila por documento
+                        con botón «PDF» + descarga
+
+
+
+Memòria anual
+Página con URL propia por año y PDF descargable, estructurada como un documento.
+
+
+ Sección                            Desktop                             Mobile
+
+ Foto de cabecera                   1440 × 600                          390 × 260
+
+ Barra de la memòria                Sticky: «Totes les memòries» ·      Igual
+                                    «PDF»
+
+ Benvinguda                         Centrada, 800 px: etiqueta,         Título 36 px
+                                    título 72 px, texto 24 px
+
+ Dades                              8 gráficos (donuts y barras) en 2   2 columnas
+                                    filas de 4
+
+ Bloque destacado A                 Texto + imagen en dos columnas      Imagen arriba, texto
+ (monogràfic) y B (reflexión)       de 616 px; A sobre fondo oscuro     debajo
+
+ Projectes destacats                3 tarjetas de 427 px                Apiladas
+
+
+
+
+                                                                                            Page 9 of 16
+ Sección                           Desktop                              Mobile
+
+ Fites de l’any                    Imagen + 4 hitos numerados en        Imagen arriba, hitos
+                                   dos columnas                         debajo
+
+ Navegación entre memorias         Anterior · siguiente                 Igual; pasa a dos
+                                                                        líneas si no cabe
+
+ Gràcies                           Título + texto                       Igual
+
+
+
+Artículo
+
+ Sección              Desktop                               Mobile
+
+ Cabecera             Columna «Compartir» sticky +          Título 34 px, entradilla 20 px,
+                      título 72 px, fecha · autoría,        imagen a sangre 390 × 220
+                      entradilla 32 px, imagen 996 × 560
+                      con pie
+
+ Cuerpo (panel de     Texto 24 px; imágenes y vídeo a       Texto 17 px; medios de 2
+ 996 px)              ancho de panel con pie; subtítulos    columnas apilados; vídeos de 3
+                      ocre; cita 32 px; medios en 2 y 3     columnas en carrusel
+                      columnas; lista final numerada
+
+ Compartir            Columna sticky a la izquierda         Al final del artículo
+
+
+
+Monogràfics (listado)
+
+ Sección            Desktop                                        Mobile
+
+ Nav                Amarilla                                       Amarilla + «Menú»
+ monogràfics
+
+ Cabecera           Fondo amarillo, presentación en 48 px          26 px
+
+ Lista              Una fila por monogràfic: imagen 300 × 200      Tarjeta: imagen 350 × 210
+                    + título + descripción + flecha                arriba
+
+
+
+
+                                                                                         Page 10 of 16
+Monogràfic
+
+ Sección                   Desktop                                   Mobile
+
+ Cabecera (color de        Fondo amarillo hasta media imagen;        Mismo corte; imagen
+ edición)                  título 72 px, subtítulo 32 px, imagen     350 × 230
+                           996 × 560
+
+ Sobre aquest              Etiqueta a la izquierda, texto 32 px      Texto 20 px
+ monogràfic
+
+ Contingut destacat        Fondo oscuro, texto + imagen 420 ×        Imagen arriba (350 ×
+ (opcional)                520                                       260)
+
+ Continguts                Ítems en 2 columnas                       Una columna
+
+ Recursos per continuar    Filas: título + texto a la izquierda,     Formato debajo del
+                           formato (PDF · páginas) + icono a la      texto
+                           derecha
+
+ Altres monogràfics        Franja amarilla: anterior · siguiente     Igual, en dos líneas si no
+                                                                     cabe
+
+
+
+
+Implementación en WordPress
+Recomendación: tema a medida sin maquetador visual (Elementor, Divi…), tipos de
+contenido propios y campos personalizados (ACF o equivalente). El diseño depende de
+una rejilla y unos tokens muy concretos, y Raons tiene que poder actualizar proyectos,
+personas, documentos y memorias sin tocar el diseño.
+
+
+Tipos de contenido
+
+ Tipo                 Campos                                  Dónde se usa
+
+ Servei (5)           Título, orden (número),                 Home: pestañas / acordeón
+                      descripción, «Què oferim» (lista
+                      repetible), ilustración, proyectos
+                      relacionados (relación)
+
+ Projecte             Título, subtítulo, servicio, fechas     Visor de proyecto, home,
+                      (texto libre), cliente, ámbito          memòria
+                      territorial (opcional), ubicación
+                      (opcional, enlace a mapa), imagen
+                      principal, «El repte», «Què vam fer»,
+                      cita y atribución
+
+
+
+                                                                                         Page 11 of 16
+ Tipo                  Campos                                Dónde se usa
+
+ Persona               Nombre, foto, tipo (equipo /          Home (solo equipo) y
+                       colaboradora), etiqueta (p. ej.       Transparència
+                       Sòcia), perfil, LinkedIn, enlace,
+                       orden
+
+ Article (entradas     Título, fecha, autoría, entradilla,   Artículo, franja destacada,
+ nativas)              imagen principal + pie, cuerpo con    monogràfics
+                       bloques
+
+ Monogràfic            Título, subtítulo, color de edición   Listado y plantilla
+                       (por defecto yellow/500), imagen,
+                       presentación, destacado (relación
+                       + etiqueta), contenidos (relación
+                       con artículos y tipo: Article,
+                       Entrevista, Guia, Vídeo, Eina
+                       oberta…), recursos (repetible:
+                       título, descripción, archivo o URL,
+                       formato, páginas)
+
+ Memòria               Año, foto de cabecera, PDF,           Página de memòria y tarjetas en
+                       bienvenida, datos (repetible:         Transparència
+                       etiqueta, valor, texto, tipo de
+                       gráfico), destacados A y B,
+                       proyectos destacados (relación),
+                       hitos (repetible), agradecimiento
+
+ Document              Título, grupo (Memòries i balanços    Transparència · Documentació
+                       / Documents de la cooperativa /
+                       Contractació pública), archivo PDF
+
+
+El resto de Transparència (fonaments, metodología, premios, organización, finanzas,
+subvenciones, marco laboral, requisitos para ser socia) va en la propia página con campos
+repetibles, un grupo por apartado.
+
+
+Bloques del cuerpo del artículo
+Limitar el editor a estos bloques, con estilos propios: párrafo, subtítulo (etiqueta ocre),
+título de sección (48 / 26 px ocre), imagen con pie, vídeo con pie, cita destacada con
+atribución, medios en 2 columnas, medios en 3 columnas (carrusel en mobile) y lista
+numerada «Claus».
+
+
+Opciones globales
+    Franja destacada: activar / desactivar, tipo (Article o Monogràfic), texto, enlace.
+
+
+
+                                                                                       Page 12 of 16
+    Contacto: email, teléfono, dirección, LinkedIn, canal de WhatsApp.
+    Archivos: Catàleg de serveis (PDF), Currículum visual (PDF).
+    Textos de sección de la home: intros de Què fem, Trajectòria (4 cifras con texto y
+    enlace), Equip y Formem part. Logos de redes (imagen + enlace).
+
+
+Menús
+    Principal: Transparència y Monogràfics. Es el mismo en la nav de desktop y en el menú
+    mobile.
+    Monogràfics: Transparència y Home.
+    Footer: Serveis · Transparència · Monogràfics; Privacitat · Avís legal · Cookies.
+
+
+URLs
+
+ Contenido        URL propuesta
+
+ Home             /
+
+ Transparència    /transparencia/ (anclas #fonaments, #memories,
+                  #equip…)
+
+ Proyecto         /projectes/nom-del-projecte/
+
+ Memòria          /memories/2025/
+
+ Monogràfics      /monografics/ y /monografics/habitar-en-comu/
+
+ Artículo         /articles/nom-de-l-article/
+
+
+Si alguien entra directo a la URL de un proyecto, se muestra la home con el visor abierto.
+Desde la home, abrir el visor actualiza la URL sin recargar (History API).
+
+
+Interacciones: solución técnica sugerida
+    Acordeones y apartados: <button aria-expanded> + panel, o <details> /
+    <summary> con estilos propios.
+    Visor de proyecto y menú: <dialog> modal; History API para la URL y el botón atrás.
+    Índice de Transparència: IntersectionObserver para el estado activo; scroll-
+    margin-top igual a la altura de la nav.
+    Carruseles: CSS scroll-snap-type: x mandatory ; sin librería.
+    Copiar enllaç: Clipboard API.
+    Gráficos de la memòria: SVG generado desde los campos (donut = dos círculos con
+    stroke-dasharray ).
+
+
+
+                                                                                        Page 13 of 16
+Otros
+   Fuente: Inter alojada en el propio servidor (woff2, 400 y 500), sin Google Fonts
+   externo.
+   Idioma: solo catalán; sin selector de idioma ni plugin multilingüe.
+   Sin formularios ni newsletter: el contacto es por email.
+   Imágenes: tamaños registrados según la tabla de Imágenes y assets, con srcset y
+   carga diferida.
+
+
+Imágenes y assets
+Todas las fotos se recortan con object-fit: cover . Medidas a 1×; hay que servir 2× con
+srcset .
+
+
+ Imagen                         Desktop      Mobile       Notas
+                                (px)         (px)
+
+ Ilustración hero home          452 × 450    320 × 320    SVG
+
+ Ilustración de servicio        252 × 252    —            SVG; en mobile no aparece
+
+ Proyecto relacionado           311 × 190    280 × 180    Flecha amarilla abajo a la derecha
+
+ Imagen del visor de            540 × 260    390 × 260    A sangre en mobile
+ proyecto
+
+ Foto de persona                230 × 269    167 × 196    Mismo encuadre
+
+ Logo de red                    máx. 194 ×   máx. 92 ×    object-fit: contain ; originales
+                                104          56           en baja resolución
+
+ Foto de grupo                  996 × 521    350 × 200
+ (Transparència)
+
+ Dibujos de fonaments y         124 × 124    72 × 72
+ metodología
+
+ Imagen principal de artículo   996 × 560    390 × 220    A sangre en mobile
+
+ Imagen en cuerpo de            996 × 520    350 × 210
+ artículo
+
+ Imagen de monogràfic           300 × 200    350 × 210
+ (listado)
+
+ Imagen principal de            996 × 560    350 × 230
+ monogràfic
+
+
+
+
+                                                                                      Page 14 of 16
+ Imagen                          Desktop        Mobile        Notas
+                                 (px)           (px)
+
+ Destacado de monogràfic         420 × 520      350 × 260     Vertical en desktop, horizontal en
+                                                              mobile: hace falta punto focal
+
+ Cabecera de memòria             1440 × 600     390 × 260     A sangre
+
+ Destacados de memòria           616 × 480      350 × 240
+
+ Proyecto en memòria             427 × 320      350 × 210
+
+ Fites de l’any                  616 × 694      350 × 240     Vertical en desktop: hace falta
+                                                              punto focal
+
+
+Cuando la proporción cambia mucho entre desktop y mobile, conviene un campo de punto
+focal (o un plugin que lo gestione) para que el recorte no corte caras.
+
+Los iconos son los componentes Icons y v2 del Figma, en SVG. Los gráficos de la memòria
+se programan; no se exportan como imagen.
+
+
+Accesibilidad e interacción
+Hay un problema que se debe resolver antes de programar: text/accent-muted (#a78b00)
+sobre los fondos claros da unos 3,2:1 de contraste. Vale para títulos grandes, pero no para
+las etiquetas de 12 px. Ver Puntos abiertos.
+
+    Áreas táctiles en mobile: 44 × 44 px como mínimo. Si el icono es menor (MD 30 px,
+    flechas de 28 px), la fila o la tarjeta entera es la zona tocable.
+    Acordeones, pestañas y apartados: cabecera como <button> con aria-expanded y
+    aria-controls . En las pestañas de servicios de desktop, roles tablist / tab /
+    tabpanel y navegación con flechas del teclado.
+    Visor de proyecto y menú: role="dialog" con aria-modal , foco atrapado dentro
+    mientras están abiertos y foco devuelto al elemento que los abrió al cerrar. Esc cierra.
+    Índice de Transparència: enlaces a anclas; el activo con aria-current . En mobile, el
+    botón con aria-expanded .
+    Carruseles: navegables con teclado y con aria-label en el contenedor.
+    Movimiento: con prefers-reduced-motion , sin animaciones de apertura ni scroll
+    suave.
+    Foco visible en todos los elementos interactivos (no está diseñado; propuesta:
+    contorno de 2 px en ink/900 con 2 px de separación).
+    Gráficos de la memòria: el dato también va en texto, no solo en el dibujo.
+    Idioma: lang="ca" .
+
+
+                                                                                          Page 15 of 16
+   Elementos sticky: la nav (92 px en desktop, 72 px en mobile) y la barra de la memòria
+   se suman arriba. Las anclas lo compensan con scroll-margin-top .
+
+
+
+Puntos abiertos
+Catorce decisiones pendientes. Las seis primeras cambian cómo se programa; el resto es
+contenido.
+
+   Color de acento: el Figma usa ink/900 (#29271d) en los bloques oscuros. Está
+   decidido pasar al petróleo #0f475d, pero aún no está aplicado en los diseños. Si se
+   confirma, solo cambia el token bg/inverse.
+   Contraste del ocre: oscurecer text/accent-muted para etiquetas pequeñas (≥4,5:1) o
+   usar ink en las etiquetas.
+   Tablet (768–1199 px): sin diseño. Propuesta: layout mobile hasta 1023 px y desktop
+   desde 1024 px, con la columna izquierda reducida a 240 px entre 1024 y 1199.
+   Hover y foco: no diseñados. Propuesta: botones claros pasan a relleno amarillo;
+   círculos de flecha, a relleno amarillo; enlaces de texto, subrayado.
+   Servicios en mobile: ¿uno abierto a la vez (propuesta) o varios?
+   Proyecto por URL directa: ¿home con el visor abierto (propuesta) o página propia?
+   Menú en monogràfics: ¿Transparència y Home (como desktop) o Transparència y
+   Monogràfics?
+   Copiar enllaç: confirmación visual (propuesta: el botón muestra «Copiat» durante 2 s).
+   Índice vs. títulos de apartado: «Qui en forma part» / El nostre equip, «Com ens
+   governem» / La nostra organització, «Comptes i recursos» / Les nostres finances,
+   «Documents» / Documentació. Unificar.
+   Trajectòria (home): una de las cuatro cifras debe sustituirse por «Formem part de la
+   xarxa cooperativa, associativa i de l’Economia Social i Solidària».
+   Color de edición de los monogràfics: ¿qué colores se permiten además del amarillo?
+   Contenido de relleno: metodología (dos ejes con el mismo título), subvenciones,
+   personas repetidas en el equipo, hito «Algo mes», intros repetidas de Equip y Formem
+   part en la home, textos Cos de text — del artículo.
+   Premios: separar en viñetas cuando un año tiene varios.
+   Logos de redes: conseguir versiones en alta resolución o SVG.
+
+
+
+
+                                                                                     Page 16 of 16
+

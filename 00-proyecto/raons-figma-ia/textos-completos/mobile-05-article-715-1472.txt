@@ -1,0 +1,94 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x308 y26] Menú
+[x20 y100] Compartir
+[x39 y140] LinkedIn / Copiar enllaç
+[x20 y189] Títol — Com podem  / impulsar les  / metodologies  / deliberatives en el  / món local?
+[x20 y398] 4 de novembre de 2024 / Raons
+[x20 y440] Entradeta — Assemblees ciutadanes,  / jurats o panells ciutadans… cada  / vegada hi ha més administracions  / que es plantegen impulsar mètodes  / deliberatius, però hi ha molts dubtes  / sobre com dur-los a terme i quins  / recursos requereixen.
+[x20 y891] La deliberació al món local · Imatge: @claratanit
+[x20 y941] Cos de text — Des de Raons, arran de la
+[x20 y967] nostra experiència en la dinamització de
+[x20 y993] l’Assemblea Ciutadana pel Clima de
+[x20 y1019] Barcelona i de l’Assemblea Ciutadana pel
+[x20 y1045] Clima de Catalunya, ens hem proposat obrir
+[x20 y1071] un espai de reflexió entre equips tècnics
+[x20 y1097] d’administracions públiques i professionals
+[x20 y1123] de la participació.
+[x20 y1181] Cos de text — El 15 d’octubre de 2024, al
+[x20 y1207] Canòdrom de Barcelona, en el marc del
+[x20 y1233] Fòrum sobre Deliberació, Creativitat i
+[x20 y1259] Democràcia, vam organitzar una jornada
+[x20 y1285] per intercanviar idees i experiències sobre
+[x20 y1311] aquestes metodologies.
+[x20 y1589] Presentació de la sessió · Fundació Platoniq
+[x20 y1637] Subtìtol  — El repte de la diversitat
+[x20 y1679] Cos de text — Actualment els processos
+[x20 y1705] participatius en l’àmbit local tenen el repte
+[x20 y1731] d’ampliar la diversitat de persones que
+[x20 y1757] participen i de tractar temàtiques que
+[x20 y1783] queden al calaix per por al conflicte o per
+[x20 y1809] manca de consens.
+[x20 y2087] Vídeo · Oliver Escobar sobre processos deliberatius
+[x20 y2137] Cos de text — Tot seguit vam compartir
+[x20 y2163] una taula rodona amb diferents expertes
+[x20 y2189] que van relatar la seva experiència en la
+[x20 y2215] implementació de metodologies
+[x20 y2241] deliberatives.
+[x20 y2519] Taula rodona · Fundació Platoniq
+[x20 y2600] Cita o idea clau — “Cal donar  / temps a la deliberació i abordar  / dilemes polítics concrets.”
+[x20 y2700] Idea compartida a la taula rodona
+[x20 y2783] Cos de text — Durant la taula rodona van
+[x20 y2809] aparèixer preguntes sobre com
+[x20 y2835] implementar adequadament aquestes
+[x20 y2861] metodologies. Les participants van
+[x20 y2887] destacar la necessitat de donar temps a la
+[x20 y2913] deliberació, abordar dilemes polítics
+[x20 y2939] concrets, crear comissions politico-
+[x20 y2965] tècniques i garantir que les solucions siguin
+[x20 y2991] aplicables.
+[x20 y3217] Intervenció 1 · Nom de l’experta · Fundació  / Platoniq
+[x292 y3217] Intervenció 2 · N / Platoniq
+[x20 y3283] Cos de text — Després d’escoltar les
+[x20 y3309] persones expertes vam dur a terme un
+[x20 y3335] tastet d’experiència deliberativa amb les
+[x20 y3361] persones assistents.
+[x20 y3637] Intervenció 1 · Nom de l’experta · Fundació Platoniq
+[x20 y3893] Intervenció 2 · Nom de l’experta · Fundació Platoniq
+[x20 y4163] Taules de debat sobre deliberació en el món local
+[x20 y4213] Cos de text — A través de les taules de
+[x20 y4239] treball es van definir fortaleses,
+[x20 y4265] oportunitats i necessitats dels processos
+[x20 y4291] deliberatius en el món local.
+[x20 y4347] Subtìtol  — Conclusions
+[x20 y4386] Subtìtol B — Claus per  / impulsar processos  / deliberatius en el món local
+[x20 y4538] 01. / Llistat  — Les recomanacions
+[x72 y4564] ciutadanes han de constituir un
+[x72 y4590] conjunt de valors acceptats per les
+[x72 y4616] participants i servir de base per
+[x72 y4642] desplegar polítiques públiques.
+[x20 y4733] 02. / Llistat  — Cal definir un dilema polític
+[x72 y4759] concret, que afecti les participants,
+[x72 y4785] generi controvèrsia i s’hagi d’abordar
+[x72 y4811] de manera complexa.
+[x20 y4902] 03. / Llistat  — És necessari disposar
+[x72 y4928] d’una comissió politico-tècnica i d’un
+[x72 y4954] mecanisme regulat que asseguri la
+[x72 y4980] implementació i continuïtat dels
+[x72 y5006] resultats.
+[x20 y5097] 04. / Llistat  — L’impuls del procés ha de
+[x72 y5123] ser divers i estar definit entre agents
+[x72 y5149] públics i socials.
+[x20 y5240] 05. / Llistat  — Cal sistematitzar l’avaluació
+[x72 y5266] per crear coneixement i recollir tant
+[x72 y5292] les discrepàncies com els consensos
+[x72 y5318] ciutadans.
+[x20 y5470] Parlem del vostre projecte
+[x39 y5513] Escriu-nos a hola@raons.coop
+[x20 y5585] Carrer de la Concòrdia 30 / Barcelona
+[x233 y5585] LinkedIn
+[x20 y5613] Canal de WhatsApp / 931 814 025 / Newsletter
+[x20 y5689] Serveis / Privacitat
+[x20 y5717] Transparència / Avís legal
+[x20 y5745] Monogràfics / Cookies
+[x20 y5796] raons.coop

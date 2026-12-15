@@ -1,0 +1,758 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía de inicio y uso · Sistema LMB</title>
+  <meta name="description" content="Explora una idea, construye desde cero o incorpora un proyecto existente. Aprende a trabajar con Kilo, retomar decisiones y usar el Sistema LMB, con panel opcional.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="barra">
+    <a class="marca" href="#inicio" aria-label="Sistema LMB. Volver al inicio">
+      <img src="logo.svg" alt="" width="46" height="36">
+      <span>Sistema LMB</span>
+    </a>
+    <nav class="menu" aria-label="Secciones de la guía">
+      <a href="#mapa">Dónde está todo</a>
+      <a href="#casos">Tres entradas</a>
+      <a href="#requisitos">Instalar</a>
+      <a href="#recorrido">El recorrido</a>
+      <a href="#pasos">Puesta en marcha</a>
+      <a href="#uso">Uso diario</a>
+      <a href="#agentes">Agentes</a>
+      <a href="#skills">Skills y recursos</a>
+      <a href="#pedir">Cómo pedir</a>
+      <a href="#ayuda">Ayuda</a>
+    </nav>
+    <button id="abrir-menu" class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-movil">
+      <span>Secciones</span>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="m5 7 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+    <div class="progreso" aria-hidden="true"><span id="barra-progreso"></span></div>
+  </header>
+
+  <div id="menu-movil" class="menu-movil" hidden>
+    <a href="#mapa">Dónde está todo</a>
+    <a href="#casos">Tres entradas</a>
+    <a href="#requisitos">Instalar</a>
+    <a href="#recorrido">El recorrido</a>
+    <a href="#pasos">Puesta en marcha</a>
+    <a href="#uso">Uso diario</a>
+    <a href="#agentes">Agentes</a>
+    <a href="#skills">Skills y recursos</a>
+    <a href="#pedir">Cómo pedir</a>
+    <a href="#ayuda">Ayuda</a>
+  </div>
+
+  <main id="contenido">
+
+    <section id="inicio" class="heroe">
+      <p class="etiqueta">Guía de inicio y uso</p>
+      <h1>Empieza y continúa tu proyecto con LMB.</h1>
+      <p class="entradilla">Puedes explorar una idea, construir desde cero o trabajar sobre lo que ya existe. Habla con el Jefe de Proyecto en Kilo: recuperará el contexto disponible y te orientará según lo que quieras conseguir, sea personal o comercial. Los acuerdos quedan en tus archivos; el panel es opcional.</p>
+      <div class="acciones">
+        <a class="boton principal" href="#pasos">Ponerlo en marcha</a>
+        <a class="boton secundario" href="#casos">Elegir por dónde empezar</a>
+      </div>
+      <ul class="datos" role="list">
+        <li><strong>A tu ritmo</strong><span>un paso cada vez</span></li>
+        <li><strong>Archivos locales</strong><span>el panel no necesita una nube</span></li>
+        <li><strong>Una carpeta</strong><span>todo lo de un proyecto junto</span></li>
+      </ul>
+    </section>
+
+    <section id="ruta" class="bloque" aria-labelledby="titulo-ruta">
+      <div class="aviso">
+        <h3 id="titulo-ruta">Si es tu primera vez, empieza por aquí</h3>
+        <p>Las tres herramientas son gratis y no necesitas tarjeta. El único coste posible es el modelo de IA que elijas, y puedes empezar con uno gratuito.</p>
+        <p><strong>1.</strong> Instala VS Code y la extensión Kilo Code.</p>
+        <p><strong>2.</strong> Descarga el ZIP y descomprímelo en una carpeta nueva con el nombre del proyecto.</p>
+        <p><strong>3.</strong> Abre esa carpeta en VS Code, elige <strong>Jefe de Proyecto</strong> y cuéntale qué quieres conseguir.</p>
+        <p><a href="#pasos">Ver los pasos detallados</a> · <a href="#requisitos">Instalar los programas</a></p>
+      </div>
+    </section>
+
+    <section id="mapa" class="bloque" aria-labelledby="titulo-mapa">
+      <div class="cabecera-bloque">
+        <p class="numero" aria-hidden="true">00</p>
+        <div>
+          <h2 id="titulo-mapa">Dónde vive cada cosa</h2>
+          <p class="ayuda">Recibes un ZIP que ya lleva el método. Lo extraes en una carpeta nueva y esa carpeta será tu proyecto. Puedes trabajar siempre en Kilo; el panel es opcional y solo está disponible si se incluyó en tu entrega.</p>
+        </div>
+      </div>
+
+      <div class="rejilla mapa">
+        <article class="tarjeta">
+          <p class="rol">Tu descarga</p>
+          <h3>El ZIP limpio</h3>
+          <p>Incluye el método, seis agentes, skills y esta guía. Hay entregas con panel y sin panel: ambas permiten trabajar en Kilo con los mismos agentes y documentos. No tienes que instalar una aplicación LMB ni conectarte a GitHub.</p>
+          <p class="detalle">Conserva el ZIP original para empezar otros proyectos. No uses una carpeta de cliente como plantilla.</p>
+        </article>
+
+        <article class="tarjeta">
+          <p class="rol">Tu proyecto</p>
+          <h3>Carpeta del proyecto</h3>
+          <p>Es la carpeta que acabas de extraer y renombrar. Lleva su método y, cuando trabajes, también tus documentos, tu <code>web/</code> si corresponde y tus entregables.</p>
+          <p class="detalle">Es la carpeta que abres en VS Code o en Kilo. Los agentes están dentro, por eso aparecen.</p>
+        </article>
+
+        <article class="tarjeta">
+          <p class="rol">El tablero</p>
+          <h3>Panel del proyecto (opcional)</h3>
+          <p>Si tu entrega incluye panel y su acceso, en Windows abre <code>abrir-panel.bat</code> dentro de la carpeta del proyecto. Necesita Node y mantener abierta su ventana; no crea otro proyecto ni requiere abrir Kilo. Cerebro consulta fuentes; Seguimiento trabaja sobre sus documentos y Documentos permite leer y editar. Encargos prepara trabajos documentales y revisa también encargos de código cuando tu versión los admita, sin arrancar IA. Los datos sensibles no se precargan.</p>
+          <p>También puedes pedir al Jefe que abra el panel o usar la tarea preparada de VS Code, si están incluidos. Sin panel, continúa en Kilo: no falta ninguna fase obligatoria.</p>
+          <p class="detalle">Puedes leer y editar documentos y fichas. No es otra copia de tus datos: guarda en los mismos archivos que usan los agentes.</p>
+        </article>
+      </div>
+
+      <div class="aviso">
+        <h3>La regla que evita el lío</h3>
+        <p><strong>Una carpeta, un proyecto.</strong> Abres la carpeta extraída completa en VS Code. Agentes y trabajo conviven ahí; no necesitas tener otra carpeta del sistema abierta. Para otro cliente, vuelve a extraer el ZIP limpio.</p>
+      </div>
+    </section>
+
+    <section id="casos" class="bloque" aria-labelledby="titulo-casos">
+      <div class="cabecera-bloque">
+        <p class="numero" aria-hidden="true">01</p>
+        <div>
+          <h2 id="titulo-casos">Tres maneras de entrar</h2>
+          <p class="ayuda">Elige según tu intención, no según el archivo que hayas descargado. Puede ser un proyecto personal o comercial; no tienes que decidir primero si necesita una web.</p>
+        </div>
+      </div>
+
+      <div class="selector" role="tablist" aria-label="Intención al entrar al sistema">
+        <button type="button" role="tab" id="tab-a" aria-controls="caso-a" aria-selected="false" data-caso="a">Explorar una idea</button>
+        <button type="button" role="tab" id="tab-b" aria-controls="caso-b" aria-selected="true" data-caso="b">Construir desde cero</button>
+        <button type="button" role="tab" id="tab-c" aria-controls="caso-c" aria-selected="false" data-caso="c">Proyecto existente</button>
+      </div>
+
+      <div id="caso-a" class="caso" role="tabpanel" aria-labelledby="tab-a" hidden>
+        <h3>Quiero saber si merece la pena</h3>
+        <p>Trae la idea y lo que todavía no sabes. El sistema te ayuda a entender para quién sería, qué resolvería, qué alternativas existen, si es viable y qué evidencia falta. Puede investigar posibilidades tecnológicas para valorar el proyecto, sin elegir un stack definitivo ni instalar nada por defecto.</p>
+        <div class="comando">
+          <code id="cmd-explorar">Tengo una idea para guardar y recuperar notas de lectura. Quiero explorar si me sería útil antes de construir. Ayúdame a valorar las alternativas y acordar qué necesitamos comprobar para decidir.</code>
+          <button type="button" class="copiar" data-copiar="cmd-explorar" aria-label="Copiar ejemplo para explorar una idea">Copiar</button>
+        </div>
+        <p class="detalle">La exploración puede alternar creatividad, negocio y tecnología sin cambiar de fase. Termina en un veredicto: viable, viable con condiciones, no recomendable o falta evidencia. Si una duda técnica condiciona la decisión, se propone una prueba pequeña y aislada, con su límite y lo que permitiría decidir. Los hallazgos quedan en <code>00-proyecto/exploracion.md</code> para reanudar sin empezar de cero. Pasar a construir se acuerda contigo; no sucede por haber hablado de una idea.</p>
+      </div>
+
+      <div id="caso-b" class="caso" role="tabpanel" aria-labelledby="tab-b">
+        <h3>Quiero construir una primera versión</h3>
+        <p>Es la entrada habitual cuando ya quieres hacerlo. El sistema entiende el resultado, las personas destinatarias y las restricciones; después acuerda contigo la primera versión, lo que queda fuera y cómo comprobar que funciona.</p>
+        <div class="comando">
+          <code id="cmd-construir">Quiero construir una aplicación para organizar mis notas de lectura. Ayúdame a definir el recorrido esencial y una primera versión. No tengo decidido el stack ni necesito una web por defecto.</code>
+          <button type="button" class="copiar" data-copiar="cmd-construir" aria-label="Copiar ejemplo para construir desde cero">Copiar</button>
+        </div>
+        <p class="detalle">La conversación puede llevar a estrategia, arquitectura, contenido, diseño y desarrollo según lo necesario. No tienes que completar todas las capacidades ni conocer sus nombres técnicos antes de empezar.</p>
+      </div>
+
+      <div id="caso-c" class="caso" role="tabpanel" aria-labelledby="tab-c" hidden>
+        <h3>Ya hay un negocio, producto o proyecto</h3>
+        <p>Puede existir una web, una app, una tienda o una operación sin web, aunque nunca haya utilizado LMB. Se aprovechan sus decisiones y materiales; se revisa solo lo pertinente con el acceso autorizado antes de decidir qué conservar o cambiar.</p>
+        <div class="comando">
+          <code id="cmd-existente">Ya tengo un proyecto en marcha y quiero mejorarlo. Empieza por entender su estado, sus materiales y mi objetivo. No rehagas ni migres nada por defecto; acordemos qué parte revisar y dónde puedes leer.</code>
+          <button type="button" class="copiar" data-copiar="cmd-existente" aria-label="Copiar ejemplo para incorporar un proyecto existente">Copiar</button>
+        </div>
+        <p class="detalle">La revisión inicial no autoriza a escribir en un producto en uso o publicado. La decisión puede ser continuar, mejorar una parte, rediseñar o migrar; tener algo existente no obliga a rehacerlo.</p>
+      </div>
+      <p class="nota">Retomar una carpeta LMB y actualizar el método son operaciones distintas de estas tres entradas. Si ya hay acuerdos guardados, se recuperan sin repetir toda la entrevista. Consulta <a href="#uso">el uso diario</a> o <a href="#actualizar">cómo actualizar paso a paso</a>, sin arrastrar el core nuevo sobre tu trabajo.</p>
+    </section>
+
+    <section id="requisitos" class="bloque" aria-labelledby="titulo-requisitos">
+      <div class="cabecera-bloque">
+        <p class="numero" aria-hidden="true">02</p>
+        <div>
+          <h2 id="titulo-requisitos">Lo que hay que instalar</h2>
+          <p class="ayuda">Para empezar necesitas dos programas gratis: VS Code y la extensión Kilo Code. Node.js solo hace falta para el panel y las utilidades locales. No hay que instalar ninguna aplicación de LMB ni conectar nada a GitHub.</p>
+        </div>
+      </div>
+
+      <div class="rejilla requisitos">
+        <article class="tarjeta">
+          <h3>VS Code y Kilo</h3>
+          <p>Instala VS Code. Dentro, abre <strong>Extensiones</strong>, busca <strong>Kilo Code</strong> e instálalo. Abre Kilo, crea una cuenta gratuita y elige un modelo libre (Auto Free) para empezar: no hace falta tarjeta.</p>
+          <a href="https://code.visualstudio.com/Download" target="_blank" rel="noopener noreferrer">Descargar VS Code</a>
+          <p class="detalle">VS Code, Kilo y Node son gratis. Los modelos gratuitos tienen límite y pueden registrar los datos: para proyectos de clientes, usa uno de pago o tu propia clave. <a href="https://kilo.ai/" target="_blank" rel="noopener noreferrer">Sitio oficial de Kilo</a>.</p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Node.js LTS (opcional)</h3>
+          <p>Solo lo necesitas para el panel y las utilidades locales; no para conversar con los agentes. Recomendado: Node.js 24 LTS.</p>
+          <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Descargar Node.js</a>
+          <p class="detalle">No tienes que aprender sus comandos: el agente o la tarea preparada de VS Code lo ejecutan por ti. Instalar Node no es configurar un modelo de IA.</p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Un navegador moderno</h3>
+          <p>Usa un navegador actualizado en el mismo equipo donde tienes el proyecto.</p>
+          <p class="detalle">El panel se adapta a pantallas estrechas, pero su dirección local no da acceso a otros equipos ni a tu teléfono por la red.</p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Una carpeta por proyecto</h3>
+          <p>Guarda cada carpeta extraída en una ubicación estable. No la uses dentro del ZIP ni la mezcles con otro cliente.</p>
+          <p class="detalle">No copies carpetas de clientes para empezar otro trabajo: contienen sus datos y decisiones. Usa siempre el ZIP limpio.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="recorrido" class="bloque" aria-labelledby="titulo-recorrido">
+      <div class="cabecera-bloque">
+        <p class="numero" aria-hidden="true">03</p>
+        <div>
+          <h2 id="titulo-recorrido">El recorrido según lo que falte</h2>
+          <p class="ayuda">Al construir, estas son las responsabilidades habituales. Explorar puede terminar en una decisión sin construir; en un proyecto existente se reutiliza lo válido. Los acuerdos se conservan en archivos, con panel o sin él.</p>
+        </div>
+      </div>
+
+      <ol class="flujo">
+        <li class="flujo-paso">
+          <span class="flujo-numero" aria-hidden="true">1</span>
+          <h3>Hablas con el Jefe de Proyecto</h3>
+          <p>Le cuentas qué tienes y qué quieres conseguir. Él decide si es un ajuste rápido o un proyecto completo, y qué especialista hace falta.</p>
+        </li>
+        <li class="flujo-paso">
+          <span class="flujo-numero" aria-hidden="true">2</span>
+          <h3>El Estratega aclara lo que falta</h3>
+          <p>Pregunta por finalidad, personas, experiencia y recorrido cuando falta ese contexto. Si existe finalidad comercial profundiza en oferta y compradores. Aprovecha respuestas y fuentes previas; devuelve una síntesis para validar sin imponer web, venta o tecnología.</p>
+        </li>
+        <li class="flujo-paso">
+          <span class="flujo-numero" aria-hidden="true">3</span>
+          <h3>Validas lo que ha entendido</h3>
+          <p>Separa hechos declarados, hipótesis y huecos. Corriges lo que esté mal antes de comprometer recursos. Una simulación de personas no es investigación real.</p>
+        </li>
+        <li class="flujo-paso">
+          <span class="flujo-numero" aria-hidden="true">4</span>
+          <h3>Se eligen canales y el siguiente frente</h3>
+          <p>El Estratega propone los canales necesarios; durante la exploración ya puede investigar opciones tecnológicas, pero el Arquitecto contrasta requisitos y decide el stack cuando hay base suficiente. Si falta marca, el Creativo la propone tras estrategia y personas, sin rehacer la existente. El Jefe prioriza: una app, una cuenta o una prueba manual pueden ir antes que una web.</p>
+        </li>
+        <li class="flujo-paso">
+          <span class="flujo-numero" aria-hidden="true">5</span>
+          <h3>Se construye y se comprueba</h3>
+          <p>El Redactor escribe y el Desarrollador implementa por partes, con pruebas y tu visto bueno en los puntos importantes.</p>
+        </li>
+      </ol>
+
+      <p class="nota">Un cambio pequeño no recorre todo esto: el Jefe lo resuelve directamente. Y si ya tienes una auditoría, una estructura o un diseño de antes, se reutilizan en lugar de repetir la entrevista.</p>
+      <p class="nota">Después sigues operando el mismo proyecto: «retomemos la prioridad», «prepara una pieza para este canal» o «documenta este procedimiento manual». Cerrar sesión conserva un checkpoint, no finaliza el negocio ni activa recordatorios. Un guion no es vídeo producido y un workflow no requiere n8n.</p>
+    </section>
+
+    <section id="pasos" class="bloque" aria-labelledby="titulo-pasos">
+      <div class="cabecera-bloque">
+        <p class="numero" aria-hidden="true">04</p>
+        <div>
+          <h2 id="titulo-pasos">Puesta en marcha</h2>
+          <p class="ayuda">Preparación para una carpeta nueva. Hazlo en este orden la primera vez; si ya trabajas con LMB, ve al uso diario. Las marcas se guardan en este navegador: no miden tu avance ni aprueban decisiones.</p>
+        </div>
+      </div>
+
+      <div class="progreso-pasos">
+        <div class="medidor" role="progressbar" aria-labelledby="titulo-pasos" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="medidor">
+          <span id="medidor-relleno"></span>
+        </div>
+        <p id="medidor-texto" aria-live="polite">0 de 6 pasos completados</p>
+      </div>
+
+      <ol class="pasos">
+        <li class="paso" data-paso="1">
+          <div class="paso-cabecera">
+            <span class="paso-numero">1</span>
+            <h3>Instala VS Code y Kilo</h3>
+          </div>
+          <p>Instala VS Code y, dentro, abre <strong>Extensiones</strong>, busca <strong>Kilo Code</strong> e instálalo. Abre Kilo, crea una cuenta gratuita y elige un modelo libre (Auto Free). No hace falta tarjeta.</p>
+          <p class="detalle">Las claves y el modelo se configuran en Kilo, nunca en documentos del proyecto. Al usar IA, el contexto que compartas puede enviarse al proveedor que elijas.</p>
+          <label class="marcar"><input type="checkbox" data-hecho="1"> Tengo VS Code y Kilo</label>
+        </li>
+
+        <li class="paso" data-paso="2">
+          <div class="paso-cabecera">
+            <span class="paso-numero">2</span>
+            <h3>Instala Node si lo vas a usar</h3>
+          </div>
+          <p>Solo si vas a usar el panel o las utilidades locales. Descarga Node.js LTS, instálalo y vuelve a abrir VS Code. Para conversar con los agentes no hace falta.</p>
+          <label class="marcar"><input type="checkbox" data-hecho="2"> Tengo Node si lo voy a usar</label>
+        </li>
+
+        <li class="paso" data-paso="3">
+          <div class="paso-cabecera">
+            <span class="paso-numero">3</span>
+            <h3>Descarga y descomprime</h3>
+          </div>
+          <p>Descarga el ZIP desde el área de alumnos o el canal del workshop. En Windows, clic derecho → <strong>Extraer todo</strong>. Trabaja con la carpeta extraída, no desde dentro del ZIP.</p>
+          <p>Guárdala en una ubicación estable. No la extraigas sobre una carpeta de cliente existente.</p>
+          <label class="marcar"><input type="checkbox" data-hecho="3"> Ya la tengo colocada</label>
+        </li>
+
+        <li class="paso" data-paso="4">
+          <div class="paso-cabecera">
+            <span class="paso-numero">4</span>
+            <h3>Abre la carpeta y habla con el Jefe</h3>
+          </div>
+          <p>Renombra la carpeta con el nombre de tu proyecto. En VS Code elige <strong>Archivo → Abrir carpeta</strong>, selecciona el proyecto creado y abre Kilo. Selecciona <strong>Jefe de Proyecto</strong> y cuéntale qué quieres conseguir.</p>
+          <div class="comando">
+            <code id="cmd-primer-encargo">Quiero empezar un proyecto. Tengo [tu situación] y quiero conseguir [resultado]. No construyas nada todavía: ayúdame a aclarar el propósito, las personas y el recorrido, y dime cómo seguimos.</code>
+            <button type="button" class="copiar" data-copiar="cmd-primer-encargo" aria-label="Copiar el mensaje para empezar">Copiar</button>
+          </div>
+          <p class="detalle">Puedes usar uno de los mensajes de las tres entradas. No hace falta indicar la ruta de la carpeta que ya tienes abierta; para materiales externos, acuerda dónde se puede leer. No compartas credenciales en la conversación.</p>
+          <label class="marcar"><input type="checkbox" data-hecho="4"> He abierto la carpeta y he pedido empezar</label>
+        </li>
+
+        <li class="paso" data-paso="5">
+          <div class="paso-cabecera">
+            <span class="paso-numero">5</span>
+            <h3>Aclara lo que falta</h3>
+          </div>
+          <p>Cuando haga falta descubrimiento, el Jefe da paso al Estratega. Responde con lo que sepas y señala las dudas. Si ya hay contexto suficiente, puede bastar una revisión; no tienes que repetir una entrevista completa.</p>
+          <p class="detalle">Lee la síntesis y corrige lo que no encaje. Validar lo entendido no aprueba automáticamente una solución, un presupuesto o una publicación.</p>
+          <label class="marcar"><input type="checkbox" data-hecho="5"> He revisado lo que se ha entendido</label>
+        </li>
+
+        <li class="paso" data-paso="6">
+          <div class="paso-cabecera">
+            <span class="paso-numero">6</span>
+            <h3>Guarda lo acordado</h3>
+          </div>
+          <p>Pide al Jefe que conserve el acuerdo y el estado en los archivos del proyecto: no necesitas un panel para ello. Si tu entrega incluye panel, en Windows <code>abrir-panel.bat</code> lo abre sobre esta misma carpeta sin crear otro proyecto. Mantén abierta su ventana; ciérrala o pulsa Ctrl+C para detenerlo. Con panel también puedes pedírselo al Jefe o usar la tarea <strong>LMB: abrir panel de este proyecto</strong> de VS Code.</p>
+          <p class="detalle">El contexto es opcional: no necesitas rellenar un formulario antes de hablar. Los cambios se guardan en los archivos del proyecto. Un guardado no significa que hayas aprobado una fase ni publicado nada.</p>
+          <label class="marcar"><input type="checkbox" data-hecho="6"> He guardado lo acordado</label>
+        </li>
+      </ol>
+
+      <button id="reiniciar" class="boton texto" type="button">Reiniciar mi progreso</button>
+    </section>
+
+    <section id="uso" class="bloque" aria-labelledby="titulo-uso">
+      <div class="cabecera-bloque">
+        <p class="numero" aria-hidden="true">05</p>
+        <div>
+          <h2 id="titulo-uso">Qué puedes hacer en el día a día</h2>
+          <p class="ayuda">Pide el trabajo que necesitas y señala sus fuentes. Estos ejemplos son peticiones para Kilo, no botones que ejecuten una IA desde esta guía o el panel.</p>
+        </div>
+      </div>
+      <div class="acordeon">
+        <details id="uso-retomar">
+          <summary>Retomar, guardar una idea y cerrar una sesión</summary>
+          <p>Abre la carpeta concreta del proyecto, la que contiene el método y sus documentos, no solo una subcarpeta web. Pide al Jefe que relea el estado y las fuentes pertinentes antes de continuar.</p>
+          <p class="cita">«Retomemos la prioridad acordada. Revisa lo que cambió desde la última sesión y propón el siguiente paso sin rehacer el trabajo validado.»</p>
+          <p>Una idea nueva puede anotarse como idea, sin convertirla en alcance aprobado. Al cerrar un bloque relevante, pide guardar qué se decidió, qué cambió y dónde se continúa. El estado resume y enlaza las fuentes: no sustituye perfiles, oferta o documentos. No implica recordatorios automáticos ni que el proyecto haya terminado.</p>
+          <p>Si tienes panel, Cerebro y Seguimiento ayudan a consultar esas mismas fuentes; no necesitas abrirlo para retomar en Kilo.</p>
+        </details>
+        <details id="uso-comercial">
+          <summary>Trabajar oferta, monetización y marketing</summary>
+          <p>Explica qué quieres conseguir y aporta la oferta, materiales o resultados que ya tengas. El Estratega puede trabajar qué vender, a quién y cómo plantear el cobro, separar hipótesis de condiciones vigentes y preparar una acción comercial con sus materiales. Redactor y Desarrollador intervienen cuando la pieza o el canal lo requieren.</p>
+          <p class="cita">«Quiero revisar cómo monetizar este producto. Usa la oferta y las fuentes disponibles, distingue ingresos, costes y beneficio, y propón una acción de captación con el material necesario. No cambies precios reales ni envíes nada todavía.»</p>
+          <p>Acuerda destinatario, oferta, canal, recursos y qué permitiría revisar la acción. Si ya hay datos autorizados, se pueden contrastar exposición, respuesta, compra y uso; los datos ausentes no son cero. El sistema no garantiza ventas ni tiene una captación o retención automática universal: esas acciones se desarrollan según el caso y sus permisos.</p>
+          <p>No hace falta abrir finanzas, conectar cuentas o montar una web para toda pregunta comercial. Publicar, contactar, cobrar o cambiar una oferta en uso necesitan el alcance correspondiente.</p>
+        </details>
+        <details id="uso-textos">
+          <summary>Crear una pieza o revisar un texto poco natural</summary>
+          <p>Indica el material, su destinatario, el medio y lo que debe conservarse. El Redactor usa la voz y las fuentes del proyecto; no exporta el tono de otro negocio ni convierte una previsión en una promesa.</p>
+          <div class="comando">
+            <code id="cmd-textos">Revisa este texto: suena genérico. Señala lo que dificulta entenderlo y propón una versión más natural, conservando hechos, condiciones, enlaces y voz. No añadas servicios ni publiques nada.</code>
+            <button type="button" class="copiar" data-copiar="cmd-textos" aria-label="Copiar ejemplo de revisión de textos">Copiar</button>
+          </div>
+          <p>La capacidad <code>revisar-textos</code> sirve para web, interfaz, correo, redes, guiones o documentación. No es un detector de autoría ni promete superar detectores. Puedes pedir diagnóstico, propuesta o aplicación en la fuente concreta: una propuesta no la sustituye; aplicar dentro del alcance no significa publicar.</p>
+        </details>
+        <details id="uso-editabilidad">
+          <summary>Hacer editable el contenido sin cambiar el diseño</summary>
+          <p>Dilo al plantear las primeras secciones o wireframes. También puedes pedirlo después, sobre una maqueta, un desarrollo o una web publicada; se revisa la parte afectada sin reiniciar todo el proyecto.</p>
+          <p class="cita">«Quiero que el cliente pueda editar esta sección sin tocar el diseño: introducción, galería y cronología. Acordemos si puede añadir, borrar y reordenar elementos, y dónde se editará cada dato.»</p>
+          <p>El Arquitecto concreta qué contenido edita cada persona, su propietario y sus límites; el responsable técnico implementa la interfaz y las lecturas cuando esté autorizado. Cada componente puede necesitar varios campos con tipos adecuados: no se guarda todo en un bloque de HTML por comodidad.</p>
+          <p>En WordPress se reutilizan los datos nativos y el gestor existente: JetEngine con JetEngine, ACF con ACF. La falta de MCP no justifica sustituirlo por campos paralelos. En otro stack se aprovechan su modelo, CMS o panel reales. El editor de documentos de LMB no es el backend del producto, y una maqueta no demuestra guardado o permisos.</p>
+        </details>
+        <details id="uso-canales">
+          <summary>Preparar contenido por canal o documentar un procedimiento</summary>
+          <p>Web, tienda, app, redes y newsletter pueden formar parte del mismo proyecto. Pide una pieza para un canal elegido con su objetivo y materiales, sin rehacer la voz o la estrategia válidas. Una cuenta no necesita una carpeta nueva.</p>
+          <p class="cita">«Prepara un correo para este canal usando la oferta vigente y el tono acordado. Déjalo como borrador; conserva las condiciones y señala los datos que falten.»</p>
+          <p>Para una operación repetida, describe primero cómo se hace hoy. El sistema puede documentar pasos manuales, validaciones y punto de reanudación. Solo se plantea automatizar cuando aporta; un workflow escrito no activa n8n, envía correos ni conecta servicios. Un guion tampoco es un vídeo o audio ya producido.</p>
+        </details>
+        <details id="uso-perfiles">
+          <summary>Crear y consultar perfiles, y hacer repreguntas</summary>
+          <p>Indica qué fichas usar, el material y la pregunta. Puedes pedirlo en Kilo mediante <code>/lmb-consultar-perfiles</code>; no necesitas aprender sus datos internos.</p>
+          <p>Antes de consultar, puedes crear o editar las fichas. En el panel, <strong>Perfiles → Añadir perfil</strong> (o pide al Estratega que las derive de una auditoría o descubrimiento). Cada ficha recoge nombre, situación, necesidades, papel (<strong>usuario</strong>, <strong>decisor</strong> o <strong>pagador</strong>), incertidumbres, alternativas, restricciones, criterios de compra y grupos, y declara su <strong>origen</strong>: hipótesis por contrastar, información declarada por ti, observación registrada o ejemplo ficticio. Ese origen se conserva con la versión: una hipótesis no es una entrevista y una simulación no es una venta. Las fichas viven en <code>00-proyecto/lmb/profiles/</code> y el punto de partida en <code>00-proyecto/lmb/context.json</code>: primero guarda el <strong>Contexto</strong> (Contexto → guardar) si aún no existe. Los perfiles archivados quedan fuera de las consultas por defecto; no se borran.</p>
+          <p class="cita">«Consulta estos dos perfiles simulados sobre esta propuesta. Separa sus respuestas, explica qué no saben y conserva las contradicciones. Después quiero repreguntar sobre el punto que no hayan entendido.»</p>
+          <p>Con panel compatible, en Perfiles abre <strong>Historial de consultas</strong>, revela temporalmente los datos privados y elige ver los turnos de esa ficha. La vista distingue pregunta inicial y repregunta, origen y cambios de fuente. Preparar una consulta o repregunta copia referencias para continuar en Kilo; no llama al modelo. Los archivados requieren mostrar archivados y no ofrecen esa continuidad.</p>
+          <p>Las respuestas son simulaciones, no entrevistas, clientes reales o validación de mercado. No actualizan la ficha por sí solas. Si no hay contextos separados comprobados, se declara modo conjunto; un Task no es un sandbox. Si cambia una ficha o material, se revisa antes de mezclar versiones.</p>
+        </details>
+        <details id="uso-encargos">
+          <summary>Preparar y revisar encargos documentales o de código</summary>
+          <p>Cuando convenga un mandato trazable, en Encargos puedes preparar un documento nuevo y declarar su alcance. Continúa en la sesión Kilo de esa carpeta con la instrucción preparada o <code>/lmb-encargos ID</code>. La conversación directa con los agentes sigue siendo válida; no todo ajuste necesita un encargo registrado.</p>
+          <p>Los encargos de <strong>código local</strong> tienen preparación explícita con el agente o sus herramientas de datos, no el formulario documental. Enumeran archivos, acciones de crear o modificar y base inicial; el panel permite revisarlos, sin abrir código como MD/CSV. La autorización registrada no concede permisos reales de las herramientas ni ejecuta el programa.</p>
+          <p>Resultado disponible, revisión y aceptación son estados distintos. Un resultado de código registra huellas y deja la verificación funcional como no realizada: aceptarlo exige reconocer ese límite. Comprobar o ejecutar el proyecto requiere su propio entorno y autorización.</p>
+          <p>Si hubo una interrupción, no repitas cambios por una respuesta perdida. Pide revisar los efectos: cancelar solicita parar, no mata procesos ni revierte archivos. Un intento de código conserva la reserva de su raíz hasta aceptación o reconciliación supervisada. Reconciliar exige revisar las huellas actuales y declarar que el ejecutor está realmente detenido; conserva la evidencia y cierra sin rollback. Si no puedes confirmar la parada o los archivos no son contrastables, detente y pide revisión.</p>
+        </details>
+      </div>
+      <p class="nota">Las ideas del plan de mejoras de producto siguen siendo propuestas hasta su aplicación. Estos recorridos explican capacidades actuales; no prometen un asistente autónomo en el panel, una vista nueva de canales o una nueva versión distribuida.</p>
+    </section>
+
+    <section id="agentes" class="bloque" aria-labelledby="titulo-agentes">
+      <div class="cabecera-bloque">
+        <p class="numero" aria-hidden="true">06</p>
+        <div>
+          <h2 id="titulo-agentes">Los seis agentes</h2>
+          <p class="ayuda">No tienes que elegirlos tú: el Jefe de Proyecto reparte el trabajo. El orden habitual es Jefe, Estratega, tú validas, y después Arquitecto, Creativo, Redactor y Desarrollador según haga falta. No es una cadena obligatoria.</p>
+        </div>
+      </div>
+
+      <div class="filtros" role="group" aria-label="Filtrar agentes por necesidad">
+        <button type="button" class="chip activo" data-filtro="todos">Todos</button>
+        <button type="button" class="chip" data-filtro="orden">Ordenar el proyecto</button>
+        <button type="button" class="chip" data-filtro="negocio">Vender mejor</button>
+        <button type="button" class="chip" data-filtro="construir">Construir</button>
+        <button type="button" class="chip" data-filtro="mirar">Que se vea bien</button>
+        <button type="button" class="chip" data-filtro="escribir">Escribir</button>
+      </div>
+
+      <div class="rejilla agentes" id="lista-agentes">
+        <article class="tarjeta agente" data-necesidades="orden negocio construir mirar escribir">
+          <p class="rol">Coordina</p>
+          <h3>Jefe de Proyecto</h3>
+          <p class="para">Para empezar, ordenar y saber qué toca ahora. Es tu interlocutor principal.</p>
+          <dl>
+            <dt>Qué hace</dt><dd>Entiende tu situación, decide si algo es un ajuste rápido o un encargo, reparte el trabajo y junta el resultado.</dd>
+            <dt>Qué te devuelve</dt><dd>Un resultado concreto, qué se ha comprobado y qué queda pendiente o bloqueado.</dd>
+          </dl>
+        </article>
+
+        <article class="tarjeta agente" data-necesidades="negocio orden">
+          <p class="rol">Estrategia</p>
+          <h3>Estratega</h3>
+          <p class="para">Para entender finalidad, personas y recorrido. Conduce el descubrimiento, también fuera de proyectos comerciales.</p>
+          <dl>
+            <dt>Qué hace</dt><dd>Descubre, separa hechos de suposiciones y propone canales. Si procede, revisa oferta y prueba comercial o un registro manual sensible, sin conectar bancos, cambiar precios ni sustituir consejo profesional.</dd>
+            <dt>Qué te devuelve</dt><dd>Conclusiones con fuente e incertidumbre, y una recomendación con siguiente paso y criterio de revisión.</dd>
+          </dl>
+        </article>
+
+        <article class="tarjeta agente" data-necesidades="construir orden">
+          <p class="rol">Arquitectura</p>
+          <h3>Arquitecto</h3>
+          <p class="para">Para decidir flujos, estados, datos y tecnología según el producto, no solo páginas web.</p>
+          <dl>
+            <dt>Qué hace</dt><dd>Convierte lo acordado en flujos, datos y stack; define qué contenido podrá editar cada actor sin tocar el diseño, con SEO técnico cuando aporta.</dd>
+            <dt>Qué te devuelve</dt><dd>Decisiones justificadas y un plan que otro puede implementar sin adivinar.</dd>
+          </dl>
+        </article>
+
+        <article class="tarjeta agente" data-necesidades="mirar construir">
+          <p class="rol">Diseño</p>
+          <h3>Creativo</h3>
+          <p class="para">Para que el proyecto tenga una identidad y se vea coherente, no genérico.</p>
+          <dl>
+            <dt>Qué hace</dt><dd>Conserva la identidad válida o propone naming y logo si faltan; aplica dirección de arte y contrato visual cuando el medio lo necesita. Un nombre o logo propuesto no acredita derechos ni aprobación.</dd>
+            <dt>Qué te devuelve</dt><dd>Reglas visuales claras y comprobables, no una lista de gustos.</dd>
+          </dl>
+        </article>
+
+        <article class="tarjeta agente" data-necesidades="escribir negocio">
+          <p class="rol">Contenido</p>
+          <h3>Redactor</h3>
+          <p class="para">Para voz común, fichas editoriales y piezas por canal: página, carta, guion de audio o short.</p>
+          <dl>
+            <dt>Qué hace</dt><dd>Escribe, revisa textos genéricos o artificiales y aplica lo acordado, respetando voz, hechos y estructura existentes.</dd>
+            <dt>Qué te devuelve</dt><dd>Textos listos para usar y lo que falta por decidir, sin inventar datos del negocio.</dd>
+          </dl>
+        </article>
+
+        <article class="tarjeta agente" data-necesidades="construir mirar">
+          <p class="rol">Implementación</p>
+          <h3>Desarrollador</h3>
+          <p class="para">Para implementar y probar web, WordPress, app, CLI o servicio según el stack elegido; integrar y publicar solo con autorización.</p>
+          <dl>
+            <dt>Qué hace</dt><dd>Prepara el entorno, implementa, prueba y deja el proyecto listo; publica solo cuando lo autorizas.</dd>
+            <dt>Qué te devuelve</dt><dd>Cambios aplicados con su verificación y los límites reales de lo probado.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="bloque" aria-labelledby="titulo-skills">
+      <div class="cabecera-bloque">
+        <p class="numero" aria-hidden="true">07</p>
+        <div>
+          <h2 id="titulo-skills">Skills y recursos rápidos</h2>
+          <p class="ayuda">Una selección por necesidad. Puedes pedir el trabajo en lenguaje corriente; no tienes que memorizar estos nombres ni activar todas las skills para empezar.</p>
+        </div>
+      </div>
+      <div class="rejilla requisitos">
+        <article class="tarjeta">
+          <h3>Agentes y skills</h3>
+          <p>El <strong>agente</strong> es el responsable con el que trabajas: Jefe, Estratega, Arquitecto, Creativo, Redactor o Desarrollador. Una <strong>skill</strong> contiene instrucciones y criterios para una tarea concreta que el agente puede necesitar.</p>
+          <p>Leer una skill no instala herramientas ni prueba una capacidad. Aplicarla depende del encargo, el stack, los accesos y los permisos reales; no es una licencia para publicar o modificar datos vivos.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Comandos y archivos</h3>
+          <p>Un <strong>comando</strong> como <code>/lmb-seguimiento</code> es una entrada preparada para Kilo, no una orden de terminal. Puedes pedir lo mismo con una frase si no recuerdas el nombre.</p>
+          <p>Los <strong>archivos del proyecto</strong> conservan contenido, decisiones y estado. Método y skills indican cómo trabajar; no sustituyen esas fuentes. El panel opcional es otra vista, no una memoria distinta.</p>
+        </article>
+      </div>
+      <p class="detalle">Puedes pedir «usa la skill revisar-textos para este correo» o describir el resultado que buscas. Los enlaces siguientes abren la ficha de instrucciones incluida en tu carpeta: son referencias para profundizar, no botones de ejecución. Si una skill no está en tu descarga, revisa su versión con el Jefe; no hace falta copiar configuración o instalar otra biblioteca por tu cuenta.</p>
+      <div class="acordeon">
+        <details>
+          <summary>Empezar o incorporar lo que ya existe</summary>
+          <ul>
+            <li><a href="../.kilo/skills/iniciar-proyecto/SKILL.md"><code>iniciar-proyecto</code></a>: orientar la entrada y acordar qué recorrido tiene sentido.</li>
+            <li><a href="../.kilo/skills/descubrimiento-proyecto/SKILL.md"><code>descubrimiento-proyecto</code></a>: entender finalidad, personas, experiencia y dudas antes de elegir solución.</li>
+            <li><a href="../.kilo/skills/incorporar-proyecto-existente/SKILL.md"><code>incorporar-proyecto-existente</code></a>: levantar lo real y decidir qué conservar o mejorar, sin rehacer por defecto.</li>
+          </ul>
+          <p>Petición posible: «Quiero explorar esta idea antes de invertir en construirla». Las <a href="#casos">tres entradas</a> explican cuándo usar cada recorrido.</p>
+        </details>
+        <details>
+          <summary>Priorizar, retomar y gestionar cambios</summary>
+          <ul>
+            <li><a href="../.kilo/skills/priorizar-proyecto/SKILL.md"><code>priorizar-proyecto</code></a>: comparar frentes y recomendar el siguiente trabajo según resultado y dependencias.</li>
+            <li><a href="../.kilo/skills/operar-proyecto/SKILL.md"><code>operar-proyecto</code></a> y <a href="../.kilo/skills/revision-estado/SKILL.md"><code>revision-estado</code></a>: preparar o cerrar una sesión y recuperar memoria desde las fuentes.</li>
+            <li><a href="../.kilo/skills/cambio-alcance/SKILL.md"><code>cambio-alcance</code></a>: tratar un cambio estructural sin dar por aprobada una idea nueva.</li>
+          </ul>
+          <p>Petición posible: «Compara esta idea nueva con la prioridad actual y dime qué retrasa o sustituye». Un ajuste pequeño no necesita activar un proceso estructural.</p>
+        </details>
+        <details>
+          <summary>Revisar negocio, oferta y evidencia comercial</summary>
+          <ul>
+            <li><a href="../.kilo/skills/auditoria-negocio/SKILL.md"><code>auditoria-negocio</code></a>: profundizar en la realidad comercial que todavía falte entender.</li>
+            <li><a href="../.kilo/skills/comercial-revision/SKILL.md"><code>comercial-revision</code></a>: trabajar oferta, acción y revisión de resultados con fuentes e incertidumbre.</li>
+            <li><a href="../.kilo/skills/consulta-perfiles/SKILL.md"><code>consulta-perfiles</code></a>: explorar reacciones simuladas sin convertirlas en investigación real.</li>
+          </ul>
+          <p>Petición posible: «Contrasta esta oferta y prepara una acción comercial con sus materiales». Ver <a href="#uso-comercial">marketing y monetización</a>; no se conectan cuentas, cambian precios o leen cifras por rutina.</p>
+        </details>
+        <details>
+          <summary>Definir producto, datos y contenido editable</summary>
+          <ul>
+            <li><a href="../.kilo/skills/arquitectura-sistema/SKILL.md"><code>arquitectura-sistema</code></a>: flujos, estados, entidades e interfaces antes de decidir tecnología.</li>
+            <li><a href="../.kilo/skills/definir-editabilidad/SKILL.md"><code>definir-editabilidad</code></a>: acordar qué puede editar cada actor, dónde y con qué operaciones.</li>
+            <li><a href="../.kilo/skills/arquitectura-datos/SKILL.md"><code>arquitectura-datos</code></a>: traducir requisitos a campos, relaciones y vistas cuando el componente es WordPress.</li>
+          </ul>
+          <p>Petición posible: «Define este recorrido y qué contenido podrá mantener el cliente, sin imponer un CMS ni tocar todavía el producto».</p>
+        </details>
+        <details>
+          <summary>Escribir contenido y revisar su voz</summary>
+          <ul>
+            <li><a href="../.kilo/skills/contenido-editorial/SKILL.md"><code>contenido-editorial</code></a>: voz común, fichas de canal y piezas multicanal.</li>
+            <li><a href="../.kilo/skills/contenido-pagina/SKILL.md"><code>contenido-pagina</code></a>: contenido de las páginas solicitadas y aplicación cuando corresponda.</li>
+            <li><a href="../.kilo/skills/revisar-textos/SKILL.md"><code>revisar-textos</code></a>: corregir texto genérico o artificial conservando voz, hechos y condiciones.</li>
+          </ul>
+          <p>Petición posible: «Prepara esta pieza para el canal elegido con el tono vigente». Si buscas revisar un texto existente, usa el <a href="#uso-textos">ejemplo de revisión editorial</a>.</p>
+        </details>
+        <details>
+          <summary>Marca, diseño, maquetas y revisión visual</summary>
+          <ul>
+            <li><a href="../.kilo/skills/crear-marca/SKILL.md"><code>crear-marca</code></a> y <a href="../.kilo/skills/direccion-arte/SKILL.md"><code>direccion-arte</code></a>: identidad cuando haga falta y criterio visual desde las fuentes.</li>
+            <li><a href="../.kilo/skills/wireframes/SKILL.md"><code>wireframes</code></a> y <a href="../.kilo/skills/crear-maqueta-template/SKILL.md"><code>crear-maqueta-template</code></a>: estructura y representación de las piezas solicitadas.</li>
+            <li><a href="../.kilo/skills/auditar-ui/SKILL.md"><code>auditar-ui</code></a> y <a href="../.kilo/skills/revisar-fidelidad-visual/SKILL.md"><code>revisar-fidelidad-visual</code></a>: revisar el render y contrastarlo con la intención visual acordada.</li>
+            <li><a href="../.kilo/skills/revisar-motion/SKILL.md"><code>revisar-motion</code></a>: revisar animaciones cuando aporten, sin hacer obligatorio el movimiento.</li>
+          </ul>
+          <p>Petición posible: «Conserva la marca y maqueta esta sección con el contrato visual existente». Una propuesta gráfica no acredita derechos ni aprobación humana.</p>
+        </details>
+        <details>
+          <summary>Implementar y trabajar con WordPress cuando esté elegido</summary>
+          <ul>
+            <li><a href="../.kilo/skills/preparar-entorno-proyecto/SKILL.md"><code>preparar-entorno-proyecto</code></a> y <a href="../.kilo/skills/implementar-incremento/SKILL.md"><code>implementar-incremento</code></a>: entorno e incremento de app, CLI, servicio o web, según lo autorizado.</li>
+            <li><a href="../.kilo/skills/auditar-web-existente/SKILL.md"><code>auditar-web-existente</code></a>: revisar una web existente y ejecutar solo el alcance acordado.</li>
+            <li><a href="../.kilo/skills/verificar-wordpress/SKILL.md"><code>verificar-wordpress</code></a>, <a href="../.kilo/skills/implementar-backend-wordpress/SKILL.md"><code>implementar-backend-wordpress</code></a> y <a href="../.kilo/skills/mantenimiento-wordpress/SKILL.md"><code>mantenimiento-wordpress</code></a>: estructura y operación específicas de WordPress.</li>
+          </ul>
+          <p>Petición posible: «Implementa este incremento dentro de la arquitectura acordada y comprueba el recorrido afectado». Las skills WordPress no se activan para una app que no lo utilice; cada ejecución conserva su entorno y permisos.</p>
+        </details>
+        <details>
+          <summary>SEO, URLs y publicación</summary>
+          <ul>
+            <li><a href="../.kilo/skills/keywords/SKILL.md"><code>keywords</code></a> y <a href="../.kilo/skills/planificacion-urls/SKILL.md"><code>planificacion-urls</code></a>: demanda, intención y estructura de URLs cuando el SEO aporte.</li>
+            <li><a href="../.kilo/skills/seo-tecnico/SKILL.md"><code>seo-tecnico</code></a>: metadatos, schema, canonical, sitemap y bots sobre URLs/datos definidos.</li>
+            <li><a href="../.kilo/skills/validar-deploy/SKILL.md"><code>validar-deploy</code></a> y <a href="../.kilo/skills/desplegar/SKILL.md"><code>desplegar</code></a>: validar y publicar una unidad propia WordPress bajo el alcance y autorización correspondientes.</li>
+          </ul>
+          <p>Petición posible: «Revisa qué URLs conviene conservar y prepara el SEO técnico sin publicar». La implementación depende del stack; preparar una publicación no autoriza enviarla a producción.</p>
+        </details>
+        <details>
+          <summary>Automatización y herramientas de apoyo</summary>
+          <ul>
+            <li><a href="../.kilo/skills/automatizacion-procesos/SKILL.md"><code>automatizacion-procesos</code></a>: entender el proceso y decidir si automatizar aporta.</li>
+            <li><a href="../.kilo/skills/preparar-entorno-n8n/SKILL.md"><code>preparar-entorno-n8n</code></a> y <a href="../.kilo/skills/implementar-automatizacion-n8n/SKILL.md"><code>implementar-automatizacion-n8n</code></a>: preparar o implementar cuando n8n esté elegido y autorizado.</li>
+            <li><a href="../.kilo/skills/elegir-modelo/SKILL.md"><code>elegir-modelo</code></a>: recomendar esfuerzo/modelo por bloque cuando importe, sin cambiar tu selección automáticamente.</li>
+            <li><a href="../.kilo/skills/gestion-git/SKILL.md"><code>gestion-git</code></a>: operaciones Git cuando se pidan; no publica o hace commits por haber editado un archivo.</li>
+          </ul>
+          <p>Petición posible: «Revisa este proceso repetitivo y compara una mejora manual con automatizarlo». No se instala, conecta o ejecuta nada externo por haber hecho la propuesta.</p>
+        </details>
+        <details id="recursos-comandos">
+          <summary>Atajos de Kilo y otras piezas del sistema</summary>
+          <ul>
+            <li><code>/lmb-iniciar</code>: preparar una plantilla verificable cuando corresponda y empezar con el Jefe. No se usa para cada microcambio ni sobre el maestro de desarrollo.</li>
+            <li><code>/lmb-actualizar</code>: revisar una versión nueva ya extraída y actualizar el método dentro del alcance, conservando trabajo y conflictos.</li>
+            <li><code>/lmb-seguimiento</code>: consultar o preparar seguimiento sobre las fuentes adoptadas, sin otra lista paralela.</li>
+            <li><code>/lmb-consultar-perfiles</code>: preparar una consulta simulada sobre fichas y materiales, con historial y repreguntas.</li>
+            <li><code>/lmb-encargos ID</code>: continuar un encargo explícito en la carpeta actual, con modelo/permisos actuales.</li>
+            <li><code>/lmb-panel</code>: pedir el panel de esa carpeta cuando la entrega lo incluya; no lo reconstruye si falta.</li>
+          </ul>
+          <p>Para ver todas las skills de tu entrega, abre <code>.kilo/skills/</code> en el explorador de VS Code: cada carpeta tiene su <code>SKILL.md</code>. Los comandos viven en <code>.kilo/command/</code> y el método en <code>sistema-lmb/</code>. No necesitas modificar esos archivos para pedir un trabajo.</p>
+          <p>El proyecto puede conservar <code>estado-proyecto.md</code>, prioridades, perfiles, tono, oferta o un contrato visual <code>DESIGN.md</code>, según lo que use. No se crean todos por rutina. Sigue su fuente adoptada; no copies los mismos datos a otro documento para que encajen en esta guía.</p>
+          <p>Algunas tareas pueden usar MCP, Novamira, un gestor de campos o conocimiento visual externo mediante adaptadores. Su disponibilidad se comprueba en el entorno; una skill no demuestra que estén conectados. No se copian las conexiones del autor ni se instalan o activan servicios por leer esta referencia.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="pedir" class="bloque" aria-labelledby="titulo-pedir">
+      <div class="cabecera-bloque">
+        <p class="numero" aria-hidden="true">08</p>
+        <div>
+          <h2 id="titulo-pedir">Cómo pedir bien</h2>
+          <p class="ayuda">No hace falta hablar como un programador. Ayuda decir qué tienes, qué quieres y qué no quieres tocar.</p>
+        </div>
+      </div>
+
+      <div class="rejilla ejemplos">
+        <article class="tarjeta contraste">
+          <p class="mal">Poco útil</p>
+          <p class="cita">«Hazme una web.»</p>
+          <p class="bien">Mejor</p>
+          <p class="cita">«Tengo un taller de bicicletas en Valencia. Quiero una primera versión con tres páginas: inicio, servicios y contacto. Aún no tengo fotos. No quiero tocar el logo actual.»</p>
+        </article>
+
+        <article class="tarjeta contraste">
+          <p class="mal">Poco útil</p>
+          <p class="cita">«Mejora esto.»</p>
+          <p class="bien">Mejor</p>
+          <p class="cita">«En la página de precios no se entiende qué incluye cada plan. Reescribe esa sección para que se compare de un vistazo y dime qué información te falta.»</p>
+        </article>
+
+        <article class="tarjeta contraste">
+          <p class="mal">Poco útil</p>
+          <p class="cita">«Hazlo todo.»</p>
+          <p class="bien">Mejor</p>
+          <p class="cita">«Empecemos por el punto de partida y la oferta. Cuando lo valide, seguimos con la estructura. No construyas ni publiques nada todavía.»</p>
+        </article>
+      </div>
+
+      <div class="aviso">
+          <h3>Una forma de trabajar clara</h3>
+        <ul>
+          <li>El panel no ejecuta IA: es un tablero para ver y guardar. La conversación ocurre en Kilo.</li>
+          <li>Una propuesta no es una aprobación. Nada se publica, se cobra ni se borra sin que lo autorices.</li>
+          <li>Lo que no está comprobado se dice. Si un dato no existe, el sistema debe marcarlo como desconocido, no inventarlo.</li>
+          <li>Los agentes explican los conceptos y herramientas nuevas antes de darlos por sabidos, y ajustan la profundidad a lo que ya conoces.</li>
+          <li>Explorar, decidir, instalar y verificar son pasos distintos. Una tecnología mencionada no es un stack aprobado y una instalación sin prueba no demuestra que funcione.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ayuda" class="bloque" aria-labelledby="titulo-ayuda">
+      <div class="cabecera-bloque">
+        <p class="numero" aria-hidden="true">09</p>
+        <div>
+          <h2 id="titulo-ayuda">Problemas frecuentes</h2>
+          <p class="ayuda">Instalación, actualización y dudas de uso. Si falta una función, comprueba la entrega antes de cambiar archivos o permisos.</p>
+        </div>
+      </div>
+
+      <div class="acordeon">
+        <details>
+          <summary>¿Explorar, construir y proyecto existente son lo mismo que instalar o actualizar?</summary>
+          <p>No. Las tres entradas describen lo que quieres hacer. Instalar prepara una carpeta, retomar recupera el contexto guardado y actualizar cambia el método de una carpeta existente. Ninguna de esas operaciones técnicas decide si tu idea merece la pena ni autoriza rehacer tu producto.</p>
+          <p>Un negocio existente puede incorporarse aunque nunca haya usado LMB. Una carpeta LMB ya preparada puede servir para explorar una idea. La finalidad personal o comercial no es una cuarta puerta, y un ajuste pequeño dentro de un proyecto no obliga a empezar el recorrido de nuevo.</p>
+        </details>
+        <details>
+          <summary>Creo una carpeta y no aparecen los agentes</summary>
+          <p>Una carpeta vacía no tiene agentes. Extrae el ZIP limpio y abre su carpeta raíz completa en VS Code, la que contiene <code>.kilo</code> y <code>AGENTS.md</code>, no solo <code>web/</code>. Si se trata de un proyecto antiguo, no lo sustituyas: pide revisar su origen antes de adoptarlo. Reabre Kilo si necesita volver a cargar las definiciones.</p>
+        </details>
+        <details>
+          <summary>¿Cómo empiezo otro proyecto?</summary>
+          <p>Vuelve a extraer el ZIP limpio en otra carpeta y ponle su nombre. No dupliques una carpeta en la que ya hayas trabajado: llevarías los datos del cliente anterior. La herramienta de publicación del autor no forma parte de esta entrega.</p>
+        </details>
+        <details id="actualizar">
+          <summary>Ha salido una versión nueva del sistema, ¿cómo actualizo mis proyectos?</summary>
+          <p><strong>El core nuevo se extrae en una carpeta aparte. El comando se utiliza desde el proyecto que quieres actualizar, no desde la carpeta del core nuevo.</strong></p>
+          <ol class="lista-pasos">
+            <li><strong>Haz una copia de seguridad de tu proyecto actual.</strong> Cierra antes el panel y las conversaciones que estén escribiendo en él. Copia su carpeta completa y guárdala aparte.</li>
+            <li><strong>Descarga el ZIP nuevo y extráelo en otra carpeta</strong>, por ejemplo <code>LMB-nuevo</code>. No arrastres sus archivos sobre tu proyecto ni trabajes dentro de esta carpeta: déjala intacta para utilizarla como actualización.</li>
+            <li><strong>Abre tu proyecto actual en VS Code y entra en Kilo.</strong> Es la carpeta donde ya tienes tu web, app o trabajo, no <code>LMB-nuevo</code>.</li>
+            <li><strong>Escribe <code>/lmb-actualizar</code> en el chat de Kilo</strong>, no en la terminal. Cuando te pregunte dónde está la versión nueva, indica la carpeta <code>LMB-nuevo</code>. Puedes copiar su dirección desde la barra superior del Explorador de Windows.</li>
+            <li><strong>Revisa lo que te indique el Jefe.</strong> Si hay conflictos o no reconoce la versión antigua, debe revisarlos antes de continuar. Cuando termine, vuelve a abrir Kilo en tu proyecto y retoma desde lo guardado.</li>
+          </ol>
+          <p><strong>Si <code>/lmb-actualizar</code> no aparece</strong>, tu versión antigua puede no incluirlo. Extraer el ZIP aparte no añade el comando al proyecto viejo. Escribe al Jefe:</p>
+          <div class="comando">
+            <code id="cmd-actualizar-antiguo">Quiero actualizar este proyecto. El core nuevo está extraído en [dirección de la carpeta]. Revisa cómo actualizarlo conservando mi trabajo y comprueba si quedan agentes antiguos. Si no hay una base verificable o encuentras conflictos, explícame qué hay que revisar antes de aplicar.</code>
+            <button type="button" class="copiar" data-copiar="cmd-actualizar-antiguo" aria-label="Copiar petición para actualizar una versión antigua">Copiar</button>
+          </div>
+          <p>Copiar archivos no elimina los antiguos: por ejemplo, Maquetador se fusionó en Desarrollador. La revisión debe identificar qué se retira y qué personalizaciones conservar; no borres toda la carpeta de agentes para resolverlo. Sin base verificable no se promete una migración automática. Si una actualización se interrumpe, conserva sus archivos y pide recuperación, sin forzar sustituciones o borrar registros para seguir.</p>
+          <p><strong>Tu proyecto sigue en su carpeta de siempre. <code>LMB-nuevo</code> solo proporciona los archivos de la actualización.</strong> Actualizar el método no obliga a empezar otro proyecto, cambiar de stack o añadir canales a una web existente. El actualizador no garantiza todos los casos; cada entrega puede incluir o no panel y los ZIP anteriores no cambian solos.</p>
+        </details>
+        <details>
+          <summary>VS Code o el equipo bloquean la ejecución</summary>
+          <p>Comprueba que el ZIP viene del canal esperado y conserva el aviso. No desactives el antivirus ni cambies políticas para forzarlo. Si Kilo no puede iniciar procesos, la tarea de VS Code es una alternativa; tampoco debe eludir una denegación del equipo.</p>
+        </details>
+        <details>
+          <summary>El panel dice que falta Node.js</summary>
+          <p>Instala Node.js desde el enlace de <a href="#requisitos">Requisitos</a>, cierra y vuelve a abrir VS Code y pide abrir el panel otra vez. No hace falta escribir un comando ni instalar una aplicación LMB.</p>
+        </details>
+        <details>
+          <summary>No encuentro Kilo en VS Code</summary>
+          <p>Abre la sección <strong>Extensiones</strong> de VS Code y busca <strong>Kilo Code</strong>. Instálalo y abre su icono en la barra lateral. No necesitas instalar una aplicación de terminal para seguir esta guía.</p>
+        </details>
+        <details>
+          <summary>¿Puedo trabajar desde Kilo CLI en lugar de la extensión?</summary>
+          <p>El sistema se orienta a Kilo en VS Code y Kilo CLI. Esta guía usa la extensión como recorrido visual; en CLI debes trabajar sobre la misma raíz y comprobar la carga de sus agentes y archivos con los permisos de ese entorno. No se presume herencia de sesión, modelo o configuración entre ambos. No necesitas instalar otro host ni otro servidor para seguir el recorrido de VS Code.</p>
+        </details>
+        <details>
+          <summary>El panel no abre o la página queda en blanco</summary>
+          <p>Primero comprueba si tu entrega incluye panel. Si no, continúa en Kilo: no lo instala ni reconstruye automáticamente. Si sí lo incluye, pide al Jefe revisar el proceso, abre su acceso de carpeta o usa <strong>Terminal → Ejecutar tarea → LMB: abrir panel de este proyecto</strong> cuando esté disponible.</p>
+          <p>Usa la URL real que muestra: dos proyectos pueden usar puertos diferentes. Para cerrarlo, detén ese proceso o elige <strong>Terminal → Terminar tarea</strong> en VS Code. No cierres todos los procesos Node del equipo ni eludas una denegación de permisos.</p>
+        </details>
+        <details>
+          <summary>¿Dónde están mis datos?</summary>
+          <p>En una carpeta por proyecto. Contexto y perfiles gestionados, cuando se usan, viven en <code>00-proyecto/lmb/</code>; estrategia, marca, editorial, workflows e integraciones conservan sus propias fuentes. Código en subcarpetas como <code>web/</code> o <code>app/</code> solo cuando hace falta: no son obligatorias. Una tienda integrada puede vivir dentro de web; las cuentas no crean carpetas. Externos solo por ruta registrada y lectura autorizada, sin junctions ni cargar la configuración de otro workspace.</p>
+        </details>
+        <details id="crear-perfil">
+          <summary>¿Cómo creo un perfil de cliente o destinatario?</summary>
+          <p>En el panel, guarda primero el <strong>Contexto</strong> (qué quieres hacer, situación, finalidad y siguiente paso) y después <strong>Perfiles → Añadir perfil</strong>: rellena nombre, situación, necesidades, papel y, si los conoces, grupos y criterios, y elige el origen de la ficha (hipótesis, información declarada, observación o ejemplo ficticio). También puedes pedir al Estratega que prepare las fichas desde una auditoría o descubrimiento y tú revisas qué se adopta. Todo queda en <code>00-proyecto/lmb/</code> con versión y procedencia; los archivados se ocultan por defecto. No son personas reales ni se les envía nada: la consulta es una simulación. Ver <a href="#uso-perfiles">crear y consultar perfiles</a>.</p>
+        </details>
+        <details>
+          <summary>¿Cómo consulto los datos sensibles?</summary>
+          <p><code>negocio/</code>, notas comerciales y encargos se ocultan por defecto. «Revelar temporalmente» permite consultarlos cinco minutos; otro navegador no hereda el permiso. Negocio sigue solo lectura: el panel no edita finanzas o precios. Encargos permite gestionar un mandato local explícito, no acciones externas ni IA automática. Ocultar, recargar o abandonar la pestaña limpia la vista; no compartas pantalla. Si ocultas durante un envío incierto, revisa la cola al revelar antes de crear otro: ocultar no deshace el envío. No se conectan bancos ni se ofrece asesoría contable/fiscal. No es cifrado del disco o protección frente a otro proceso con acceso local.</p>
+        </details>
+        <details>
+          <summary>¿Cómo uso Seguimiento y Encargos Kilo?</summary>
+          <p>Seguimiento reutiliza tus decisiones, prioridades y objetivos. Una tabla reconocida permite cambios localizados con protección ante ediciones externas; una fuente narrativa o ambigua sigue en su editor. Si ya tienes otra fuente, el Jefe puede adoptarla sin duplicarla. Archivo presente, estado declarado y evidencia no son aprobación automática ni porcentaje de avance.</p>
+          <p>Encargos distingue documentos nuevos y código local en versiones compatibles. Preparas/revisas el mandato y continúas en Kilo, conservando modelo y permisos, no mediante otro servidor. Resultado disponible no significa aceptado ni tarea completada. Consulta <a href="#uso-encargos">el recorrido de encargos y recuperación</a> antes de repetir un intento incierto; cancelar no mata al ejecutor ni revierte archivos.</p>
+        </details>
+        <details>
+          <summary>¿Los perfiles responden como clientes reales?</summary>
+          <p>No. La consulta usa las fichas y versiones elegidas para una simulación, no investigación de mercado. No modifica las fichas por una respuesta ni garantiza contextos aislados. En <a href="#uso-perfiles">consultar perfiles</a> tienes los pasos para material, pregunta, historial y repregunta, con sus límites.</p>
+        </details>
+        <details>
+          <summary>¿Necesito web, una marca nueva o automatizar todo?</summary>
+          <p>No. Los canales se deciden por necesidad, antes del stack. Se conservan nombre, tono y fuentes válidos; no se crean carpetas vacías. Un procedimiento manual con pasos, validaciones y punto de reanudación puede bastar. Integraciones solo registra metadata: no secretos, conexiones o plataformas supuestas. Producir un texto, aprobarlo y publicarlo son operaciones distintas.</p>
+        </details>
+        <details>
+          <summary>He editado un archivo a mano y ahora hay un conflicto</summary>
+          <p>Tu borrador sigue en el editor del panel. Revisa qué cambió en el archivo antes de guardar otra vez. No pulses descartar si necesitas ese texto ni borres archivos de recuperación. Si no sabes qué versión conservar, pide al Jefe de Proyecto que contraste ambas.</p>
+        </details>
+        <details>
+          <summary>¿Esto instala cosas en mi ordenador?</summary>
+          <p>Extraer el ZIP solo crea la carpeta que has elegido. La preparación local registra qué archivos del método recibió, sin instalar programas, copiar conexiones del autor ni crear datos de negocio. VS Code, Node.js y Kilo se instalan aparte; Kilo puede preparar sus propios complementos. Cuando un proyecto necesite una herramienta, dependencia o servicio, el agente debe auditar antes, explicar qué es y para qué sirve, pedir autorización, verificar que funciona y dejar la reproducción documentada; explorar una idea no instala nada. Esta guía no ejecuta instalaciones ni envía tu progreso a un servidor.</p>
+        </details>
+        <details>
+          <summary>¿Puedo usarlo sin internet?</summary>
+          <p>El panel y tus archivos funcionan sin conexión. Los agentes necesitan conexión para hablar con el modelo de IA que elijas en Kilo.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cierre" aria-labelledby="titulo-cierre">
+      <h2 id="titulo-cierre">Continúa desde tu proyecto</h2>
+      <p>Abre su carpeta y retoma la conversación con el Jefe. Usa el panel si te ayuda y tu entrega lo incluye. Vuelve a estos recorridos para pedir un trabajo concreto; no necesitas completar todas las capacidades para utilizar el sistema.</p>
+      <div class="acciones">
+        <a class="boton principal" href="#pasos">Repasar los pasos</a>
+        <a class="boton secundario" href="#uso">Consultar el uso diario</a>
+      </div>
+      <p class="pie">Sistema LMB · Guía local, sin seguimiento. Tu progreso se queda en este navegador. Los enlaces de descarga abren los sitios oficiales; la conversación de IA se rige por el acceso que configures en Kilo.</p>
+      <p class="detalle">Revisada el 27 de noviembre de 2026; capacidades del maestro hasta D-084. Una descarga anterior puede no incluirlas todas: pide al Jefe que compruebe tu versión antes de buscar una función ausente. Esta guía no actualiza el método ni el ZIP que ya tienes.</p>
+    </section>
+
+  </main>
+
+  <p id="aviso-copiado" class="aviso-copiado" role="status" aria-live="polite"></p>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

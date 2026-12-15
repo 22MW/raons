@@ -1,0 +1,17 @@
+{
+  "name": "[proyecto]",
+  "protocol": "sftp",
+  "host": "[alias-ssh-o-servidor]",
+  "remotePath": "/",
+  "context": "web",
+  "uploadOnSave": false,
+  "useTempFile": false,
+  "ignore": [
+    ".DS_Store",
+    "**/node_modules/**",
+    "wp-content/uploads/**",
+    "wp-content/cache/**",
+    "wp-content/upgrade/**",
+    "wp-config.php"
+  ]
+}

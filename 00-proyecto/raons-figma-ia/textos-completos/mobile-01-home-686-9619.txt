@@ -1,0 +1,69 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x308 y26] Menú
+[x20 y84] Article / Com podem impulsar les metodologies  / deliberatives en el món local?
+[x20 y186] Cooperativa d’Innovació Social Urbana / Transformem  / entorns posant les  / persones al  / centre.
+[x20 y421] Des de 2009 impliquem persones en  / processos d’innovació social urbana per  / pensar, construir i transformar  / col·lectivament els entorns on vivim.
+[x39 y563] Explica’ns el teu projecte
+[x20 y1027] Què fem
+[x39 y1114] Catàleg Serveis PDF
+[x36 y1184] 1 — Urbanisme participatiu
+[x20 y1245] Combinem factors socials, econòmics,
+[x20 y1271] ambientals i físics per abordar la
+[x20 y1297] planificació territorial des d’una mirada
+[x20 y1323] integral. Facilitem el diàleg entre
+[x20 y1349] administracions, agents i ciutadania per
+[x20 y1375] analitzar necessitats, explorar alternatives i
+[x20 y1401] construir solucions compartides.
+[x20 y1839] Què oferim
+[x20 y1876] 01. / Plans d’Ordenació Urbanística Municipal
+[x20 y1923] 02. / Modificacions de planejament
+[x20 y1970] 03. / Plans Directors Urbanístics
+[x20 y2017] 04. / Plans Especials i Plans de Millora Urbana
+[x20 y2064] 05. / Projectes d’urbanització
+[x20 y2111] 06. / Disseny d’espais de joc infantil
+[x20 y2158] 07. / Agendes Urbanes Locals
+[x20 y2205] 08. / Agendes 2030 Locals
+[x20 y2252] 09. / Estratègies de Desenvolupament Urbà  / Sostenible i Integrat (EDUSI)
+[x20 y2321] 10. / Diagnosis i Estratègies urbanes (DIES)
+[x20 y2368] 11. / Assessorament en Plans de barri
+[x20 y2434] Projectes relacionats
+[x20 y2674] Ajuntament de Tarragona
+[x20 y2698] Procés participatiu POUM de Tarragona
+[x20 y2948] Ajuntament de Barcelona
+[x20 y2972] Coordinació, dinamització i facilitació de les  / Taules Ciutadanes
+[x20 y3246] Consorci d’Educació de Barcelona
+[x20 y3270] Acompanyament procés de co-creació  / Protegim Escoles.
+[x36 y3358] 2 — Disseny col·laboratiu  / d’equipaments
+[x36 y3460] 3 — Administració  / deliberativa
+[x36 y3562] 4 — Sostenibilitat i ciència  / ciutadana
+[x36 y3664] 5 — Participació ciutadana
+[x20 y3807] La nostra  / trajectòria
+[x20 y3931] 2009 / +170
+[x20 y3996] Any en què comencem  / a activar barris
+[x203 y3996] Projectes  / desenvolupats
+[x20 y4099] +40
+[x203 y4099] 10
+[x20 y4164] Institucions i  / organitzacions
+[x203 y4164] Premis i  / reconeixements
+[x38 y4293] Transparència
+[x20 y4441] Un equip plural
+[x20 y4506] Combinem factors socials, econòmics,  / ambientals i físics per abordar la  / planificació territorial des d’una mirada  / integral. Facilitem el diàleg entre  / administracions, agents i ciutadania per  / analitzar necessitats, explorar  / alternatives i construir solucions  / compartides.
+[x20 y4950] Lucia  / Zandigiacomi
+[x203 y4950] Carlos López
+[x20 y5224] Alicia Calvo / Andrés Martínez  / de la Riva
+[x20 y5498] Maria Vila / Maria Barenys
+[x20 y5760] Oriol Agulló / Renata Pasero
+[x20 y6022] Uri Josa
+[x39 y6094] Més sobre l’equip
+[x20 y6242] Formem part
+[x20 y6307] Combinem factors socials, econòmics,  / ambientals i físics per abordar la  / planificació territorial des d’una mirada  / integral. Facilitem el diàleg entre  / administracions, agents i ciutadania per  / analitzar necessitats, explorar  / alternatives i construir solucions  / compartides.
+[x20 y7025] Parlem del vostre projecte
+[x39 y7068] Escriu-nos a hola@raons.coop
+[x20 y7140] Carrer de la Concòrdia 30 / Barcelona
+[x233 y7140] LinkedIn
+[x20 y7168] Canal de WhatsApp / 931 814 025 / Newsletter
+[x20 y7244] Serveis / Privacitat
+[x20 y7272] Transparència / Avís legal
+[x20 y7300] Monogràfics / Cookies
+[x20 y7351] raons.coop

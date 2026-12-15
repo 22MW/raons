@@ -1,0 +1,10 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x114 y27] Fonaments
+[x114 y71] Metodologia
+[x114 y115] Memòries
+[x114 y159] Premis i reconeixements
+[x114 y203] Qui en forma part
+[x114 y247] Com ens governem
+[x114 y291] Comptes i recursos
+[x114 y335] Documents

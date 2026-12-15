@@ -1,0 +1,20 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x348 y-10] Sostenibilitat i ciència ciutadana
+[x20 y8] Urbanisme participatiu
+[x20 y60] Disseny col·laboratiu  / d’equipaments
+[x348 y60] Connectem institucions de recerca, entitats ambientals, administracions i ciutadania per  / generar dades i coneixement sobre el medi urbà. Transformem aquest coneixement en  / eines que orienten la presa de decisions i ajuden a avançar cap a ciutats més  / saludables, sostenibles i resilients.
+[x20 y140] Administració deliberativa
+[x20 y192] Sostenibilitat i ciència  / ciutadana
+[x348 y224] QuÈ oferim
+[x20 y272] Participació ciutadana
+[x348 y278] 01. / Plans estratègics de sostenibilitat. / 04. / Incorporació de tècniques i eines.
+[x348 y339] 02. / Millora dels espais de governança. / 05. / Definició d’estratègies de participació.
+[x348 y400] 03. / Projectes d’educació ambiental. / 06. / Anàlisis qualitatiu del medi urbà.
+[x348 y499] Projectes relacionats
+[x348 y747] Ajuntament de Tarragona
+[x691 y747] Ajuntament de Barcelona
+[x1033 y747] Consorci d’Educació de Barcelona
+[x348 y771] Procés participatiu POUM de Tarragona
+[x691 y771] Coordinació, dinamització i facilitació de  / les Taules Ciutadanes
+[x1033 y771] Acompanyament procés de co-creació  / Protegim Escoles.

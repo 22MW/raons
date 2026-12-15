@@ -1,0 +1,8 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x299 y26] Tancar
+[x20 y110] Transparència
+[x20 y194] Monogràfics
+[x20 y699] Parlem del vostre projecte
+[x39 y743] Explica’ns el teu projecte
+[x20 y792] hola@raons.coop · 931 814 025

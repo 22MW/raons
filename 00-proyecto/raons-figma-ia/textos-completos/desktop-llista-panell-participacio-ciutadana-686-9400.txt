@@ -1,0 +1,23 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x348 y-10] Participació ciutadana
+[x20 y8] Urbanisme participatiu
+[x20 y60] Disseny col·laboratiu  / d’equipaments
+[x348 y60] Definim l’abast, les metodologies i les eines més adequades per a cada procés.  / Dinamitzem les accions, recollim i sintetitzem les aportacions i les convertim en resultats  / clars i traçables que connecten la ciutadania amb la presa de decisions.
+[x20 y140] Administració deliberativa
+[x20 y192] Sostenibilitat i ciència  / ciutadana
+[x348 y193] QuÈ oferim
+[x348 y247] 01. / Processos de participació d’àmbit sectorial
+[x870 y247] 06. / Dinamització d’espais de treball intern  / (assemblees, grups de treball, equips de  / l’administració)
+[x20 y272] Participació ciutadana
+[x348 y308] 02. / Assemblees ciutadanes.
+[x348 y364] 03. / Pressupostos participatius. / 07. / Sessions de dinamització amb grans grups.
+[x348 y425] 04. / Activitats i sessions de participació ciutadana. / 08. / Dinamització de la Plataforma digital.
+[x348 y491] 05. / Sessions de participació amb públics específics  / (infants, joves, col·lectius diversos, etc.).
+[x348 y618] Projectes relacionats
+[x348 y866] Ajuntament de Tarragona
+[x691 y866] Ajuntament de Barcelona
+[x1033 y866] Consorci d’Educació de Barcelona
+[x348 y890] Procés participatiu POUM de Tarragona
+[x691 y890] Coordinació, dinamització i facilitació de  / les Taules Ciutadanes
+[x1033 y890] Acompanyament procés de co-creació  / Protegim Escoles.

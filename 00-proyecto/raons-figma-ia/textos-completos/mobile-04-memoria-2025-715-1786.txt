@@ -1,0 +1,76 @@
+# Textos completos de la pantalla (extraídos del PDF). [x y] = posición en px del bloque
+
+[x308 y26] Menú
+[x85 y368] Totes les memòries / PDF
+[x50 y448] Memòria anual 2025 / Un any fent ciutat
+[x99 y516] amb la gent
+[x34 y584] El 2025 ha estat un any de créixer sense
+[x26 y610] perdre el lloc. Hem acompanyat processos
+[x56 y636] a barris, escoles i ajuntaments, i de
+[x54 y662] cadascun n’hem après alguna cosa.
+[x30 y688] Aquesta memòria recull què hem fet, amb
+[x29 y714] qui i amb quins recursos. Perquè explicar-
+[x44 y740] ho també és una manera de cooperar.
+[x84 y805] Equip / Equitat
+[x56 y876] 44% / 67%
+[x59 y963] sòcies · 56%  / treballadores
+[x230 y963] dones en càrrecs
+[x259 y983] directius
+[x39 y1039] Fonts d’ingressos
+[x242 y1039] Finançament
+[x56 y1110] 82% / 100%
+[x50 y1197] facturació · 18%
+[x217 y1197] amb finances ètiques
+[x61 y1217] subvencions
+[x67 y1273] Projectes
+[x247 y1273] Cooperació
+[x61 y1343] 152 / 31%
+[x36 y1431] 52 participació · 38  / urbanisme · 27 adm.
+[x236 y1431] projectes amb  / intercooperació
+[x27 y1471] deliberativa · 14  / equipaments · 9  / sostenibilitat · 12 altres
+[x76 y1567] Clients
+[x247 y1567] Pressupost
+[x65 y1638] 46
+[x249 y1654] 356 mil €
+[x219 y1693] ingressos · 349 mil €
+[x256 y1713] despeses
+[x33 y1725] 37 adm. pública · 6  / entitats · 3 empreses
+[x20 y2112] Monogràfic de l’any / Els patis com a espai  / comunitari
+[x20 y2224] Cada any triem un tema i l’estirem fins al fons.  / El 2025 hem mirat els patis escolars: qui els fa  / servir, a quines hores, i què passa quan  / s’obren al barri.
+[x39 y2350] Llegir el monogràfic
+[x20 y2730] Reflexió de l’any / Un any per aprendre a  / escoltar millor
+[x20 y2842] Cada any triem un tema i l’estirem fins al fons.  / El 2025 hem mirat els patis escolars: qui els fa  / servir, a quines hores, i què passa quan  / s’obren al barri.
+[x39 y2968] Obrir
+[x20 y3093] Projectes destacats de  / l'any
+[x20 y3416] Pla d’acció de barri amb el veïnat de  / Sant Andreu
+[x20 y3479] Diagnosi participada amb el veïnat de Sant  / Andreu per definir les prioritats del barri. Vam  / recollir propostes en tallers, passejades i  / enquestes, i les vam convertir en un pla d’acció  / compartit amb l’Ajuntament.
+[x20 y3838] Cocreació del pati de l’escola Pia
+[x20 y3876] Cocreació del nou pati de l’escola Pia amb  / alumnat, famílies i equip docent. Del diagnòstic al  / disseny: un pati més verd, més divers i obert al  / barri fora de l’horari escolar.
+[x20 y4213] Assemblea ciutadana sobre  / urbanisme
+[x20 y4276] Acompanyament a l’Ajuntament de Viladecans  / per actualitzar el Reglament de Participació.  / Diagnosi, tallers amb entitats i propostes de nous  / mecanismes de relació amb la ciutadania.
+[x20 y4719] Aquest any a Raons
+[x20 y4753] Quatre fites que ens han  / canviat per dins
+[x20 y4855] 01. Actualitzem el pla d’igualtat
+[x62 y4887] Revisat entre tot l’equip, amb nous  / indicadors i calendari de seguiment.
+[x20 y4963] 02. Formació de tot l’equip en  / facilitació
+[x62 y5020] Seixanta hores compartides per afinar com  / acompanyem grups.
+[x20 y5096] 03. Dues noves sòcies
+[x62 y5128] La cooperativa creix des de dins.
+[x20 y5182] 04. Obrim un servei d’avaluació de  / processos
+[x62 y5239] Per saber què funciona quan el procés ja  / s’ha acabat.
+[x85 y5383] Memoria 2024
+[x39 y5439] Memoria 2026
+[x133 y5548] Gràcies
+[x43 y5616] Gràcies a totes les persones, entitats i
+[x56 y5642] administracions que han confiat en
+[x42 y5668] nosaltres aquest any. Seguim. Amb les
+[x44 y5694] mateixes ganes i una mica més d’ofici.
+[x20 y5838] Parlem del vostre projecte
+[x39 y5881] Escriu-nos a hola@raons.coop
+[x20 y5953] Carrer de la Concòrdia 30 / Barcelona
+[x233 y5953] LinkedIn
+[x20 y5981] Canal de WhatsApp / 931 814 025 / Newsletter
+[x20 y6057] Serveis / Privacitat
+[x20 y6085] Transparència / Avís legal
+[x20 y6113] Monogràfics / Cookies
+[x20 y6164] raons.coop

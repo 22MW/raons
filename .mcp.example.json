@@ -1,0 +1,50 @@
+{
+  "_comentario": "Plantilla Sistema LMB. No se copia a mano: 'python3 scripts/lmb-env.py claude' genera .mcp.json desde aquí con los datos de .env.local, y solo incluye los MCP que tienen todos sus datos. woocommerce: verificar antes que la web expone /wp-json/woocommerce/mcp (Novamira ya cubre WooCommerce). Modular DS (https://mcp.modulards.com/mcp, OAuth) no necesita datos: añadirlo a mano en .mcp.json si se usa. Nunca escribir credenciales aquí.",
+  "mcpServers": {
+    "wordpress": {
+      "type": "http",
+      "url": "https://${LMB_DOMINIO}/wp-json/mcp/mcp-adapter-default-server",
+      "headers": { "Authorization": "Basic ${LMB_WP_BASIC_AUTH}" }
+    },
+    "bricks-wordpress": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@automattic/mcp-wordpress-remote@latest"],
+      "env": {
+        "WP_API_URL": "https://${LMB_DOMINIO}/wp-json/mcp/mcp-adapter-default-server",
+        "WP_API_USERNAME": "${LMB_WP_USUARIO}",
+        "WP_API_PASSWORD": "${LMB_WP_APP_PASSWORD}"
+      }
+    },
+    "jetengine": {
+      "type": "http",
+      "url": "https://${LMB_DOMINIO}/wp-json/jet-engine/v1/mcp/",
+      "headers": { "Authorization": "Basic ${LMB_WP_BASIC_AUTH}" }
+    },
+    "woocommerce": {
+      "type": "http",
+      "url": "https://${LMB_DOMINIO}/wp-json/woocommerce/mcp",
+      "headers": { "X-MCP-API-Key": "${LMB_WOO_API_KEY}" }
+    },
+    "novamira": {
+      "type": "http",
+      "url": "https://${LMB_DOMINIO}/wp-json/mcp/novamira",
+      "headers": { "Authorization": "Basic ${LMB_WP_BASIC_AUTH}" }
+    },
+    "crocobuilder": {
+      "type": "http",
+      "url": "https://${LMB_DOMINIO}/wp-json/crocoblocks/v1/mcp",
+      "headers": { "Authorization": "Bearer ${LMB_CROCOBUILDER_TOKEN}" }
+    },
+    "n8n": {
+      "type": "http",
+      "url": "${LMB_N8N_URL}/mcp-server/http",
+      "headers": { "Authorization": "Bearer ${LMB_N8N_TOKEN}" }
+    },
+    "stitch": {
+      "type": "http",
+      "url": "https://stitch.googleapis.com/mcp",
+      "headers": { "X-Goog-Api-Key": "${LMB_STITCH_API_KEY}" }
+    }
+  }
+}

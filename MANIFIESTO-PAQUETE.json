@@ -1,0 +1,1166 @@
+{
+  "schemaVersion": 1,
+  "version": "0.4.1",
+  "files": [
+    {
+      "path": ".kilo/agents/arquitecto.md",
+      "bytes": 5022,
+      "sha256": "53e3c001878d241f873abeec71068218c46c596019dddc03a8053ba8c8962226"
+    },
+    {
+      "path": ".kilo/agents/creativo.md",
+      "bytes": 3769,
+      "sha256": "bca965f7173082c7dc0728d694d407ad322bee2e9357b43af56cfec8d9763775"
+    },
+    {
+      "path": ".kilo/agents/desarrollador.md",
+      "bytes": 6246,
+      "sha256": "be2f76ddcebfba80d923d5383b8747db9237cd0117af8a09645c6cde246e2c41"
+    },
+    {
+      "path": ".kilo/agents/estratega.md",
+      "bytes": 7057,
+      "sha256": "ceb1ecf2ea756b74da4892a1600bfc07be57f44bef6ad23e39cbd586e1f4d0d1"
+    },
+    {
+      "path": ".kilo/agents/jefe-proyecto.md",
+      "bytes": 13888,
+      "sha256": "59cfb50d7a580b7952e0ba093dbeaf2e07b9c2f566f29106d7fb9b26cc503be3"
+    },
+    {
+      "path": ".kilo/agents/redactor.md",
+      "bytes": 3304,
+      "sha256": "523bbc9d630381ef99f6cf2aae29a1d72e7cf980057270c6c963b705cf705ca8"
+    },
+    {
+      "path": ".kilo/command/lmb-actualizar.md",
+      "bytes": 785,
+      "sha256": "380e49b177117f80e4bf1e6417245475e956868df1ca911144ac8a0710dd971b"
+    },
+    {
+      "path": ".kilo/command/lmb-consultar-perfiles.md",
+      "bytes": 2060,
+      "sha256": "9992ba7605a6a072b803cd8812c999ce00e22248f9924e63cae93d0f92f1a2b7"
+    },
+    {
+      "path": ".kilo/command/lmb-encargos.md",
+      "bytes": 4698,
+      "sha256": "f110fd814bf4ce9e3bdac06347229843700b2c469d683dd8085e83281f8a69fa"
+    },
+    {
+      "path": ".kilo/command/lmb-iniciar.md",
+      "bytes": 730,
+      "sha256": "91f633a5914bf9df187ee9021255694affc000550a29426e843496ba1c550b98"
+    },
+    {
+      "path": ".kilo/command/lmb-seguimiento.md",
+      "bytes": 941,
+      "sha256": "11e657fddc9808636dc5fbfda584b12f04330ec923bef514e52467a97eb1f7b5"
+    },
+    {
+      "path": ".kilo/skills/analisis-visual-referencias/SKILL.md",
+      "bytes": 3776,
+      "sha256": "f146fa885e66cf9fefcd85e29fdca1c1a7e8ea0d0f11ac1d08399f80595ed74c"
+    },
+    {
+      "path": ".kilo/skills/arquitectura-datos/SKILL.md",
+      "bytes": 9572,
+      "sha256": "92b10d002d90d9cc60186cf0af8dd407db83bca1ddbbdf509e64affa685542b2"
+    },
+    {
+      "path": ".kilo/skills/arquitectura-sistema/SKILL.md",
+      "bytes": 4680,
+      "sha256": "7cb474cef78748f72fc91e493104afe47d2f0c07d2480811ba060e3fe89fc8e7"
+    },
+    {
+      "path": ".kilo/skills/auditar-ui/SKILL.md",
+      "bytes": 6233,
+      "sha256": "485dd9f45416cf0de3fac14e16e48f458a9d30d939b6dcb12c44cf0dc78b3774"
+    },
+    {
+      "path": ".kilo/skills/auditar-web-existente/SKILL.md",
+      "bytes": 7273,
+      "sha256": "c2fb337044656796bca27bd18e2d980c1d1a704d4e9935d35bbdccc93e5bf005"
+    },
+    {
+      "path": ".kilo/skills/auditoria-negocio/SKILL.md",
+      "bytes": 22667,
+      "sha256": "4ba852c76ca0ab477bdb40cf4f1a0dacb241ec3b2d4530fcc70005820c876abe"
+    },
+    {
+      "path": ".kilo/skills/auditoria-seguridad-wordpress/SKILL.md",
+      "bytes": 2045,
+      "sha256": "fc273fffae4965eb3045fc843e40cc5049e45734ad0f7f14740ece39c4bc3ad2"
+    },
+    {
+      "path": ".kilo/skills/auditoria-tecnica-wordpress/SKILL.md",
+      "bytes": 2460,
+      "sha256": "1620c3ff1b677a870f729d389d9dfe0d9d88a604fd0d2661aebdab59cbf5f1bd"
+    },
+    {
+      "path": ".kilo/skills/automatizacion-procesos/SKILL.md",
+      "bytes": 6354,
+      "sha256": "829bcbccd3247c0dd0a05ab04fbd3b2394bc368269b2e6dbf9ab11f7a0923da1"
+    },
+    {
+      "path": ".kilo/skills/cambio-alcance/SKILL.md",
+      "bytes": 6525,
+      "sha256": "6d3aa278fa13d07d8ede7f7da54da9a17f210e35208ce6269490c9689fe6f2b2"
+    },
+    {
+      "path": ".kilo/skills/capturar-urls-existentes/SKILL.md",
+      "bytes": 5723,
+      "sha256": "cb62f830b7353b8253ca2aaa136bc4724aea2e6e1014a95eb9163f54d8894aef"
+    },
+    {
+      "path": ".kilo/skills/checklist-contenidos/SKILL.md",
+      "bytes": 4617,
+      "sha256": "b45679687de37a08b0617cb9dea9134683ec60647b48d734b478cf6dca8a9cfe"
+    },
+    {
+      "path": ".kilo/skills/comercial-revision/SKILL.md",
+      "bytes": 11659,
+      "sha256": "1ce53f6ac341d4b016e86853bacf1191cb4aecd39e416b5126ffcb40456a098b"
+    },
+    {
+      "path": ".kilo/skills/configurar-bricks-abilities/SKILL.md",
+      "bytes": 2298,
+      "sha256": "54cfe3c666bf9278dbfa10a09613f47791fc0bb91ec76e633423b10fc912c9bb"
+    },
+    {
+      "path": ".kilo/skills/configurar-despliegue-ftp/SKILL.md",
+      "bytes": 2244,
+      "sha256": "6969cb6c5d963b67e5beb7778101a60eda05144f3619af7d56f5d587d6dda404"
+    },
+    {
+      "path": ".kilo/skills/configurar-entorno-desarrollo/SKILL.md",
+      "bytes": 2288,
+      "sha256": "be06363bb279153f243bf8e709ba95fd5593a883cd593c699708472ca24fc84b"
+    },
+    {
+      "path": ".kilo/skills/configurar-sincronizacion-archivos/SKILL.md",
+      "bytes": 2446,
+      "sha256": "82ffe0285d82b93b216fa99513afc552ec8f1cfb18e17c9c9649362a19831aca"
+    },
+    {
+      "path": ".kilo/skills/consulta-perfiles/SKILL.md",
+      "bytes": 2929,
+      "sha256": "cd4182aa47ccfd5f3403647386cf476aee9a7190610e59fea45e21ba063304a9"
+    },
+    {
+      "path": ".kilo/skills/contenido-dinamico/SKILL.md",
+      "bytes": 8838,
+      "sha256": "b7df75494c4e0b1d000eebc168faa76e22f881c49c1cc9234130aa224036b3c9"
+    },
+    {
+      "path": ".kilo/skills/contenido-editorial/SKILL.md",
+      "bytes": 6609,
+      "sha256": "3bc7191b67aa151a94e99010cc5b45b805c666262b045055b9c480c238ba0691"
+    },
+    {
+      "path": ".kilo/skills/contenido-pagina/SKILL.md",
+      "bytes": 3756,
+      "sha256": "53fd53ac02e0239965e386fd1d55a6b5fefda434f88155c727b727934989b97f"
+    },
+    {
+      "path": ".kilo/skills/contenido-template/SKILL.md",
+      "bytes": 7711,
+      "sha256": "8e4c4ffda69dff2e5852d8542a9c2ccac95dcc42025ef5ac55a3c120598a80c5"
+    },
+    {
+      "path": ".kilo/skills/crear-framework-ui/SKILL.md",
+      "bytes": 8243,
+      "sha256": "a1cb909a07ea28005d35573c0e9407c18b61dd5bd3c985023300d9728e0f6a8e"
+    },
+    {
+      "path": ".kilo/skills/crear-maqueta-template/SKILL.md",
+      "bytes": 8076,
+      "sha256": "1889a87b32ee4511f201cfced089645b1d6c0174e05d98bb38faa914be843533"
+    },
+    {
+      "path": ".kilo/skills/crear-marca/SKILL.md",
+      "bytes": 4165,
+      "sha256": "9bf6486e765a1c119e5943938ba7f2d7c7aea3f18d0209578f353c97cbc5432a"
+    },
+    {
+      "path": ".kilo/skills/crear-motion-system/SKILL.md",
+      "bytes": 6301,
+      "sha256": "4e38c919f64dd078bcfa4b49400bbb3691b4f891d3b7da586e72be28faa653a9"
+    },
+    {
+      "path": ".kilo/skills/crear-tema-wordpress/SKILL.md",
+      "bytes": 2154,
+      "sha256": "c89de023f7813cafdb6c9bddefa7cb352a6cfeb4836c1bda283ef61ecaf2a9c8"
+    },
+    {
+      "path": ".kilo/skills/definir-editabilidad/SKILL.md",
+      "bytes": 14005,
+      "sha256": "1e503017df8af54e76e4e46ef21537561878988a574120cd471958cc78063694"
+    },
+    {
+      "path": ".kilo/skills/descubrimiento-proyecto/SKILL.md",
+      "bytes": 18071,
+      "sha256": "7fcc68888ddb7d4f3432aa511afe0e18167292af56e43ce4c1fb730d7f6c0294"
+    },
+    {
+      "path": ".kilo/skills/desplegar/SKILL.md",
+      "bytes": 2935,
+      "sha256": "cb69f549dfb3c784575f708e97c26d1c0fcff7ca7669926c7f6fe1c6162028a6"
+    },
+    {
+      "path": ".kilo/skills/diagnosticar-entorno-wordpress/SKILL.md",
+      "bytes": 2909,
+      "sha256": "02776c420045385f3a80bd71bb3ef7b486d093c10d56f6abffb5a0658e07b585"
+    },
+    {
+      "path": ".kilo/skills/direccion-arte/SKILL.md",
+      "bytes": 5964,
+      "sha256": "c1ce1f45ed468ba73ba940b2712c738a256274b6d2ca7d4624f2f03a12ecd4cd"
+    },
+    {
+      "path": ".kilo/skills/elegir-modelo/SKILL.md",
+      "bytes": 11430,
+      "sha256": "a9eb302598a844db57bf64f2c23bdba8b58efbc3b9730e094a44fa0740abf44c"
+    },
+    {
+      "path": ".kilo/skills/explorar-diseno/SKILL.md",
+      "bytes": 4389,
+      "sha256": "eed637346d16bb22fef87ef813e6add37e7fdaa92fd7c93d9559cb71c5a83f44"
+    },
+    {
+      "path": ".kilo/skills/explorar-diseno/references/stitch.md",
+      "bytes": 1873,
+      "sha256": "10773932ebf2d62e973fe36767e05efe5489df4e8e0ff4ecfeef6aac1f76a694"
+    },
+    {
+      "path": ".kilo/skills/gestion-git/SKILL.md",
+      "bytes": 4224,
+      "sha256": "aaa53138464a709891e6159cff0a37471b7fa623e1bde2ae0e6a35abaf78cc1f"
+    },
+    {
+      "path": ".kilo/skills/gestionar-contrato-visual/SKILL.md",
+      "bytes": 5549,
+      "sha256": "0151d0340371911a4c984157298aa182644f3ea39803560976cf0254c65e1cf6"
+    },
+    {
+      "path": ".kilo/skills/implementar-automatizacion-n8n/SKILL.md",
+      "bytes": 9055,
+      "sha256": "c407f1d3219a035d4afa1dbf99fdb6e6a13873d5e0d3322da12f7ecb7c99934e"
+    },
+    {
+      "path": ".kilo/skills/implementar-automatizacion-n8n/references/conexion-mcp-y-credenciales.md",
+      "bytes": 7017,
+      "sha256": "7b2a53e511af105eb5ab6cfaa7b1fcff63775262a86335d98d4158f367cc8979"
+    },
+    {
+      "path": ".kilo/skills/implementar-automatizacion-n8n/references/ia-y-contratos-json.md",
+      "bytes": 9500,
+      "sha256": "b24498dcc416226887cd8eb7b710a62d2177fefa4d721574445ec2eced9d6f07"
+    },
+    {
+      "path": ".kilo/skills/implementar-automatizacion-n8n/references/wordpress-formularios-y-recuperacion.md",
+      "bytes": 10007,
+      "sha256": "53f166ffafc720ad229c78406ea16b2c37d047a49837eaa5caa217b0e9040f3d"
+    },
+    {
+      "path": ".kilo/skills/implementar-backend-wordpress/SKILL.md",
+      "bytes": 3151,
+      "sha256": "3fd898244ff12be9bd3d42cc7710fcb2c2cdd5991480e484fbaf8f2a1fed06d7"
+    },
+    {
+      "path": ".kilo/skills/implementar-incremento/SKILL.md",
+      "bytes": 5185,
+      "sha256": "672543f938793f5b3581436c72ac35f4d0ae9e09c51177220763781275b79738"
+    },
+    {
+      "path": ".kilo/skills/implementar-seo-tecnico/SKILL.md",
+      "bytes": 2361,
+      "sha256": "a6189066788c02094590abb03be44e4665549ed84bc4600235baa5584d4b90fa"
+    },
+    {
+      "path": ".kilo/skills/implementar-templates-wordpress/SKILL.md",
+      "bytes": 6478,
+      "sha256": "8b8771319a12bb20f9757c000db9b96e0a85242fe7ba6f4429b35bb5b0c3c1b3"
+    },
+    {
+      "path": ".kilo/skills/incorporar-proyecto-existente/SKILL.md",
+      "bytes": 3053,
+      "sha256": "80e28bff030c38ed703088f00a2ff6fd50e93898dd7037b2e81d884e364fdd6f"
+    },
+    {
+      "path": ".kilo/skills/iniciar-proyecto/SKILL.md",
+      "bytes": 17985,
+      "sha256": "da5c35fea8d33e082d742909e2b8155ff2a989197569644638ff17c511a230e8"
+    },
+    {
+      "path": ".kilo/skills/integrar-novamira-design/SKILL.md",
+      "bytes": 1856,
+      "sha256": "3f84fcf49a352109509820eac9952ae693f529fd93aa203da7a259fd106a4aa7"
+    },
+    {
+      "path": ".kilo/skills/inventario-activos-accesos/SKILL.md",
+      "bytes": 4949,
+      "sha256": "21b4e197337f0b7ce02870efdd75c8ac2b2bf4581cee939c50077d98217a188f"
+    },
+    {
+      "path": ".kilo/skills/keywords/SKILL.md",
+      "bytes": 4865,
+      "sha256": "89e63839d2a20b53fb81cad9bbf1315e0ce7868d9fa10924afeb8328324b7927"
+    },
+    {
+      "path": ".kilo/skills/mantenimiento-wordpress/SKILL.md",
+      "bytes": 5010,
+      "sha256": "1a6d86b5a25e8c041afaa37999152467dfd6d3bfa3f297e26a9c8f45ed2f92ff"
+    },
+    {
+      "path": ".kilo/skills/operar-proyecto/SKILL.md",
+      "bytes": 3331,
+      "sha256": "f28cbffc813010efa917d7d684b3c26145b36c697a19e25729c84d112acb4cb7"
+    },
+    {
+      "path": ".kilo/skills/planificacion-urls/SKILL.md",
+      "bytes": 8731,
+      "sha256": "62a2f342f81c2ba451dcc73e96ab1940be089791d2cfd494960c9aeb665f03ad"
+    },
+    {
+      "path": ".kilo/skills/preparar-contexto-visual/SKILL.md",
+      "bytes": 5260,
+      "sha256": "fb4e708bec21a89ebb2a1e9400b7d7a14c6a14c51141f396ed31c75ddf2d89ef"
+    },
+    {
+      "path": ".kilo/skills/preparar-entorno-n8n/SKILL.md",
+      "bytes": 2823,
+      "sha256": "f7824d88b6e9d1e4a300552a630e957c6f5aa5a1ecbe2cefe46f03dc87ab6549"
+    },
+    {
+      "path": ".kilo/skills/preparar-entorno-proyecto/SKILL.md",
+      "bytes": 8637,
+      "sha256": "274098df1b3d821d848912eeac702c90e943548cf5aad2b0dd8d41c31f12b950"
+    },
+    {
+      "path": ".kilo/skills/preparar-entorno-wordpress/SKILL.md",
+      "bytes": 3076,
+      "sha256": "00348bcc74c80c47a7478c14faffff971d578df7b55011fc694ef6bee008a8ad"
+    },
+    {
+      "path": ".kilo/skills/priorizar-proyecto/SKILL.md",
+      "bytes": 3841,
+      "sha256": "164c48e7a19e8e3217e738c70ba739ebc1e3c79181dc4a2e7581b2a3b1fedc1a"
+    },
+    {
+      "path": ".kilo/skills/revisar-fidelidad-visual/SKILL.md",
+      "bytes": 4669,
+      "sha256": "eb957733f0096fae24edebfa8977d33b7780e70ce37509d0146d8d11a9167bef"
+    },
+    {
+      "path": ".kilo/skills/revisar-identidad-visual/SKILL.md",
+      "bytes": 4006,
+      "sha256": "d95e3d78ae91d7a69f61a753b102f6911beefb5164d9ab277a5fbabac73dae86"
+    },
+    {
+      "path": ".kilo/skills/revisar-motion/SKILL.md",
+      "bytes": 3349,
+      "sha256": "6addd68b88bb0feb40c17db7fd0bd70883a2255980ea6a760012d2795a09dce7"
+    },
+    {
+      "path": ".kilo/skills/revisar-textos/SKILL.md",
+      "bytes": 6059,
+      "sha256": "00b392d0b645ed667727238ebc4fbc7e731bdf1fb37dd41ba18d0e1f0ef4aab8"
+    },
+    {
+      "path": ".kilo/skills/revisar-textos/references/guia-escritura-natural.md",
+      "bytes": 25741,
+      "sha256": "b18a35c9961cd0bcca752a263f0db1a72247f6c3b084ac458f7637a069f8bbb1"
+    },
+    {
+      "path": ".kilo/skills/revision-estado/SKILL.md",
+      "bytes": 9258,
+      "sha256": "70191bb3d2a282327212cad8073d7bfcadc83aecba677b3c7856987e8ad09b0d"
+    },
+    {
+      "path": ".kilo/skills/revision-final-proyecto/SKILL.md",
+      "bytes": 4513,
+      "sha256": "f9bd3e04036d55f40b95688e0d5aca2637dfdc622c94a21b8938354de01e40f9"
+    },
+    {
+      "path": ".kilo/skills/seleccionar-flujo-visual/SKILL.md",
+      "bytes": 6256,
+      "sha256": "f5bbe333c62b259da29ead1e780c195767a6ffec816be8a17e81bd94586b5d68"
+    },
+    {
+      "path": ".kilo/skills/seo-tecnico/SKILL.md",
+      "bytes": 10412,
+      "sha256": "2dbed3bb27476487edd8a70b4bfcdc906fc4a6ece1ecc9b582aea9c1edf9e773"
+    },
+    {
+      "path": ".kilo/skills/stack-proyecto/SKILL.md",
+      "bytes": 12878,
+      "sha256": "6c0cb4f8bf6bc073638e62386a3a95c3c029bc8bb6755ece9d89a509b65b45f2"
+    },
+    {
+      "path": ".kilo/skills/validar-deploy/SKILL.md",
+      "bytes": 3525,
+      "sha256": "035ddbb9cb982aaeb20407d3fc7a73f01197db1bfe6d8b5e7e2950969e3e0860"
+    },
+    {
+      "path": ".kilo/skills/verificar-wordpress/SKILL.md",
+      "bytes": 2825,
+      "sha256": "0e6688a11f526050f8c53452da4125088d08b25c2024633c865563889e5adb0c"
+    },
+    {
+      "path": ".kilo/skills/wireframes/SKILL.md",
+      "bytes": 7431,
+      "sha256": "d2227ba890747eb7400dfdcbb162ac12a2c14b4169437f2fde045515e9303fdc"
+    },
+    {
+      "path": ".kilo/skills/wp-gestion-options/SKILL.md",
+      "bytes": 1146,
+      "sha256": "8f14f393ce1556ccfab6dfede24d11d188165fe697e36bf6fb548fd4281aca59"
+    },
+    {
+      "path": ".kilo/skills/wp-gestion-posts/SKILL.md",
+      "bytes": 1643,
+      "sha256": "4ec20893f8de5ff536128f06e8916b02481b3e3aca2a1605d4488e34c4079841"
+    },
+    {
+      "path": ".kilo/skills/wp-gestion-terminos/SKILL.md",
+      "bytes": 1192,
+      "sha256": "22541a4af7d36fb608e01ff206cc7cbc8ed9841faa20aa66036c85094c359304"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 7215,
+      "sha256": "39b2e2ec64dda0232cd8e50675b379faab91c5721e93a95b7391d18c606755bc"
+    },
+    {
+      "path": "guia/app.js",
+      "bytes": 7199,
+      "sha256": "b10482b394725c2f9725b8ed42aee65160a948607fd094e575db342a9a2388bb"
+    },
+    {
+      "path": "guia/estilos.css",
+      "bytes": 14526,
+      "sha256": "8e45e4b00a00cb2ae1fc343e243109e333cddcec3f3891bc42d278a2416d3e43"
+    },
+    {
+      "path": "guia/index.html",
+      "bytes": 68565,
+      "sha256": "00089343bd0a0b5febefe4eea0d14b6278f57b0ecb459219a86f31835480584c"
+    },
+    {
+      "path": "guia/logo.svg",
+      "bytes": 7458,
+      "sha256": "73f4f8035056d7ff4e7f21d4ee1e1d5f2402d60584e08c6ac2721c24d8dcdb68"
+    },
+    {
+      "path": "kilo.example.jsonc",
+      "bytes": 2790,
+      "sha256": "d43eff6eee43526b26f69fc8b10ae7ef96c1329aa93c94495cbdb1595784800a"
+    },
+    {
+      "path": "sistema-lmb/SISTEMA.md",
+      "bytes": 40326,
+      "sha256": "05ac74aecec9feca302742b7b5bcaaf70064caa66fb126d70d7276002142155d"
+    },
+    {
+      "path": "sistema-lmb/contratos/accion-comercial.md",
+      "bytes": 6191,
+      "sha256": "3de618bf2f0ce940a5fbc5f0faa94e79b508d53247e0475d73273c7a05a5ba65"
+    },
+    {
+      "path": "sistema-lmb/contratos/catalogo-artefactos.mjs",
+      "bytes": 8149,
+      "sha256": "f53d1bca24423e853ee3c5779984fb153883b9d88c2aaccee39cd599c32a413c"
+    },
+    {
+      "path": "sistema-lmb/contratos/consultas-perfiles.md",
+      "bytes": 5635,
+      "sha256": "582f76e4b487b1e364248df91ccd83b4b8080ee0b0d65f3486f8a8de44339d16"
+    },
+    {
+      "path": "sistema-lmb/contratos/csv.mjs",
+      "bytes": 2572,
+      "sha256": "f113aecd7a2f8c85b5dd398db7eba83ac2660d55791e1e5c34af941c192a4b08"
+    },
+    {
+      "path": "sistema-lmb/contratos/datos-proyecto.md",
+      "bytes": 15930,
+      "sha256": "fbd78020ade8343ac9feb4a349cb192d8ef1c6500f793129eb4f29d2da29e4b8"
+    },
+    {
+      "path": "sistema-lmb/contratos/encargos-kilo.md",
+      "bytes": 13608,
+      "sha256": "f48c0778babeeec7d7387e89ea0f45a7846f4d3fceba0ded12e9aacd5b7f74b3"
+    },
+    {
+      "path": "sistema-lmb/contratos/finanzas-manuales.mjs",
+      "bytes": 2000,
+      "sha256": "9923c545bb81a8e4e34a8e1affef2a8c6cf37b2827e7ee745b0a0e8cf8c6f722"
+    },
+    {
+      "path": "sistema-lmb/contratos/medicion-pruebas.mjs",
+      "bytes": 6943,
+      "sha256": "192c3fb4276b419ea9e44bbcf6768c86cc53e8de71330e07bc0f869c3c32f1c0"
+    },
+    {
+      "path": "sistema-lmb/contratos/operacion-editorial.md",
+      "bytes": 8873,
+      "sha256": "c066ddd60a641bee18a2697d91b968527d661bdb6e764f3633735ec78799e59c"
+    },
+    {
+      "path": "sistema-lmb/contratos/operacion-proyecto.md",
+      "bytes": 7319,
+      "sha256": "3e95d32da544529695c4eacc9ced6e316a149fd8605b0c0cd124e7ebd0d5eeee"
+    },
+    {
+      "path": "sistema-lmb/contratos/proyecto-vivo.md",
+      "bytes": 9553,
+      "sha256": "84b12ac11bc2ce998ea616533c77eda7ad5f3bdbaaee64ff0b5e37f336f0c73f"
+    },
+    {
+      "path": "sistema-lmb/contratos/pruebas-comerciales.md",
+      "bytes": 6842,
+      "sha256": "4457c8631f17dcf81320577b1333633fbb2e8e355b88db3b38fa30cf8f845d01"
+    },
+    {
+      "path": "sistema-lmb/contratos/registros-proyecto.mjs",
+      "bytes": 6625,
+      "sha256": "522ca6f2b1e05f10cf1b3c3559acb640e78edc1838c4d4d5dabe0c1d58c3b308"
+    },
+    {
+      "path": "sistema-lmb/contratos/runtime-kilo.md",
+      "bytes": 3451,
+      "sha256": "956e31dd93842322668f57b6d7a45a4623a88b3a64f42fe715d8152670b2d8fd"
+    },
+    {
+      "path": "sistema-lmb/contratos/seguimiento-proyecto.md",
+      "bytes": 4345,
+      "sha256": "11d76b1293f5f516d7bc24bce2dad853b1fa52d23639384e14bd6a050285101e"
+    },
+    {
+      "path": "sistema-lmb/contratos/seguimiento-tablas.mjs",
+      "bytes": 12237,
+      "sha256": "184bb50ce811c9c80e701cea711003f584ef33500a1054f258b91905c3027ad0"
+    },
+    {
+      "path": "sistema-lmb/documentos/integraciones-referencia.md",
+      "bytes": 4516,
+      "sha256": "7d57aade9cb4479734ca6c2c53e85a3c2b4fa1be78d3c9a5a91757f2db00908e"
+    },
+    {
+      "path": "sistema-lmb/documentos/mcp-configuracion-kilo.md",
+      "bytes": 19712,
+      "sha256": "983c96a9ab07b366c36f4e2dd979329061ec5801cb1d108d5c630809121eac2d"
+    },
+    {
+      "path": "sistema-lmb/documentos/mcp-jetengine.md",
+      "bytes": 3018,
+      "sha256": "1ad6d5d3cbec2d9ced5342e77ec7a6698cc112bda86438be551c64b2731819d6"
+    },
+    {
+      "path": "sistema-lmb/documentos/mis-recomendaciones-stack.md",
+      "bytes": 1752,
+      "sha256": "4e61fab76bd88a62d9ec8c06220ec11a78abdac89179782516088d0d7a11a7a8"
+    },
+    {
+      "path": "sistema-lmb/documentos/motion-guia.md",
+      "bytes": 1578,
+      "sha256": "0f26e1a632528a50641ed2ea6a942d2e40059a46ab111d163f8e17f422f8e219"
+    },
+    {
+      "path": "sistema-lmb/documentos/operativa/diseno-upstream.md",
+      "bytes": 13570,
+      "sha256": "bd850261298402c700d14f2d9da899f354cf624115e9a94e001284a53b9605b6"
+    },
+    {
+      "path": "sistema-lmb/documentos/operativa/entorno-wordpress.md",
+      "bytes": 3972,
+      "sha256": "ee66961dec1fb7aff79dd3d9238bf3f4fa98f1a824d464266a60bfc13db39a43"
+    },
+    {
+      "path": "sistema-lmb/documentos/operativa/mcp-bricks.md",
+      "bytes": 4052,
+      "sha256": "21d43ea5c327da417ed45affe5a5288a0769e806548106fafbabf884cd7283c3"
+    },
+    {
+      "path": "sistema-lmb/documentos/operativa/mcp-jetengine.md",
+      "bytes": 2534,
+      "sha256": "a46fe77f73ac589c8cd3f7bb936c5d84f46b42426fe93ca076e86b63671f1623"
+    },
+    {
+      "path": "sistema-lmb/documentos/operativa/mcp-modular-ds.md",
+      "bytes": 8591,
+      "sha256": "d9be2a5635a341d2ae430189df358c8ab13cbfd0a337b4dbb2371cd0000ed818"
+    },
+    {
+      "path": "sistema-lmb/documentos/operativa/mcp-n8n.md",
+      "bytes": 2580,
+      "sha256": "9d9856ac51ea61be3bf45219ba9784ffd75918cd8a9e433272be1153d4cc3a3f"
+    },
+    {
+      "path": "sistema-lmb/documentos/operativa/mcp-novamira.md",
+      "bytes": 3238,
+      "sha256": "2f5d67b3b68e3366088c520643a806d479d4a4d067cb3cefe93320ca115e1c1f"
+    },
+    {
+      "path": "sistema-lmb/documentos/operativa/modelos-ia.md",
+      "bytes": 5346,
+      "sha256": "0ff4b6465111d444455c66e33db52dabf89b55e1b4de0a6bde3bcad032f9932b"
+    },
+    {
+      "path": "sistema-lmb/documentos/refactor-visual-2026-09.md",
+      "bytes": 17248,
+      "sha256": "190c97bdd6abb48ac8e7c0e9732fec9926f19fa4ab96c0bb07fc594098946f87"
+    },
+    {
+      "path": "sistema-lmb/documentos/referencias-stack/base-wordpress-frontend.md",
+      "bytes": 2563,
+      "sha256": "1825105aad26bb51707d7384651654ba455d9a7c53613e5b23c1f0399d44f27b"
+    },
+    {
+      "path": "sistema-lmb/documentos/referencias-stack/criterios.md",
+      "bytes": 3176,
+      "sha256": "eac0b9665ff2fe3ce84a43a5de5a15139666e329b170b98a0087e4d84d0f2be4"
+    },
+    {
+      "path": "sistema-lmb/documentos/referencias-stack/ecommerce.md",
+      "bytes": 4658,
+      "sha256": "3bbb1f7a57903c36967e88564eef5ff1d83b5a7c06076dd8a09714133f6cc3fd"
+    },
+    {
+      "path": "sistema-lmb/documentos/referencias-stack/formularios-automatizacion.md",
+      "bytes": 1970,
+      "sha256": "6995041c3babb2aa3020cd7f9894117c1cc593f119c3ebfe1cc3c925819f0c18"
+    },
+    {
+      "path": "sistema-lmb/documentos/referencias-stack/membresias-formacion.md",
+      "bytes": 1082,
+      "sha256": "67cee10406acb4db0e8c6e81832c4bb765601bdf7c73fd127a2d34c1f670e358"
+    },
+    {
+      "path": "sistema-lmb/documentos/referencias-stack/reservas-eventos-directorios.md",
+      "bytes": 1339,
+      "sha256": "94d3d8f43f2bdda606e470e04bb79475ad5d228583d1dc2ef2295c94436dd7fe"
+    },
+    {
+      "path": "sistema-lmb/documentos/referencias-stack/seo-rendimiento-seguridad.md",
+      "bytes": 1975,
+      "sha256": "cf6e218d5445a6924936d380e91818e60d8b958f0f67ab39291c74e93cc59e04"
+    },
+    {
+      "path": "sistema-lmb/documentos/seo-tecnico-geo.md",
+      "bytes": 5988,
+      "sha256": "116b558890904d94b52d5b34e395879b0681d0ee3326f7392b9745bd41109563"
+    },
+    {
+      "path": "sistema-lmb/especializaciones/wordpress/datos-vistas.md",
+      "bytes": 14250,
+      "sha256": "2cc80c10a45374690c71fa0b7a695e3e56b982873945954ae7045380922fb126"
+    },
+    {
+      "path": "sistema-lmb/metodo/operaciones-locales.md",
+      "bytes": 6153,
+      "sha256": "bfcfe6d950b832bf0b45cec105734a2e81cae729f2f43ff9392d06461409c433"
+    },
+    {
+      "path": "sistema-lmb/metodo/recorrido-proyecto.md",
+      "bytes": 19949,
+      "sha256": "f8098712690c8c083eabdb006317db5937018ff52498d8a055e6b67ca64d88d3"
+    },
+    {
+      "path": "sistema-lmb/operaciones/almacen-proyecto.mjs",
+      "bytes": 16698,
+      "sha256": "b9a59476d9bc425ecd44a762dc74664ee4248aede0ced54d91073026d4c26195"
+    },
+    {
+      "path": "sistema-lmb/operaciones/artefactos-proyecto.mjs",
+      "bytes": 13052,
+      "sha256": "096553bacf7bcf568449d2f39e070ecf36da4f36e09fcc1dbd25f5d3b91e31cd"
+    },
+    {
+      "path": "sistema-lmb/operaciones/consultas-perfiles.mjs",
+      "bytes": 7908,
+      "sha256": "6a74697752c9da2429a3289863f967529b2dfcdb6c243ba551126ec1f3f87177"
+    },
+    {
+      "path": "sistema-lmb/operaciones/encargos-kilo.mjs",
+      "bytes": 25638,
+      "sha256": "ac988aace8cef8d04d262e21f463de39c35f8e33aa33ef79e6f8057885d7fb2d"
+    },
+    {
+      "path": "sistema-lmb/operaciones/escritura-proyecto.mjs",
+      "bytes": 12160,
+      "sha256": "a67c7bc49eaa1ec2834a5839d82c5c5479669387e789bdd1cb10652cc68d6583"
+    },
+    {
+      "path": "sistema-lmb/operaciones/historial-consultas.mjs",
+      "bytes": 12432,
+      "sha256": "e74ea1c2caadaf7e604e2229501ff06aaa29c640f09b428ffbfcf89701d7e33a"
+    },
+    {
+      "path": "sistema-lmb/operaciones/lectura-proyecto.mjs",
+      "bytes": 6793,
+      "sha256": "913390203ed426e22ad52c08cddaadf0e26aed4f6866b22310ed3e51f6556c86"
+    },
+    {
+      "path": "sistema-lmb/operaciones/medicion-proyecto.mjs",
+      "bytes": 1921,
+      "sha256": "d233f6955c18906797e5615ea6dfc2d569858d187fbf7c677b2c40d60f39f775"
+    },
+    {
+      "path": "sistema-lmb/operaciones/permisos.mjs",
+      "bytes": 1239,
+      "sha256": "0603fb766295efb7db534175455df781fe6406a4aa8f62a4378f090b1eeb8942"
+    },
+    {
+      "path": "sistema-lmb/operaciones/plan-codigo-local.mjs",
+      "bytes": 8685,
+      "sha256": "72d843ab734ed77b1b114f473aa587427f8aaa6a65022ab75b2131343f261c27"
+    },
+    {
+      "path": "sistema-lmb/operaciones/privacidad.mjs",
+      "bytes": 4076,
+      "sha256": "903e727fb65d555b50db17e9585e842f4d65dcfef1cadf9cfe160a6871a6a014"
+    },
+    {
+      "path": "sistema-lmb/operaciones/seguimiento-proyecto.mjs",
+      "bytes": 6092,
+      "sha256": "a8d3d044994f1ff7914796cb3d36b61561d1c7f9a785732de0c75faebc425d60"
+    },
+    {
+      "path": "sistema-lmb/plantillas/plantilla-estado-proyecto.md",
+      "bytes": 2328,
+      "sha256": "b5e88dd10b7553c52ee08fa48ce2485f65b803861e997d613ab7667a81e5ec01"
+    },
+    {
+      "path": "sistema-lmb/plantillas/plantilla-exploracion.md",
+      "bytes": 4774,
+      "sha256": "3f2634615970a95a676aa61179d7d0c09f06512998b399e6d3db7e9c5e4858c9"
+    },
+    {
+      "path": "sistema-lmb/plantillas/plantilla-primera-version.md",
+      "bytes": 2368,
+      "sha256": "4a326d0cba499b5ec32413c60a151cae8bf91da2d2a44c5da9deef09c0172898"
+    },
+    {
+      "path": "tools/design-qa.mjs",
+      "bytes": 2391,
+      "sha256": "303042b9a1e616b8db814e1950f7bf370e88a03a07ef812f1b0cf1c7c386be40"
+    },
+    {
+      "path": "tools/design-qa/package-lock.json",
+      "bytes": 3108,
+      "sha256": "49c99b15ffa77b7e41786a9024271ef066318dcc20fd2665f1a0cf795fad7609"
+    },
+    {
+      "path": "tools/design-qa/package.json",
+      "bytes": 558,
+      "sha256": "5473bbee1991a1d365fbd883e3ea06cb3147af78db40a24d23df50e4913cdbba"
+    },
+    {
+      "path": "tools/design-upstreams.mjs",
+      "bytes": 9858,
+      "sha256": "0e6955159d712242ce5552bef26c567d945a41ef8943d30183e7d3289ec93913"
+    },
+    {
+      "path": "tools/distribucion/LICENCIAS.md",
+      "bytes": 1298,
+      "sha256": "a39a9dfb6b37d9774aff2265f795bb6fdc59595a553e53ba6c766884ca0bf268"
+    },
+    {
+      "path": "tools/distribucion/actualizar.mjs",
+      "bytes": 11910,
+      "sha256": "c4f70d1acaa4bd1b86b3f015f1f2471b68f506e664bacb7b33c1d14abf7b2fa8"
+    },
+    {
+      "path": "tools/distribucion/empaquetar.mjs",
+      "bytes": 3485,
+      "sha256": "5ba98b18f4cd8b3d82bb73116018739c340813d24e283c358bc7c88ef351addf"
+    },
+    {
+      "path": "tools/distribucion/instalar-proyecto.mjs",
+      "bytes": 6240,
+      "sha256": "f98cb90bc908786bd41b659033e8b23a6c22be4858a8ec358fb61cb2c9d05751"
+    },
+    {
+      "path": "tools/distribucion/manifiesto.mjs",
+      "bytes": 3512,
+      "sha256": "92e66223df0a33cf133247bcc9ec4c011d10ec090bf799caf981a740513004a0"
+    },
+    {
+      "path": "tools/distribucion/paquete-publico.mjs",
+      "bytes": 2286,
+      "sha256": "3a69555d5b71651b28d5092a655e007436c568a4730498f9bafb1aee2873542f"
+    },
+    {
+      "path": "tools/encargos-kilo.mjs",
+      "bytes": 3613,
+      "sha256": "b65975a761c41ab647fb1d654e6dba1b6ea8866a153457939afe44e9261a376f"
+    },
+    {
+      "path": "tools/mcp/lmb-server.mjs",
+      "bytes": 10757,
+      "sha256": "7508e32e14d4fffcc865b07e71ce7f9bc35155b6fbc00b14b4615ac836906063"
+    },
+    {
+      "path": "tools/project-data.mjs",
+      "bytes": 3667,
+      "sha256": "f744e6045de3e81507256f28aaa8f49768166b5782dbf382365221dbb5a8efd1"
+    },
+    {
+      "path": "tools/proyecto-local.mjs",
+      "bytes": 4624,
+      "sha256": "0582ed53ae097469edb301a219f29902350e6428ae1a23e3a305056e7040776a"
+    },
+    {
+      "path": "vendor/design-skills/README.md",
+      "bytes": 6058,
+      "sha256": "84bf78ad61477a7a073ea3eea3115cf2cd29393a79ca74a689d74b5e671f9e28"
+    },
+    {
+      "path": "vendor/design-skills/emil/LICENSE",
+      "bytes": 1070,
+      "sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b"
+    },
+    {
+      "path": "vendor/design-skills/emil/README.md",
+      "bytes": 4239,
+      "sha256": "c1ffaeb84dbeb2862f7a18e3bfd01e90a1f64b421b9c84c9942733de59b23449"
+    },
+    {
+      "path": "vendor/design-skills/emil/skills/animate/RECIPES.md",
+      "bytes": 7957,
+      "sha256": "21ff63d84391db8d96ecdf9170095f55a42c836ccc36fd3269c4772bab031ba2"
+    },
+    {
+      "path": "vendor/design-skills/emil/skills/animate/SKILL.md",
+      "bytes": 11860,
+      "sha256": "b8ede161270458e6ae2e45e8a1985373515d4c63de5568ddb0f9012d7634356c"
+    },
+    {
+      "path": "vendor/design-skills/emil/skills/animation-vocabulary/SKILL.md",
+      "bytes": 13425,
+      "sha256": "40d2b27adfdfeb0570a9f20e7d0255109d9233c50603878bcd0dcd04c923fd94"
+    },
+    {
+      "path": "vendor/design-skills/emil/skills/emil-design-eng/SKILL.md",
+      "bytes": 27123,
+      "sha256": "ffbe68e6007fb42cb8149f089b400a1ca007d59ba23e8948e2be4476f3175939"
+    },
+    {
+      "path": "vendor/design-skills/emil/skills/find-animation-opportunities/SKILL.md",
+      "bytes": 9808,
+      "sha256": "d52a377819b84a71930f0c822cfe2849f40301605a2d5c7eccbfa3b257700df2"
+    },
+    {
+      "path": "vendor/design-skills/emil/skills/improve-animations/AUDIT.md",
+      "bytes": 7387,
+      "sha256": "551c8473e20e5f4774680bc24d45e1c68e50992582720905c6b077756b7b5a55"
+    },
+    {
+      "path": "vendor/design-skills/emil/skills/improve-animations/PLAN-TEMPLATE.md",
+      "bytes": 3100,
+      "sha256": "0a08ac8e23fd2082d7ffb86aeed7b789de77328c3cf874b16f1a755f2ef0a6ad"
+    },
+    {
+      "path": "vendor/design-skills/emil/skills/improve-animations/SKILL.md",
+      "bytes": 8208,
+      "sha256": "73962447464433476343e2c12cd08ab39cc99a9e5f3c118c5fb54ed897574ef6"
+    },
+    {
+      "path": "vendor/design-skills/emil/skills/pick-ui-library/SKILL.md",
+      "bytes": 4790,
+      "sha256": "675fdce308683256ed617351a9b74d23457a5fbd0a562d9831b9c764b8c5e682"
+    },
+    {
+      "path": "vendor/design-skills/emil/skills/prototype/PICKER.md",
+      "bytes": 7548,
+      "sha256": "31a55eec94715cc79942e91e172e539e3031dcd5e2e5ee7c1446cf2caee960a6"
+    },
+    {
+      "path": "vendor/design-skills/emil/skills/prototype/SKILL.md",
+      "bytes": 7830,
+      "sha256": "bba39c955eb1871c5a02733976ceec5d0324198e0812e667604756489c89f7b9"
+    },
+    {
+      "path": "vendor/design-skills/emil/skills/review-animations/SKILL.md",
+      "bytes": 8407,
+      "sha256": "6ff590d29e436766135aa3d137be1fac2a867165c7257fc315b189361f1873af"
+    },
+    {
+      "path": "vendor/design-skills/emil/skills/review-animations/STANDARDS.md",
+      "bytes": 9801,
+      "sha256": "e7d3605034acda54ca13e43aec9e64d65b53de20f75b11b8d694e373012fbe07"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/SKILL.md",
+      "bytes": 12224,
+      "sha256": "c9ec7ec4e8958f0f4519fe6e237324ca2b9675481abea710c0233cdbfe5b6955"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/adapt.md",
+      "bytes": 11301,
+      "sha256": "0648e4e06d01cabc91fa7dc19256ceedeeeea213b9265e9d36b0918370e16fb2"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/adapt.native.md",
+      "bytes": 3910,
+      "sha256": "17c583cf8ad41266ea1e787b666b9d91fe13469d3d0f6af57c08e0146f9b17ac"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/android.md",
+      "bytes": 4093,
+      "sha256": "058f81f256134841875fd3183e06b37a023de0c877fd2b9eecd97011640791fe"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/animate.md",
+      "bytes": 5236,
+      "sha256": "94b4ce6299fea93d9f256b2d25705961a76bc5ea940c56db4145686ebc99df1b"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/audit.md",
+      "bytes": 8528,
+      "sha256": "d9963fd73bf6129fe0c8ec25c5148f50617ec85683b8eeae7e411c9a42e2db33"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/audit.native.md",
+      "bytes": 8364,
+      "sha256": "fe91fcf28638f95577af481a50edaf339d6c9a3ad3b9fa477bc81c116b8bc392"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/bolder.md",
+      "bytes": 3466,
+      "sha256": "c1f3766091019b6f9183bc1d11b1e0fe03d44c168dc05a682c55df32f904dcfd"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/clarify.md",
+      "bytes": 4590,
+      "sha256": "6c382f8283756e8a693d832b750f7e4cbff1ca5bdcc3825b2b4ef4da9f21876a"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/colorize.md",
+      "bytes": 4537,
+      "sha256": "d1fbd55074abb2251bdaa03749d34acc42c38e46e47549f18f5848df57d43c42"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/component-review.md",
+      "bytes": 8520,
+      "sha256": "b14f8138cbed12556743a85d870a6d1338ad24767b79c6ce712e5c89c5585bee"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/craft-floor.md",
+      "bytes": 4484,
+      "sha256": "96e2e6bd4fcf9a2c6da65fb029f96d9176308fae2efd9d8653d3b8d838960e07"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/craft.md",
+      "bytes": 555,
+      "sha256": "9205e222bc6565b37fb504ceec93233c2d2a456802b69d16e6b1c44723907c4c"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/critique.md",
+      "bytes": 42722,
+      "sha256": "73549b5536699c915156339976192fb38534bb43158cf9262ff5b89090388c64"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/degraded/asset-producer.md",
+      "bytes": 7824,
+      "sha256": "b83a22c9d55e0ee4f9b8632c7b1d24041c734aac054b8763522ccc35f8046333"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/degraded/documenter.md",
+      "bytes": 3325,
+      "sha256": "bcc05ea92faebb5c74037a9d4263a5ce9a56f5ab07c8ab3c59ee704d8cade745"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/degraded/finish-reviewer.md",
+      "bytes": 15415,
+      "sha256": "275dd1b6e63bbd30d2713227c4f79b880a8bc4e01cc48d392068bb86939d3afa"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/degraded/manual-edit-applier.md",
+      "bytes": 7196,
+      "sha256": "5fae7f8a2fc3ddd49ad0a413446dc44daedef5b6b7de5eb935bd2fbfad646d58"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/delight.md",
+      "bytes": 3716,
+      "sha256": "56500b1f9d2fcec8324d7f448d813048b5831a46d3feeb1055bd3eb17ec3660f"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/distill.md",
+      "bytes": 5619,
+      "sha256": "42a71df98075f66e6eb396b69ef3d6b1c3db46d1c1d24b4edc9d15f53d193ecb"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/doctor.md",
+      "bytes": 5485,
+      "sha256": "c6f15d20d8d8748c4c475ff70cdb0ee426f2e6c9e7eab6169311f4dffd279ea1"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/document.md",
+      "bytes": 27423,
+      "sha256": "79f85e381d1d6fdc8d39f54e1c8753fccf19b4ba3abb9827b6a7cc61eb376d1f"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/extract.md",
+      "bytes": 3335,
+      "sha256": "8eb39a13e3d3650d4261f8fb06e91d6c0b888ca12ddbd3a5610cd8f0b05ad176"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/generate.md",
+      "bytes": 13133,
+      "sha256": "c2dfc965319745c403b99e00e9e97de15f1300ea721bd3f708f0ac47aadc537b"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/harden.md",
+      "bytes": 9450,
+      "sha256": "3898bd9b56a042e860a0db4fb4dd81ac81126fa218b604702e2ac0c2287ae09b"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/hooks.md",
+      "bytes": 13934,
+      "sha256": "deaaa533475b6a9f7dd52e01a1f1997aa3af146694334981650f8c846f939559"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/init.md",
+      "bytes": 11438,
+      "sha256": "dcf7340da023e64144af5768b8bf44ecf45b1bfdec12d3b1c9e6618f17f8c60a"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/ios.md",
+      "bytes": 3812,
+      "sha256": "40c87038b5f75147a5952a96237acf312a327bf70c1bcd8e0a5f064625ae9668"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/layout.md",
+      "bytes": 5163,
+      "sha256": "86d10faab62da852aa1f4304157871545c853da708b6fe61c80aefb552c1f300"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/live-setup.md",
+      "bytes": 8188,
+      "sha256": "a4cfd2330c8cca94b62986679b3f9e3bb9ada0cb30c2c63c5d19c6039f5a45ae"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/live.md",
+      "bytes": 36273,
+      "sha256": "464c0c2b33d278375aec66caf95518f5e7ccd0aad1bea3f9dd553ed47815daa1"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/new-work.md",
+      "bytes": 54695,
+      "sha256": "d03f78c3286d28efe83f90ff8423e83e098638f8293a6fad5803560d5f51c041"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/onboard.md",
+      "bytes": 7740,
+      "sha256": "9a2c08ee2516d2ee87129e7ebe6a0895f9990c9852d1f6fa7e70be9a6a88a659"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/operate.md",
+      "bytes": 4145,
+      "sha256": "a9d2203acd45ca33a13d5c68b02b23ed512425ac15f0e8438318ed124b43729d"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/optimize.md",
+      "bytes": 7614,
+      "sha256": "6d368b679a0ed1815812815de65863b5840d419589dfbda06224c01149240287"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/overdrive.md",
+      "bytes": 9080,
+      "sha256": "3753448bca49da76dd8b12d5a8b4264414673f26e49028d37616faa8beb210b7"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/polish.md",
+      "bytes": 6650,
+      "sha256": "4b0e2eea17f297daa06b17578131775be099ef43addf91007f4b7e295454f64f"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/quieter.md",
+      "bytes": 4854,
+      "sha256": "dfd6f341b156bc604e7556b27cba437d5870fbc82d4c673d0127cf18151b2226"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/region-map.md",
+      "bytes": 2666,
+      "sha256": "40deb80c00a254cbffe25ad3b1038768f0cd56903f3cc7a1159129e64461391f"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/routing.md",
+      "bytes": 3340,
+      "sha256": "1c6258015ed02c522948f8f1a3b6457395a8f7954497b87c1cd83f1791f9f819"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/shape.md",
+      "bytes": 3547,
+      "sha256": "a55f016c046cb6a27c55bd7f346375aeb506a755c4fbca19a5f92dbd42309c23"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/typeset.md",
+      "bytes": 5258,
+      "sha256": "1652d639d91889a08bda7f351456c43ee30e5677aa4866a90f375e1e4be15deb"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/.opencode/skills/impeccable/reference/visualize.md",
+      "bytes": 11759,
+      "sha256": "9b2fc50c5062073d097140cde85602bba181e325ec6b9eea1bd3da74582acb9d"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/ENGINE_VERSION",
+      "bytes": 6,
+      "sha256": "1f2110568627307becae713f8b808f3d9d912d4b2a24ed6a78605f03f7437d3c"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/LICENSE",
+      "bytes": 10766,
+      "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/NOTICE.md",
+      "bytes": 503,
+      "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb"
+    },
+    {
+      "path": "vendor/design-skills/impeccable/skill/agents/impeccable-finish-reviewer.md",
+      "bytes": 15365,
+      "sha256": "df5848ee6513dd597fa0ebe38813dc834e89fbdbdd78c4e2470cfcaeaa46c382"
+    },
+    {
+      "path": "vendor/design-skills/sources.json",
+      "bytes": 4735,
+      "sha256": "86de6f3b552c97b020ede3d0765d9e289d56011b9d312c7a280071ce625dee31"
+    },
+    {
+      "path": "vendor/design-skills/taste-skill/CHANGELOG.md",
+      "bytes": 8272,
+      "sha256": "55a81cbf8d45c5ca064b21d4ce61792e8d973c525cf2a65ee3e2c65f28b16f3b"
+    },
+    {
+      "path": "vendor/design-skills/taste-skill/LICENSE",
+      "bytes": 1065,
+      "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df"
+    },
+    {
+      "path": "vendor/design-skills/taste-skill/README.md",
+      "bytes": 17499,
+      "sha256": "f73e51ff95ab550ff95d58f04695b1703b7e1ba73d1532322dc4a6f6e97d0907"
+    },
+    {
+      "path": "vendor/design-skills/taste-skill/skills/redesign-skill/SKILL.md",
+      "bytes": 15060,
+      "sha256": "98ad3e5b051bfb71b2795f7e8a6aa0d32b51ee095606c098a4b2822ac07926c9"
+    },
+    {
+      "path": "vendor/design-skills/taste-skill/skills/taste-skill/SKILL.md",
+      "bytes": 87253,
+      "sha256": "aa194351b246b8b4799099d4ed7b033d29eab6e6e3d58d8d2172978be7b3ec89"
+    },
+    {
+      "path": "vendor/design-skills/upstreams.lock.json",
+      "bytes": 17154,
+      "sha256": "db5e2b91acdaa92ac712c61cebc2fc4c8137c425c59cec93d3b0c373ffbd73d7"
+    }
+  ]
+}

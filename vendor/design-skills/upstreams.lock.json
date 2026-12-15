@@ -1,0 +1,368 @@
+{
+  "generatedFrom": "sources.json",
+  "capturedAt": "2026-09-28T08:57:37.897Z",
+  "upstreams": {
+    "taste-skill": {
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "commit": "ce26fc25c0e5e8cab638f883de62d9a86ee5e45b",
+      "commitDate": "2026-09-26",
+      "license": "MIT",
+      "destination": "taste-skill",
+      "files": {
+        "LICENSE": {
+          "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
+          "bytes": 1065,
+          "gitBlob": "48a2f6640b81ff8eca9ce7f6a96337692713ef5b"
+        },
+        "README.md": {
+          "sha256": "f73e51ff95ab550ff95d58f04695b1703b7e1ba73d1532322dc4a6f6e97d0907",
+          "bytes": 17499,
+          "gitBlob": "0dcd0321c950dc75501db375c731a054beeeaabd"
+        },
+        "CHANGELOG.md": {
+          "sha256": "55a81cbf8d45c5ca064b21d4ce61792e8d973c525cf2a65ee3e2c65f28b16f3b",
+          "bytes": 8272,
+          "gitBlob": "f0ef4d4aac258b9605ac8c3d1432ef782e10127a"
+        },
+        "skills/taste-skill/SKILL.md": {
+          "sha256": "aa194351b246b8b4799099d4ed7b033d29eab6e6e3d58d8d2172978be7b3ec89",
+          "bytes": 87253,
+          "gitBlob": "b72132fcd466da605623ffe96e370b3991fc5285"
+        },
+        "skills/redesign-skill/SKILL.md": {
+          "sha256": "98ad3e5b051bfb71b2795f7e8a6aa0d32b51ee095606c098a4b2822ac07926c9",
+          "bytes": 15060,
+          "gitBlob": "c8304f0c9301385e3641b052d6b25b8af11cb6c1"
+        }
+      }
+    },
+    "emil": {
+      "repo": "https://github.com/emilkowalski/skills",
+      "commit": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "commitDate": "2026-09-23",
+      "license": "MIT",
+      "destination": "emil",
+      "files": {
+        "LICENSE": {
+          "sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+          "bytes": 1070,
+          "gitBlob": "57b46f1fd11dc62351ea548104a88aa3f659c11b"
+        },
+        "README.md": {
+          "sha256": "c1ffaeb84dbeb2862f7a18e3bfd01e90a1f64b421b9c84c9942733de59b23449",
+          "bytes": 4239,
+          "gitBlob": "fedfecf4f14fc03dc22185c0009a594dc4fa618a"
+        },
+        "skills/emil-design-eng/SKILL.md": {
+          "sha256": "ffbe68e6007fb42cb8149f089b400a1ca007d59ba23e8948e2be4476f3175939",
+          "bytes": 27123,
+          "gitBlob": "62ce902af8dd32c590ea7203e9ab2edb1d6ef81a"
+        },
+        "skills/prototype/SKILL.md": {
+          "sha256": "bba39c955eb1871c5a02733976ceec5d0324198e0812e667604756489c89f7b9",
+          "bytes": 7830,
+          "gitBlob": "dbcc1a23c66933f7372c0aacbce2b0d7cc6100b6"
+        },
+        "skills/prototype/PICKER.md": {
+          "sha256": "31a55eec94715cc79942e91e172e539e3031dcd5e2e5ee7c1446cf2caee960a6",
+          "bytes": 7548,
+          "gitBlob": "aaa88c0eba38eb01c00d4eb2b144e39f808fc26a"
+        },
+        "skills/animate/SKILL.md": {
+          "sha256": "b8ede161270458e6ae2e45e8a1985373515d4c63de5568ddb0f9012d7634356c",
+          "bytes": 11860,
+          "gitBlob": "7c3b20c6ed681b2d47c9ca9e3ee0e659ed47d032"
+        },
+        "skills/animate/RECIPES.md": {
+          "sha256": "21ff63d84391db8d96ecdf9170095f55a42c836ccc36fd3269c4772bab031ba2",
+          "bytes": 7957,
+          "gitBlob": "6744891261bdf0bb0473d77f2cc706f2d78b574e"
+        },
+        "skills/review-animations/SKILL.md": {
+          "sha256": "6ff590d29e436766135aa3d137be1fac2a867165c7257fc315b189361f1873af",
+          "bytes": 8407,
+          "gitBlob": "577a64397267ce20960de2202950594d5bd6f9b6"
+        },
+        "skills/review-animations/STANDARDS.md": {
+          "sha256": "e7d3605034acda54ca13e43aec9e64d65b53de20f75b11b8d694e373012fbe07",
+          "bytes": 9801,
+          "gitBlob": "863ea12ea94c1f7a47b5f7e1019e976aa82bd4cd"
+        },
+        "skills/improve-animations/SKILL.md": {
+          "sha256": "73962447464433476343e2c12cd08ab39cc99a9e5f3c118c5fb54ed897574ef6",
+          "bytes": 8208,
+          "gitBlob": "d6e77f37272329af0cc36f9eeedbe5226e86ce63"
+        },
+        "skills/improve-animations/AUDIT.md": {
+          "sha256": "551c8473e20e5f4774680bc24d45e1c68e50992582720905c6b077756b7b5a55",
+          "bytes": 7387,
+          "gitBlob": "94056154e532d695b8792ea67d701625b4f43b6e"
+        },
+        "skills/improve-animations/PLAN-TEMPLATE.md": {
+          "sha256": "0a08ac8e23fd2082d7ffb86aeed7b789de77328c3cf874b16f1a755f2ef0a6ad",
+          "bytes": 3100,
+          "gitBlob": "239026b91f8032df191dde2085fd796b8c116d91"
+        },
+        "skills/find-animation-opportunities/SKILL.md": {
+          "sha256": "d52a377819b84a71930f0c822cfe2849f40301605a2d5c7eccbfa3b257700df2",
+          "bytes": 9808,
+          "gitBlob": "d3b030fbca9abad9220a032f72d425c6b7fa2de8"
+        },
+        "skills/animation-vocabulary/SKILL.md": {
+          "sha256": "40d2b27adfdfeb0570a9f20e7d0255109d9233c50603878bcd0dcd04c923fd94",
+          "bytes": 13425,
+          "gitBlob": "5ab2976514c74a194ebf069506d95ff3a5a0084f"
+        },
+        "skills/pick-ui-library/SKILL.md": {
+          "sha256": "675fdce308683256ed617351a9b74d23457a5fbd0a562d9831b9c764b8c5e682",
+          "bytes": 4790,
+          "gitBlob": "5e0028e988b88d2a88a019fdc978b4732243e467"
+        }
+      }
+    },
+    "impeccable": {
+      "repo": "https://github.com/pbakaus/impeccable",
+      "commit": "9d715cc4f5564a990ca8345abfdd5df6dc9b41c8",
+      "commitDate": "2026-09-25",
+      "license": "Apache-2.0",
+      "destination": "impeccable",
+      "files": {
+        "LICENSE": {
+          "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+          "bytes": 10766,
+          "gitBlob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9"
+        },
+        "NOTICE.md": {
+          "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb",
+          "bytes": 503,
+          "gitBlob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0"
+        },
+        "ENGINE_VERSION": {
+          "sha256": "1f2110568627307becae713f8b808f3d9d912d4b2a24ed6a78605f03f7437d3c",
+          "bytes": 6,
+          "gitBlob": "c946ee6160c206cd4cb88cda26cb6e6b6aa6ff52"
+        },
+        "skill/agents/impeccable-finish-reviewer.md": {
+          "sha256": "df5848ee6513dd597fa0ebe38813dc834e89fbdbdd78c4e2470cfcaeaa46c382",
+          "bytes": 15365,
+          "gitBlob": "e7bfd66383b3a9a698eb304d3f245e479fac9e20"
+        },
+        ".opencode/skills/impeccable/SKILL.md": {
+          "sha256": "c9ec7ec4e8958f0f4519fe6e237324ca2b9675481abea710c0233cdbfe5b6955",
+          "bytes": 12224,
+          "gitBlob": "fe93bc97ee19439156a068e4fc1a33f57e7740fb"
+        },
+        ".opencode/skills/impeccable/reference/adapt.md": {
+          "sha256": "0648e4e06d01cabc91fa7dc19256ceedeeeea213b9265e9d36b0918370e16fb2",
+          "bytes": 11301,
+          "gitBlob": "58d54aa3e6b1dfb34622d7b99e51c9c9c660b69a"
+        },
+        ".opencode/skills/impeccable/reference/adapt.native.md": {
+          "sha256": "17c583cf8ad41266ea1e787b666b9d91fe13469d3d0f6af57c08e0146f9b17ac",
+          "bytes": 3910,
+          "gitBlob": "f1ccd65d9788ffdfb5761824e6c51b8866f4cba5"
+        },
+        ".opencode/skills/impeccable/reference/android.md": {
+          "sha256": "058f81f256134841875fd3183e06b37a023de0c877fd2b9eecd97011640791fe",
+          "bytes": 4093,
+          "gitBlob": "1f67a6bb574960cccb1692f460cc5432baebad65"
+        },
+        ".opencode/skills/impeccable/reference/animate.md": {
+          "sha256": "94b4ce6299fea93d9f256b2d25705961a76bc5ea940c56db4145686ebc99df1b",
+          "bytes": 5236,
+          "gitBlob": "4ae4cc5fcd7ae4341f4f130ab67a7d9b03c00562"
+        },
+        ".opencode/skills/impeccable/reference/audit.md": {
+          "sha256": "d9963fd73bf6129fe0c8ec25c5148f50617ec85683b8eeae7e411c9a42e2db33",
+          "bytes": 8528,
+          "gitBlob": "98c56d066e4c9ae1e8d3dac786ee668f5dc0abe1"
+        },
+        ".opencode/skills/impeccable/reference/audit.native.md": {
+          "sha256": "fe91fcf28638f95577af481a50edaf339d6c9a3ad3b9fa477bc81c116b8bc392",
+          "bytes": 8364,
+          "gitBlob": "fbccb56f6e6fe64fc6b24d82977f392a6285848e"
+        },
+        ".opencode/skills/impeccable/reference/bolder.md": {
+          "sha256": "c1f3766091019b6f9183bc1d11b1e0fe03d44c168dc05a682c55df32f904dcfd",
+          "bytes": 3466,
+          "gitBlob": "25fdcdb8aef4a4ee972bc24ec8cdfe8628e6bdda"
+        },
+        ".opencode/skills/impeccable/reference/clarify.md": {
+          "sha256": "6c382f8283756e8a693d832b750f7e4cbff1ca5bdcc3825b2b4ef4da9f21876a",
+          "bytes": 4590,
+          "gitBlob": "3047a9d82b9cfa31b392e35c643d82bcdb50250a"
+        },
+        ".opencode/skills/impeccable/reference/colorize.md": {
+          "sha256": "d1fbd55074abb2251bdaa03749d34acc42c38e46e47549f18f5848df57d43c42",
+          "bytes": 4537,
+          "gitBlob": "dc45f88c5f81c61355a915c6ea1391b1a36c9ba8"
+        },
+        ".opencode/skills/impeccable/reference/component-review.md": {
+          "sha256": "b14f8138cbed12556743a85d870a6d1338ad24767b79c6ce712e5c89c5585bee",
+          "bytes": 8520,
+          "gitBlob": "e59df155c5c8a0c2f5dec3035adef4181275978d"
+        },
+        ".opencode/skills/impeccable/reference/craft-floor.md": {
+          "sha256": "96e2e6bd4fcf9a2c6da65fb029f96d9176308fae2efd9d8653d3b8d838960e07",
+          "bytes": 4484,
+          "gitBlob": "9653b980895fa343127982ba575085c31726eecc"
+        },
+        ".opencode/skills/impeccable/reference/craft.md": {
+          "sha256": "9205e222bc6565b37fb504ceec93233c2d2a456802b69d16e6b1c44723907c4c",
+          "bytes": 555,
+          "gitBlob": "dbbc9402c07cdab21f2b6eb69279b8435fecfd7f"
+        },
+        ".opencode/skills/impeccable/reference/critique.md": {
+          "sha256": "73549b5536699c915156339976192fb38534bb43158cf9262ff5b89090388c64",
+          "bytes": 42722,
+          "gitBlob": "d3a9362c2cb12db7baebe2291f629c83ea71f5ee"
+        },
+        ".opencode/skills/impeccable/reference/degraded/asset-producer.md": {
+          "sha256": "b83a22c9d55e0ee4f9b8632c7b1d24041c734aac054b8763522ccc35f8046333",
+          "bytes": 7824,
+          "gitBlob": "7b14b9c56447949a2142ce986488ce0baa71a947"
+        },
+        ".opencode/skills/impeccable/reference/degraded/documenter.md": {
+          "sha256": "bcc05ea92faebb5c74037a9d4263a5ce9a56f5ab07c8ab3c59ee704d8cade745",
+          "bytes": 3325,
+          "gitBlob": "e9dfb799bcece32233386bf9702bc3141d56d196"
+        },
+        ".opencode/skills/impeccable/reference/degraded/finish-reviewer.md": {
+          "sha256": "275dd1b6e63bbd30d2713227c4f79b880a8bc4e01cc48d392068bb86939d3afa",
+          "bytes": 15415,
+          "gitBlob": "af7c451dfcbf2f753603a00089f35ac87aa575f9"
+        },
+        ".opencode/skills/impeccable/reference/degraded/manual-edit-applier.md": {
+          "sha256": "5fae7f8a2fc3ddd49ad0a413446dc44daedef5b6b7de5eb935bd2fbfad646d58",
+          "bytes": 7196,
+          "gitBlob": "ef5095b924623ce04e02188a6790ebd98a273bcd"
+        },
+        ".opencode/skills/impeccable/reference/delight.md": {
+          "sha256": "56500b1f9d2fcec8324d7f448d813048b5831a46d3feeb1055bd3eb17ec3660f",
+          "bytes": 3716,
+          "gitBlob": "798c43a5b735a5b75b67484c516821f1355dfbd6"
+        },
+        ".opencode/skills/impeccable/reference/distill.md": {
+          "sha256": "42a71df98075f66e6eb396b69ef3d6b1c3db46d1c1d24b4edc9d15f53d193ecb",
+          "bytes": 5619,
+          "gitBlob": "96dfcd85f3e5fd90fa04b66b35db0eaee1646965"
+        },
+        ".opencode/skills/impeccable/reference/doctor.md": {
+          "sha256": "c6f15d20d8d8748c4c475ff70cdb0ee426f2e6c9e7eab6169311f4dffd279ea1",
+          "bytes": 5485,
+          "gitBlob": "17d97412ba6190066aaf3bf794d493d3bd3f24c7"
+        },
+        ".opencode/skills/impeccable/reference/document.md": {
+          "sha256": "79f85e381d1d6fdc8d39f54e1c8753fccf19b4ba3abb9827b6a7cc61eb376d1f",
+          "bytes": 27423,
+          "gitBlob": "ae5e3de20b29e0324a38881919977c22662fb774"
+        },
+        ".opencode/skills/impeccable/reference/extract.md": {
+          "sha256": "8eb39a13e3d3650d4261f8fb06e91d6c0b888ca12ddbd3a5610cd8f0b05ad176",
+          "bytes": 3335,
+          "gitBlob": "a08541f16271159f986ccec9c67f0fa1547c9695"
+        },
+        ".opencode/skills/impeccable/reference/generate.md": {
+          "sha256": "c2dfc965319745c403b99e00e9e97de15f1300ea721bd3f708f0ac47aadc537b",
+          "bytes": 13133,
+          "gitBlob": "c9a71059f577d129890c5a82756bdb130d8e2074"
+        },
+        ".opencode/skills/impeccable/reference/harden.md": {
+          "sha256": "3898bd9b56a042e860a0db4fb4dd81ac81126fa218b604702e2ac0c2287ae09b",
+          "bytes": 9450,
+          "gitBlob": "cbe2941e5e9959dc5b475da24d33aecbff090e5a"
+        },
+        ".opencode/skills/impeccable/reference/hooks.md": {
+          "sha256": "deaaa533475b6a9f7dd52e01a1f1997aa3af146694334981650f8c846f939559",
+          "bytes": 13934,
+          "gitBlob": "c207a8b99278ff9f26897c2a087f25a0d7c7146f"
+        },
+        ".opencode/skills/impeccable/reference/init.md": {
+          "sha256": "dcf7340da023e64144af5768b8bf44ecf45b1bfdec12d3b1c9e6618f17f8c60a",
+          "bytes": 11438,
+          "gitBlob": "4afe5060052e8f6cf84660a48e6e40419074c843"
+        },
+        ".opencode/skills/impeccable/reference/ios.md": {
+          "sha256": "40c87038b5f75147a5952a96237acf312a327bf70c1bcd8e0a5f064625ae9668",
+          "bytes": 3812,
+          "gitBlob": "c6244dfe32176e5718d86211b7d1eb5601eb0860"
+        },
+        ".opencode/skills/impeccable/reference/layout.md": {
+          "sha256": "86d10faab62da852aa1f4304157871545c853da708b6fe61c80aefb552c1f300",
+          "bytes": 5163,
+          "gitBlob": "57ee422ab3bdfd117454b831645a949166f07fc0"
+        },
+        ".opencode/skills/impeccable/reference/live-setup.md": {
+          "sha256": "a4cfd2330c8cca94b62986679b3f9e3bb9ada0cb30c2c63c5d19c6039f5a45ae",
+          "bytes": 8188,
+          "gitBlob": "7af86b72936d50a841746244e5f234ceecb07ad9"
+        },
+        ".opencode/skills/impeccable/reference/live.md": {
+          "sha256": "464c0c2b33d278375aec66caf95518f5e7ccd0aad1bea3f9dd553ed47815daa1",
+          "bytes": 36273,
+          "gitBlob": "64f0e7931962ebc03aef3ba8b7192ff634954c44"
+        },
+        ".opencode/skills/impeccable/reference/new-work.md": {
+          "sha256": "d03f78c3286d28efe83f90ff8423e83e098638f8293a6fad5803560d5f51c041",
+          "bytes": 54695,
+          "gitBlob": "3e69c682770c550092db3536b27c6ffb4b1d6ef7"
+        },
+        ".opencode/skills/impeccable/reference/onboard.md": {
+          "sha256": "9a2c08ee2516d2ee87129e7ebe6a0895f9990c9852d1f6fa7e70be9a6a88a659",
+          "bytes": 7740,
+          "gitBlob": "d6a6de372d527d232c60f8317a077b5c5405b927"
+        },
+        ".opencode/skills/impeccable/reference/operate.md": {
+          "sha256": "a9d2203acd45ca33a13d5c68b02b23ed512425ac15f0e8438318ed124b43729d",
+          "bytes": 4145,
+          "gitBlob": "524f2c3ae9fa497284e9699f3ca5320cce5d05cf"
+        },
+        ".opencode/skills/impeccable/reference/optimize.md": {
+          "sha256": "6d368b679a0ed1815812815de65863b5840d419589dfbda06224c01149240287",
+          "bytes": 7614,
+          "gitBlob": "cc6ce4925266bf3c4a7d40b5a435fe315cbf6f1a"
+        },
+        ".opencode/skills/impeccable/reference/overdrive.md": {
+          "sha256": "3753448bca49da76dd8b12d5a8b4264414673f26e49028d37616faa8beb210b7",
+          "bytes": 9080,
+          "gitBlob": "65cf924d4519d7278c9156751f7b9cadea4fa336"
+        },
+        ".opencode/skills/impeccable/reference/polish.md": {
+          "sha256": "4b0e2eea17f297daa06b17578131775be099ef43addf91007f4b7e295454f64f",
+          "bytes": 6650,
+          "gitBlob": "70a40af58162002a274aab44fa4d27ec34e71730"
+        },
+        ".opencode/skills/impeccable/reference/quieter.md": {
+          "sha256": "dfd6f341b156bc604e7556b27cba437d5870fbc82d4c673d0127cf18151b2226",
+          "bytes": 4854,
+          "gitBlob": "ef4fb7f0a186d2de3c72ff195de2ec6a7aa9e7fb"
+        },
+        ".opencode/skills/impeccable/reference/region-map.md": {
+          "sha256": "40deb80c00a254cbffe25ad3b1038768f0cd56903f3cc7a1159129e64461391f",
+          "bytes": 2666,
+          "gitBlob": "3733e729b63f7a75e70e6223407c1880da9d6608"
+        },
+        ".opencode/skills/impeccable/reference/routing.md": {
+          "sha256": "1c6258015ed02c522948f8f1a3b6457395a8f7954497b87c1cd83f1791f9f819",
+          "bytes": 3340,
+          "gitBlob": "66656eee9f941827d74ec1414077d6d20023e380"
+        },
+        ".opencode/skills/impeccable/reference/shape.md": {
+          "sha256": "a55f016c046cb6a27c55bd7f346375aeb506a755c4fbca19a5f92dbd42309c23",
+          "bytes": 3547,
+          "gitBlob": "90a74ae813331cbce8fff6beb498ced77970fadf"
+        },
+        ".opencode/skills/impeccable/reference/typeset.md": {
+          "sha256": "1652d639d91889a08bda7f351456c43ee30e5677aa4866a90f375e1e4be15deb",
+          "bytes": 5258,
+          "gitBlob": "c3b045cd1ca0f085cfa92759fd888b91cb07f300"
+        },
+        ".opencode/skills/impeccable/reference/visualize.md": {
+          "sha256": "9b2fc50c5062073d097140cde85602bba181e325ec6b9eea1bd3da74582acb9d",
+          "bytes": 11759,
+          "gitBlob": "7c4cbe7d8a5bc9f62856d8a68add340734bd80d2"
+        }
+      }
+    }
+  }
+}

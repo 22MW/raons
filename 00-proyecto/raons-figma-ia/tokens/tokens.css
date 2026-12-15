@@ -1,0 +1,43 @@
+/* Tokens extraídos del Figma «Raons Site» el 2026-12-15 (variables de las pantallas desktop y móvil).
+   Los nombres semánticos siguen la documentación de la agencia; entre paréntesis, el nombre en Figma. */
+:root {
+  /* Fondos */
+  --bg-page: #f7f4e9;          /* v2/fons/beix, fons/beix */
+  --bg-surface: #fffdf7;       /* v2/fons/blanc-trencat */
+  --bg-muted: #eeeadd;         /* bg/muted */
+  --bg-section-alt: #e9e4d2;   /* bg/section-alt */
+  --bg-accent: #ffcb08;        /* bg/accent, editorial/groc */
+  --bg-accent-mid: #ffe071;    /* bg/accent-mid */
+  --bg-inverse: #29271d;       /* v2/fons/fosc, v2/fons/destacat-petroli (hoy igual que fosc; pendiente cambio a petróleo #0f475d) */
+  --bg-inverse-warm: #4c3c04;  /* bg/inverse-warm */
+  --bg-feature: #222223;       /* fons/destacat */
+  --bg-white: #ffffff;         /* fons/blanc */
+
+  /* Texto */
+  --text-primary: #29271d;     /* text/primary, text/principal */
+  --text-secondary: #686354;   /* text/secondary, text/secundari */
+  --text-inverse: #fffdf7;     /* text/inverse */
+  --text-white: #ffffff;       /* text/invers */
+  --text-accent: #ffcb08;      /* text/accent */
+  --text-accent-muted: #a78b00;/* text/accent-muted, text/caqui */
+  --text-on-accent: #3b351c;   /* text/on-accent */
+  --text-legacy: #171714;      /* var(--color-text-primary), uso residual */
+
+  /* Bordes */
+  --border-default: #d6d0bc;   /* border/default, vora/suau */
+  --border-strong: #29271d;    /* border/strong */
+
+  /* Espaciado */
+  --space-4: 4px; --space-8: 8px; --space-16: 16px; --space-24: 24px; --space-32: 32px; --space-48: 48px;
+
+  /* Tipografía: Inter 400 y 500 (desktop; en móvil bajan según la documentación) */
+  --font-family: "Inter", sans-serif;
+  --fs-portada: 72px;   --lh-portada: 76px;   --ls-portada: -2px;     /* Raons v2 / 1 Portada */
+  --fs-titol: 48px;     --lh-titol: 54px;     --ls-titol: -1.5px;     /* Raons v2 / 2 Títol */
+  --fs-subtitol: 32px;  --lh-subtitol: 38px;  --ls-subtitol: -1px;    /* Raons v2 / 3 Subtítol */
+  --fs-entradeta: 24px; --lh-entradeta: 31px; --ls-entradeta: -0.5px; /* Raons v2 / 4 Entradeta */
+  --fs-cos-gran: 19px;  --lh-cos-gran: 28px;  --ls-cos-gran: 0;       /* Raons v2 / 7 Cos Gran */
+  --fs-cos: 16px;       --lh-cos: 24px;       --ls-cos: 0;            /* Raons v2 / 5 Cos */
+  --fs-etiqueta: 12px;  --lh-etiqueta: 16px;  --ls-etiqueta: 2px;     /* Raons v2 / 6 Etiqueta (Medium 500) */
+  --fs-interficie: 16px; --lh-interficie: 22px;                        /* Raons · Proposta / Interficie (Medium 500) */
+}
