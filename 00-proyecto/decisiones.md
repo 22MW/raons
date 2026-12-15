@@ -6,6 +6,7 @@
 
 - 2026-12-15 · D01 · La web se construye en WordPress, con acceso por SSH, JetEngine y MCP.
 - 2026-12-15 · D02 · El [paquete Figma](raons-figma-ia/) es la fuente de todos los pasos LMB. Los documentos LMB lo citan; no lo copian ni lo rehacen.
+- 2026-12-15 · D03 · Sin auditoría de negocio y sin crear ni reescribir textos: estrategia y textos los da la agencia. Los documentos LMB pueden pasar el contenido del paquete a su formato habitual, sin cambiarlo y citando la fuente.
 - 2026-12-15 · D08 · El proyecto se versiona con git (`22MW/raons`). Commits y push, solo con orden.
 - Paquete §2 · No inventar nada: ni textos, ni colores, ni secciones, ni campos, ni funciones. Lo que falte se pregunta a Misha.
 
@@ -28,6 +29,7 @@
 
 ## Diseño
 
+- 2026-12-15 · D04 · Ruta visual trasladada: framework y maquetas HTML/CSS, comparados con las capturas, y después el paso al tema PHP de WordPress.
 - Paquete §2 · El resultado debe coincidir con las capturas a 1440 y 390 px. Si la agencia y el Figma no coinciden, manda el Figma.
 - Paquete §4 · `bg/inverse` en un único token, para cambiarlo de golpe al petróleo `#0f475d` si se confirma.
 - Paquete §9 · Transparència móvil plegada: vale la versión de la página «Mobile»; la de «Desarrollo» está descartada.

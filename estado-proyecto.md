@@ -54,6 +54,6 @@
 ## Contexto condicional
 
 - Escenario web existente: hay que hacer la lista de las URLs actuales y preparar las redirecciones.
-- Capacidades omitidas: auditoría de negocio y keywords (estrategia y textos dados por la agencia). Propuesta, por confirmar.
-- Ruta visual: sin decidir (propuesta: trasladada).
+- Capacidades omitidas: auditoría de negocio, keywords y redacción de textos (D03 · Sin auditoría de negocio ni textos nuevos).
+- Ruta visual: trasladada (D04 · Ruta visual trasladada).
 - Implementación y publicación: no empezadas.
