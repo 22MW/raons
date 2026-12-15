@@ -8,7 +8,7 @@
 - 2026-12-15 · D02 · El [paquete Figma](raons-figma-ia/) es la fuente de todos los pasos LMB. Los documentos LMB lo citan; no lo copian ni lo rehacen.
 - 2026-12-15 · D03 · Sin auditoría de negocio y sin crear ni reescribir textos: estrategia y textos los da la agencia. Los documentos LMB pueden pasar el contenido del paquete a su formato habitual, sin cambiarlo y citando la fuente.
 - 2026-12-15 · D08 · El proyecto se versiona con git (`22MW/raons`). Commits y push, solo con orden.
-- Paquete §2 · No inventar nada: ni textos, ni colores, ni secciones, ni campos, ni funciones. Lo que falte se pregunta a Misha.
+- 2026-12-15 · D09 · El diseño y los textos los ha confirmado el cliente y se respetan tal cual. No se añade nada al diseño ni a los textos: ni colores, ni secciones, ni campos, ni funciones, ni animaciones (amplía Paquete §2). Cualquier decisión que no esté en el paquete o en este documento se pregunta a Misha antes de hacerla.
 
 ## Entorno
 

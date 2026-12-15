@@ -37,7 +37,7 @@
 ## Entorno
 
 - Staging: `raons.construccio.link`, WordPress 7.2 limpio, acceso SSH con el alias `arnau-root` y WP-CLI. Credenciales configuradas externamente (`.env.local`).
-- Faltan JetEngine, Novamira y el MCP de WordPress. La API responde 404 y 401 (enlaces permanentes simples y sin `.htaccess`).
+- Activos JetEngine 3.9.3, Novamira 2.0.3 y Novamira Pro. Pendiente: enlaces permanentes (están en «Simple», sin `.htaccess`, y la API da 404 y 401) y activar o comprobar el MCP de Novamira.
 - Producción: sin definir. La web actual (raons.coop) no se toca.
 
 ## Siguiente paso
@@ -49,7 +49,7 @@
 
 ## Bloqueos
 
-- Ninguno para la documentación. Para trabajar en WordPress: preparar el staging (plugins, enlaces permanentes, API).
+- Ninguno para la documentación. Para trabajar en WordPress: preparar el staging (enlaces permanentes, API y MCP).
 
 ## Contexto condicional
 
