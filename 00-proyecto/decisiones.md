@@ -14,12 +14,23 @@
 ## Entorno
 
 - 2026-12-15 · D07 · El WordPress de trabajo es un staging en el servidor (`raons.construccio.link`).
+- 2026-12-15 · N05 · El staging no se indexa: casilla «Disuadir a los motores de búsqueda» de WordPress, sin contraseña en Plesk.
+- 2026-12-15 · N06 · Staging con `WP_ENVIRONMENT_TYPE=staging`, zona horaria `Europe/Madrid` y sin editor de archivos en el panel.
+- 2026-12-15 · N07 · `.mcp.json` del proyecto con solo Novamira y JetEngine contra el staging (sin la entrada `wordpress` de la plantilla, que duplica Novamira). Lleva credenciales: nunca en git.
 
 ## URLs y SEO
 
 - 2026-12-15 · D05 · Se conservan las URLs de la web actual (raons.coop), con redirecciones a la nueva.
 - 2026-12-15 · D06 · SEO técnico y una primera versión de palabras clave sacada del material, solo para títulos SEO, metadescripciones y URLs. Los textos no cambian (D09).
 - Paquete §1 · Una sola lengua: catalán (`lang="ca"`). Sin formularios.
+- 2026-12-15 · N02 · De la web actual solo se aprovecha lo que sale en la maqueta (3 proyectos y 1 artículo). El resto se guarda en copia y su URL redirige a la Home.
+- 2026-12-15 · N03 · Artículos en `/articles/nom/` (propuesta de la agencia); lo de `/blog/` redirige con 301.
+- 2026-12-15 · N04 · Avís legal, Política de privadesa y Política de cookies conservan URL y texto actual, en una plantilla de texto sencilla con la cabecera y el pie del diseño.
+- 2026-12-15 · A01 · La URL de un proyecto abre la Home con el visor abierto (propuesta de la agencia); es su canónica y el texto sale en el HTML.
+- 2026-12-15 · A02 · Home: título «Raons Públiques · Cooperativa d'Innovació Social Urbana» y metadescripción de [seo-tecnico.md](../03-arquitectura/seo-tecnico.md).
+- 2026-12-15 · A03 · Rank Math gratuito, único responsable de títulos, metadescripciones, canonical, schema, sitemap y robots.
+- 2026-12-15 · A04 · Redirecciones en Rank Math (si no importa el CSV, Redirection). Nunca en `.htaccess`.
+- 2026-12-15 · A14 · Se permiten los bots de buscadores y de IA. Sin `llms.txt`.
 
 ## Técnica
 
@@ -27,29 +38,54 @@
 - Paquete §3 · CPT, campos, relaciones y repeaters con JetEngine. Si algo no se puede hacer así, se avisa antes de usar código propio.
 - Paquete §3 · Cuerpo del artículo con Gutenberg limitado a los bloques de la lista del paquete.
 - Paquete §3 · Inter 400 y 500 alojada en el servidor (woff2), sin servicios de terceros.
+- 2026-12-15 · A05 · Plugins de apoyo: Safe SVG y Yoast Duplicate Post.
+- 2026-12-15 · A13 · Orden manual: orden nativo en Monogràfic y Document; campo `ordre` en Grup de documents.
 
 ## Diseño
 
 - 2026-12-15 · D04 · Ruta visual trasladada: framework y maquetas HTML/CSS, comparados con las capturas, y después el paso al tema PHP de WordPress.
+- 2026-12-15 · R01 · Framework de verdad: cada estilo se escribe una sola vez (clase base y modificadores BEM, `.boto` → `.boto--blanc`), nombres genéricos y no por página, textos solo con los estilos tipográficos, espacios solo con tokens, CSS mínimo y reutilizable, y una guía de cómo se maqueta con él. Amplía la regla 15 (regla general, para llevar a `lmb`).
+- 2026-12-15 · R02 · `clamp()` solo en los 4 tamaños de letra que la agencia da así (Portada, Títol, Subtítol, Entradeta). Todo lo demás con valor fijo de móvil hasta 1023 y de desktop desde 1024. Manda sobre `crear-framework-ui`.
+- 2026-12-15 · C3 · Framework y Home se hacen con Taste leído entero (generador de la skill), por debajo de D09: no cambia nada del Figma ni añade motion; aporta oficio y su preflight de 62 casillas.
+- 2026-12-15 · C4 · Framework, demo y guía en `06-framework/`; maquetas en `07-maquetacion/`. Nada de maquetas en `web/`.
 - Paquete §2 · El resultado debe coincidir con las capturas a 1440 y 390 px. Si la agencia y el Figma no coinciden, manda el Figma.
 - Paquete §4 · `bg/inverse` en un único token, para cambiarlo de golpe al petróleo `#0f475d` si se confirma.
 - Paquete §9 · Transparència móvil plegada: vale la versión de la página «Mobile»; la de «Desarrollo» está descartada.
 - Paquete §9 · Acordeones móviles de «Què fem» y Transparència: cerrados por defecto y sin autocierre.
 - Paquete §5.3 · Subapartados de Transparència cerrados con «+» dentro del apartado abierto (manda el Figma).
+- 2026-12-15 · F01 · Espaciado entre letras de la agencia, en porcentaje del tamaño (Portada −2 %, Títol −1,5 %, Subtítol −1 %, Entradeta −0,5 %, Etiqueta +2 %), que es lo que se ve en el Figma. `tokens.css` lo da en px por error de extracción.
+- 2026-12-15 · F02 · El foco del teclado es claro sobre los fondos oscuros, para que se vea.
+- 2026-12-15 · F03 · Menú móvil sin divisores entre enlaces, como la captura.
+- 2026-12-15 · F04 · El título de «Què fem» va en ocre al 50 % de opacidad, sin color nuevo.
+- 2026-12-15 · F05 · El visor de proyectos recorre los proyectos en círculo: después del último, el primero.
+- 2026-12-15 · F06 · En desktop, el beige del hero baja hasta «Què fem»: la franja blanca de 72 px del Figma es un error.
+- 2026-12-15 · F07 · Espacio de sección de la agencia: desktop 80 arriba y 96 abajo (120 en «Un equip plural»); móvil 56 y 64.
+- 2026-12-15 · F08 · Inter 4.1 alojada en local. Los cortes de línea distintos del Figma son del render.
+- 2026-12-15 · F11 · En móvil, los proyectos de cada servicio van en carrusel (documentación de la agencia y wireframe), no apilados como la captura.
+- 2026-12-15 · F12 · Las fotos se recortan por el centro, sin campo de punto focal. La guía de Raons dirá «lo importante, en el centro de la foto».
+- 2026-12-15 · F13 · No se fuerzan los cortes de línea del Figma: los textos se editarán.
+- 2026-12-15 · F14 · La foto del visor desktop no se deforma: el estiramiento del Figma es un fallo.
 
 ## Contenido
 
 - Paquete §9 · Erratas corregidas en catalán: trajectòria, Transparència, Monogràfic, Què oferim. Ninguna otra sin preguntar.
 - Paquete §9 · Metodologia, 6.º eje: se copia tal cual y queda marcado como pendiente.
-- Paquete §9 · Equipo: solo LinkedIn como enlace (pendiente de confirmar con la agencia).
+- 2026-12-15 · A08 · El hero de la Home se edita en opciones generales; el de Transparència, en los campos de su página.
+- 2026-12-15 · A09 · Dos franjas destacadas a la vez en desktop (Article y Monogràfic), como el Figma; en móvil, solo la primera.
+- 2026-12-15 · A11 · La cabecera del listado de Monogràfics se edita en opciones generales.
+- Paquete §9 · Equipo: solo LinkedIn como enlace, sin la flecha ↗ del Figma (confirmado 2026-12-15, F09).
+- 2026-12-15 · F10 · Un solo texto para desktop y móvil cuando el Figma los da distintos: la versión completa («Ajuntament de Tarragona», «novembre 2022 - novembre 2023», «Municipal»).
 
 ## Transparència
 
 - Paquete §5.3 · Dos tipos encadenados, Apartat y Subapartat, con orden numérico, fondo por apartado y formas de fila de una lista cerrada (11).
 - Paquete §5.3 · Formas de fila ampliables sin tocar las demás (una plantilla, sus campos y su miniatura).
+- 2026-12-15 · A06 · Apartat con campo propio para el texto corto del índice; si está vacío, usa el título.
+- 2026-12-15 · A07 · Subapartat con interruptor «sin cabecera» para los bloques que van sin acordeón.
 
 ## Memòria, Monogràfics y proyectos
 
 - Paquete §9 · Memòria: bloques A y B siempre; «Gràcies» activable en cada memoria.
+- 2026-12-15 · A10 · Gráficos de la Memòria dibujados desde un subcampo `valors` con las cifras de cada segmento.
 - Paquete §9 · Proyectos de la Memòria: mismo visor único que los de la Home.
 - Paquete §9 · Monogràfics: el botón «Monogràfics» de la cabecera pasa a «Home». Listado y 2 plantillas (con y sin destacado). Recursos propios de cada monogràfic (6–8).

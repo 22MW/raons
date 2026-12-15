@@ -10,3 +10,7 @@
 ## URLs y SEO
 
 - 2026-12-15 · D06 (versión anterior) · «Solo SEO técnico, sin estudio de palabras clave». Cambiada el 2026-12-15: Misha pide seguir todos los pasos LMB (D10); se hace una primera versión de palabras clave sacada del material.
+
+## Diseño
+
+- 2026-12-15 · F01 (versión anterior) · «Espaciado entre letras de `tokens.css`, en px». Cambiada el 2026-12-15: la documentación de la agencia y las capturas lo dan en porcentaje; `tokens.css` lo extrajo en px por error.

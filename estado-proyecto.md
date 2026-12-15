@@ -55,7 +55,7 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
-- Acción segura: tu visto bueno visual de la Home piloto (capturas en [web/maquetas/_capturas/](web/maquetas/_capturas/) frente a las del [Figma](00-proyecto/raons-figma-ia/capturas/)) y revisar las decisiones pendientes (N02–N07, A01–A14, F01–F14). Después: resto de maquetas (Transparència, Memòria, Artículo, Monogràfics).
+- Acción segura: preparar y lanzar el modo sin parar que rehace con las skills LMB lo que se hizo sin ellas o a medias (identidad y dirección, `arquitectura-sistema`, framework con R01/R02/C3/C4, Home, revisiones y tareas del staging N05–N07). Plan en [temp/plan-rehacer-con-skills.md](temp/plan-rehacer-con-skills.md). Todas las decisiones cerradas (2026-12-15) salvo A12 · Destino de «Newsletter», que se pregunta a Raons. Motor de `auditar-ui` instalado.
 - Responsable: Estratega (en la sesión principal, con `/lmb-recargar estratega`).
 - Aparte, cuando se decida: preparar el staging (enlaces permanentes, `.htaccess`, API y MCP de Novamira). Lo hace el subagente desarrollador; antes se pregunta modelo y esfuerzo.
 - Necesita: tu orden para cada paso.
