@@ -1,7 +1,7 @@
 /* Raons · framework.js
    Vigente · 2026-12-15 · Sustituye a web/maquetas/assets/js/framework.js (mismo comportamiento, clases nuevas).
    Sin dependencias. Guía: 06-framework/framework-ui.md. Pasa tal cual al tema.
-   1 Menú móvil · 2 Pestañas / acordeón · 3 Visor de proyecto · 4 Copiar enllaç (artículo) */
+   1 Menú móvil · 2 Pestañas / acordeón · 3 Visor de proyecto · 4 Copiar enllaç (artículo) · 5 Gràfic de dades (Memòria) */
 
 /* 1. Menú móvil (Agencia, Menú mobile y Accesibilidad): <dialog> modal, foco atrapado por el navegador,
    foco devuelto al botón que lo abrió; se cierra con «Tancar», Esc o al elegir un enlace; bloquea el scroll. */
@@ -287,5 +287,95 @@
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).catch(function () {});
     }
+  });
+})();
+
+/* 5. Gràfic de dades (Memòria, A10 y A20): dibuja el SVG de cada [data-grafic="donut|barres"] desde
+   [data-grafic-valors] («52, 38, 27»: números separados por comas o punto y coma; decimales con punto).
+   El dibujo es decorativo (aria-hidden): la cifra (.grafic__valor) y el texto ya están en el HTML (Agencia, Accesibilidad).
+   Donut: base 100 si la cifra lleva «%» (el resto queda en el fondo del anillo); si no, la suma de los valores.
+   Barras: alto proporcional al mayor. Si un valor no se puede leer o no cuadra, no se dibuja nada y el dato
+   queda en texto (A20). Sin animación (DESIGN §7). Geometría en unidades del viewBox, como los SVG del paquete. */
+(function () {
+  'use strict';
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var DONUT = { mida: 160, radi: 65, gruix: 30 };       // anillo de 80 a 50, como memoria-grafic-*.svg
+  var BARRES = { amplada: 138, alcada: 102, gap: 17 };  // como memoria-grafic-pressupost.svg
+
+  function llegir(text) {
+    if (!text || !text.trim()) { return null; }
+    var parts = text.split(/[;,]/);
+    var valors = [];
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i].trim();
+      if (!/^\d+(\.\d+)?$/.test(part)) { return null; }
+      valors.push(parseFloat(part));
+    }
+    var suma = valors.reduce(function (a, b) { return a + b; }, 0);
+    return suma > 0 ? valors : null;
+  }
+
+  function node(nom, atributs) {
+    var el = document.createElementNS(NS, nom);
+    Object.keys(atributs).forEach(function (clau) { el.setAttribute(clau, atributs[clau]); });
+    return el;
+  }
+
+  function svg(amplada, alcada) {
+    return node('svg', { class: 'grafic__dibuix', viewBox: '0 0 ' + amplada + ' ' + alcada, 'aria-hidden': 'true', focusable: 'false' });
+  }
+
+  function donut(valors, percentatge) {
+    var suma = valors.reduce(function (a, b) { return a + b; }, 0);
+    var base = percentatge ? 100 : suma;
+    if (suma > base + 0.001) { return null; }
+    var centre = DONUT.mida / 2;
+    var dibuix = svg(DONUT.mida, DONUT.mida);
+    var cercle = { cx: centre, cy: centre, r: DONUT.radi, 'stroke-width': DONUT.gruix };
+    dibuix.appendChild(node('circle', Object.assign({ class: 'grafic__fons' }, cercle)));
+    var segments = node('g', { transform: 'rotate(-90 ' + centre + ' ' + centre + ')' });
+    var inici = 0;
+    valors.forEach(function (valor) {
+      segments.appendChild(node('circle', Object.assign({
+        class: 'grafic__segment',
+        pathLength: base,
+        'stroke-dasharray': valor + ' ' + base,
+        'stroke-dashoffset': -inici
+      }, cercle)));
+      inici += valor;
+    });
+    dibuix.appendChild(segments);
+    return dibuix;
+  }
+
+  function barres(valors) {
+    var maxim = Math.max.apply(null, valors);
+    var amplada = (BARRES.amplada - BARRES.gap * (valors.length - 1)) / valors.length;
+    var dibuix = svg(BARRES.amplada, BARRES.alcada);
+    var grup = node('g', {});
+    valors.forEach(function (valor, i) {
+      var alcada = valor / maxim * BARRES.alcada;
+      grup.appendChild(node('rect', {
+        class: 'grafic__segment',
+        x: i * (amplada + BARRES.gap),
+        y: BARRES.alcada - alcada,
+        width: amplada,
+        height: alcada
+      }));
+    });
+    dibuix.appendChild(grup);
+    return dibuix;
+  }
+
+  document.querySelectorAll('[data-grafic]').forEach(function (figura) {
+    var valors = llegir(figura.getAttribute('data-grafic-valors'));
+    if (!valors) { return; }
+    var xifra = figura.querySelector('.grafic__valor');
+    var tipus = figura.getAttribute('data-grafic');
+    var dibuix = null;
+    if (tipus === 'donut') { dibuix = donut(valors, !!xifra && xifra.textContent.indexOf('%') !== -1); }
+    if (tipus === 'barres') { dibuix = barres(valors); }
+    if (dibuix) { figura.insertBefore(dibuix, figura.firstChild); }
   });
 })();

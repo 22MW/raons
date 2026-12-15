@@ -803,6 +803,106 @@
         <li><a class="boto-fletxa" href="#" rel="next"><span class="boto boto--fosc-accent t-cos"><span class="visualment-amagat">Monogràfic següent: </span>Deliberar</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a></li>
       </ul>
     </nav>
+
+    <!-- 11. Memòria (.imatge-banda, .barra, .text-centrat, .grafic con el JS 5, .reixa--dades, .reixa--tres, .targeta--gran,
+         .destacat--ample/--alta/--imatge-esquerra, .llista-numerada--detall, .anterior-seguent--compacta, .contenidor--estret,
+         .seccio--arrencada/--banda, .t-portada@d). T4 -->
+    <section class="demo-bloc" lang="es" aria-labelledby="demo-memoria">
+      <div class="contenidor">
+        <h2 class="t-subtitol" id="demo-memoria">Memòria</h2>
+        <p class="demo-nota t-cos">Plantilla completa: <code>07-maquetacion/memoria.html</code>. El gráfico lo dibuja el JS desde <code>data-grafic-valors</code> (A10); si los valores no se leen, no se dibuja y el dato queda en texto (A20): es el caso de «Cooperació» aquí abajo. La barra es sticky bajo la navegación; aquí, dentro de su caja, no se pega.</p>
+      </div>
+    </section>
+    <figure class="imatge-banda" lang="ca">
+      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/memoria-cercle-de-persones-hero.jpg" width="1440" height="600" alt="" loading="lazy">
+    </figure>
+    <div lang="ca">
+      <nav class="barra" aria-label="Demo de la barra">
+        <div class="contenidor barra__interior">
+          <a class="boto-fletxa" href="#"><span class="cercle" aria-hidden="true"><svg class="icona icona--esquerra" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span><span class="boto boto--contorn t-cos">Totes les memòries</span></a>
+          <a class="boto-fletxa" href="#"><span class="boto boto--fosc t-cos">PDF</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span></a>
+        </div>
+      </nav>
+    </div>
+    <section class="seccio seccio--superficie seccio--arrencada seccio--pb-gran" lang="ca" aria-labelledby="demo-benvinguda-titol">
+      <div class="contenidor">
+        <div class="text-centrat">
+          <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Memòria anual 2025</p>
+          <h3 class="text-centrat__titol t-portada" id="demo-benvinguda-titol">Un any fent ciutat amb la gent</h3>
+          <p class="text-centrat__text t-entradeta">El 2025 ha estat un any de créixer sense perdre el lloc.</p>
+        </div>
+        <ul class="seccio__cos reixa reixa--dades">
+          <li class="grafic grafic--donut">
+            <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Equip</p>
+            <div class="grafic__figura" data-grafic="donut" data-grafic-valors="44"><p class="grafic__valor t-subtitol">44%</p></div>
+            <p class="grafic__text t-cos">sòcies · 56% treballadores</p>
+          </li>
+          <li class="grafic grafic--donut">
+            <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Projectes</p>
+            <div class="grafic__figura" data-grafic="donut" data-grafic-valors="52, 38, 27, 14, 9, 12"><p class="grafic__valor t-subtitol">152</p></div>
+            <p class="grafic__text t-cos">52 participació · 38 urbanisme · 27 adm. deliberativa · 14 equipaments · 9 sostenibilitat · 12 altres</p>
+          </li>
+          <li class="grafic grafic--donut">
+            <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Cooperació</p>
+            <div class="grafic__figura" data-grafic="donut" data-grafic-valors=""><p class="grafic__valor t-subtitol">31%</p></div>
+            <p class="grafic__text t-cos">projectes amb intercooperació</p>
+          </li>
+          <li class="grafic grafic--barres">
+            <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Pressupost</p>
+            <div class="grafic__figura" data-grafic="barres" data-grafic-valors="356, 349"><p class="grafic__valor t-subtitol">356 mil €</p></div>
+            <p class="grafic__text t-cos">ingressos · 349 mil € despeses</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="seccio seccio--fosca seccio--banda" lang="ca" aria-labelledby="demo-ample-titol">
+      <div class="contenidor contenidor--estret destacat destacat--ample">
+        <figure class="destacat__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/memoria-patis-entrevista.jpg" width="616" height="480" alt="" loading="lazy"></figure>
+        <div class="destacat__text">
+          <p class="destacat__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Monogràfic de l’any</p>
+          <h3 class="destacat__titol t-titol t-portada@d tinta-accent" id="demo-ample-titol">Els patis com a espai comunitari</h3>
+          <p class="destacat__entradeta t-cos-gran t-entradeta@d">Cada any triem un tema i l’estirem fins al fons.</p>
+          <a class="boto-fletxa destacat__accio" href="#"><span class="boto boto--groc t-cos">Llegir el monogràfic</span><span class="cercle cercle--accent" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+        </div>
+      </div>
+    </section>
+    <section class="seccio seccio--superficie seccio--pb-gran" lang="ca" aria-labelledby="demo-tres-titol">
+      <div class="contenidor">
+        <h3 class="t-titol t-portada@d tinta-ocre" id="demo-tres-titol">Projectes destacats de l'any</h3>
+        <ul class="seccio__cos reixa reixa--tres">
+          <li><a class="targeta targeta--gran" href="#"><span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-1-poum-tarragona.jpg" width="427" height="320" alt="" loading="lazy"><span class="cercle cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span><span class="targeta__titol t-entradeta t-subtitol@d">Pla d’acció de barri amb el veïnat de Sant Andreu</span><span class="targeta__text t-cos tinta-secundaria">Diagnosi participada amb el veïnat de Sant Andreu per definir les prioritats del barri.</span></a></li>
+          <li><a class="targeta targeta--gran" href="#"><span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-2-taules-ciutadanes-barcelona.jpg" width="427" height="320" alt="" loading="lazy"><span class="cercle cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span><span class="targeta__titol t-entradeta t-subtitol@d">Cocreació del pati de l’escola Pia</span><span class="targeta__text t-cos tinta-secundaria">Del diagnòstic al disseny: un pati més verd, més divers i obert al barri fora de l’horari escolar.</span></a></li>
+          <li><a class="targeta targeta--gran" href="#"><span class="targeta__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-3-protegim-escoles.jpg" width="427" height="320" alt="" loading="lazy"><span class="cercle cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span><span class="targeta__titol t-entradeta t-subtitol@d">Assemblea ciutadana sobre urbanisme</span><span class="targeta__text t-cos tinta-secundaria">Acompanyament a l’Ajuntament de Viladecans per actualitzar el Reglament de Participació.</span></a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="seccio seccio--pagina seccio--banda" lang="ca" aria-labelledby="demo-fites-titol">
+      <div class="contenidor contenidor--estret destacat destacat--ample destacat--alta destacat--imatge-esquerra">
+        <figure class="destacat__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/memoria-fites-cartell.jpg" width="616" height="694" alt="" loading="lazy"></figure>
+        <div class="destacat__text">
+          <p class="destacat__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Aquest any a Raons</p>
+          <h3 class="destacat__titol t-titol tinta-ocre" id="demo-fites-titol">Quatre fites que ens han canviat per dins</h3>
+          <ol class="destacat__llista llista-numerada llista-numerada--detall">
+            <li class="llista-numerada__element t-entradeta t-subtitol@d"><span class="llista-numerada__titol">Actualitzem el pla d’igualtat</span><span class="llista-numerada__text t-cos t-cos-gran@d tinta-secundaria">Revisat entre tot l’equip, amb nous indicadors i calendari de seguiment.</span></li>
+            <li class="llista-numerada__element t-entradeta t-subtitol@d"><span class="llista-numerada__titol">Dues noves sòcies</span><span class="llista-numerada__text t-cos t-cos-gran@d tinta-secundaria">La cooperativa creix des de dins.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <nav class="anterior-seguent anterior-seguent--compacta" lang="ca" aria-label="Demo d’altres memòries">
+      <ul class="contenidor anterior-seguent__llista">
+        <li><a class="boto-fletxa" href="#" rel="prev"><span class="cercle" aria-hidden="true"><svg class="icona icona--esquerra" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span><span class="boto boto--fosc t-cos"><span class="visualment-amagat">Memòria anterior: </span>Memoria 2024</span></a></li>
+        <li><a class="boto-fletxa" href="#" rel="next"><span class="boto boto--fosc t-cos"><span class="visualment-amagat">Memòria següent: </span>Memoria 2026</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a></li>
+      </ul>
+    </nav>
+    <section class="seccio seccio--superficie seccio--pb-gran" lang="ca" aria-labelledby="demo-gracies-titol">
+      <div class="contenidor">
+        <div class="text-centrat text-centrat--ample">
+          <h3 class="t-portada tinta-ocre" id="demo-gracies-titol">Gràcies</h3>
+          <p class="text-centrat__text t-entradeta">Gràcies a totes les persones, entitats i administracions que han confiat en nosaltres aquest any.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Pie (.peu) -->

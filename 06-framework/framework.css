@@ -142,6 +142,8 @@
   --col-quadern: 300px;         /* columna del cuaderno (240 entre 1024 y 1199) */
   --gap-quadern: 48px;
   --mesura-text: 804px;         /* ancho de las entradillas de sección (Agencia, Home) */
+  --mesura-ampla: 880px;        /* texto centrado ancho («Gràcies», 658:4886: líneas de 864; cabe entre 864 y 936) */
+  --contingut-estret: 1280px;   /* dos columnas de 616 + 48 (Agencia, Memòria: bloques A y B, Fites); márgenes de 80 a 1440 */
   --lectura-pt: var(--space-28);  /* de la nav a «Compartir» en el artículo (715:1472); desktop 48, Figma 40 (F33) */
   --obertura-pt: var(--space-28); /* de la nav al título de la cabecera de página (Monogràfics 715:1597 ~31, 715:1680 ~26); desktop 80 */
   --obertura-tall: 50%;           /* el color de la cabecera cubre la imagen hasta aquí (715:1680: 115 de 230); desktop 352 de 560 */
@@ -152,6 +154,10 @@
   --blocs-fi: var(--space-48);    /* bajo el último bloque (715:1680: 49); desktop 72 */
   --blocs-espai-gran: var(--space-48); /* bloque oscuro «Contingut destacat» (715:1680: 40 y 48); desktop 120 */
   --blocs-inici: 40px;            /* primer bloque tras la cabecera con imagen (715:1680: 36); desktop 96 (658:5579: 95) */
+  --arrencada-pt: var(--space-20); /* de una barra sticky al primer texto (Memòria 715:1786: 20); desktop 36 (658:4886: 36) */
+  --banda-pt: 40px;               /* bloques texto + imagen de la Memòria (715:1786: 40); desktop 80 (658:4886) */
+  --banda-pb: var(--space-48);    /* 715:1786: 47; desktop 80 */
+  --dades-espai: 40px;            /* del texto a la rejilla de datos (715:1786: 40); desktop 80 (658:4886: 82) */
 
   /* 2.10 Medidas de componentes (Agencia, Componentes e Imágenes) */
   --nav-alcada: 72px;
@@ -187,6 +193,8 @@
   --targeta-llista-imatge: 300px; /* foto 300 × 200 del listado de monogràfics en desktop (658:5245; Agencia, Imágenes) */
   --destacat-imatge: 420px;       /* imagen vertical 420 × 520 del contenido destacado en desktop (658:5579) */
   --destacat-imatge-max: 45%;     /* como mucho, el 45 % del panel: a 1024 el texto conserva su medida */
+  --grafic-donut: 120px;          /* gráfico de la Memòria: anillo de 120 (715:1786); desktop 161 (658:4886, svg del paquete) */
+  --grafic-barres: 76px;          /* barras de 76 × 56 (715:1786); desktop 138 × 102 (memoria-grafic-pressupost.svg) */
   --logotip-amplada: 92px;
   --logotip-alcada: 56px;
   --visor-amplada: 1208px;
@@ -199,6 +207,7 @@
   /* 2.11 Capas y movimiento */
   --capa-nav: 10;
   --capa-lateral: 1;            /* columna sticky del artículo, sobre el fondo a sangre de la cabecera */
+  --capa-barra: 5;              /* barra sticky de la Memòria, bajo la nav (Agencia, Barras sticky) */
   --durada-visor: 300ms;        /* hoja del visor móvil (DESIGN §7) */
   --corba-visor: ease-out;
 
@@ -250,6 +259,12 @@
     --blocs-fi: 72px;
     --blocs-espai-gran: 120px;
     --blocs-inici: 96px;
+    --arrencada-pt: 36px;          /* 658:4886 */
+    --banda-pt: 80px;
+    --banda-pb: 80px;
+    --dades-espai: 80px;           /* 658:4886: 82 */
+    --grafic-donut: 161px;
+    --grafic-barres: 138px;
     --logo-compacte-amplada: 174px;
     --logo-compacte-alcada: 30px;
 
@@ -459,6 +474,14 @@ button {
 /* Variantes @d: el texto cambia de estilo desde 1024 (el Figma usa otro estilo en desktop).
    Solo existen las que pide el diseño; se añade una nueva aquí, nunca en un componente. */
 @media (min-width: 1024px) {
+  .t-portada\@d {
+    font-size: var(--fs-portada);
+    line-height: var(--lh-portada);
+    letter-spacing: var(--ls-portada);
+    font-weight: var(--pes-regular);
+    text-transform: none;
+  }
+
   .t-subtitol\@d {
     font-size: var(--fs-subtitol);
     line-height: var(--lh-subtitol);
@@ -543,6 +566,11 @@ button {
   max-width: calc(var(--contingut-max) + 2 * var(--marge));
   margin-inline: auto;
   padding-inline: var(--marge);
+}
+
+/* Estrecho: dos columnas de 616 + 48 (bloques texto + imagen de la Memòria, 658:4886): márgenes de 80 a 1440 */
+.contenidor--estret {
+  max-width: calc(var(--contingut-estret) + 2 * var(--marge));
 }
 
 /* Cuaderno: columna izquierda (índice, etiquetas, lista) + panel. 300 + 48 + 996 a 1440.
@@ -640,6 +668,17 @@ button {
   --seccio-pb: var(--seccio-gap);
 }
 
+/* --arrencada: primer bloque bajo una barra sticky (bienvenida de la Memòria: 20 / 36)
+   --banda: bloque texto + imagen con el mismo aire arriba y abajo en desktop (Memòria: 40 / 48 móvil, 80 / 80 desktop) */
+.seccio--arrencada {
+  --seccio-pt: var(--arrencada-pt);
+}
+
+.seccio--banda {
+  --seccio-pt: var(--banda-pt);
+  --seccio-pb: var(--banda-pb);
+}
+
 /* Cabecera de sección: título y, si hay, una acción (en desktop, a la derecha) */
 .seccio__capcalera {
   display: flex;
@@ -710,6 +749,18 @@ button {
   --reixa-gap-fila: var(--space-24);
 }
 
+/* Dades: gráficos de la Memòria. 2 → 4 columnas (gap 20 / 48), filas a 32 / 48; la rejilla queda a --dades-espai
+   del texto de encima (40 / 80, 715:1786 y 658:4886) */
+.reixa--dades {
+  --reixa-gap: var(--space-20);
+  --seccio-cos-gap: var(--dades-espai);
+}
+
+/* Tres: piezas apiladas en móvil y en 3 columnas en desktop, gap 32 (proyectos de la Memòria, 3 × 427) */
+.reixa--tres {
+  --reixa-columnes: 1;
+}
+
 @media (min-width: 1024px) {
   .reixa--xifres {
     --reixa-columnes: 4;
@@ -739,6 +790,17 @@ button {
 
   .reixa--apilada {
     --reixa-gap-fila: calc(2 * var(--space-48));
+  }
+
+  .reixa--dades {
+    --reixa-columnes: 4;
+    --reixa-gap: var(--space-48);
+    --reixa-gap-fila: var(--space-48);
+  }
+
+  .reixa--tres {
+    --reixa-columnes: 3;
+    --reixa-gap: var(--space-32);
   }
 }
 
@@ -1301,6 +1363,32 @@ button {
   border-bottom: 0;
 }
 
+/* Variante de detalle (Fites de la Memòria, 658:4886 y 715:1786): una columna; cada elemento lleva título
+   (__titol, con el número y su .t-* en el <li>) y texto (__text) alineados a la derecha del número; 16 arriba
+   y abajo y divisor debajo de todos, también del último */
+.llista-numerada--detall {
+  columns: auto;
+}
+
+.llista-numerada--detall > .llista-numerada__element {
+  padding-block: var(--space-16);
+  border-bottom-color: var(--border-default);
+}
+
+.llista-numerada--detall > .llista-numerada__element > * {
+  grid-column: 2;
+}
+
+.llista-numerada__text {
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .llista-numerada__text {
+    margin-top: var(--space-8);
+  }
+}
+
 /* 7.11 Carrusel (F11): en móvil, tarjetas de 280 con scroll-snap, la siguiente asoma, sin barra,
    sin flechas ni autoplay. En desktop, rejilla de 3 (gap 32). */
 .carrusel {
@@ -1471,6 +1559,26 @@ button {
 
   .targeta--llista .targeta__titol {
     margin-top: 0;
+  }
+}
+
+/* Gran: proyecto de la Memòria. Foto 350 × 210 → 427 × 320 con la flecha XL, título y texto debajo
+   (658:4886 y 715:1786; Agencia, Imágenes) */
+.targeta--gran .targeta__imatge {
+  aspect-ratio: 350 / 210;
+}
+
+.targeta--gran .targeta__titol {
+  margin-top: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .targeta--gran .targeta__imatge {
+    aspect-ratio: 427 / 320;
+  }
+
+  .targeta--gran .targeta__titol {
+    margin-top: var(--space-24);
   }
 }
 
@@ -2187,6 +2295,44 @@ button {
   }
 }
 
+/* Ample: dos columnas iguales (616 + 48 + 616 en .contenidor--estret) e imagen 350 × 240 → 616 × 480
+   (bloques A y B de la Memòria, 658:4886 y 715:1786). --alta: imagen 616 × 694 en desktop (Fites).
+   --imatge-esquerra: la imagen a la izquierda en desktop. Una lista dentro del texto ocupa todo el ancho (__llista) */
+.destacat--ample .destacat__imatge {
+  aspect-ratio: 350 / 240;
+}
+
+.destacat__llista {
+  align-self: stretch;
+  margin-top: var(--space-16);
+}
+
+@media (min-width: 1024px) {
+  .destacat--ample {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .destacat--ample .destacat__imatge {
+    aspect-ratio: 616 / 480;
+  }
+
+  .destacat--alta .destacat__imatge {
+    aspect-ratio: 616 / 694;
+  }
+
+  .destacat--imatge-esquerra .destacat__imatge {
+    grid-column: 1;
+  }
+
+  .destacat--imatge-esquerra .destacat__text {
+    grid-column: 2;
+  }
+
+  .destacat__llista {
+    margin-top: var(--space-24);
+  }
+}
+
 /* 7.24 Recurso: fila enlazada con título, formato + icono a la derecha y descripción debajo.
    Divisor debajo: tinta al 20 % en móvil, ocre en desktop (715:1680, 658:5579). La primera fila arranca sin aire */
 .recurs {
@@ -2261,6 +2407,153 @@ li:first-child > .recurs {
 
   .anterior-seguent__llista {
     justify-content: center;
+  }
+}
+
+/* Compacta: sin banda propia, sigue al bloque de encima con su fondo (memòries, 658:4886: 64 arriba y abajo
+   en desktop tras los 80 del bloque) */
+@media (min-width: 1024px) {
+  .anterior-seguent--compacta {
+    padding-block: calc(var(--space-48) + var(--space-16));
+  }
+}
+
+/* 7.26 Imatge a sang: foto de cabecera de borde a borde, 390 × 260 → 1440 × 600, recortada por el centro (F12)
+   (Memòria, 658:4886 y 715:1786; Agencia, Imágenes) */
+.imatge-banda {
+  aspect-ratio: 390 / 260;
+  background-color: var(--bg-muted);
+}
+
+.imatge-banda > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .imatge-banda {
+    aspect-ratio: 1440 / 600;
+  }
+}
+
+/* 7.27 Barra: barra secundaria sticky bajo la nav, con una acción a cada lado (Memòria: «Totes les memòries» y
+   «PDF»; Agencia, Barras sticky). Si no caben en una línea (320), la segunda baja */
+.barra {
+  position: sticky;
+  top: var(--nav-alcada);
+  z-index: var(--capa-barra);
+  background-color: var(--bg-surface);
+}
+
+.barra__interior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding-block: var(--space-24);
+}
+
+/* 7.28 Text centrat: etiqueta, título y texto centrados a la medida de lectura (bienvenida y «Gràcies» de la
+   Memòria). --ample: medida más ancha (Gràcies, 658:4886) */
+.text-centrat {
+  max-width: var(--text-centrat-amplada, var(--mesura-text));
+  margin-inline: auto;
+  text-align: center;
+}
+
+.text-centrat--ample {
+  --text-centrat-amplada: var(--mesura-ampla);
+}
+
+.text-centrat__titol {
+  margin-top: var(--space-16);
+}
+
+.text-centrat__text {
+  margin-top: var(--seccio-intro-gap);
+}
+
+/* 7.29 Gràfic: un dato de la Memòria con etiqueta, dibujo, cifra y texto. El dibujo (SVG) lo pinta el JS desde
+   [data-grafic] y [data-grafic-valors] (A10); la cifra y el texto siempre son texto (A20; Agencia, Accesibilidad).
+   --donut: la cifra dentro del anillo · --barres: la cifra debajo. Desktop: divisor encima, 20 de aire.
+   Colores de los segmentos por orden, solo tokens: amarillo, amarillo medio, ocre, secundario, borde, oscuro cálido;
+   con dos valores, amarillo y ocre (memoria-grafic-*.svg). Sin animación (DESIGN §7). */
+.grafic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  text-align: center;
+}
+
+.grafic__figura {
+  display: grid;
+  place-items: center;
+  row-gap: var(--space-12);
+}
+
+.grafic--donut .grafic__figura > * {
+  grid-area: 1 / 1;
+}
+
+.grafic__dibuix {
+  width: var(--grafic-donut);
+  height: auto;
+}
+
+.grafic--barres .grafic__dibuix {
+  width: var(--grafic-barres);
+}
+
+.grafic__fons {
+  fill: none;
+  stroke: var(--bg-section-alt);
+}
+
+.grafic__segment {
+  --grafic-color: var(--bg-accent);
+}
+
+.grafic__segment:nth-child(2) {
+  --grafic-color: var(--bg-accent-mid);
+}
+
+.grafic__segment:nth-child(3),
+.grafic__segment:nth-child(2):last-child {
+  --grafic-color: var(--text-accent-muted);
+}
+
+.grafic__segment:nth-child(4) {
+  --grafic-color: var(--text-secondary);
+}
+
+.grafic__segment:nth-child(5) {
+  --grafic-color: var(--border-default);
+}
+
+.grafic__segment:nth-child(6) {
+  --grafic-color: var(--bg-inverse-warm);
+}
+
+circle.grafic__segment {
+  fill: none;
+  stroke: var(--grafic-color);
+}
+
+rect.grafic__segment {
+  fill: var(--grafic-color);
+}
+
+@media (min-width: 1024px) {
+  .grafic {
+    padding-top: var(--space-20);
+    border-top: var(--linia) solid var(--border-default);
+  }
+
+  .grafic--barres .grafic__text {
+    margin-top: var(--space-12);   /* cifra → texto 24 (658:4886) */
   }
 }
 

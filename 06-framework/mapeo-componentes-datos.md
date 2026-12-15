@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · No sustituye a nada** (nuevo en T4; filas de Monogràfics en T3 del plan sin parar).
+> **Vigente · 2026-12-15 · No sustituye a nada** (nuevo en T4; filas de Monogràfics en T3 y de la Memòria en T4 del plan sin parar).
 
 # Mapeo de componentes y datos
 
@@ -35,6 +35,15 @@ De dónde saca cada componente del [framework](framework-ui.md) sus datos en el 
 | `.targeta--fila` · Monogràfic | Monogràfic → Article | `continguts`: `article` (título, imagen destacada, `autoria`, URL) y `tipus` | `tipus` en etiqueta ocre; título `.t-subtitol t-entradeta@d`; `autoria` `.t-etiqueta tinta-secundaria` | Sin `autoria`, no se pinta |
 | `.recurs` · Monogràfic | Monogràfic | `recursos` (máx. 8): `titol`, `descripcio`, `fitxer` o `url`, `format` | Con `fitxer`: `.pastilla` con `format` + icono `descarrega`, enlace al archivo. Con `url`: icono `fletxa-diagonal` | Sin `format`, no hay pastilla. `pagines` no se pinta (el Figma no la muestra) |
 | `.anterior-seguent` · Monogràfic | Monogràfic (vecinos por «Ordre», en círculo, A17) | título y URL del anterior y del siguiente | `.boto--fosc-accent` con texto oculto «Monogràfic anterior/següent:» | Con un solo monogràfic, no se pinta |
+| `.imatge-banda` · Memòria | Memòria | imagen destacada | `<img alt="">` en cover, 390 × 260 → 1440 × 600 | Sin imagen, la banda no se pinta |
+| `.barra` · Memòria | Memòria | `pdf` | «Totes les memòries» fijo a `/transparencia/#memories` (A18); «PDF» con icono `descarrega`, enlace al archivo | Sin `pdf`, no se pinta el botón |
+| `.text-centrat` · Memòria (bienvenida) | Memòria | `any`, `benvinguda_titol`, `benvinguda_text` | Etiqueta «Memòria anual» + `any`; título `.t-portada` (h1); texto `.t-entradeta` | Sin texto, no se pinta su línea |
+| `.grafic` · Memòria | Memòria | `dades` (repeater): `etiqueta`, `valor`, `text`, `tipus_grafic`, `valors` (A10) | `tipus_grafic` → `.grafic--donut` o `--barres` y `data-grafic`; `valors` → `data-grafic-valors`; `valor` `.t-subtitol`; `text` `.t-cos` | Si `valors` no se lee, sin dibujo y el dato en texto (A20). Sin filas, no se pinta la rejilla |
+| `.destacat--ample` · Memòria (bloques A y B) | Memòria | `a_*` y `b_*`: `etiqueta`, `titol`, `text`, `boto`, `enllac`, `imatge` | A en `.seccio--fosca` (título amarillo, `.boto--groc`); B en `.seccio--pagina` (título ocre, `.boto--fosc`) | Siempre (E15). Sin `*_enllac`, no se pinta el botón. Vídeo de B [pendiente] |
+| `.targeta--gran` · Memòria | Memòria → Projecte | `projectes` (máx. 3): título, imagen destacada, URL; texto de la tarjeta [pendiente: qué campo] | `a.targeta[data-visor=slug]` dentro de `[data-visor-llista]` (visor de la Home, A15) | Sin proyectos, no se pinta la sección |
+| `.destacat--alta` + `.llista-numerada--detall` · Memòria | Memòria | `fites_etiqueta`, `fites_titol`, `fites_imatge`, `fites` (repeater: `titol`, `text`) | Un `<li>` por fita; número por CSS | Sin fites, no se pinta la sección |
+| `.anterior-seguent--compacta` · Memòria | Memòria (vecinas por `any`, en círculo, A17) | título y URL de la anterior y la siguiente | `.boto--fosc` con texto oculto «Memòria anterior/següent:» | Con una sola memoria, no se pinta |
+| `.text-centrat--ample` · Memòria («Gràcies») | Memòria | `gracies_activa`, `gracies_text` | Título «Gràcies» fijo `.t-portada` ocre; texto `.t-entradeta` | Solo si `gracies_activa` |
 
 ## Pendientes de este mapeo
 
