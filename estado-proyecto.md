@@ -2,7 +2,7 @@
 
 > **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Memoria breve: dónde estamos y qué sigue. No es un historial.
 >
-> **Última revisión de la documentación:** 2026-12-15 (cierre del modo sin parar).
+> **Última revisión de la documentación:** 2026-12-15 (cierre de sesión).
 
 ## Proyecto
 
@@ -36,15 +36,15 @@
 
 ## Punto de control
 
-- Hito actual: Home piloto maquetada (2026-12-15) en [07-maquetacion/home.html](07-maquetacion/home.html), con framework, visor de proyecto y dos revisiones de fidelidad independientes (desktop ±1 px; móvil ±2 px salvo pendientes). Antes, en el mismo modo sin parar: URLs, arquitectura, staging preparado y contrato visual en borrador.
+- Hito actual: Home piloto rehecha con las skills de LMB (2026-12-15) en [07-maquetacion/home.html](07-maquetacion/home.html), sobre el framework de [06-framework/](06-framework/): revisión de fidelidad independiente y sus correcciones, cambios de Misha (F09b, A21) y un solo hover en toda la web (H03). Checkpoint visual: Misha lo revisó en la sesión; falta su visto bueno formal como piloto.
 - Estado: `en_curso`.
-- Última decisión relevante: WordPress en un staging del servidor; el paquete Figma es la fuente de todos los pasos; se conservan las URLs de la web actual; solo SEO técnico.
+- Última decisión relevante: H03 · Un solo hover en toda la web (2026-12-15); antes, D11 · Autoridad de estilos (`framework.css`, único) y A15–A21 cerradas.
 
 ## Fuentes
 
 - Vigente: [00-proyecto/raons-figma-ia/](00-proyecto/raons-figma-ia/), el paquete congelado del Figma «Raons Site» (15/12/2026). Manda el Figma sobre la documentación de la agencia.
 - Vigentes del proyecto: [síntesis](00-proyecto/descubrimiento.md) y [primera versión](00-proyecto/primera-version.md) (`RAONS-WEB-V1`, acordada el 2026-12-15) y [auditoría de negocio](01-consultoria/auditoria-negocio.md) (validada el 2026-12-15) y [palabras clave](02-estrategia/keywords.csv), [URLs](02-estrategia/planificacion-urls.csv) e [inventario de la web actual](00-proyecto/auditoria-web-existente/inventario-urls.csv) (2026-12-15).
-- Creados en el modo sin parar (2026-12-15), pendientes de validar: [arquitectura](03-arquitectura/) (propuestas A01–A14) y [diseño](05-diseno/) (identidad, dirección de arte y `DESIGN.md` en borrador).
+- Arquitectura en [03-arquitectura/](03-arquitectura/): decisiones A01–A21 cerradas. Diseño en [05-diseno/](05-diseno/): identidad y dirección de arte hechas; [DESIGN.md](05-diseno/DESIGN.md) sigue en **borrador** (contrato visual sin validar).
 
 ## Entorno
 
@@ -55,14 +55,13 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
-- Acción segura: modo sin parar cerrado el 2026-12-15. Hechos: diseño, arquitectura, staging, framework en [06-framework/](06-framework/) y Home en [07-maquetacion/](07-maquetacion/), con las correcciones de fidelidad (T7), los cambios de Misha (F09b, A21) y un solo hover en toda la web (H03), revisados por Misha. Siguiente: contestar las decisiones pendientes y elegir el siguiente template.
-- Responsable: Estratega (en la sesión principal, con `/lmb-recargar estratega`).
-- Aparte, cuando se decida: preparar el staging (enlaces permanentes, `.htaccess`, API y MCP de Novamira). Lo hace el subagente desarrollador; antes se pregunta modelo y esfuerzo.
+- Acción segura: (1) visto bueno de Misha a la Home como piloto; (2) validar [DESIGN.md](05-diseno/DESIGN.md) (de borrador a validado, skill `gestionar-contrato-visual`); (3) después, el resto de maquetas (paso 19 de [plan-recorrido-lmb.md](temp/plan-recorrido-lmb.md)).
+- Responsable: Jefe para (1) y (2), con el criterio del Creativo; el desarrollador para (3). Antes de lanzarlo se pregunta modelo y esfuerzo.
 - Necesita: tu orden para cada paso.
 
 ## Bloqueos
 
-- Ninguno. Por decidir antes de implementar en WordPress: indexación del staging, tipo de entorno y zona horaria, y generar `.mcp.json` (ver decisiones pendientes).
+- Ninguno. Esperan a Raons: A12 · Destino de «Newsletter», F32 · Logo de XES en alta resolución, las dos ilustraciones que faltan, el color petróleo, el contraste del ocre y la tablet.
 
 ## Contexto condicional
 
