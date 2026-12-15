@@ -48,7 +48,8 @@
 
 - Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
 - Acción segura: primera versión de palabras clave sacada del material (`02-estrategia/keywords.csv`), como Estratega.
-- Responsable: Jefe de Proyecto.
+- Responsable: Estratega (en la sesión principal, con `/lmb-recargar estratega`).
+- Aparte, cuando se decida: preparar el staging (enlaces permanentes, `.htaccess`, API y MCP de Novamira). Lo hace el subagente desarrollador; antes se pregunta modelo y esfuerzo.
 - Necesita: tu orden para cada paso.
 
 ## Bloqueos
