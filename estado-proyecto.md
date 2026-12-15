@@ -18,6 +18,7 @@
 | Cualquier tarea | Este archivo y [00-proyecto/decisiones.md](00-proyecto/decisiones.md) |
 | Qué es el proyecto y para quién | [00-proyecto/descubrimiento.md](00-proyecto/descubrimiento.md) |
 | Qué entra y qué no, orden de trabajo y aceptación | [00-proyecto/primera-version.md](00-proyecto/primera-version.md) |
+| Oferta, perfiles, objetivo, captación y tono | [01-consultoria/auditoria-negocio.md](01-consultoria/auditoria-negocio.md) |
 | Entender el proyecto, alcance y reglas | [PROMPT-agente-desarrollo.md](00-proyecto/raons-figma-ia/PROMPT-agente-desarrollo.md) §0–§4 y §8–§10 |
 | Una pantalla concreta | [pantallas.md](00-proyecto/raons-figma-ia/pantallas.md) y su captura en `capturas/` |
 | Datos, campos, Transparència | [PROMPT-agente-desarrollo.md](00-proyecto/raons-figma-ia/PROMPT-agente-desarrollo.md) §5 |
@@ -27,15 +28,15 @@
 
 ## Punto de control
 
-- Hito actual: síntesis y primera versión acordadas. Antes: sistema LMB comprobado, git en GitHub, datos del staging en `.env.local` y staging revisado.
+- Hito actual: auditoría de negocio validada (objetivo: más contactos de administraciones y transparencia fácil de consultar; captación por recomendación y red). Síntesis y primera versión acordadas. Antes: sistema LMB comprobado, git en GitHub, datos del staging en `.env.local` y staging revisado.
 - Estado: `en_curso`.
 - Última decisión relevante: WordPress en un staging del servidor; el paquete Figma es la fuente de todos los pasos; se conservan las URLs de la web actual; solo SEO técnico.
 
 ## Fuentes
 
 - Vigente: [00-proyecto/raons-figma-ia/](00-proyecto/raons-figma-ia/), el paquete congelado del Figma «Raons Site» (15/12/2026). Manda el Figma sobre la documentación de la agencia.
-- Vigentes del proyecto: [síntesis](00-proyecto/descubrimiento.md) y [primera versión](00-proyecto/primera-version.md) (`RAONS-WEB-V1`, acordada el 2026-12-15).
-- Pendiente de crear: auditoría de negocio, palabras clave, URLs y redirecciones, arquitectura, identidad, dirección de arte y contrato visual (ver el plan).
+- Vigentes del proyecto: [síntesis](00-proyecto/descubrimiento.md) y [primera versión](00-proyecto/primera-version.md) (`RAONS-WEB-V1`, acordada el 2026-12-15) y [auditoría de negocio](01-consultoria/auditoria-negocio.md) (validada el 2026-12-15).
+- Pendiente de crear: palabras clave, URLs y redirecciones, arquitectura, identidad, dirección de arte y contrato visual (ver el plan).
 
 ## Entorno
 
@@ -46,7 +47,7 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
-- Acción segura: auditoría de negocio a partir del paquete (`01-consultoria/auditoria-negocio.md`), como Estratega.
+- Acción segura: primera versión de palabras clave sacada del material (`02-estrategia/keywords.csv`), como Estratega.
 - Responsable: Jefe de Proyecto.
 - Necesita: tu orden para cada paso.
 
