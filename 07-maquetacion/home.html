@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Raons Públiques · Cooperativa d'Innovació Social Urbana</title>
+  <!-- Maqueta de la Home y el visor de proyecto (T5, crear-maqueta-template). Vigente · 2026-12-15.
+       Solo clases de ../06-framework/framework.css y su JS (C4, R01): sin CSS ni JS propio. Documentación: home.md.
+       Se sirve por http desde la raíz del proyecto: rutas absolutas /06-framework/ y /00-proyecto/raons-figma-ia/
+       (el visor cambia la URL a /projectes/[slug]/). Entrada directa al visor: home.html?projecte=[slug].
+       data-camp = campo futuro de 03-arquitectura/arquitectura-datos.md (E01–E09). -->
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="/06-framework/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/06-framework/framework.css">
+</head>
+<body>
+
+  <!-- E01 · Navegación (menú nativo «Principal») -->
+  <header class="capcalera">
+    <div class="capcalera__interior">
+      <a class="capcalera__marca" href="/" aria-label="Raons, inici">
+        <svg class="capcalera__logo" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#logo"></use></svg>
+      </a>
+      <nav class="capcalera__accions" aria-label="Principal">
+        <a class="boto boto--contorn t-cos" href="/transparencia/">Transparència</a>
+        <a class="boto boto--contorn t-cos" href="/monografics/">Monogràfics</a>
+      </nav>
+      <button class="boto boto--contorn t-cos capcalera__menu" type="button" aria-controls="menu-mobil" aria-expanded="false" data-menu-obrir>Menú</button>
+    </div>
+  </header>
+
+  <!-- E02 · Franjas destacadas (Opcions › Franges). Desktop las dos; móvil solo la primera (A09) -->
+  <a class="franja" href="/articles/" data-camp="franges.enllac">
+    <span class="contenidor franja__interior">
+      <span class="franja__text">
+        <span class="t-etiqueta t-etiqueta--majuscules t-cos@d" data-camp="franges.tipus">Article</span>
+        <span class="franja__separador t-cos" aria-hidden="true">—</span>
+        <span class="franja__titol t-cos" data-camp="franges.text">Com podem impulsar les metodologies deliberatives en el món local?</span>
+      </span>
+      <span class="franja__accio" aria-hidden="true">
+        <span class="boto franja__boto t-cos">Article</span>
+        <span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+      </span>
+    </span>
+  </a>
+  <a class="franja franja--fosca" href="/monografics/" data-camp="franges.enllac">
+    <span class="contenidor franja__interior">
+      <span class="franja__text">
+        <span class="t-etiqueta t-etiqueta--majuscules t-cos@d" data-camp="franges.tipus">Monogràfic</span>
+        <span class="franja__separador t-cos" aria-hidden="true">—</span>
+        <span class="franja__titol t-cos" data-camp="franges.text">Com podem impulsar les metodologies deliberatives en el món local?</span>
+      </span>
+      <span class="franja__accio" aria-hidden="true">
+        <span class="boto franja__boto t-cos">Monogràfics</span>
+        <span class="cercle cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+      </span>
+    </span>
+  </a>
+
+  <main>
+    <!-- E03 · 01 Hero (Opcions › Home, A08). Ilustración fija del tema. F06: el beige llega hasta Què fem -->
+    <section class="portada" aria-labelledby="portada-titol">
+      <div class="contenidor portada__interior">
+        <div class="portada__text">
+          <p class="t-cos-gran t-entradeta@d" data-camp="home.hero_context">Cooperativa d’Innovació Social Urbana</p>
+          <h1 class="portada__titol t-portada" id="portada-titol" data-camp="home.hero_titular">Transformem entorns posant les persones al centre.</h1>
+          <p class="portada__intro t-entradeta" data-camp="home.hero_intro">Des de 2009 impliquem persones en processos d’innovació social urbana per pensar, construir i transformar col·lectivament els entorns on vivim.</p>
+          <!-- [pendiente A18 · Destinos internos] CTA → mailto: del email de opciones (propuesta) -->
+          <a class="boto-fletxa portada__accio" href="mailto:hola@raons.coop" data-camp="contacte.email"><span class="boto boto--fosc t-cos">Explica’ns el teu projecte</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+        </div>
+        <img class="portada__il-lustracio" src="/00-proyecto/raons-figma-ia/svg/home-hero-ilustracion.svg" width="452" height="450" alt="">
+      </div>
+    </section>
+
+    <!-- E04 + E05 · 02 Què fem (Servei por «ordre»; proyectos por servei.projectes, máx. 3) -->
+    <section class="seccio seccio--superficie" id="que-fem" aria-labelledby="que-fem-titol">
+      <div class="contenidor">
+        <div class="seccio__capcalera">
+          <h2 class="t-portada tinta-ocre tinta-ocre--atenuada" id="que-fem-titol">Què fem</h2>
+          <a class="boto-fletxa" href="#" data-camp="arxius.cataleg_serveis"><span class="boto boto--fosc t-cos">Catàleg Serveis PDF</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span></a>
+        </div>
+        <div class="seccio__cos quadern pestanyes" data-pestanyes>
+          <div class="quadern__lateral">
+            <div class="pestanyes__llista" role="tablist" aria-label="Serveis" aria-orientation="vertical">
+              <button class="pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-urbanisme-participatiu" aria-controls="urbanisme-participatiu-cos" aria-selected="true" tabindex="0" data-camp="servei.post_title">Urbanisme participatiu</button>
+              <button class="pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-disseny-col-laboratiu-d-equipaments" aria-controls="disseny-col-laboratiu-d-equipaments-cos" aria-selected="false" tabindex="-1" data-camp="servei.post_title">Disseny col·laboratiu d’equipaments</button>
+              <button class="pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-administracio-deliberativa" aria-controls="administracio-deliberativa-cos" aria-selected="false" tabindex="-1" data-camp="servei.post_title">Administració deliberativa</button>
+              <button class="pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-sostenibilitat-i-ciencia-ciutadana" aria-controls="sostenibilitat-i-ciencia-ciutadana-cos" aria-selected="false" tabindex="-1" data-camp="servei.post_title">Sostenibilitat i ciència ciutadana</button>
+              <button class="pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-participacio-ciutadana" aria-controls="participacio-ciutadana-cos" aria-selected="false" tabindex="-1" data-camp="servei.post_title">Participació ciutadana</button>
+            </div>
+            <div class="pestanyes__il-lustracions" aria-hidden="true">
+              <img class="pestanyes__il-lustracio--activa" src="/00-proyecto/raons-figma-ia/svg/panel-urbanisme-participatiu-ilustracion.svg" width="252" height="252" alt="" data-pestanya-il-lustracio="urbanisme-participatiu" data-camp="servei.ilustracio">
+              <img src="/00-proyecto/raons-figma-ia/svg/panel-disseny-colaboratiu-ilustracion.svg" width="252" height="252" alt="" data-pestanya-il-lustracio="disseny-col-laboratiu-d-equipaments" data-camp="servei.ilustracio">
+              <img src="/00-proyecto/raons-figma-ia/svg/panel-administracio-deliberativa-ilustracion.svg" width="252" height="252" alt="" data-pestanya-il-lustracio="administracio-deliberativa" data-camp="servei.ilustracio">
+              <img src="/00-proyecto/raons-figma-ia/svg/panel-sostenibilitat-ilustracion.svg" width="252" height="252" alt="" data-pestanya-il-lustracio="sostenibilitat-i-ciencia-ciutadana" data-camp="servei.ilustracio">
+              <img src="/00-proyecto/raons-figma-ia/svg/panel-participacio-ciutadana-ilustracion.svg" width="252" height="252" alt="" data-pestanya-il-lustracio="participacio-ciutadana" data-camp="servei.ilustracio">
+            </div>
+          </div>
+          <div class="quadern__panell">
+          <article class="pestanyes__element pestanyes__element--actiu" id="urbanisme-participatiu">
+            <h3 class="pestanyes__capcalera">
+              <button class="pestanyes__boto" type="button" aria-expanded="false" aria-controls="urbanisme-participatiu-cos">
+                <span class="pestanyes__nom t-entradeta"><span data-camp="servei.ordre">1</span> — <span data-camp="servei.post_title">Urbanisme participatiu</span></span>
+                <span class="cercle" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span>
+              </button>
+            </h3>
+            <div class="pestanyes__cos" id="urbanisme-participatiu-cos">
+              <h3 class="pestanyes__titol t-titol" data-camp="servei.post_title">Urbanisme participatiu</h3>
+              <p class="pestanyes__descripcio t-entradeta" data-camp="servei.descripcio">Combinem factors socials, econòmics, ambientals i físics per abordar la planificació territorial des d’una mirada integral. Facilitem el diàleg entre administracions, agents i ciutadania per analitzar necessitats, explorar alternatives i construir solucions compartides.</p>
+              <img class="pestanyes__il-lustracio" src="/00-proyecto/raons-figma-ia/svg/panel-urbanisme-participatiu-ilustracion.svg" width="252" height="252" alt="" loading="lazy" data-camp="servei.ilustracio">
+              <div class="pestanyes__bloc">
+                <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Què oferim</h4>
+                <ol class="llista-numerada t-cos-gran" data-camp="servei.que_oferim">
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Plans d’Ordenació Urbanística Municipal</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Modificacions de planejament</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Plans Directors Urbanístics</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Plans Especials i Plans de Millora Urbana</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Projectes d’urbanització</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Disseny d’espais de joc infantil</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Agendes Urbanes Locals</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Agendes 2030 Locals</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Estratègies de Desenvolupament Urbà Sostenible i Integrat (EDUSI)</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Diagnosis i Estratègies urbanes (DIES)</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Assessorament en Plans de barri</li>
+                </ol>
+              </div>
+              <div class="pestanyes__bloc">
+                <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre" id="urbanisme-participatiu-projectes">Projectes relacionats</h4>
+                <ul class="carrusel" tabindex="0" aria-labelledby="urbanisme-participatiu-projectes" data-visor-llista="Urbanisme participatiu" data-camp="servei.projectes">
+                <li>
+                  <a class="targeta" href="/projectes/proces-participatiu-poum-de-tarragona/" data-visor="proces-participatiu-poum-de-tarragona">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-1-poum-tarragona.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Ajuntament de Tarragona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Procés participatiu POUM de Tarragona</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="targeta" href="/projectes/coordinacio-dinamitzacio-i-facilitacio-de-les-taules-ciutadanes-en-el-marc-del-pla-de-places-districte-de-gracia/" data-visor="coordinacio-dinamitzacio-i-facilitacio-de-les-taules-ciutadanes-en-el-marc-del-pla-de-places-districte-de-gracia">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-2-taules-ciutadanes-barcelona.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Ajuntament de Barcelona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Coordinació, dinamització i facilitació de les Taules Ciutadanes</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="targeta" href="/projectes/acompanyament-proces-de-co-creacio-protegim-escoles/" data-visor="acompanyament-proces-de-co-creacio-protegim-escoles">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-3-protegim-escoles.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Consorci d’Educació de Barcelona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Acompanyament procés de co-creació Protegim Escoles.</span>
+                  </a>
+                </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="pestanyes__element" id="disseny-col-laboratiu-d-equipaments">
+            <h3 class="pestanyes__capcalera">
+              <button class="pestanyes__boto" type="button" aria-expanded="false" aria-controls="disseny-col-laboratiu-d-equipaments-cos">
+                <span class="pestanyes__nom t-entradeta"><span data-camp="servei.ordre">2</span> — <span data-camp="servei.post_title">Disseny col·laboratiu d’equipaments</span></span>
+                <span class="cercle" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span>
+              </button>
+            </h3>
+            <div class="pestanyes__cos" id="disseny-col-laboratiu-d-equipaments-cos">
+              <h3 class="pestanyes__titol t-titol" data-camp="servei.post_title">Disseny col·laboratiu d’equipaments</h3>
+              <p class="pestanyes__descripcio t-entradeta" data-camp="servei.descripcio">Analitzem les característiques dels edificis i el seu context físic, social, econòmic i ambiental. A través de processos participatius, definim programes d’usos que responguin a les necessitats reals de la població i aprofitin les possibilitats de cada espai.</p>
+              <img class="pestanyes__il-lustracio" src="/00-proyecto/raons-figma-ia/svg/panel-disseny-colaboratiu-ilustracion.svg" width="252" height="252" alt="" loading="lazy" data-camp="servei.ilustracio">
+              <div class="pestanyes__bloc">
+                <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Què oferim</h4>
+                <ol class="llista-numerada t-cos-gran" data-camp="servei.que_oferim">
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Estudi de possibilitats d’edificis</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Processos participatius per la definició del programa d’usos de l’edifici.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Estudis de programació.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Avantprojecte</li>
+                </ol>
+              </div>
+              <div class="pestanyes__bloc">
+                <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre" id="disseny-col-laboratiu-d-equipaments-projectes">Projectes relacionats</h4>
+                <ul class="carrusel" tabindex="0" aria-labelledby="disseny-col-laboratiu-d-equipaments-projectes" data-visor-llista="Disseny col·laboratiu d’equipaments" data-camp="servei.projectes">
+                <li>
+                  <a class="targeta" href="/projectes/proces-participatiu-poum-de-tarragona/" data-visor="proces-participatiu-poum-de-tarragona">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-1-poum-tarragona.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Ajuntament de Tarragona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Procés participatiu POUM de Tarragona</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="targeta" href="/projectes/coordinacio-dinamitzacio-i-facilitacio-de-les-taules-ciutadanes-en-el-marc-del-pla-de-places-districte-de-gracia/" data-visor="coordinacio-dinamitzacio-i-facilitacio-de-les-taules-ciutadanes-en-el-marc-del-pla-de-places-districte-de-gracia">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-2-taules-ciutadanes-barcelona.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Ajuntament de Barcelona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Coordinació, dinamització i facilitació de les Taules Ciutadanes</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="targeta" href="/projectes/acompanyament-proces-de-co-creacio-protegim-escoles/" data-visor="acompanyament-proces-de-co-creacio-protegim-escoles">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-3-protegim-escoles.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Consorci d’Educació de Barcelona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Acompanyament procés de co-creació Protegim Escoles.</span>
+                  </a>
+                </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="pestanyes__element" id="administracio-deliberativa">
+            <h3 class="pestanyes__capcalera">
+              <button class="pestanyes__boto" type="button" aria-expanded="false" aria-controls="administracio-deliberativa-cos">
+                <span class="pestanyes__nom t-entradeta"><span data-camp="servei.ordre">3</span> — <span data-camp="servei.post_title">Administració deliberativa</span></span>
+                <span class="cercle" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span>
+              </button>
+            </h3>
+            <div class="pestanyes__cos" id="administracio-deliberativa-cos">
+              <h3 class="pestanyes__titol t-titol" data-camp="servei.post_title">Administració deliberativa</h3>
+              <p class="pestanyes__descripcio t-entradeta" data-camp="servei.descripcio">Facilitem espais de treball compartit entre departaments, àrees i administracions per reforçar la coordinació interna i la capacitat d’innovació. Acompanyem el disseny de polítiques de participació ciutadana i d’estratègies per millorar la convivència a l’espai públic.</p>
+              <img class="pestanyes__il-lustracio" src="/00-proyecto/raons-figma-ia/svg/panel-administracio-deliberativa-ilustracion.svg" width="252" height="252" alt="" loading="lazy" data-camp="servei.ilustracio">
+              <div class="pestanyes__bloc">
+                <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Què oferim</h4>
+                <ol class="llista-numerada t-cos-gran" data-camp="servei.que_oferim">
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Disseny del model de participació de l’administració.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Redacció de reglaa ments i guies de participació</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Implantació de plataformes i elaboració de plans de participació digital</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Plans estratègics per a la participació inclusiva</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Disseny d’estratègies, metodologies i eines de participació per a minipúblics</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Plans estratègics per a la millora de la convivència a l’espai públic.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Acompanyament i millora de la gestió de taules de convivència municipal.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Procés de revisió o d’elaboració de plans i ordenances.</li>
+                </ol>
+              </div>
+              <div class="pestanyes__bloc">
+                <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre" id="administracio-deliberativa-projectes">Projectes relacionats</h4>
+                <ul class="carrusel" tabindex="0" aria-labelledby="administracio-deliberativa-projectes" data-visor-llista="Administració deliberativa" data-camp="servei.projectes">
+                <li>
+                  <a class="targeta" href="/projectes/proces-participatiu-poum-de-tarragona/" data-visor="proces-participatiu-poum-de-tarragona">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-1-poum-tarragona.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Ajuntament de Tarragona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Procés participatiu POUM de Tarragona</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="targeta" href="/projectes/coordinacio-dinamitzacio-i-facilitacio-de-les-taules-ciutadanes-en-el-marc-del-pla-de-places-districte-de-gracia/" data-visor="coordinacio-dinamitzacio-i-facilitacio-de-les-taules-ciutadanes-en-el-marc-del-pla-de-places-districte-de-gracia">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-2-taules-ciutadanes-barcelona.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Ajuntament de Barcelona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Coordinació, dinamització i facilitació de les Taules Ciutadanes</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="targeta" href="/projectes/acompanyament-proces-de-co-creacio-protegim-escoles/" data-visor="acompanyament-proces-de-co-creacio-protegim-escoles">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-3-protegim-escoles.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Consorci d’Educació de Barcelona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Acompanyament procés de co-creació Protegim Escoles.</span>
+                  </a>
+                </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="pestanyes__element" id="sostenibilitat-i-ciencia-ciutadana">
+            <h3 class="pestanyes__capcalera">
+              <button class="pestanyes__boto" type="button" aria-expanded="false" aria-controls="sostenibilitat-i-ciencia-ciutadana-cos">
+                <span class="pestanyes__nom t-entradeta"><span data-camp="servei.ordre">4</span> — <span data-camp="servei.post_title">Sostenibilitat i ciència ciutadana</span></span>
+                <span class="cercle" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span>
+              </button>
+            </h3>
+            <div class="pestanyes__cos" id="sostenibilitat-i-ciencia-ciutadana-cos">
+              <h3 class="pestanyes__titol t-titol" data-camp="servei.post_title">Sostenibilitat i ciència ciutadana</h3>
+              <p class="pestanyes__descripcio t-entradeta" data-camp="servei.descripcio">Connectem institucions de recerca, entitats ambientals, administracions i ciutadania per generar dades i coneixement sobre el medi urbà. Transformem aquest coneixement en eines que orienten la presa de decisions i ajuden a avançar cap a ciutats més saludables, sostenibles i resilients.</p>
+              <img class="pestanyes__il-lustracio" src="/00-proyecto/raons-figma-ia/svg/panel-sostenibilitat-ilustracion.svg" width="252" height="252" alt="" loading="lazy" data-camp="servei.ilustracio">
+              <div class="pestanyes__bloc">
+                <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Què oferim</h4>
+                <ol class="llista-numerada t-cos-gran" data-camp="servei.que_oferim">
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Plans estratègics de sostenibilitat.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Millora dels espais de governança.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Projectes d’educació ambiental.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Incorporació de tècniques i eines.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Definició d’estratègies de participació.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Anàlisis qualitatiu del medi urbà.</li>
+                </ol>
+              </div>
+              <div class="pestanyes__bloc">
+                <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre" id="sostenibilitat-i-ciencia-ciutadana-projectes">Projectes relacionats</h4>
+                <ul class="carrusel" tabindex="0" aria-labelledby="sostenibilitat-i-ciencia-ciutadana-projectes" data-visor-llista="Sostenibilitat i ciència ciutadana" data-camp="servei.projectes">
+                <li>
+                  <a class="targeta" href="/projectes/proces-participatiu-poum-de-tarragona/" data-visor="proces-participatiu-poum-de-tarragona">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-1-poum-tarragona.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Ajuntament de Tarragona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Procés participatiu POUM de Tarragona</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="targeta" href="/projectes/coordinacio-dinamitzacio-i-facilitacio-de-les-taules-ciutadanes-en-el-marc-del-pla-de-places-districte-de-gracia/" data-visor="coordinacio-dinamitzacio-i-facilitacio-de-les-taules-ciutadanes-en-el-marc-del-pla-de-places-districte-de-gracia">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-2-taules-ciutadanes-barcelona.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Ajuntament de Barcelona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Coordinació, dinamització i facilitació de les Taules Ciutadanes</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="targeta" href="/projectes/acompanyament-proces-de-co-creacio-protegim-escoles/" data-visor="acompanyament-proces-de-co-creacio-protegim-escoles">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-3-protegim-escoles.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Consorci d’Educació de Barcelona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Acompanyament procés de co-creació Protegim Escoles.</span>
+                  </a>
+                </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="pestanyes__element" id="participacio-ciutadana">
+            <h3 class="pestanyes__capcalera">
+              <button class="pestanyes__boto" type="button" aria-expanded="false" aria-controls="participacio-ciutadana-cos">
+                <span class="pestanyes__nom t-entradeta"><span data-camp="servei.ordre">5</span> — <span data-camp="servei.post_title">Participació ciutadana</span></span>
+                <span class="cercle" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span>
+              </button>
+            </h3>
+            <div class="pestanyes__cos" id="participacio-ciutadana-cos">
+              <h3 class="pestanyes__titol t-titol" data-camp="servei.post_title">Participació ciutadana</h3>
+              <p class="pestanyes__descripcio t-entradeta" data-camp="servei.descripcio">Definim l’abast, les metodologies i les eines més adequades per a cada procés. Dinamitzem les accions, recollim i sintetitzem les aportacions i les convertim en resultats clars i traçables que connecten la ciutadania amb la presa de decisions.</p>
+              <img class="pestanyes__il-lustracio" src="/00-proyecto/raons-figma-ia/svg/panel-participacio-ciutadana-ilustracion.svg" width="252" height="252" alt="" loading="lazy" data-camp="servei.ilustracio">
+              <div class="pestanyes__bloc">
+                <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Què oferim</h4>
+                <ol class="llista-numerada t-cos-gran" data-camp="servei.que_oferim">
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Processos de participació d’àmbit sectorial</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Assemblees ciutadanes.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Pressupostos participatius.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Activitats i sessions de participació ciutadana.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Sessions de participació amb públics específics (infants, joves, col·lectius diversos, etc.).</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Dinamització d’espais de treball intern (assemblees, grups de treball, equips de l’administració)</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Sessions de dinamització amb grans grups.</li>
+                  <li class="llista-numerada__element" data-camp="servei.que_oferim.element">Dinamització de la Plataforma digital.</li>
+                </ol>
+              </div>
+              <div class="pestanyes__bloc">
+                <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre" id="participacio-ciutadana-projectes">Projectes relacionats</h4>
+                <ul class="carrusel" tabindex="0" aria-labelledby="participacio-ciutadana-projectes" data-visor-llista="Participació ciutadana" data-camp="servei.projectes">
+                <li>
+                  <a class="targeta" href="/projectes/proces-participatiu-poum-de-tarragona/" data-visor="proces-participatiu-poum-de-tarragona">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-1-poum-tarragona.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Ajuntament de Tarragona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Procés participatiu POUM de Tarragona</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="targeta" href="/projectes/coordinacio-dinamitzacio-i-facilitacio-de-les-taules-ciutadanes-en-el-marc-del-pla-de-places-districte-de-gracia/" data-visor="coordinacio-dinamitzacio-i-facilitacio-de-les-taules-ciutadanes-en-el-marc-del-pla-de-places-districte-de-gracia">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-2-taules-ciutadanes-barcelona.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Ajuntament de Barcelona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Coordinació, dinamització i facilitació de les Taules Ciutadanes</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="targeta" href="/projectes/acompanyament-proces-de-co-creacio-protegim-escoles/" data-visor="acompanyament-proces-de-co-creacio-protegim-escoles">
+                    <span class="targeta__imatge">
+                      <img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-3-protegim-escoles.jpg" width="311" height="190" alt="" loading="lazy" data-camp="projecte.imatge_destacada">
+                      <span class="cercle cercle--md cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+                    </span>
+                    <span class="targeta__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.client">Consorci d’Educació de Barcelona</span>
+                    <span class="targeta__titol t-cos" data-camp="projecte.post_title">Acompanyament procés de co-creació Protegim Escoles.</span>
+                  </a>
+                </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E06 · 03 Trajectòria (Opcions › Home › trajectoria, 4 fijas) -->
+    <section class="seccio seccio--fosca" aria-labelledby="trajectoria-titol">
+      <div class="contenidor">
+        <h2 class="t-portada" id="trajectoria-titol">La nostra trajectòria</h2>
+        <ul class="seccio__cos reixa reixa--xifres" data-camp="home.trajectoria">
+          <li class="xifra">
+            <p class="t-portada tinta-accent" data-camp="home.trajectoria.xifra">2009</p>
+            <p class="xifra__text t-cos t-cos-gran@d" data-camp="home.trajectoria.text">Any en què comencem a activar barris</p>
+            <a class="xifra__enllac" href="#" aria-label="Any en què comencem a activar barris" data-camp="home.trajectoria.enllac"><span class="cercle cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+          </li>
+          <li class="xifra">
+            <p class="t-portada tinta-accent" data-camp="home.trajectoria.xifra">+170</p>
+            <p class="xifra__text t-cos t-cos-gran@d" data-camp="home.trajectoria.text">Projectes desenvolupats</p>
+            <a class="xifra__enllac" href="#" aria-label="Projectes desenvolupats" data-camp="home.trajectoria.enllac"><span class="cercle cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+          </li>
+          <li class="xifra">
+            <p class="t-portada tinta-accent" data-camp="home.trajectoria.xifra">+40</p>
+            <p class="xifra__text t-cos t-cos-gran@d" data-camp="home.trajectoria.text">Institucions i organitzacions</p>
+            <a class="xifra__enllac" href="#" aria-label="Institucions i organitzacions" data-camp="home.trajectoria.enllac"><span class="cercle cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+          </li>
+          <li class="xifra">
+            <p class="t-portada tinta-accent" data-camp="home.trajectoria.xifra">10</p>
+            <p class="xifra__text t-cos t-cos-gran@d" data-camp="home.trajectoria.text">Premis i reconeixements</p>
+            <a class="xifra__enllac" href="#" aria-label="Premis i reconeixements" data-camp="home.trajectoria.enllac"><span class="cercle cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+          </li>
+        </ul>
+        <div class="seccio__peu">
+          <a class="boto-fletxa" href="/transparencia/"><span class="boto boto--blanc t-cos">Transparència</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- E07 · 04 Un equip plural (Persona tipus = equip, por «ordre»; solo LinkedIn, F09) -->
+    <section class="seccio seccio--pagina seccio--pb-gran" aria-labelledby="equip-titol">
+      <div class="contenidor">
+        <h2 class="t-portada" id="equip-titol">Un equip plural</h2>
+        <p class="seccio__intro t-entradeta" data-camp="home.equip_intro">Combinem factors socials, econòmics, ambientals i físics per abordar la planificació territorial des d’una mirada integral. Facilitem el diàleg entre administracions, agents i ciutadania per analitzar necessitats, explorar alternatives i construir solucions compartides.</p>
+        <ul class="seccio__cos reixa reixa--persones">
+          <li class="persona">
+            <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/lucia-zandigiacomi.jpg" width="230" height="269" alt="" loading="lazy" data-camp="persona.imatge_destacada"></div>
+            <div class="persona__peu">
+              <p class="t-cos t-cos-gran@d tinta-secundaria" data-camp="persona.post_title">Lucia Zandigiacomi</p>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Lucia Zandigiacomi" data-camp="persona.linkedin"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+            </div>
+          </li>
+          <li class="persona">
+            <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/carlos-lopez.jpg" width="230" height="269" alt="" loading="lazy" data-camp="persona.imatge_destacada"></div>
+            <div class="persona__peu">
+              <p class="t-cos t-cos-gran@d tinta-secundaria" data-camp="persona.post_title">Carlos López</p>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Carlos López" data-camp="persona.linkedin"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+            </div>
+          </li>
+          <li class="persona">
+            <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/alicia-calvo.jpg" width="230" height="269" alt="" loading="lazy" data-camp="persona.imatge_destacada"></div>
+            <div class="persona__peu">
+              <p class="t-cos t-cos-gran@d tinta-secundaria" data-camp="persona.post_title">Alicia Calvo</p>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Alicia Calvo" data-camp="persona.linkedin"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+            </div>
+          </li>
+          <li class="persona">
+            <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/andres-martinez-de-la-riva.jpg" width="230" height="269" alt="" loading="lazy" data-camp="persona.imatge_destacada"></div>
+            <div class="persona__peu">
+              <p class="t-cos t-cos-gran@d tinta-secundaria" data-camp="persona.post_title">Andrés Martínez de la Riva</p>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Andrés Martínez de la Riva" data-camp="persona.linkedin"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+            </div>
+          </li>
+          <li class="persona">
+            <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/maria-vila.jpg" width="230" height="269" alt="" loading="lazy" data-camp="persona.imatge_destacada"></div>
+            <div class="persona__peu">
+              <p class="t-cos t-cos-gran@d tinta-secundaria" data-camp="persona.post_title">Maria Vila</p>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Maria Vila" data-camp="persona.linkedin"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+            </div>
+          </li>
+          <li class="persona">
+            <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/maria-barenys.jpg" width="230" height="269" alt="" loading="lazy" data-camp="persona.imatge_destacada"></div>
+            <div class="persona__peu">
+              <p class="t-cos t-cos-gran@d tinta-secundaria" data-camp="persona.post_title">Maria Barenys</p>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Maria Barenys" data-camp="persona.linkedin"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+            </div>
+          </li>
+          <li class="persona">
+            <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/oriol-agullo.jpg" width="230" height="269" alt="" loading="lazy" data-camp="persona.imatge_destacada"></div>
+            <div class="persona__peu">
+              <p class="t-cos t-cos-gran@d tinta-secundaria" data-camp="persona.post_title">Oriol Agulló</p>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Oriol Agulló" data-camp="persona.linkedin"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+            </div>
+          </li>
+          <li class="persona">
+            <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/renata-pasero.jpg" width="230" height="269" alt="" loading="lazy" data-camp="persona.imatge_destacada"></div>
+            <div class="persona__peu">
+              <p class="t-cos t-cos-gran@d tinta-secundaria" data-camp="persona.post_title">Renata Pasero</p>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Renata Pasero" data-camp="persona.linkedin"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+            </div>
+          </li>
+          <li class="persona">
+            <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/uri-josa.jpg" width="230" height="269" alt="" loading="lazy" data-camp="persona.imatge_destacada"></div>
+            <div class="persona__peu">
+              <p class="t-cos t-cos-gran@d tinta-secundaria" data-camp="persona.post_title">Uri Josa</p>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Uri Josa" data-camp="persona.linkedin"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+            </div>
+          </li>
+        </ul>
+        <div class="seccio__peu">
+          <a class="boto-fletxa" href="/transparencia/#equip"><span class="boto boto--fosc t-cos">Més sobre l’equip</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- E08 · 05 Formem part (Opcions › Home › xarxes) -->
+    <section class="seccio seccio--superficie" aria-labelledby="xarxes-titol">
+      <div class="contenidor">
+        <h2 class="t-portada" id="xarxes-titol">Formem part</h2>
+        <p class="seccio__intro t-entradeta" data-camp="home.formem_part_intro">Combinem factors socials, econòmics, ambientals i físics per abordar la planificació territorial des d’una mirada integral. Facilitem el diàleg entre administracions, agents i ciutadania per analitzar necessitats, explorar alternatives i construir solucions compartides.</p>
+        <ul class="seccio__cos reixa reixa--logotips" data-camp="home.xarxes">
+          <li class="logotip"><img src="/00-proyecto/raons-figma-ia/imagenes/logos-formem-part/arquitecturas-colectivas.png" alt="Arquitecturas Colectivas" loading="lazy" data-camp="home.xarxes.logo"></li>
+          <li class="logotip"><img src="/00-proyecto/raons-figma-ia/imagenes/logos-formem-part/xes.png" alt="XES" loading="lazy" data-camp="home.xarxes.logo"></li>
+          <li class="logotip"><img src="/00-proyecto/raons-figma-ia/imagenes/logos-formem-part/coop57.png" alt="Coop57" loading="lazy" data-camp="home.xarxes.logo"></li>
+          <li class="logotip"><img src="/00-proyecto/raons-figma-ia/imagenes/logos-formem-part/pamapam.png" alt="Pam a Pam" loading="lazy" data-camp="home.xarxes.logo"></li>
+          <li class="logotip"><img src="/00-proyecto/raons-figma-ia/imagenes/logos-formem-part/som-energia.png" alt="Som Energia" loading="lazy" data-camp="home.xarxes.logo"></li>
+          <li class="logotip"><img src="/00-proyecto/raons-figma-ia/imagenes/logos-formem-part/barcelona-mes-sostenible.png" alt="Barcelona + Sostenible" loading="lazy" data-camp="home.xarxes.logo"></li>
+          <li class="logotip"><img src="/00-proyecto/raons-figma-ia/imagenes/logos-formem-part/oidp.png" alt="OIDP" loading="lazy" data-camp="home.xarxes.logo"></li>
+          <li class="logotip"><img src="/00-proyecto/raons-figma-ia/imagenes/logos-formem-part/compromis-22.png" alt="Compromís 22" loading="lazy" data-camp="home.xarxes.logo"></li>
+          <li class="logotip"><img src="/00-proyecto/raons-figma-ia/imagenes/logos-formem-part/cel-coop.jpg" alt="CEL Coop" loading="lazy" data-camp="home.xarxes.logo"></li>
+          <li class="logotip"><img src="/00-proyecto/raons-figma-ia/imagenes/logos-formem-part/som-coop-federada.png" alt="Som Coop federada" loading="lazy" data-camp="home.xarxes.logo"></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- E09 · 07 Pie (Opcions › Contacte; menús «Peu» y «Legal») -->
+  <footer class="peu">
+    <div class="peu__interior">
+      <div class="peu__superior">
+        <div class="peu__contacte">
+          <p class="t-etiqueta">Parlem del vostre projecte</p>
+          <a class="boto-fletxa" href="mailto:hola@raons.coop" data-camp="contacte.email"><span class="boto boto--clar t-cos">Escriu-nos a hola@raons.coop</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+        </div>
+        <div class="peu__enllacos t-cos t-etiqueta@d">
+          <address class="peu__grup">
+            <span data-camp="contacte.adreca">Carrer de la Concòrdia 30<br>Barcelona</span>
+            <span data-camp="contacte.telefon">931 814 025</span>
+          </address>
+          <ul class="peu__grup">
+            <li><a href="#" data-camp="contacte.linkedin">LinkedIn</a></li>
+            <li><a href="#" data-camp="contacte.whatsapp">Canal de WhatsApp</a></li>
+            <!-- [pendiente A12 · Destino de «Newsletter»] sin destino hasta que Raons diga con qué envían el boletín -->
+            <li><a href="#" data-camp="contacte.newsletter">Newsletter</a></li>
+          </ul>
+          <ul class="peu__grup">
+            <!-- [pendiente A18 · Destinos internos] «Serveis» → /#que-fem (propuesta) -->
+            <li><a href="/#que-fem">Serveis</a></li>
+            <li><a href="/transparencia/">Transparència</a></li>
+            <li><a href="/monografics/">Monogràfics</a></li>
+          </ul>
+          <ul class="peu__grup">
+            <li><a href="/politica-de-privadesa/">Privacitat</a></li>
+            <li><a href="/avis-legal/">Avís legal</a></li>
+            <li><a href="/politica-de-cookies/">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="peu__marca t-marca tinta-accent">raons.coop</p>
+    </div>
+  </footer>
+
+  <!-- E01 + E09 · Menú móvil -->
+  <dialog class="menu-mobil" id="menu-mobil" aria-label="Menú">
+    <div class="capcalera menu-mobil__capcalera">
+      <div class="capcalera__interior">
+        <a class="capcalera__marca" href="/" aria-label="Raons, inici">
+          <svg class="capcalera__logo" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#logo"></use></svg>
+        </a>
+        <button class="boto boto--contorn t-cos" type="button" data-menu-tancar>Tancar</button>
+      </div>
+    </div>
+    <ul class="menu-mobil__llista">
+      <li><a class="menu-mobil__enllac t-titol" href="/transparencia/">Transparència<span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a></li>
+      <li><a class="menu-mobil__enllac t-titol" href="/monografics/">Monogràfics<span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a></li>
+    </ul>
+    <div class="menu-mobil__peu">
+      <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Parlem del vostre projecte</p>
+      <a class="boto-fletxa" href="mailto:hola@raons.coop" data-camp="contacte.email"><span class="boto boto--fosc t-cos">Explica’ns el teu projecte</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+      <p class="t-cos"><span data-camp="contacte.email">hola@raons.coop</span> · <span data-camp="contacte.telefon">931 814 025</span></p>
+    </div>
+  </dialog>
+
+  <!-- E05 · Visor de proyecto (Projecte). Uno para todas las tarjetas; los campos vacíos no se pintan -->
+  <dialog class="visor" id="visor" aria-labelledby="visor-titol-1" data-visor-dialog>
+    <div class="visor__nansa" aria-hidden="true"></div>
+    <div class="visor__barra">
+      <p class="visor__comptador t-etiqueta t-etiqueta--majuscules tinta-ocre" data-visor-comptador>Projecte 1 de 3 · Urbanisme participatiu</p>
+      <div data-visor-dades></div>
+      <button class="visor__tancar" type="button" data-visor-tancar aria-label="Tancar"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#tancar"></use></svg></span></button>
+    </div>
+    <div class="visor__cos">
+      <article class="visor__projecte" data-visor-projecte="proces-participatiu-poum-de-tarragona" hidden>
+        <div class="visor__cap">
+          <p class="visor__servei t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.servei">Urbanisme participatiu</p>
+          <h2 class="visor__titol t-titol" id="visor-titol-1" data-camp="projecte.post_title">Procés participatiu POUM de Tarragona</h2>
+          <p class="visor__subtitol t-entradeta" data-camp="projecte.subtitol">Una xarxa de projectes que reforça l’economia local i les relacions comunitàries als barris.</p>
+        </div>
+        <div class="visor__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-1-poum-tarragona.jpg" width="540" height="260" alt="" loading="lazy" data-camp="projecte.imatge_destacada"></div>
+        <dl class="visor__dades">
+          <div class="visor__dada"><dt class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Dates</dt><dd class="t-cos" data-camp="projecte.dates">novembre 2022 - novembre 2023</dd></div>
+          <div class="visor__dada"><dt class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Client</dt><dd class="t-cos" data-camp="projecte.client">Ajuntament de Tarragona</dd></div>
+        </dl>
+        <div class="visor__text t-cos">
+          <p data-camp="projecte.el_repte">L’Ajuntament de Tarragona va començar a redactar el nou POUM del municipi l’any 2022, que preveia, com a estableix la llei d’urbanisme (Decret 1/2010 de la Generalitat de Catalunya), un procés participatiu per informar i recollir aportacions per part de les entitats i ciutadania interessada.</p>
+          <p data-camp="projecte.que_vam_fer">Fomentar i garantir els drets d’informació, iniciativa i participació de la ciutadania en tot el procés d’elaboració i tramitació del POUM.</p>
+          <p data-camp="projecte.que_vam_fer">Desenvolupar un treball d’implicació ciutadana en el marc de la redacció de l’avanç del POUM, promovent la màxima participació de la població facilitant tota la informació, eines i instruments per fer que aquest sigui un procés compartit entre la ciutadania, l’administració municipal i els tècnics redactors.</p>
+          <blockquote class="visor__cita">
+            <p class="t-subtitol" data-camp="projecte.cita">“El procés va convertir necessitats disperses en una agenda compartida.”</p>
+            <footer class="t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.cita_atribucio">Participant del projecte</footer>
+          </blockquote>
+        </div>
+      </article>
+      <article class="visor__projecte" data-visor-projecte="coordinacio-dinamitzacio-i-facilitacio-de-les-taules-ciutadanes-en-el-marc-del-pla-de-places-districte-de-gracia" hidden>
+        <div class="visor__cap">
+          <p class="visor__servei t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.servei">Urbanisme participatiu</p>
+          <h2 class="visor__titol t-titol" id="visor-titol-2" data-camp="projecte.post_title">Coordinació, dinamització i facilitació de les Taules Ciutadanes</h2>
+        </div>
+        <div class="visor__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-2-taules-ciutadanes-barcelona.jpg" width="540" height="260" alt="" loading="lazy" data-camp="projecte.imatge_destacada"></div>
+        <dl class="visor__dades">
+          <div class="visor__dada"><dt class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Client</dt><dd class="t-cos" data-camp="projecte.client">Ajuntament de Barcelona</dd></div>
+        </dl>
+      </article>
+      <article class="visor__projecte" data-visor-projecte="acompanyament-proces-de-co-creacio-protegim-escoles" hidden>
+        <div class="visor__cap">
+          <p class="visor__servei t-etiqueta t-etiqueta--majuscules tinta-ocre" data-camp="projecte.servei">Urbanisme participatiu</p>
+          <h2 class="visor__titol t-titol" id="visor-titol-3" data-camp="projecte.post_title">Acompanyament procés de co-creació Protegim Escoles.</h2>
+        </div>
+        <div class="visor__imatge"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-3-protegim-escoles.jpg" width="540" height="260" alt="" loading="lazy" data-camp="projecte.imatge_destacada"></div>
+        <dl class="visor__dades">
+          <div class="visor__dada"><dt class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Client</dt><dd class="t-cos" data-camp="projecte.client">Consorci d’Educació de Barcelona</dd></div>
+        </dl>
+      </article>
+    </div>
+    <div class="visor__peu">
+      <button class="boto boto--contorn t-cos" type="button" data-visor-copiar>Copiar enllaç</button>
+      <div class="visor__navegacio">
+        <button type="button" data-visor-anterior aria-label="Projecte anterior"><span class="cercle" aria-hidden="true"><svg class="icona icona--esquerra" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></button>
+        <button type="button" data-visor-seguent aria-label="Projecte següent"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/06-framework/assets/js/framework.js"></script>
+</body>
+</html>

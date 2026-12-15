@@ -30,13 +30,13 @@
 | Metadatos, schema, sitemap, 301 | [seo-tecnico.md](03-arquitectura/seo-tecnico.md) |
 | Colores, tipografía, rejilla, componentes | [05-diseno/DESIGN.md](05-diseno/DESIGN.md) (borrador), [identidad](05-diseno/contexto-identidad-visual.md) y [dirección de arte](05-diseno/direccion-arte.md); valores en [tokens.css](00-proyecto/raons-figma-ia/tokens/tokens.css) |
 | Textos e imágenes | `textos-completos/`, `imagenes/_indice-imagenes.md` y `svg/` del [paquete](00-proyecto/raons-figma-ia/) |
-| Maqueta de la Home (piloto) | [07-maquetacion/home.md](07-maquetacion/home.md) y [home.html](web/maquetas/home.html) |
+| Maqueta de la Home (piloto) | [07-maquetacion/home.md](07-maquetacion/home.md) y [home.html](07-maquetacion/home.html) (se ve con `python3 -m http.server 8000` en la raíz → http://localhost:8000/07-maquetacion/home.html) |
 | Framework visual (guía de maquetación, tokens, componentes) | [06-framework/framework-ui.md](06-framework/framework-ui.md), [framework.css](06-framework/framework.css) y [demo](06-framework/demo-guia-estilo.html) |
 | Plan de pasos LMB (temporal) | [temp/plan-recorrido-lmb.md](temp/plan-recorrido-lmb.md) |
 
 ## Punto de control
 
-- Hito actual: Home piloto maquetada (2026-12-15) en [web/maquetas/home.html](web/maquetas/home.html), con framework, visor de proyecto y dos revisiones de fidelidad independientes (desktop ±1 px; móvil ±2 px salvo pendientes). Antes, en el mismo modo sin parar: URLs, arquitectura, staging preparado y contrato visual en borrador.
+- Hito actual: Home piloto maquetada (2026-12-15) en [07-maquetacion/home.html](07-maquetacion/home.html), con framework, visor de proyecto y dos revisiones de fidelidad independientes (desktop ±1 px; móvil ±2 px salvo pendientes). Antes, en el mismo modo sin parar: URLs, arquitectura, staging preparado y contrato visual en borrador.
 - Estado: `en_curso`.
 - Última decisión relevante: WordPress en un staging del servidor; el paquete Figma es la fuente de todos los pasos; se conservan las URLs de la web actual; solo SEO técnico.
 
@@ -55,7 +55,7 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
-- Acción segura: modo sin parar en marcha ([plan](temp/sin-parar-2026-12-15-rehacer.md)). Hechos T1–T4: diseño, arquitectura, staging y framework rehecho en [06-framework/](06-framework/) con sus skills y auditoría. Sigue T5: Home de nuevo en `07-maquetacion/`.
+- Acción segura: modo sin parar en marcha ([plan](temp/sin-parar-2026-12-15-rehacer.md)). Hechos T1–T5: diseño, arquitectura, staging, framework en [06-framework/](06-framework/) y Home en [07-maquetacion/](07-maquetacion/); `web/maquetas/` retirada (C4). Sigue T6: revisión de fidelidad en sesión nueva.
 - Responsable: Estratega (en la sesión principal, con `/lmb-recargar estratega`).
 - Aparte, cuando se decida: preparar el staging (enlaces permanentes, `.htaccess`, API y MCP de Novamira). Lo hace el subagente desarrollador; antes se pregunta modelo y esfuerzo.
 - Necesita: tu orden para cada paso.

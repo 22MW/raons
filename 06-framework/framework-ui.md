@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · Sustituye a la versión del 2026-12-15 (inventario sobre `web/maquetas/`).** Framework hecho de nuevo en T4 (skill `crear-framework-ui`).
+> **Vigente · 2026-12-15 · Sustituye a la versión de T4 del mismo día.** Framework hecho de nuevo en T4 (skill `crear-framework-ui`) y ajustado en T5 al maquetar la [Home](../07-maquetacion/home.md): `.t-cos-gran@d`, alto de la ilustración del hero en móvil y cinco espacios medidos en el Figma (detalle en [home.md](../07-maquetacion/home.md), «Evolución del framework»).
 
 # Cómo se maqueta con el framework de Raons
 
@@ -59,7 +59,7 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 
 - **Interlineado de los fluidos:** es una proporción (1,0556 en Portada desktop), no un clamp. Así las líneas nunca se pisan entre 390 y 1023.
 - **Letter-spacing en em** (F01 · Tracking en %), así que escala con el tamaño.
-- **Variantes `@d`:** `.t-entradeta@d`, `.t-cos@d` y `.t-etiqueta@d` cambian de estilo desde 1024.
+- **Variantes `@d`:** `.t-entradeta@d`, `.t-cos-gran@d`, `.t-cos@d` y `.t-etiqueta@d` cambian de estilo desde 1024.
   - Ejemplo: `class="t-cos-gran t-entradeta@d"` es Cos Gran en móvil y Entradeta en desktop.
   - En el CSS se escribe `.t-entradeta\@d`.
 - **Color del texto:** `.tinta-secundaria`, `.tinta-accent` y `.tinta-ocre`. La variante `.tinta-ocre--atenuada` es el ocre al 50 % desde 1024 (F04 · «Què fem» atenuado).
@@ -182,3 +182,6 @@ Se usa el estilo más cercano (R01). Cada uno se resuelve con «vale el estilo»
 | F25 | Altura de la pill de Trajectòria (40) y del pie (42) | 40 y 42 | 44, la estándar |
 | F26 | Espacios fuera de escala | hero 167 y 86, «Què oferim» 40 | tokens más cercanos (48, 80 = 48 + 32, 48) |
 | F27 | Peso del texto de los botones | 400 en capturas, 500 en DESIGN | 400, el del Figma |
+| F29 | Espacios de «Formem part» | entradilla → logos ~98, entre filas ~61 (móvil ~39), abajo ~162 | `--seccio-gap` 48, filas 48 (móvil 16), `--seccio-pb` 96: banda de 704 frente a 832 |
+| F30 | Cifras de Trajectòria (texto) y nombres del equipo en móvil | 14/20 | Cos 15/22 (Cos Gran desde 1024) |
+| F31 | Botón del hero en el primer pantallazo de escritorio | en 1440 × 900 queda a 884–928 (como el Figma, F06) | sin cambio: medio botón queda bajo el pliegue; en 1366 × 768 no se ve |

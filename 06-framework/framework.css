@@ -163,6 +163,7 @@
   --portada-pb: var(--seccio-pb);
   --portada-alcada-min: auto;   /* desktop: alto del bloque de texto del hero en el Figma */
   --portada-il-lustracio: 320px;
+  --portada-il-lustracio-alcada: 266px; /* móvil: caja de 320 × 266, el dibujo cabe centrado (686:9642) */
   --il-lustracio-servei: 266px;
   --carrusel-targeta: 280px;    /* F11 */
   --carrusel-gap: var(--space-16);
@@ -220,6 +221,7 @@
     --portada-pb: var(--space-48);
     --portada-alcada-min: 660px;
     --portada-il-lustracio: 452px;
+    --portada-il-lustracio-alcada: auto;
     --il-lustracio-servei: 252px;
     --logotip-amplada: 194px;
     --logotip-alcada: 104px;
@@ -406,6 +408,14 @@ button {
     font-size: var(--fs-entradeta);
     line-height: var(--lh-entradeta);
     letter-spacing: var(--ls-entradeta);
+    font-weight: var(--pes-regular);
+    text-transform: none;
+  }
+
+  .t-cos-gran\@d {
+    font-size: var(--fs-cos-gran);
+    line-height: var(--lh-cos-gran);
+    letter-spacing: 0;
     font-weight: var(--pes-regular);
     text-transform: none;
   }
@@ -883,7 +893,9 @@ button {
 
 .portada__il-lustracio {
   width: var(--portada-il-lustracio);
-  margin-top: var(--space-28);
+  height: var(--portada-il-lustracio-alcada);
+  margin-top: calc(var(--space-48) + var(--space-8));
+  object-fit: contain;
 }
 
 @media (min-width: 1024px) {
@@ -928,7 +940,7 @@ button {
   align-items: center;
   gap: var(--space-4);
   width: 100%;
-  padding-block: var(--space-28);
+  padding-block: var(--space-16);   /* filas de 102 con nombre en dos líneas, como 686:9652 */
 }
 
 /* La primera cabecera queda a la distancia de sección (seccio__cos) */
@@ -984,8 +996,7 @@ button {
 @media (min-width: 1024px) {
   .pestanyes--js .pestanyes__llista {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
+    flex-direction: column;     /* pestañas seguidas, sin hueco: paso de 52 en el Figma */
   }
 
   .pestanyes__pestanya {
@@ -1047,7 +1058,7 @@ button {
 .llista-numerada__element {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  column-gap: var(--space-20);
+  column-gap: var(--space-16);  /* número + 16: el texto arranca a 42 (móvil) / 44 (desktop), como el Figma */
   padding-block: var(--space-12);
   border-bottom: var(--linia) solid var(--border-tinta-12);
   break-inside: avoid;
@@ -1165,7 +1176,7 @@ button {
 }
 
 .xifra__enllac {
-  margin-top: var(--space-16);
+  margin-top: var(--space-12);
   border-radius: var(--radius-pill);
 }
 
@@ -1202,7 +1213,13 @@ button {
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-8);
-  margin-top: var(--space-16);
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .persona__peu {
+    margin-top: var(--space-16);
+  }
 }
 
 /* El icono mide 20: la zona tocable se amplía a 44 sin mover el dibujo (Agencia, Accesibilidad) */
