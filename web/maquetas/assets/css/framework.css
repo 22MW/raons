@@ -90,10 +90,11 @@
   --lh-titol: clamp(32px, 23.83px + 2.095vw, 54px);
   --ls-titol: -0.015em;
 
-  /* 3 Subtítol: 32/38 −1px → 22/26 −1 % (interlineado móvil derivado: provisional) */
+  /* 3 Subtítol: 32/38 −0,5px → 22/26 −1 % (interlineado móvil derivado: provisional).
+     Tracking medido (T7): a 32 px, −0,5px cuadra con el menú móvil y la cita del visor (±3 px); −1px se quedaba 5–20 px corto */
   --fs-subtitol: clamp(22px, 18.3px + 0.95vw, 32px);
   --lh-subtitol: clamp(26px, 21.54px + 1.143vw, 38px);
-  --ls-subtitol: clamp(-1px, 0.07px - 0.0743vw, -0.22px);
+  --ls-subtitol: clamp(-0.5px, -0.116px - 0.0267vw, -0.22px);
 
   /* 4 Entradeta: 24/31 → 18/26. Tracking −1 % medido en la captura (tokens.css dice −0,5px; ver framework-ui.md) */
   --fs-entradeta: clamp(18px, 15.8px + 0.57vw, 24px);
@@ -127,9 +128,9 @@
   --gap-quadern: 48px;
   --nav-alcada: 72px;
 
-  /* Ritmo de sección medido en las capturas de la Home: 52→72 arriba, 64→96 abajo.
-     (La agencia dice 48–56/80 y 56–64/96–120; manda la captura. Ver framework-ui.md) */
-  --seccio-pt: clamp(52px, 44.57px + 1.905vw, 72px);
+  /* Ritmo de sección: 56→80 arriba (DESIGN §4; tinta de los títulos medida en 658:2636 y 686:9619), 64→96 abajo.
+     Ver framework-ui.md */
+  --seccio-pt: clamp(56px, 47.09px + 2.286vw, 80px);
   --seccio-pb: clamp(64px, 52.11px + 3.048vw, 96px);
 
   /* Componentes */
@@ -554,10 +555,10 @@ address {
   justify-content: space-between;
   gap: var(--space-16);
   padding-block: var(--space-20);
-  /* Estilo 3 Subtítol a su tamaño desktop, 32/38 −1px (captura 686:9904) */
+  /* Estilo 3 Subtítol a su tamaño desktop, 32/38 −0,5px (captura 686:9904, medido en T7) */
   font-size: 32px;
   line-height: 38px;
-  letter-spacing: -1px;
+  letter-spacing: -0.5px;
 }
 
 .menu-mobil__peu {
@@ -776,7 +777,7 @@ address {
   }
 
   .peu__marca {
-    margin-top: 43px;             /* medido en la captura 1440 */
+    margin-top: 40px;             /* medido en 658:2636: pie de 323/324 px (T7) */
   }
 }
 
@@ -870,16 +871,10 @@ address {
 
 .intro-seccio {
   max-width: 804px;
-  margin-top: 22px;
+  margin-top: clamp(18px, 15.77px + 0.571vw, 24px); /* 18 → 24 entre título y entradilla */
   font-size: var(--fs-entradeta);
   line-height: var(--lh-entradeta);
   letter-spacing: var(--ls-entradeta);
-}
-
-@media (min-width: 1024px) {
-  .intro-seccio {
-    margin-top: var(--space-32);
-  }
 }
 
 .seccio--pb-gran {                /* Un equip plural: 120 abajo en desktop */
@@ -1074,17 +1069,16 @@ address {
 
 @media (min-width: 1024px) {
   .que-fem {
-    padding-top: 91px;
+    padding-top: 99px;            /* fila título + catálogo 8 px más abajo (tinta medida en 658:2636) */
     padding-bottom: 78px;
   }
 
   .serveis {
-    margin-top: 36px;
+    margin-top: 32px;
   }
 
   .serveis--js .serveis__pestanyes {
     display: block;
-    margin-top: 6px;
   }
 
   .serveis--js .serveis__il-lustracions {
@@ -1128,7 +1122,7 @@ address {
   }
 
   .servei__descripcio {
-    margin-top: var(--space-16);
+    margin-top: var(--space-12);
     font-size: var(--fs-entradeta);
     line-height: var(--lh-entradeta);
     letter-spacing: var(--ls-entradeta);
@@ -1196,7 +1190,7 @@ address {
 .projectes__llista {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--space-16);
+  row-gap: 14px;                  /* medido en 686:9619 */
   margin-top: var(--space-12);
 }
 
@@ -1235,6 +1229,8 @@ address {
 
 .projecte-targeta__titol {
   margin-top: var(--space-8);
+  font-size: 16px;                /* 16/24 en desktop y móvil (una línea mide 327 px en 686:9619) */
+  line-height: 24px;
 }
 
 .projecte-targeta:hover .projecte-targeta__titol {
@@ -1258,7 +1254,7 @@ address {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--space-16);
-  row-gap: 21px;
+  row-gap: 30px;                  /* tinta medida en 686:9619 (T7) */
   margin-top: 38px;
 }
 
@@ -1270,7 +1266,7 @@ address {
 }
 
 .xifra__text {
-  margin-top: 13px;
+  margin-top: var(--space-8);
   font-size: var(--fs-cos);
   line-height: var(--lh-cos);
 }
@@ -1278,7 +1274,7 @@ address {
 .xifra__enllac {
   display: flex;
   width: fit-content;
-  margin-top: var(--space-8);
+  margin-top: 5px;
   border-radius: var(--radius-pill);
 }
 
@@ -1288,7 +1284,7 @@ address {
 }
 
 .xifres + .boto-fletxa {
-  margin-top: 35px;
+  margin-top: 38px;
 }
 
 @media (min-width: 1024px) {
@@ -1299,13 +1295,13 @@ address {
   }
 
   .xifra__text {
-    margin-top: 18px;
+    margin-top: 9px;
     font-size: var(--fs-cos-gran);
     line-height: var(--lh-cos-gran);
   }
 
   .xifra__enllac {
-    margin-top: 14px;
+    margin-top: 15px;
   }
 
   .xifra__enllac .cercle {
@@ -1314,7 +1310,7 @@ address {
   }
 
   .xifres + .boto-fletxa {
-    margin-top: 63px;
+    margin-top: 64px;
   }
 }
 
@@ -1323,8 +1319,8 @@ address {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--space-16);
-  row-gap: 26px;
-  margin-top: var(--space-28);
+  row-gap: var(--space-24);
+  margin-top: 30px;               /* tinta medida en 686:9619 (T7) */
 }
 
 .persona__foto {
@@ -1339,7 +1335,7 @@ address {
   justify-content: space-between;
   gap: var(--space-8);
   min-height: 28px;               /* filas de 262 / 274 en 686:9619 */
-  margin-top: var(--space-12);
+  margin-top: 14px;
 }
 
 .persona__nom {
@@ -1526,7 +1522,7 @@ address {
 .visor__titol {
   font-size: 32px;
   line-height: 36px;
-  letter-spacing: -1px;
+  letter-spacing: -0.5px;         /* medido en 686:9963 (T7): −0,5px a 32 px, como el Subtítol */
 }
 
 .visor__subtitol {
@@ -1539,7 +1535,6 @@ address {
   width: 100%;
   height: 260px;
   margin-top: 27px;
-  object-fit: cover;
 }
 
 .visor__dades {
@@ -1576,9 +1571,9 @@ address {
 }
 
 .visor__cita p {
-  font-size: 22px;
+  font-size: 24px;                /* medido en 686:9936 (T7): 24/30 −1 % */
   line-height: 30px;
-  letter-spacing: -0.22px;
+  letter-spacing: var(--ls-entradeta);
 }
 
 .visor__cita footer {
@@ -1696,13 +1691,34 @@ address {
     grid-area: text;
     gap: var(--space-24);
     min-height: 0;
-    margin-right: -22px;
-    padding: 2px 22px 0 0;
+    margin-right: -19px;          /* indicador de 8 px en x 1303–1310 (658:2942) */
+    padding: 2px 11px 0 0;
     overflow-y: auto;
+    scrollbar-gutter: stable;
     font-size: var(--fs-cos);
     line-height: var(--lh-cos);
-    scrollbar-width: thin;
-    scrollbar-color: var(--border-default) transparent;
+  }
+
+  /* Indicador de scroll de 8 px (Agencia): solo se ve si el texto no cabe */
+  .visor__text::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .visor__text::-webkit-scrollbar-track {
+    margin-block: 19px;
+    background: transparent;
+  }
+
+  .visor__text::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background-color: var(--border-default);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .visor__text {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-default) transparent;
+    }
   }
 
   .visor__cita {
@@ -1736,6 +1752,28 @@ address {
 .pendent {
   color: var(--text-secondary);
   font-style: italic;
+}
+
+/* 6.18 Encuadre de imagen (punto focal). Provisional: el campo de punto focal está pendiente de Misha.
+   El contenedor recorta; la imagen cubre y se amplía desde el punto focal. */
+.enquadre {
+  overflow: hidden;
+}
+
+.enquadre > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--enquadre-x, 50%) var(--enquadre-y, 50%);
+  transform: scale(var(--enquadre-zoom, 1));
+  transform-origin: var(--enquadre-x, 50%) var(--enquadre-y, 50%);
+}
+
+/* Ampliado sobre el grupo: visor del POUM, medido en 686:9963 (×1,12; punto 32 % 64 %) */
+.enquadre--apropat {
+  --enquadre-x: 32%;
+  --enquadre-y: 64%;
+  --enquadre-zoom: 1.12;
 }
 
 /* 7. Interacción y accesibilidad ----------------------------------------------

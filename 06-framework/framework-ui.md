@@ -26,7 +26,7 @@ Las rutas son relativas (`../fonts/`, `assets/svg/icones.svg#fletxa`), así que 
 - **Color:** los 20 de [tokens.css](../00-proyecto/raons-figma-ia/tokens/tokens.css), con el mismo nombre y valor. Se añaden dos derivados: `--border-ink-20` y `--border-ink-12` (tinta al 20 % y al 12 %, divisores móviles de la agencia).
 - **Espaciado:** 4 · 8 · 16 · 24 · 32 · 48; en móvil, 12 · 20 · 28; y 64 para el pie.
 - **Radios:** 8 · 12 · 16 · 32 · 999.
-- **Layout:** `--contingut-max` 1344; `--marge` 20/48; `--marge-nav` 20/52; `--col-quadern` 300 (240 entre 1024 y 1199); `--gap-quadern` 48; `--nav-alcada` 72/92; ritmo de sección `--seccio-pt` 52→72 y `--seccio-pb` 64→96, **medido en la Home** (la agencia decía 48–56/80 y 56–64/96–120; manda la captura).
+- **Layout:** `--contingut-max` 1344; `--marge` 20/48; `--marge-nav` 20/52; `--col-quadern` 300 (240 entre 1024 y 1199); `--gap-quadern` 48; `--nav-alcada` 72/92; ritmo de sección `--seccio-pt` 56→80 (DESIGN §4; confirmado midiendo la tinta de los títulos en las capturas de la Home, T7) y `--seccio-pb` 64→96. Entre título de sección y entradilla, 18→24.
 - **Breakpoints:** solo dos, y solo para cambios de comportamiento: 1024 (móvil → desktop, provisional del Prompt §4) y 1200 (columna de 240 → 300).
 
 ### Tipografía (fluida entre 390 y 1440)
@@ -35,7 +35,7 @@ Las rutas son relativas (`../fonts/`, `assets/svg/icones.svg#fletxa`), así que 
 | --- | --- | --- | --- | --- |
 | 1 Portada | `.t-portada` | 72/76 | 40/43 | −2px → −0,8px |
 | 2 Títol | `.t-titol` | 48/54 | 28/32* | −1,5 % |
-| 3 Subtítol | `.t-subtitol` | 32/38 | 22/26* | −1px → −1 % |
+| 3 Subtítol | `.t-subtitol` | 32/38 | 22/26* | −0,5px → −1 % |
 | 4 Entradeta | `.t-entradeta` | 24/31 | 18/26 | −1 % |
 | 7 Cos Gran | `.t-cos-gran` | 19/28 | 16/24 | 0 |
 | 5 Cos | `.t-cos` | 16/24 | 15/22 | 0 |
@@ -50,7 +50,7 @@ Las rutas son relativas (`../fonts/`, `assets/svg/icones.svg#fletxa`), así que 
 | --- | --- | --- | --- |
 | Portada | −2px | −2 % | **−2px** («Transformem entorns»: 696 = 696) |
 | Títol | −1,5px | −1,5 % | **−1,5 %** («Urbanisme participatiu»: 491 = 491) |
-| Subtítol | −1px | −1 % | **−1px** (menú móvil «Transparència») |
+| Subtítol | −1px | −1 % | **−0,5px** a 32 px (T7: menú móvil y cita del visor, ±3 px; con −1px faltaban 5–20 px) |
 | Entradeta | −0,5px | −0,5 % | **−1 %** (contexto e intro del hero) |
 | Etiqueta | +2px | +2 % | **+2 %** («QUÈ OFERIM», «PROJECTES RELACIONATS») |
 
@@ -66,7 +66,7 @@ Los nombres de los tokens no cambian. Solo cambia el valor, con la evidencia ano
 | Icono | `.icona` + `<use href="assets/svg/icones.svg#…">` | Solo `#fletxa` (trazo del SVG del paquete) |
 | Rejilla | `.contenidor`, `.quadern` (`__lateral`, `__panell`), `.seccio` (`--superficie`, `--fosca`) | 300 + 48 + 996 a 1440. Una columna por debajo de 1024 |
 | Navegación | `.capcalera` (+ `--monografics`), `__interior`, `__marca`, `__logo`, `__seccio`, `__accions`, `__menu` | Sticky 92/72; hueco del logo 174 × 30 / 139 × 24; «Menú» por debajo de 1024 |
-| Menú móvil | `dialog.menu-mobil` (`__capcalera`, `__llista`, `__enllac`, `__peu`, `__etiqueta`) | Divisor de tinta al 20 % bajo la cabecera; sin divisores entre enlaces (así es la captura, aunque la agencia los cita); enlaces 32/38 −1px |
+| Menú móvil | `dialog.menu-mobil` (`__capcalera`, `__llista`, `__enllac`, `__peu`, `__etiqueta`) | Divisor de tinta al 20 % bajo la cabecera; sin divisores entre enlaces (así es la captura, aunque la agencia los cita); enlaces 32/38 −0,5px |
 | Franja destacada | `.franja` (+ `--fosca`), `__interior`, `__text`, `__etiqueta`, `__guio`, `__titol`, `__accio`, `__boto` | Desktop 64 en una línea; móvil 82 con la etiqueta encima y solo la flecha. Texto en tinta (no `text-on-accent`). Pill oscura con texto amarillo; en la oscura (`bg-feature`), pill amarilla con texto `#222223` |
 | Pie | `.peu`, `__interior`, `__superior`, `__contacte`, `__etiqueta`, `__text`, `__enllacos`, `__grup`, `__enllac`, `__marca` | Texto blanco puro; enlaces 12/16 +2 % en desktop y 14/20 en móvil; bloque de enlaces de 759 px con `space-between`; «raons.coop» 72/56 |
 | Hueco de recurso | `.hueco` + `--cercle`, `--xl`, `--md`, `--sm` | **Provisional.** Borde discontinuo con una palabra (logo, `desc.`, `més`, `menys`, `cerrar`, `in`) donde falta un SVG. Se retira al llegar los iconos |
@@ -81,8 +81,9 @@ Los nombres de los tokens no cambian. Solo cambia el valor, con la evidencia ano
 | Cifras | `.xifres`, `.xifra`, `__valor`, `__text`, `__enllac` | 4 × 300 en desktop, 2 × 2 en móvil; cifra 72/76 → 48/52 amarilla |
 | Personas | `.persones`, `.persona`, `__foto`, `__peu`, `__nom`, `__xarxes` | 5 × 230 (foto 230 × 269) en desktop, 2 en móvil; nombre en `text-secondary` |
 | Logos de redes | `.xarxes`, `.xarxa`, `__logo` | 6 columnas de 104 de alto en desktop, 3 de 56 en móvil; `mix-blend-mode: multiply` para fundir el blanco del logo con el fondo, como en la captura |
-| Visor de proyecto | `dialog.visor`, `__nansa`, `__barra`, `__comptador`, `__dades-capcalera`, `__tancar`, `__cos`, `__projecte`, `__cap`, `__servei`, `__titol`, `__subtitol`, `__imatge`, `__dades`, `__dada`, `__text`, `__cita`, `__peu`, `__navegacio`; `.te-visor-obert` | Desktop: ventana de 1208 × 804, radio 32, 2 columnas (548 + 540) que se estrechan por debajo de 1440. Móvil: hoja a 12 px del borde, radio 16, barras fijas arriba y abajo, subida de 300 ms (nada con movimiento reducido) |
+| Visor de proyecto | `dialog.visor`, `__nansa`, `__barra`, `__comptador`, `__dades-capcalera`, `__tancar`, `__cos`, `__projecte`, `__cap`, `__servei`, `__titol`, `__subtitol`, `__imatge`, `__dades`, `__dada`, `__text`, `__cita`, `__peu`, `__navegacio`; `.te-visor-obert` | Desktop: ventana de 1208 × 804, radio 32, 2 columnas (548 + 540) que se estrechan por debajo de 1440. Móvil: hoja a 12 px del borde, radio 16, barras fijas arriba y abajo, subida de 300 ms (nada con movimiento reducido). Indicador de scroll de 8 px (`--border-default`) en la columna de texto desktop: solo aparece si el texto no cabe |
 | Marcador de pendiente | `.pendent` | Texto `[pendiente: …]` en gris e itálica en las maquetas; no pasa al tema |
+| Encuadre de imagen | `.enquadre` (+ `--apropat`) | **Provisional** (el campo de punto focal está pendiente de Misha). El contenedor recorta y la imagen cubre y se amplía desde un punto (`--enquadre-x`, `--enquadre-y`, `--enquadre-zoom`). `--apropat`: ×1,12 en 32 % 64 %, medido en el visor móvil del POUM |
 
 Sin transiciones ni animaciones salvo la subida de la hoja del visor en móvil (300 ms, ease-out; Prompt §9). Los acordeones no se animan: no hay diseño. `prefers-reduced-motion` anula cualquier animación.
 
@@ -101,7 +102,7 @@ Sin transiciones ni animaciones salvo la subida de la hoja del visor en móvil (
 
 Servidor local y Chrome headless por DevTools con viewport real (390 y 320 incluidos), [capturas](../web/maquetas/_capturas/): `demo-1440`, `demo-1024`, `demo-390`, `demo-320`, `menu-390`, `foco-nav-1440`, `foco-franja-1440`.
 
-- Nav, franjas, pie y menú, comparados con las capturas del Figma por superposición y medida: coinciden con ±1–2 px. Pie: 327 frente a 325 en desktop y 477 frente a 479 en móvil.
+- Nav, franjas, pie y menú, comparados con las capturas del Figma por superposición y medida: coinciden con ±1–2 px. Pie: 324 frente a 323/324 en desktop (T7: «raons.coop» a 40 px de los enlaces) y 478 = 478 en móvil.
 - Consola: sin errores, salvo el 404 de `favicon.ico`. No hay favicon en el paquete.
 - Sin scroll horizontal a 320, 390, 1024 ni 1440. Inter 400 y 500 cargan desde local.
 - Contraste: los textos pasan AA. La excepción es el ocre `--text-accent-muted`: 3,0:1 sobre `bg-page` y 3,3:1 sobre `bg-surface`. Ya era un pendiente del contrato y afecta a la etiqueta del menú móvil.
@@ -120,5 +121,9 @@ Servidor local y Chrome headless por DevTools con viewport real (390 y 320 inclu
 8. A 320 px, el botón del pie parte su texto en dos líneas. No hay diseño a ese ancho.
 9. Enlaces de LinkedIn, WhatsApp y Newsletter: sin URL en el paquete (`#`). La CTA del menú móvil apunta a `mailto:` como el pie: pendiente de confirmar.
 10. **F04** · «Què fem» en ocre al 50 %: resuelto con `.titol-seccio--atenuat` (provisional, pendiente de Misha).
-11. **Medidas sin estilo del Figma:** nombre del servicio en móvil (19/24), descripción en móvil (17/26), cita del visor en móvil (22/30), título del visor en móvil (32/36). Son medidas de la captura; confirmar si deben ser estilos.
-12. **Inter frente al Figma:** en algunos títulos de 40–72 px y entradetas nuestro texto sale entre un 0,8 y un 1,5 % más estrecho que en las capturas (a 16 px coincide). Cambia algún corte de línea; ver [home.md](../07-maquetacion/home.md).
+11. **Medidas sin estilo del Figma:** nombre del servicio en móvil (19/24), descripción en móvil (17/26), cita del visor en móvil (24/30 −1 %), título del visor en móvil (32/36 −0,5px). Son medidas de la captura; confirmar si deben ser estilos.
+12. **Cortes de línea frente al Figma (T7, sin corregir).** Se midieron 13 líneas de las capturas contra Inter 4.1 (la actual), Inter 3.19 y la variable de Google Fonts (con y sin tamaño óptico). Resultado:
+    - La variable de Google Fonts con tamaño óptico automático sale un 5–10 % más estrecha: descartada. Fijada a 14 es igual que la 4.1.
+    - La 4.1 y la 3.19 quedan a ±1 %, con signo contrario según el tamaño: a 16–19 px la 4.1 sale 1–3 px más ancha y la 3.19 0–1 px; a 24–72 px la 4.1 sale 3–9 px más estrecha y la 3.19 6–10 px. Ninguna versión ni ningún tracking global lo arregla en todos los tamaños.
+    - Conclusión: la versión de Inter no es la causa; es diferencia de render (±1 %). Solo cambian los cortes de líneas que acaban a 1–3 px del borde. Se mantiene la 4.1. Lo único demostrado y corregido es el tracking del Subtítol a 32 px (−0,5px).
+    - Detalle de medidas en [home.md](../07-maquetacion/home.md).

@@ -52,28 +52,66 @@ Copiado del Figma tal cual, sin corregir:
 
 ## Diferencias que siguen frente al Figma
 
-- **Franja blanca de 72 px** entre el hero y Què fem en desktop (lienzo `#fff` del Figma) no se reproduce: Què fem empieza en `bg-surface`. La CTA del hero sobresale 25 px como en la captura. Confirmar si la franja es intencionada.
-- **Iconos:** huecos en lugar de descarga, más/menos, cerrar y LinkedIn. En Equip el Figma enseña dos iconos (LinkedIn y una flecha); se pone solo LinkedIn (E07 «Solo LinkedIn visible»), y por eso algunos nombres caben en una línea en móvil.
+- **Franja blanca de 72 px** entre el hero y Què fem en desktop (lienzo `#fff` del Figma) no se reproduce: Què fem empieza en `bg-surface`. La CTA del hero sobresale 25 px como en la captura. Pendiente de Misha.
+- **Iconos:** huecos en lugar de descarga, más/menos, cerrar y LinkedIn. En Equip el Figma enseña dos iconos (LinkedIn y una flecha); se pone solo LinkedIn (E07 «Solo LinkedIn visible»), y por eso algunos nombres caben en una línea en móvil (Equip móvil 1791 frente a 1801). Pendiente de Misha.
 - **Proyectos en móvil:** el wireframe pide carrusel; la captura los apila. Se sigue la captura.
 - **«Catàleg Serveis PDF» en móvil:** el wireframe lo pone al final; la captura, bajo el título. Se sigue la captura.
 - **Acordeón móvil:** cerrado por defecto (instrucción del arquitecto); la captura lo enseña con el servicio 1 abierto. Captura comparable: `home-390-servei-obert.png`.
-- **Ilustración del servicio en móvil:** dentro del acordeón, como en la captura (el wireframe no la menciona en móvil).
+- **Ilustración del servicio en móvil:** dentro del acordeón, como en la captura. Faltan en el paquete el SVG móvil de urbanismo (nodo `686:9652`) y el de Participació con sus arcos (`686:9400`): se usa el que hay (+7 px en Què fem móvil).
 - **Anterior / siguiente del visor:** el Figma no tiene estado desactivado, así que recorren en círculo. Confirmar.
 - **«Copiar enllaç»:** copia sin aviso visible; no hay diseño del aviso.
-- **Encuadre de la foto del visor:** el Figma recorta la imagen más a la izquierda; aquí va centrada (`cover`).
-- **Cortes de línea:** a 40–72 px el texto sale entre un 0,8 y un 1,5 % más estrecho que en la captura. En el título del hero móvil se fija la caja de texto (340 px, medida) para que corte en 4 líneas como el Figma. Sigue distinto: en móvil la fila 04 de «Què oferim» («Plans Especials i Plans de Millora Urbana») parte en dos líneas por 1–2 px.
+- **Encuadre de imágenes** (utilidad `.enquadre`, provisional hasta el campo de punto focal):
+  - Visor móvil: el Figma amplía ×1,12 sobre el grupo. Con `.enquadre--apropat` (32 % 64 %, ×1,12) la diferencia media de píxeles baja de 53 a 26,3.
+  - Visor desktop: el Figma enseña la foto **estirada en horizontal** (×1,33; con ese estiramiento la diferencia cae de 31 a 6). No se reproduce sin deformar la foto; con la misma utilidad baja de 54,3 a 48,1.
+  - Tarjetas: las móviles 1 y 2 y las desktop 1 y 3 ya coinciden con `cover` centrado. La tarjeta 3 va a 33 % vertical en móvil y centrada en desktop: un solo punto focal no sirve para las dos. Pendiente.
+- **Cortes de línea** (ver estudio de Inter abajo). Siguen distintos: panel Disseny 1440 (nuestra línea 2 mide 995 de 996 px y cabe «responguin»; el Figma parte), Participació 1440 punto 05 (430,9 px en 430), entradilla de Sostenibilitat 1440, fila 04 de «Què oferim» en móvil (308 frente a 305 px, +24 px de alto) y párrafos del visor 1440. En el título del hero móvil se fija la caja (340 px, medida) para que corte en 4 líneas.
 - **Participació ciutadana:** el Figma reparte «Què oferim» 5 + 3; se fuerza con `.oferim__element--salt`. En PHP habrá que decidir cómo se marca ese salto.
-- **Alto total:** desktop 5251 frente a 5248 (3 px del pie, ya conocido); móvil con el servicio 1 abierto 7463 frente a 7455.
+- **Alto total:** desktop 5249 frente a 5248. Móvil con el servicio 1 abierto 7473 frente a 7455: Què fem +31 (fila 04 en dos líneas e ilustración móvil) y Equip −10 (iconos).
+
+## Correcciones de la revisión de fidelidad (T7)
+
+Medidas con tinta en las capturas (PIL) frente a las del Figma. Antes → después (Figma).
+
+| Punto | Cambio en el framework | Medida |
+| --- | --- | --- |
+| Títulos de tarjeta en móvil | `.projecte-targeta__titol` a 16/24 en todas las anchuras (fuera `t-cos`) | 1.ª línea del título 2: ~307 → 329 px (328) |
+| Títulos de sección desktop | `--seccio-pt` 56→80 y `.intro-seccio` 18→24 con `clamp`; reajustes en Què fem, servicios y cifras para que la entradilla y lo de debajo no se muevan | Títulos 8–9 px altos → Equip 2907 (2907), Formem part 4183 (4182); Catàleg 1015, pestaña 1107, panel 1115, ilustración 1495 iguales; Trajectòria móvil 631 → 634 (634) |
+| Pie desktop | `.peu__marca` margen 43→40 | «raons.coop» 5135 → 5133 (5132); página 5251 → 5249 (5248) |
+| Indicador del visor | Barra de 8 px, pulgar `--border-default`, radio 4, pista transparente con 19 px arriba y abajo; `scrollbar-width: thin` donde no hay `::-webkit-scrollbar` | El estilo calculado da `rgb(214,208,188)` y 8 px reservados. Chrome headless no pinta barras y a 1440 × 900 el texto del POUM cabe (508 de 510 px), así que en la captura no se ve. Sin comprobar a ojo |
+| Logo Pamapam | Copia en `assets/img/xarxes/` recortada 208 → 207 px (fuera la columna gris) | El original del paquete no se toca |
+| Tracking del Subtítol (32 px) | `--ls-subtitol` de −1px a −0,5px en desktop; menú móvil y título del visor móvil a −0,5px; cita del visor móvil 24/30 con −1 % | Menú: −5/−5 → +1/0 px; cita: −20/−12 → −3/−1; título del visor móvil 260/287 → 269/295 (272/296); cita móvil 250/322/231 cuadra |
+| Encuadre | Utilidad `.enquadre` (6.18) y `.enquadre--apropat` en el visor del POUM | Ver «Encuadre de imágenes» arriba |
+
+### Estudio de Inter (punto 6)
+
+Se compararon la Inter 4.1 del proyecto, la 3.19 y la variable de Google Fonts (v21, automática y con `opsz` 14) midiendo la tinta de las mismas líneas contra el Figma (px de diferencia):
+
+| Línea | Figma | 4.1 | 3.19 |
+| --- | --- | --- | --- |
+| «Transformem entorns» 72 | 696 | −4 | −8 |
+| «posant les persones al» 72 | 721 | −9 | −10 |
+| «Un equip plural» 72 | 480 | −3 | −7 |
+| Entradilla 24 | 932 | −4 | −10 |
+| Fila «Què oferim» 19 | 351 | +3 | +1 |
+| Línea 798 px | 798 | −4 | −8 |
+| Párrafo del visor 16 | 512 | +3 | +1 |
+| Cita del visor 32 −1px | 506 | −20 | −21 |
+| Título del visor 48 | 405 | 0 | 0 |
+| Entradilla 18 | 324 | −4 | −6 |
+| Texto 40 | 272 | −2 | −5 |
+| Fila 04 móvil | 305 | +3 | +1 |
+
+La variable de Google en automático sale −68 px en la primera línea; con `opsz` 14, igual que la 4.1. **Conclusión:** la versión de Inter no es la causa (la 4.1 es la más cercana); quedan diferencias de render de ±1 % cuyo signo cambia con el tamaño, y no hay un token que las corrija todas. Solo el tracking del Subtítol estaba mal y se ha corregido. Los cortes citados arriba quedan pendientes; si importan, la salida es fijar la caja de esos textos, con OK de Misha.
 
 ## Motion
 
 Solo la subida de la hoja del visor en móvil (300 ms, ease-out, Prompt §9). Nada con `prefers-reduced-motion`. Sin animación en pestañas ni acordeones (no está diseñada).
 
-## Comprobación (2026-12-15)
+## Comprobación (2026-12-15, tras T7)
 
-Servidor local y Chrome headless con viewport real. Capturas en [_capturas](../web/maquetas/_capturas/): `home-1440`, `home-390`, `home-390-servei-obert`, `visor-1440`, `visor-390`, `visor-390-scroll`, `foco-pestanya-1440`.
+Servidor local y Chrome headless con viewport real. Capturas en [_capturas](../web/maquetas/_capturas/): `home-1440`, `home-390`, `home-390-servei-obert`, `visor-1440`, `visor-390`, `visor-390-scroll` (regeneradas en T7) y `foco-pestanya-1440` (de T5).
 
-- **Posiciones:** medidas con `getBoundingClientRect` y comparadas con las cajas de línea de los textos del Figma: desktop coincide con ±1 px en todas las secciones (Trajectòria 2193, Equip 2816 frente a 2817, Formem part 4091, pie 4924); visor desktop exacto; móvil ±1–8 px salvo los cortes de línea citados.
-- **Teclado:** pestañas (flechas, Inicio, Fin, Tab al panel), acordeón (Enter y Espacio, varios abiertos a la vez), visor (Enter en la tarjeta, foco en «Tancar», Esc, atrás del navegador, foco devuelto a la tarjeta, URL que cambia y vuelve). Todo correcto a 1440 y 390.
-- **Consola:** sin errores salvo el 404 de `favicon.ico`. **Sin scroll horizontal** a 320, 390, 768, 1024, 1200, 1440 y 1920. El visor a 1024 × 768 se estrecha sin desbordar.
-- **No hecho:** revisión de fidelidad independiente (la lanza el Jefe en sesión nueva), detector de `tools/design-qa` (motor no instalado), lector de pantalla, Safari y Firefox, y prueba real de «Copiar enllaç» (headless no da permiso de portapapeles).
+- **Posiciones:** desktop coincide con ±1 px en las secciones medidas; móvil ±1–3 px salvo Què fem (+31) y Equip (−10), por las causas citadas.
+- **Teclado:** pestañas (flechas, Inicio, Fin, Tab al panel), acordeón (Enter y Espacio, varios abiertos a la vez), visor (Enter en la tarjeta, foco en «Tancar», Esc, atrás del navegador, foco devuelto a la tarjeta, URL que cambia y vuelve). Correcto a 1440 y 390 tras T7.
+- **Consola:** sin errores salvo el 404 de `favicon.ico`. **Sin scroll horizontal** a 320, 390, 1024, 1440 y 1920 tras T7 (en T5 también a 768 y 1200).
+- **No hecho:** ver el indicador de scroll pintado (headless no lo pinta), detector de `tools/design-qa` (motor no instalado), lector de pantalla, Safari y Firefox, y prueba real de «Copiar enllaç» (headless no da permiso de portapapeles).
