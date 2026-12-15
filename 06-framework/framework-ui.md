@@ -9,7 +9,10 @@ Este framework es la única fuente de estilos del sitio (D11 · Autoridad de est
 - [assets/js/framework.js](assets/js/framework.js): menú móvil, pestañas y visor.
 - [assets/svg/icones.svg](assets/svg/icones.svg): sprite de iconos y logo.
 - [assets/fonts/](assets/fonts/Inter-LICENSE.txt): Inter 400 y 500, con licencia OFL.
-- [demo-guia-estilo.html](demo-guia-estilo.html): demo de todo lo que existe. Se sirve por http desde la raíz del proyecto.
+- [demo-guia-estilo.html](demo-guia-estilo.html): demo de todo lo que existe.
+
+**Cómo ver la demo y las maquetas:** las rutas son absolutas desde la raíz del proyecto, así que abiertas como archivo (`file://`) no cargan estilos ni imágenes. Desde la raíz: `python3 -m http.server 8000`, y en el navegador http://localhost:8000/06-framework/demo-guia-estilo.html o http://localhost:8000/07-maquetacion/home.html. Tras un cambio, recargar con Cmd+Shift+R.
+
 - [mapeo-componentes-datos.md](mapeo-componentes-datos.md): de dónde sale cada dato.
 - [Brief visual de la Home](../05-diseno/contexto-visual/home.md) y [QA](qa/framework/informe.md).
 

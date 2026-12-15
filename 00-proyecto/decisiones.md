@@ -65,6 +65,7 @@
 - 2026-12-15 · F12 · Las fotos se recortan por el centro, sin campo de punto focal. La guía de Raons dirá «lo importante, en el centro de la foto».
 - 2026-12-15 · F13 · No se fuerzan los cortes de línea del Figma: los textos se editarán.
 - 2026-12-15 · F14 · La foto del visor desktop no se deforma: el estiramiento del Figma es un fallo.
+- 2026-12-15 · H03 · Un solo hover en toda la web, definido una vez en el framework: el icono invierte fondo y dibujo; si el resultado coincide con el fondo de la zona, va sin relleno, con borde y dibujo del color contrario. En un botón con texto e icono solo cambia el icono; un botón sin icono se invierte él mismo; los enlaces de texto se subrayan. La agencia no diseñó el hover; esta regla sustituye su propuesta provisional.
 
 ## Contenido
 
@@ -72,8 +73,9 @@
 - Paquete §9 · Metodologia, 6.º eje: se copia tal cual y queda marcado como pendiente.
 - 2026-12-15 · A08 · El hero de la Home se edita en opciones generales; el de Transparència, en los campos de su página.
 - 2026-12-15 · A09 · Dos franjas destacadas a la vez en desktop (Article y Monogràfic), como el Figma; en móvil, solo la primera.
+- 2026-12-15 · A21 · Franjas: todo editable desde Opciones. Cada una (amarilla y negra) se activa o no y tiene etiqueta, texto, texto del botón y URL; se puede ver una, cualquiera de las dos, o las dos.
 - 2026-12-15 · A11 · La cabecera del listado de Monogràfics se edita en opciones generales.
-- Paquete §9 · Equipo: solo LinkedIn como enlace, sin la flecha ↗ del Figma (confirmado 2026-12-15, F09).
+- 2026-12-15 · F09b · Equipo: icono de LinkedIn y, a su lado, la flecha ↗ del Figma. La flecha es dibujo, dentro del mismo enlace a LinkedIn. Sustituye a F09.
 - 2026-12-15 · F10 · Un solo texto para desktop y móvil cuando el Figma los da distintos: la versión completa («Ajuntament de Tarragona», «novembre 2022 - novembre 2023», «Municipal»).
 
 ## Transparència

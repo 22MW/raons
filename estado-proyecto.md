@@ -55,7 +55,7 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
-- Acción segura: modo sin parar en marcha ([plan](temp/sin-parar-2026-12-15-rehacer.md)). Hechos T1–T5: diseño, arquitectura, staging, framework en [06-framework/](06-framework/) y Home en [07-maquetacion/](07-maquetacion/); `web/maquetas/` retirada (C4). T6 revisión de fidelidad (disposition: fix) y T7 sus 4 correcciones con tokens (commit a55c66a). La segunda revisión del revisor queda anulada: la comparación con el Figma la hace Misha. Cambios de Misha aplicados (H01 hover al revés, F09b flecha del equipo, A21 franjas en la maqueta; commit 0a608ff). H03 · un solo hover para iconos y botones en el framework, con zonas por fondo y sección Hover en la demo (commit 3188c04). Siguiente: Misha revisa la demo y la Home; luego T8, cierre.
+- Acción segura: modo sin parar cerrado el 2026-12-15 ([plan](temp/sin-parar-2026-12-15-rehacer.md)). Hechos: diseño, arquitectura, staging, framework en [06-framework/](06-framework/) y Home en [07-maquetacion/](07-maquetacion/), con las correcciones de fidelidad (T7), los cambios de Misha (F09b, A21) y un solo hover en toda la web (H03), revisados por Misha. Siguiente: contestar las decisiones pendientes y elegir el siguiente template.
 - Responsable: Estratega (en la sesión principal, con `/lmb-recargar estratega`).
 - Aparte, cuando se decida: preparar el staging (enlaces permanentes, `.htaccess`, API y MCP de Novamira). Lo hace el subagente desarrollador; antes se pregunta modelo y esfuerzo.
 - Necesita: tu orden para cada paso.
