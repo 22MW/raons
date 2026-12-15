@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · Sustituye a la versión del mismo día anterior al Artículo.** Framework hecho de nuevo en T4 (skill `crear-framework-ui`) y ajustado en T5 al maquetar la [Home](../07-maquetacion/home.md): `.t-cos-gran@d`, alto de la ilustración del hero en móvil, cinco espacios medidos en el Figma y, en T7, las cuatro correcciones de la revisión de fidelidad: logos que llenan su caja, divisor del visor a sangre, aire de las cifras y `--seccio-cos-gap` (detalle en [home.md](../07-maquetacion/home.md), «Evolución del framework»). Ampliado en el plan sin parar, T1 · Maqueta del Artículo: `.lectura`, `.compartir`, `.media`, `.cita`, `.llista-numerada--lectura`, `.carrusel--media`, `.reixa--parella`, `.capcalera--superficie@d`, «Copiar enllaç» en el JS, títulos que parten una palabra larga y F33–F40 (detalle en [article.md](../07-maquetacion/article.md), «Evolución del framework»).
+> **Vigente · 2026-12-15 · Sustituye a la versión del mismo día anterior a las legales.** Framework hecho de nuevo en T4 (skill `crear-framework-ui`) y ajustado en T5 al maquetar la [Home](../07-maquetacion/home.md): `.t-cos-gran@d`, alto de la ilustración del hero en móvil, cinco espacios medidos en el Figma y, en T7, las cuatro correcciones de la revisión de fidelidad: logos que llenan su caja, divisor del visor a sangre, aire de las cifras y `--seccio-cos-gap` (detalle en [home.md](../07-maquetacion/home.md), «Evolución del framework»). Ampliado en el plan sin parar, T1 · Maqueta del Artículo: `.lectura`, `.compartir`, `.media`, `.cita`, `.llista-numerada--lectura`, `.carrusel--media`, `.reixa--parella`, `.capcalera--superficie@d`, «Copiar enllaç» en el JS, títulos que parten una palabra larga y F33–F40 (detalle en [article.md](../07-maquetacion/article.md), «Evolución del framework»). Ampliado en T2 · Legales y 404: negrita a 500, lateral opcional del cuaderno, `.lectura--text`, hover de los enlaces del texto y relleno bajo el pie (detalle en [legal.md](../07-maquetacion/legal.md), «Evolución del framework»).
 
 # Cómo se maqueta con el framework de Raons
 
@@ -68,6 +68,7 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
   - Ejemplo: `class="t-cos-gran t-entradeta@d"` es Cos Gran en móvil y Entradeta en desktop.
   - En el CSS se escribe `.t-entradeta\@d`.
 - **Palabras largas:** `.t-portada`, `.t-titol` y `.t-subtitol` llevan `overflow-wrap: break-word`. Solo parte una palabra que no cabe en la línea (por ejemplo, «interdepartamentalment» a 320); no cambia ningún corte normal (F13).
+- **Negrita:** `strong` y `b` van a 500 (`--pes-mitja`): Inter solo tiene 400 y 500 (DESIGN §3).
 - **Color del texto:** `.tinta-secundaria`, `.tinta-accent` y `.tinta-ocre`. La variante `.tinta-ocre--atenuada` es el ocre al 50 % desde 1024 (F04 · «Què fem» atenuado).
 
 ## 4. Layout
@@ -77,7 +78,7 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
   - Fondo: `--pagina`, `--superficie` o `--fosca`. `--fosca` ya pone el foco claro y los círculos claros.
   - Espacio: `--pb-gran` para los 120 de abajo.
   - Partes: `__capcalera` (título + acción a los lados), `__intro` (entradilla a 804), `__cos` y `__peu`.
-- **`.quadern`:** columna lateral de 240/300 y panel (`__lateral`, `__panell`). Una sola columna por debajo de 1024.
+- **`.quadern`:** columna lateral de 240/300 y panel (`__lateral`, `__panell`). Una sola columna por debajo de 1024. El lateral es opcional: el panel siempre va en su columna (páginas legales).
 - **`.reixa`:** rejilla de columnas iguales. Se maneja con variables:
   - `--reixa-columnes`, `--reixa-gap`, `--reixa-gap-fila`.
   - Variantes: `--xifres` (2 → 4), `--persones` (2 → 5), `--logotips` (3 → 6) y `--parella` (1 → 2, para dos piezas a medias; apiladas en móvil a la distancia de bloque).
@@ -101,9 +102,9 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 | Cifra | `.xifra` (`__text`, `__enllac`) | Dato grande con texto y flecha |
 | Persona | `.persona` (`__foto`, `__peu`, `__xarxa`) | Foto 230 × 269, nombre y LinkedIn con la flecha ↗ (`cercle--sm` + `fletxa-diagonal`) en el mismo enlace, a `--persona-xarxa-gap` (F09, F09b) |
 | Logotipo | `.logotip` | Logo en gris y fundido con el fondo |
-| Pie | `.peu` (`__interior`, `__superior`, `__contacte`, `__enllacos`, `__grup`, `__marca`) | Pie oscuro |
+| Pie | `.peu` (`__interior`, `__superior`, `__contacte`, `__enllacos`, `__grup`, `__marca`) | Pie oscuro. En una página corta (404), su fondo sigue hasta el final de la pantalla |
 | Visor | `dialog.visor` (ver la [demo](demo-guia-estilo.html)) | Proyecto: hoja en móvil, ventana de 1208 × 804 en desktop |
-| Lectura | `article.lectura` sobre `.quadern` (`__lateral`, `__compartir`, `__capcalera`, `__meta`, `__entradeta`, `__imatge`, `__cos`, `__encapcalament`) | Página de texto largo (Artículo). Móvil: todo en papel, «Compartir» arriba. Desktop: cabecera en superficie a todo el ancho, cuerpo en blanco y «Compartir» sticky. Bloques del cuerpo a `--seccio-gap`; tras un encabezado, 24 |
+| Lectura | `article.lectura` sobre `.quadern` (`__lateral`, `__compartir`, `__capcalera`, `__meta`, `__entradeta`, `__imatge`, `__cos`, `__encapcalament`) | Página de texto largo (Artículo). Móvil: todo en papel, «Compartir» arriba. Desktop: cabecera en superficie a todo el ancho, cuerpo en blanco y «Compartir» sticky. Bloques del cuerpo a `--seccio-gap`; tras un encabezado, 24. `--text`: sin lateral ni imagen (páginas legales): título a `--lectura-pt` y franja de superficie con `--seccio-gap` debajo en desktop. En el cuerpo nativo, `strong`, `em`, `a` (subrayado en hover) y `ul` sin clase con `li.t-entradeta` |
 | Compartir | `.compartir` > `__llista` | Etiqueta y botones de contorno (LinkedIn, Copiar enllaç): fila en móvil, columna en desktop |
 | Media | `figure.media` > `__marc` > `img` + `__peu` (+ `--destacada`, `--video`, `--mitja`, `--terc`) | Imagen o vídeo con pie, en la proporción del Figma con la foto en cover (F12). Base 350 × 210 → 996 × 520; `--destacada` a sangre 390 × 220 → 996 × 560; `--video` → 996 × 560; `--mitja` → 490 × 300; `--terc` 260 × 160 → 321 × 220. Sin foto, la caja queda en `--bg-muted` |
 | Cita | `figure.cita` > `blockquote` + `__autoria` | Cita destacada entre dos líneas, texto en Subtítol y atribución en etiqueta |
@@ -115,7 +116,7 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
   - Si el fondo nuevo coincide con la zona, va sin relleno, con borde y dibujo del color contrario (sobre oscuro, blancos).
   - Botón con texto e icono (`.boto-fletxa`, franjas): solo cambia el icono. Botón sin icono (`a.boto`, `button.boto`): se invierte él mismo. LinkedIn también (el sprite recibe `--icona-fons/vora/tinta`).
   - La zona la declara su fondo con los tokens `--zona-*` (2.13): clara por defecto; `.zona-groga` y la franja amarilla; `.zona-fosca`, `.seccio--fosca`, `.peu` y `.franja--fosca`, oscuras. Cada pieza dice qué hace con `--invers-*`. Casos: sección «Hover» de la [demo](demo-guia-estilo.html).
-  - Enlaces de texto: subrayado.
+  - Enlaces de texto: subrayado (pie, tarjetas, franjas y enlaces del cuerpo de lectura, `.lectura__cos a`). En reposo, un enlace dentro de un párrafo no se distingue: pendiente de decisión ([legal.md](../07-maquetacion/legal.md) §7).
 - **Foco:** contorno de 2 a 2 px con `--focus-color`.
 - **Estado de página:** `.te-menu-obert` y `.te-visor-obert` bloquean el scroll. Las pone el JS.
 
@@ -170,11 +171,12 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 
 ## 9. Límites
 
-- **Construido solo lo que usan la Home, el visor y el Artículo.** No están:
+- **Construido solo lo que usan la Home, el visor, el Artículo, las legales y la 404.** No están:
   - la navegación de Monogràfics;
   - los radios 8 y 12;
   - los componentes de Transparència, Memòria y Monogràfic;
-  - del Artículo: «03 Final» (categoría y compartir al pie), el reproductor de vídeo y su icono, y el aviso «Copiat» (pendientes de decisión, ver [article.md](../07-maquetacion/article.md)).
+  - del Artículo: «03 Final» (categoría y compartir al pie), el reproductor de vídeo y su icono, y el aviso «Copiat» (pendientes de decisión, ver [article.md](../07-maquetacion/article.md));
+  - de las legales: tabla (las de la política de cookies no se copian, ver [legal.md](../07-maquetacion/legal.md) §4) y lista con viñetas propia (usa la del navegador).
   - Se añadirán al maquetar esas plantillas, con esta misma guía.
 - Un solo tema, claro (D09).
 - Sin JS, el menú móvil no abre. Los mismos enlaces están en el pie.

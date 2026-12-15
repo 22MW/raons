@@ -1,0 +1,462 @@
+[
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~87 chars on 2 of 5 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "3.3:1 (need 4.5:1) — text #a78b00 on #ffffff"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "3.3:1 (need 4.5:1) — text #a78b00 on #ffffff"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~91 chars on 5 of 6 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~90 chars on 4 of 5 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~88 chars on 3 of 5 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~91 chars on 3 of 4 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~88 chars on 2 of 3 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "3.3:1 (need 4.5:1) — text #a78b00 on #ffffff"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~88 chars on 2 of 4 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "3.3:1 (need 4.5:1) — text #a78b00 on #ffffff"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~90 chars on 5 of 7 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~90 chars on 4 of 9 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~91 chars on 3 of 6 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~92 chars on 2 of 3 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "3.3:1 (need 4.5:1) — text #a78b00 on #ffffff"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~89 chars on 3 of 7 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~91 chars on 6 of 10 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~89 chars on 3 of 5 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "3.3:1 (need 4.5:1) — text #a78b00 on #ffffff"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~89 chars on 4 of 7 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "3.3:1 (need 4.5:1) — text #a78b00 on #ffffff"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "~92 chars on 4 of 5 rendered lines (aim for <80)"
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "line-height 1.29x (need >=1.3)"
+  },
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "Primary font: inter (100% of text)"
+  },
+  {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:8000/07-maquetacion/avis-legal.html",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(247, 244, 233)"
+  }
+]

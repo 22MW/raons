@@ -279,6 +279,12 @@ address {
   font-style: normal;
 }
 
+/* Negrita del texto corrido: Inter solo tiene 400 y 500 (DESIGN §3); sin esto el navegador inventa un 700 */
+strong,
+b {
+  font-weight: var(--pes-mitja);
+}
+
 img,
 svg {
   display: block;
@@ -504,6 +510,11 @@ button {
     grid-template-columns: var(--col-quadern) minmax(0, 1fr);
     column-gap: var(--gap-quadern);
     --seccio-cos-gap: var(--space-32);   /* cabecera → pestañas: 100 del título a la pestaña, como 658:2636 */
+  }
+
+  /* El lateral es opcional: el panel siempre va en su columna (páginas legales, sin lateral) */
+  .quadern__panell {
+    grid-column: 2;
   }
 }
 
@@ -1333,6 +1344,9 @@ button {
   color: var(--text-white);
   --focus-color: var(--text-inverse); /* F02 */
   --cercle-tinta: var(--text-white);
+  /* Página corta (404): el fondo oscuro sigue bajo el pie hasta el final de la pantalla. Es solo relleno de color
+     sin desenfoque (como la cabecera de .lectura); en una página larga queda fuera del documento y no se ve */
+  box-shadow: 0 100vmax 0 100vmax var(--bg-inverse);
 }
 
 .peu__interior {
@@ -1724,6 +1738,19 @@ button {
   }
 }
 
+/* Variante solo texto (páginas legales, N04): sin lateral ni imagen. Sin el «Compartir» de encima, el título
+   arranca a --lectura-pt de la nav, como en el Artículo; en desktop la franja de superficie cierra con el aire
+   de bloque bajo el título en lugar de con la imagen. */
+.lectura--text .lectura__capcalera {
+  padding-top: var(--lectura-pt);
+}
+
+@media (min-width: 1024px) {
+  .lectura--text .lectura__capcalera {
+    padding-bottom: var(--seccio-gap);
+  }
+}
+
 /* 7.19 Compartir: etiqueta y botones de contorno (LinkedIn, Copiar enllaç). Fila en móvil, columna en desktop */
 .compartir__llista {
   display: flex;
@@ -1878,6 +1905,7 @@ button {
   .franja:hover .franja__titol,
   .targeta:hover .targeta__titol,
   .peu__grup a:hover,
+  .lectura__cos a:hover,
   .pestanyes__pestanya:hover {
     text-decoration: underline;
   }
