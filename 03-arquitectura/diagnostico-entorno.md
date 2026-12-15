@@ -107,11 +107,40 @@ preparacion_requerida:
   - generar .mcp.json y probar la conexión desde Claude Code
 ```
 
+## Cambios del 2026-12-15 · N05–N07
+
+Aplica las decisiones N05, N06 y N07 de [decisiones.md](../00-proyecto/decisiones.md). Resuelve las tres primeras advertencias del punto 8.
+
+| Cambio | Antes → después |
+| --- | --- |
+| N05 · No indexar | `blog_public` 1 → 0. La web sirve `<meta name='robots' content='noindex, nofollow'>` (WordPress ya no lo pone en `robots.txt`) |
+| N06 · Entorno | `WP_ENVIRONMENT_TYPE` sin definir → `staging` (en `wp-config.php`, antes de «stop editing») |
+| N06 · Zona horaria | `timezone_string` vacío (UTC) → `Europe/Madrid` (desfase actual +1) |
+| N06 · Editor de archivos | sin definir → `DISALLOW_FILE_EDIT` `true` |
+| N07 · MCP local | `.mcp.json` generado con `python3 scripts/lmb-env.py claude` y dejado con solo `novamira` y `jetengine`; se quitaron `wordpress` (duplica Novamira) y `bricks-wordpress` (Bricks no está en el stack). Permisos 600, fuera de git |
+
+`wp-config.php` sigue como `construccio:psacln` 600, sin errores de sintaxis; WP Toolkit no revirtió el cambio. Comprobado: `/` y `/wp-json/` 200, `check-wp` 200, MCP Novamira y JetEngine sin clave 401 y con clave `initialize` 200. No comprobado: la conexión desde Claude Code (hace falta reiniciarlo).
+
+**Aviso:** `lmb-env.py claude` vuelve a añadir `wordpress` y `bricks-wordpress` cada vez que se ejecuta, porque salen de la plantilla. Tras regenerarlo hay que quitarlos otra vez. El mismo comando copia también los datos `LMB_` al bloque `env` de `.claude/settings.local.json` (fuera de git, 600).
+
+Copias: `/root/backups/raons-staging-20261215-1839.sql` y `/root/backups/raons-staging-20261215-1839.wp-config.php` (600).
+
+Cómo deshacer:
+
+```bash
+ssh arnau-root
+cd /var/www/vhosts/construccio.link/raons.construccio.link
+wp --allow-root db import /root/backups/raons-staging-20261215-1839.sql          # blog_public y zona horaria
+cp -p /root/backups/raons-staging-20261215-1839.wp-config.php wp-config.php     # quita las dos constantes
+```
+
+En local: borrar `.mcp.json`. Solo las constantes: `wp --allow-root config delete WP_ENVIRONMENT_TYPE` y `... config delete DISALLOW_FILE_EDIT`.
+
 ## 9. Riesgos y avisos para implementar
 
-- **Indexación:** el staging se puede indexar. Recomendado: «Disuadir a los motores de búsqueda» (`blog_public = 0`) o protección por contraseña en Plesk. Decisión pendiente.
+- **Indexación:** resuelto con N05 (`blog_public = 0`, sin contraseña en Plesk).
 - **Novamira es potente:** sus habilidades permiten cambiar casi todo el sitio. Para tareas de solo consulta se puede activar su modo lectura (`wp novamira read-mode enable`). Tiene un sistema de confirmaciones (`novamira-confirmation-status`).
-- **Duplicado en la plantilla MCP:** la entrada `wordpress` de `.mcp.example.json` apunta a `mcp-adapter-default-server`, que aquí es el alias de Novamira. Conviene usar solo `novamira` para no tener las mismas herramientas dos veces.
+- **Duplicado en la plantilla MCP:** la entrada `wordpress` de `.mcp.example.json` apunta a `mcp-adapter-default-server`, que aquí es el alias de Novamira. Conviene usar solo `novamira` para no tener las mismas herramientas dos veces. Aplicado con N07; ver el aviso sobre regenerar `.mcp.json`.
 - **Archivos creados como root:** todo archivo nuevo en el sitio debe quedar como `construccio:psacln`; si no, WordPress no podrá cambiarlo.
 - **Configuración del vhost:** la generan Plesk y WP Toolkit; no se edita a mano.
 - **Tema:** Ipsum es el tema de serie, de bloques. El tema definitivo lo decide [stack.md](stack.md).
