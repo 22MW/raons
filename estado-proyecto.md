@@ -16,6 +16,8 @@
 | Tarea | Leer |
 | --- | --- |
 | Cualquier tarea | Este archivo y [00-proyecto/decisiones.md](00-proyecto/decisiones.md) |
+| Qué es el proyecto y para quién | [00-proyecto/descubrimiento.md](00-proyecto/descubrimiento.md) |
+| Qué entra y qué no, orden de trabajo y aceptación | [00-proyecto/primera-version.md](00-proyecto/primera-version.md) |
 | Entender el proyecto, alcance y reglas | [PROMPT-agente-desarrollo.md](00-proyecto/raons-figma-ia/PROMPT-agente-desarrollo.md) §0–§4 y §8–§10 |
 | Una pantalla concreta | [pantallas.md](00-proyecto/raons-figma-ia/pantallas.md) y su captura en `capturas/` |
 | Datos, campos, Transparència | [PROMPT-agente-desarrollo.md](00-proyecto/raons-figma-ia/PROMPT-agente-desarrollo.md) §5 |
@@ -25,14 +27,15 @@
 
 ## Punto de control
 
-- Hito actual: arranque del proyecto. Sistema LMB comprobado, git creado, datos del staging en `.env.local` y staging revisado sin cambiar nada.
+- Hito actual: síntesis y primera versión acordadas. Antes: sistema LMB comprobado, git en GitHub, datos del staging en `.env.local` y staging revisado.
 - Estado: `en_curso`.
 - Última decisión relevante: WordPress en un staging del servidor; el paquete Figma es la fuente de todos los pasos; se conservan las URLs de la web actual; solo SEO técnico.
 
 ## Fuentes
 
 - Vigente: [00-proyecto/raons-figma-ia/](00-proyecto/raons-figma-ia/), el paquete congelado del Figma «Raons Site» (15/12/2026). Manda el Figma sobre la documentación de la agencia.
-- Pendiente de crear: primera versión, URLs y redirecciones, arquitectura, contrato visual (ver el plan).
+- Vigentes del proyecto: [síntesis](00-proyecto/descubrimiento.md) y [primera versión](00-proyecto/primera-version.md) (`RAONS-WEB-V1`, acordada el 2026-12-15).
+- Pendiente de crear: auditoría de negocio, palabras clave, URLs y redirecciones, arquitectura, identidad, dirección de arte y contrato visual (ver el plan).
 
 ## Entorno
 
@@ -43,7 +46,7 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
-- Acción segura: paso 1 del plan: síntesis del proyecto y primera versión, a partir del paquete.
+- Acción segura: auditoría de negocio a partir del paquete (`01-consultoria/auditoria-negocio.md`), como Estratega.
 - Responsable: Jefe de Proyecto.
 - Necesita: tu orden para cada paso.
 
@@ -54,6 +57,6 @@
 ## Contexto condicional
 
 - Escenario web existente: hay que hacer la lista de las URLs actuales y preparar las redirecciones.
-- Capacidades omitidas: auditoría de negocio, keywords y redacción de textos (D03 · Sin auditoría de negocio ni textos nuevos).
+- Todos los pasos LMB (D10 · Todos los pasos de LMB): auditoría y palabras clave desde el material; no se crean textos (D03 · Auditoría desde el paquete, sin textos nuevos).
 - Ruta visual: trasladada (D04 · Ruta visual trasladada).
 - Implementación y publicación: no empezadas.

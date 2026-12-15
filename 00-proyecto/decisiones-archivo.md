@@ -1,0 +1,11 @@
+# Decisiones archivadas · Raons
+
+> **Histórico · 2026-12-15 · No sustituye a nada.** Decisiones que ya no valen, en el mismo bloque que tenían en [decisiones.md](decisiones.md), con la fecha y el motivo del cambio.
+
+## Proyecto y método
+
+- 2026-12-15 · D03 (versión anterior) · «Sin auditoría de negocio y sin crear ni reescribir textos». Cambiada el 2026-12-15: Misha pide seguir todos los pasos LMB (D10); la auditoría se hace con el material del paquete.
+
+## URLs y SEO
+
+- 2026-12-15 · D06 (versión anterior) · «Solo SEO técnico, sin estudio de palabras clave». Cambiada el 2026-12-15: Misha pide seguir todos los pasos LMB (D10); se hace una primera versión de palabras clave sacada del material.
