@@ -154,6 +154,7 @@
   --cercle-xl: 44px;
   --cercle-md: 30px;
   --cercle-sm: 20px;
+  --persona-xarxa-gap: 2px;     /* LinkedIn y ↗ del equipo, casi juntos (658:2636) */
   --icona-xl: 24px;             /* dibujo dentro del círculo XL */
   --icona-md: 16px;
   --icona-sm: 12px;
@@ -503,6 +504,8 @@ button {
   color: var(--text-inverse);
   --focus-color: var(--text-inverse);  /* F02 */
   --cercle-tinta: var(--text-inverse);
+  --cercle-invertit-tinta: var(--text-white);   /* H01: círculo amarillo al pasar el ratón, sobre oscuro */
+  --cercle-invertit-vora: var(--text-white);
 }
 
 .seccio--pb-gran {
@@ -1227,6 +1230,9 @@ button {
 /* El icono mide 20: la zona tocable se amplía a 44 sin mover el dibujo (Agencia, Accesibilidad) */
 .persona__xarxa {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--persona-xarxa-gap);   /* LinkedIn + ↗ (F09b): la flecha es dibujo, dentro del mismo enlace */
   flex: none;
   margin-top: var(--space-4);
   border-radius: var(--radius-pill);
@@ -1599,6 +1605,16 @@ button {
     --cercle-fons: var(--bg-accent);
     --cercle-tinta: var(--text-primary);
     border-color: var(--bg-accent);
+  }
+
+  /* H01 · Al pasar el ratón, el círculo hace lo contrario de su estado normal.
+     El de contorno se rellena de amarillo (regla de arriba); el amarillo se vacía:
+     sin relleno, borde y dibujo del contexto (--cercle-invertit-*; por defecto borde tinta y flecha amarilla). */
+  .xifra__enllac:hover > .cercle--groc,
+  .targeta:hover .cercle--groc {
+    --cercle-fons: transparent;
+    --cercle-tinta: var(--cercle-invertit-tinta, var(--bg-accent));
+    border-color: var(--cercle-invertit-vora, var(--text-primary));
   }
 
   .franja:hover .franja__titol,

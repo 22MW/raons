@@ -85,12 +85,12 @@ Ver [framework-ui.md](../06-framework/framework-ui.md) §5.
 | ID | Bloque | `data-camp` |
 | --- | --- | --- |
 | E01 | Cabecera y menús | menús nativos; logo y «Menú» fijos |
-| E02 | Franjas (máx. 2; en móvil solo la 1.ª, A09) | `franges.tipus/text/enllac` |
+| E02 | Franjas: grupos fijos `franja_groga` y `franja_fosca`, solo las activas, amarilla primero; en móvil solo la 1.ª activa (A09, A21) | `franja_groga.*` y `franja_fosca.*`: `etiqueta`, `text`, `text_boto`, `enllac` |
 | E03 | Hero (A08) | `home.hero_context/hero_titular/hero_intro` |
 | E04 | Què fem (5, por `ordre`) | `servei.post_title/ordre/descripcio/ilustracio/que_oferim.element/projectes`, `arxius.cataleg_serveis` |
 | E05 | Proyectos y visor | `projecte.post_title/servei/client/imatge_destacada/subtitol/dates/el_repte/que_vam_fer/cita/cita_atribucio` |
 | E06 | Trajectòria (4 fijas) | `home.trajectoria.xifra/text/enllac` |
-| E07 | Equip (solo LinkedIn, F09) | `persona.post_title/imatge_destacada/linkedin`, `home.equip_intro` |
+| E07 | Equip (LinkedIn con ↗, F09 y F09b) | `persona.post_title/imatge_destacada/linkedin`, `home.equip_intro` |
 | E08 | Formem part | `home.xarxes.logo`, `home.formem_part_intro` |
 | E09 | Contacto y pie | `contacte.email/telefon/adreca/linkedin/whatsapp/newsletter` |
 | E20 | Fijo para Raons | etiquetas «Què oferim» y «Projectes relacionats», textos de los botones, ilustración del hero, «raons.coop» |
@@ -112,7 +112,8 @@ Ver [framework-ui.md](../06-framework/framework-ui.md) §5.
 | F05 · Visor en bucle | Anterior desde el 1 va al 3 |
 | F06 · Hero hasta «Què fem» | El beige llega hasta «Què fem», sin franja blanca, con el botón dentro |
 | F07 · Ritmo de sección | Ritmo medido del Figma |
-| F09 · Solo LinkedIn | Equipo con solo el icono de LinkedIn |
+| F09 / F09b · LinkedIn con ↗ | Equipo: icono de LinkedIn y la flecha ↗ al lado, dentro del mismo enlace (la flecha es dibujo) |
+| H01 · Hover al revés | El círculo amarillo de Trajectòria y de las tarjetas se vacía al pasar el ratón: borde y flecha blancos sobre oscuro; borde tinta y flecha amarilla sobre foto |
 | F11 · Carrusel móvil | Tarjetas de 280, gap 16 |
 | F12 / F14 · Fotos en cover | Centradas, sin deformar |
 | F13 · Sin saltos forzados | Ningún `<br>` en los textos. El único es la dirección postal |

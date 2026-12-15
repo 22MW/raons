@@ -93,14 +93,14 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 | Carrusel | `ul.carrusel` | F11 · Carrusel móvil: 280, gap 16, scroll-snap, sin barra ni flechas. En desktop, 3 columnas |
 | Tarjeta | `a.targeta` (`__imatge`, `__fletxa`, `__etiqueta`, `__titol`) | Proyecto. Foto en cover (F12) |
 | Cifra | `.xifra` (`__text`, `__enllac`) | Dato grande con texto y flecha |
-| Persona | `.persona` (`__foto`, `__peu`, `__xarxa`) | Foto 230 × 269, nombre y LinkedIn (F09) |
+| Persona | `.persona` (`__foto`, `__peu`, `__xarxa`) | Foto 230 × 269, nombre y LinkedIn con la flecha ↗ (`cercle--sm` + `fletxa-diagonal`) en el mismo enlace, a `--persona-xarxa-gap` (F09, F09b) |
 | Logotipo | `.logotip` | Logo en gris y fundido con el fondo |
 | Pie | `.peu` (`__interior`, `__superior`, `__contacte`, `__enllacos`, `__grup`, `__marca`) | Pie oscuro |
 | Visor | `dialog.visor` (ver la [demo](demo-guia-estilo.html)) | Proyecto: hoja en móvil, ventana de 1208 × 804 en desktop |
 | Accesibilidad | `.visualment-amagat` | Texto solo para lectores de pantalla |
 
 **Estados** (DESIGN §6, provisionales):
-- **Hover**, solo con ratón: Contorn, Clar y Blanc pasan a amarillo; los círculos, a amarillo; los enlaces de texto se subrayan.
+- **Hover**, solo con ratón: Contorn, Clar y Blanc pasan a amarillo; los enlaces de texto se subrayan. El círculo hace lo contrario de su estado normal (H01): el de contorno se rellena de amarillo y el amarillo (`.cercle--groc` en cifras y tarjetas) se vacía, con borde y dibujo de `--cercle-invertit-tinta` / `--cercle-invertit-vora` (por defecto flecha amarilla y borde tinta; blancos en `.seccio--fosca`).
 - **Foco:** contorno de 2 a 2 px con `--focus-color`.
 - **Estado de página:** `.te-menu-obert` y `.te-visor-obert` bloquean el scroll. Las pone el JS.
 
