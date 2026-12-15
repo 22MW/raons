@@ -1,0 +1,149 @@
+> **Vigente · 2026-12-15 · No sustituye a nada.**
+
+# Arquitectura de datos — Raons (raons.coop)
+
+Modelo de contenido en WordPress con JetEngine (D01 · WordPress con JetEngine). Pasa al formato LMB la propuesta de la agencia y las decisiones de Misha del [Prompt](../00-proyecto/raons-figma-ia/PROMPT-agente-desarrollo.md) §5.1–§5.3, sin cambiarla (D02 · El paquete es la fuente). Lo que añado para poder reproducir el diseño va marcado con su código `A..` (propuesta, **para validar**); lo que no está en el paquete va como `[pendiente]`. Vistas: [wireframes.md](wireframes.md). Stack y versiones: [stack.md](stack.md).
+
+Convenciones (WP-N1): claves de tipo en singular, sin acentos; campos en minúsculas con guion bajo. Todos los tipos se registran con JetEngine; los campos, con meta boxes de JetEngine; los globales, con una Options Page de JetEngine.
+
+## Tipos de contenido
+
+| Tipo · clave | URL (detalle / listado) | Por qué es un tipo | Editor de bloques |
+| --- | --- | --- | --- |
+| Servei · `servei` | no / no (pestañas de la Home) | 5 registros con orden, relación y edición propia | no |
+| Projecte · `projecte` | `/projectes/[nom]/` / no (`/projectes/` → 301 a `/`) | Detalle con URL propia (D05 · Conservar URLs) y reutilizado en Home y Memòria | no |
+| Persona · `persona` | no / no | Se lista en Home y Transparència con filtros por tipo | no |
+| Article · `post` (nativo) | `/articles/[nom]/` (N03 · Artículos en `/articles/`) / no diseñado `[pendiente]` | Entradas nativas (Prompt §5.2) | sí, limitado (Prompt §3) |
+| Monogràfic · `monografic` | `/monografics/[nom]/` / archive nativo `/monografics/` | Colección editorial con listado y detalle diseñados | no |
+| Memòria · `memoria` | `/memories/[any]/` / no (tarjetas en Transparència) | Una por año, duplicable | no |
+| Document · `document` | no / no (Transparència · Documentació) | Archivos PDF agrupados | no |
+| Apartat · `apartat` | no / no | Bloques ordenables de Transparència (Prompt §5.3) | no |
+| Subapartat · `subapartat` | no / no | Encadenado a su apartat, con forma de filas | no |
+| Page (nativo) | `/`, `/transparencia/`, legales (N04) | Páginas singulares con plantilla PHP | legales: sí, limitado |
+
+Los tipos sin URL se registran con `public` desactivado y `show_ui` activo. Los que tienen URL usan reescritura sin el prefijo de entradas (`with_front` desactivado), porque las entradas viven en `/articles/` (ver [stack.md](stack.md)).
+
+## Campos por tipo
+
+Nativos que se reutilizan (WP-E1): título, imagen destacada, extracto, cuerpo, fecha, «Ordre» (`menu_order`) y pie del adjunto. No se duplican en campos.
+
+- **Servei:** título · `ordre` (number) · `descripcio` (textarea) · `que_oferim` (repeater: `element` text; numeración 01., 02. por CSS) · `ilustracio` (media, SVG) · `projectes` (posts → projecte, múltiple, ordenado, máx. 3).
+- **Projecte:** título · `subtitol` (text) · `servei` (posts → servei, uno) · `dates` (text libre) · `client` (text) · `ambit` (text, opcional) · `ubicacio` (text, opcional) + `ubicacio_mapa` (url, opcional) · imagen destacada · `el_repte` (textarea) · `que_vam_fer` (textarea) · `cita` (textarea) · `cita_atribucio` (text).
+- **Persona:** título = nombre · imagen destacada = foto · `tipus` (select: equip, col·laboradora) · `etiqueta` (text, p. ej. «Sòcia») · `perfil` (textarea) · `linkedin` (url) · `enllac` (url; no se muestra hasta confirmar, Prompt §9) · `ordre` (number).
+- **Article:** título · fecha · `autoria` (text; las autorías no son usuarios de WP) · extracto = entradilla · imagen destacada + su pie (pie del adjunto) · cuerpo con bloques limitados · categoría nativa (sale en «03 Final»).
+- **Monogràfic:** título · `subtitol` (text; también es la descripción del listado) · `color_edicio` (select; hoy solo «groc» `yellow/500`; otros colores `[pendiente]`, Prompt §10) · imagen destacada · `presentacio` (textarea) · `destacat_article` (posts → post, uno, opcional) + `destacat_etiqueta` (text) · `continguts` (repeater: `article` posts → post, `tipus` select: Article, Entrevista, Guia, Vídeo, Eina oberta; lista ampliable `[pendiente]`) · `recursos` (repeater, máx. 8: `titol`, `descripcio`, `fitxer` media, `url`, `format` text, `pagines` number) · «Ordre» nativo (A13).
+- **Memòria:** título · slug = año · `any` (number) · imagen destacada = cabecera · `pdf` (media) · `benvinguda_titol` (text) · `benvinguda_text` (textarea) · `dades` (repeater: `etiqueta`, `valor` text, `text` textarea, `tipus_grafic` select donut/barres, `valors` text A10) · bloque A y B (cada uno: `*_etiqueta`, `*_titol`, `*_text`, `*_boto`, `*_enllac`, `*_imatge`; vídeo en B `[pendiente]`) · `projectes` (posts → projecte, máx. 3) · `fites_etiqueta`, `fites_titol`, `fites_imatge`, `fites` (repeater: `titol`, `text`) · `gracies_activa` (switcher) · `gracies_text` (textarea).
+- **Document:** título · `fitxer` (media, PDF) · taxonomía `grup_document` · «Ordre» nativo (A13).
+- **Apartat:** título · `etiqueta_index` (text, A06) · `intro` (textarea) · `ordre` (number) · `fons` (radio con cuadraditos: crema, beix, fosc; fosc solo para Memòries) · `imatge_capcalera` (media, opcional) · `no_es_plega` (switcher). El ancla es el slug de la entrada (`fonaments`, `memories`, `equip`…).
+- **Subapartat:** título · `apartat` (posts → apartat, uno) · `intro` (textarea) · `ordre` (number) · `sense_capcalera` (switcher, A07) · `forma` (radio con miniatura, 11 opciones) · un repeater por forma, visible solo con su forma (ver abajo).
+- **Page Transparència:** `hero_titol`, `hero_intro`, `origen_titol`, `origen_col_1`, `origen_col_2` (textarea), `linia_temps` (repeater: `any`, `text`) (A08).
+- **Page legal:** título y cuerpo nativos (N04).
+
+### Formas de fila del Subapartat (Prompt §5.3, lista cerrada)
+
+| # | Forma · valor de `forma` | Campos (un repeater de un nivel) |
+| --- | --- | --- |
+| 1 | 2 columnas · `dues_columnes` | `nom`, `descripcio` |
+| 2 | 3 columnas · `tres_columnes` | `nom`, `etiqueta`, `descripcio` |
+| 3 | Etiqueta y valor · `etiqueta_valor` | `etiqueta`, `valor` |
+| 4 | Con lista numerada · `llista_numerada` | `nom`, `descripcio`, `titol_llista`, `items` (textarea, un ítem por línea) |
+| 5 | Tabla · `taula` | `any`, `administracio`, `concepte`, `import` |
+| 6 | Missió / Visió / Valors · `missio_visio_valors` | `imatge`, `titol`, `text` (3 filas) |
+| 7 | Eixos · `eixos` | `imatge`, `titol`, `text` |
+| 8 | Premis per any · `premis` | `any`, `premis` (textarea, un premio por línea; viñetas `[pendiente]`) |
+| 9 | Persones · `persones` | sin repeater: `persones_tipus` (select) y `persones_columnes` (3 o 2) |
+| 10 | Memòries · `memories` | sin campos: todas las memorias por año + botón «Curriculum Visual PDF» (opciones) |
+| 11 | Documents · `documents` | sin campos: documentos por grupo |
+
+Añadir una forma = una plantilla PHP + su repeater + su miniatura, sin tocar las demás (Prompt §5.3).
+
+## Taxonomías
+
+- **Categoria** (`category`, nativa) · Article · jerárquica. Su archivo no está diseñado: sin enlace ni indexación ([seo-tecnico.md](seo-tecnico.md)).
+- **Grup de documents** (`grup_document`) · Document · no jerárquica · no pública. Términos: Memòries i balanços, Documents de la cooperativa, Contractació pública (descripción nativa del término). Campo de término `ordre` (number, A13).
+
+## Opciones globales (Options Page «Opcions globals», Prompt §5.2)
+
+| Pestaña | Campos |
+| --- | --- |
+| Franges | `franges` (repeater, máx. 2: `tipus` Article/Monogràfic, `activa` switcher, `text`, `enllac`) (A09) |
+| Contacte | `email`, `telefon`, `adreca` (textarea), `linkedin` (url), `whatsapp` (url), `newsletter` (url, A12) |
+| Arxius | `cataleg_serveis` (media PDF), `curriculum_visual` (media PDF) |
+| Home | `hero_context`, `hero_titular`, `hero_intro` (A08) · `que_fem_intro` · `trajectoria` (repeater, 4: `xifra` text, `text`, `enllac`) · `equip_intro` · `formem_part_intro` · `xarxes` (repeater: `logo` media, `nom`, `enllac`) |
+| Monogràfics | `monografics_etiqueta`, `monografics_presentacio` (A11) |
+
+Menús nativos (Prompt §5.2): Principal (Transparència, Monogràfics), Monogràfics (Transparència, Home), Peu (Serveis, Transparència, Monogràfics) y Legal (Privacitat, Avís legal, Cookies).
+
+## Relaciones
+
+| Nombre | Entre | Tipo | Uso |
+| --- | --- | --- | --- |
+| `servei.projectes` | Servei → Projecte | muchos a muchos, ordenada, máx. 3 | Los 3 proyectos del panel (los elige el servicio) |
+| `projecte.servei` | Projecte → Servei | muchos a uno | Etiqueta del visor y anterior/siguiente |
+| `memoria.projectes` | Memòria → Projecte | muchos a muchos, máx. 3 | Projectes destacats |
+| `monografic.destacat_article` | Monogràfic → Article | muchos a uno | Contingut destacat |
+| `monografic.continguts` | Monogràfic → Article | muchos a muchos, con tipo | Continguts |
+| `subapartat.apartat` | Subapartat → Apartat | muchos a uno | Orden de Transparència |
+| `grup_document` | Document → término | muchos a uno | Documentació |
+
+Se guardan como campos «Posts» de JetEngine en el tipo que elige (IDs en orden), no con el módulo Relations: el orden manual y la edición en un solo lado son lo que pide el paquete. Duplicar un proyecto exige añadir la copia al servicio (Prompt §5.2).
+
+```mermaid
+erDiagram
+    SERVEI }o--o{ PROJECTE : projectes
+    PROJECTE }o--|| SERVEI : servei
+    MEMORIA }o--o{ PROJECTE : projectes
+    MONOGRAFIC }o--o{ POST : continguts
+    MONOGRAFIC }o--o| POST : destacat
+    SUBAPARTAT }o--|| APARTAT : apartat
+    DOCUMENT }o--|| GRUP_DOCUMENT : grup
+    POST }o--o{ CATEGORY : categoria
+```
+
+## Editabilidad del contenido
+
+Actor: el equipo de Raons, con rol **Editor** de WordPress; Misha, administrador. Raons edita contenido y nunca el diseño: no hay maquetador, ni HTML/CSS libre, ni editor de archivos. Estado de todas las filas: **definido** (no implementado ni verificado). Procedencia: «acordado» = Prompt §5 y §9; «propuesto» = este documento.
+
+| ID · superficie | Decisión · operaciones | Propietario · campo | Interfaz · consumidor | Reglas |
+| --- | --- | --- | --- | --- |
+| E01 · Cabecera y menús | acordado · editar enlaces | Menús nativos | Apariencia › Menús · nav y menú móvil | Logo y botones fijos en el tema |
+| E02 · Franjas destacadas | propuesto (A09) · activar, editar, máx. 2 | Opciones › Franges | Opcions globals · Home | Sin franja activa no se pinta nada |
+| E03 · Hero de la Home | propuesto (A08) · editar | Opciones › Home | Opcions globals · Home | Ilustración fija en el tema |
+| E04 · Què fem | acordado · editar, ordenar por `ordre`; 5 servicios | Servei | Serveis · Home | Texto del CTA y etiquetas fijos |
+| E05 · Proyectos y visor | acordado · crear, editar, borrar | Projecte | Projectes · visor, Home, Memòria | Campos opcionales vacíos no se pintan |
+| E06 · Trajectòria | acordado · editar 4 cifras | Opciones › Home | Opcions globals · Home | Cantidad fija: 4 |
+| E07 · Equip (Home) | acordado · crear, editar, ordenar | Persona (`tipus` = equip) | Transparència › Persones · Home, Transparència | Solo LinkedIn visible |
+| E08 · Formem part | acordado · añadir, quitar, reordenar | Opciones › Home › `xarxes` | Opcions globals · Home | Logos atenuados por CSS |
+| E09 · Contacto y pie | acordado · editar | Opciones › Contacte, Arxius | Opcions globals · pie, menú móvil | «raons.coop» fijo |
+| E10 · Hero de Transparència | propuesto (A08) · editar; línea de tiempo variable | Page Transparència | Editar página · Transparència | — |
+| E11 · Apartados e índice | acordado · crear, editar, ordenar | Apartat | Transparència › Apartats · índice, chips, anclas | `fons` de lista cerrada |
+| E12 · Subapartados y filas | acordado · crear, editar, ordenar; filas por arrastre | Subapartat | Transparència › Subapartats | Formas de lista cerrada |
+| E13 · Personas | acordado · igual que E07 | Persona | Transparència › Persones | — |
+| E14 · Documentos | acordado · subir, editar, ordenar | Document + `grup_document` | Transparència › Documents | Solo PDF |
+| E15 · Memorias | acordado · crear (duplicando), editar | Memòria | Transparència › Memòries | Bloques A y B obligatorios; Gràcies activable |
+| E16 · Artículos | acordado · crear, editar | Entrada nativa | Entradas · Artículo, franja, monogràfics | Solo los bloques de la lista |
+| E17 · Monogràfics | acordado · crear, editar, ordenar | Monogràfic | Monogràfics · listado y plantilla | Recursos máx. 8 |
+| E18 · Cabecera del listado | propuesto (A11) · editar | Opciones › Monogràfics | Opcions globals · `/monografics/` | — |
+| E19 · Páginas legales | acordado (N04) · editar texto | Page nativa | Páginas · plantilla sencilla | Párrafo, título y lista |
+| E20 · Fijo para Raons | acordado (D09) · no editable | Tema | — | Etiquetas de interfaz («Què oferim», «Projectes relacionats», «Copiar enllaç», «Compartir», «Totes les memòries», títulos de sección), colores, iconos, ilustración del hero |
+| E21 · Títulos y metadescripciones | propuesto (A03) · editar | Plugin SEO | Caja SEO de cada contenido | Plantillas por tipo en [seo-tecnico.md](seo-tecnico.md) |
+
+Admin (Prompt §5.1): menú «Transparència» con Apartats, Subapartats, Persones, Memòries y Documents; el resto en su propio menú. Las opciones globales, con capacidad de Editor. Pruebas pendientes de la implementación: Editor cambia, guarda y ve el resultado; un campo vacío no deja hueco ni texto antiguo; Editor no accede a JetEngine, temas ni plugins.
+
+## Propuestas para validar (código provisional)
+
+- A06 · Etiqueta del índice en Apartat: el índice del Figma usa textos cortos distintos del título («Qui en forma part» / «El nostre equip»). Punto abierto de la agencia.
+- A07 · «Sense capçalera» en Subapartat: en el Figma, Fonaments, Metodologia, Premis, Documentació y la primera tabla de Finances muestran las filas sin acordeón propio.
+- A08 · Textos sin dueño en el paquete: hero de la Home en opciones; hero de Transparència en su página.
+- A09 · Dos franjas a la vez: el desktop del Figma muestra la de Article y la de Monogràfic juntas (manda el Figma sobre «una franja con tipo»).
+- A10 · `valors` en los datos de la Memòria: números separados por comas para dibujar los segmentos del gráfico (p. ej. `52,38,27,14,9,12`); colores en el orden de los SVG del paquete.
+- A11 · Cabecera del listado de Monogràfics en opciones.
+- A12 · Enlace «Newsletter» en Contacte (destino `[pendiente]`).
+- A13 · Orden manual («Ordre» nativo) en Monogràfic y Document, y `ordre` en Grup de documents.
+
+## Pendientes
+
+- `fons`: los hex de Prompt §5.3 (`#fffdf8`, `#f7f5e9`, `#2a271e`) difieren en una unidad de [tokens.css](../00-proyecto/raons-figma-ia/tokens/tokens.css) (`--bg-surface`, `--bg-page`, `--bg-inverse`). Propuesta: usar los tokens (fosc sigue a `--bg-inverse` y al petróleo si se confirma). Lo cierra el contrato visual.
+- Punto focal de imágenes que cambian de proporción (Agencia «Imágenes»): sin campo en V1, se pregunta.
+- Títulos de los 3 proyectos de la Memòria, 6.º eje, subvenciones y demás relleno (Prompt §10).
+- Contenido a cargar: 3 proyectos y 1 artículo de la web actual (N02 · Solo lo de la maqueta).

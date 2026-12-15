@@ -48,6 +48,7 @@ Los nombres CSS son los de [tokens.css](../00-proyecto/raons-figma-ia/tokens/tok
 | `--border-strong` | border/strong | #29271d | Contorno de botones e iconos |
 
 - Móvil: divisores de listas en `ink/900` al 20 % (entre apartados) y al 12 % (entre filas); la agencia permite unificarlos con `--border-default`. El piloto sigue la captura.
+- `[pendiente]` Fondos de Transparència: Prompt §5.3 da `#fffdf8`, `#f7f5e9` y `#2a271e`, una unidad distintos de los tokens. Se usan los tokens (`--bg-surface`, `--bg-page`, `--bg-inverse`); a confirmar.
 - `[pendiente]` Contraste del ocre `--text-accent-muted` en etiquetas de 12 px (≈3,2:1). Hasta que se decida, se copia el Figma (Agencia, Puntos abiertos).
 
 ## 3. Tipografía
