@@ -143,6 +143,6 @@ Propuesta: título y cuerpo con los estilos de texto ya existentes (los del cuer
 | --- | --- | --- |
 | URL directa de un proyecto (Prompt §10) | **Decidido** (A01) | La Home con el visor abierto; canónica propia |
 | Tablet 768–1199 (Prompt §4) | Provisional (Prompt §4, pendiente de la agencia) | Móvil hasta 1023 px; desktop desde 1024 (R02), columna izquierda a 240 px hasta 1199. No crea composiciones nuevas |
-| Hover y foco (Prompt §4) | Provisional, más F02 | Botones claros y círculos de flecha con relleno amarillo; enlaces subrayados; foco de 2 px `ink/900` a 2 px y **claro sobre fondos oscuros** (F02 · Foco claro sobre oscuro) |
+| Hover y foco (Prompt §4) | **Decidido** (H03 · Un solo hover en toda la web) y F02 | Hover único del framework: el icono invierte fondo y dibujo; en un botón con texto e icono solo cambia el icono; enlaces subrayados ([DESIGN.md](../05-diseno/DESIGN.md) §6). Foco de 2 px `ink/900` a 2 px y **claro sobre fondos oscuros** (F02 · Foco claro sobre oscuro) |
 | `/butlleti-electronic/` y «Newsletter» | **Abierto** (A12 · Destino de «Newsletter») | Se pregunta a Raons. Hoy la página tiene un formulario de Ninja Forms, que choca con «Sin formularios» (Prompt §1). Opciones en [seo-tecnico.md](seo-tecnico.md) |
 | Contexto del visor, columnas de «Què oferim», extremos de anterior/siguiente, destinos internos | Cerradas A15–A18 (2026-12-15) | En [sistema.md](sistema.md) §9 |
