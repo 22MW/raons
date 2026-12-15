@@ -1,7 +1,7 @@
 /* Raons · framework.js
    Vigente · 2026-12-15 · Sustituye a web/maquetas/assets/js/framework.js (mismo comportamiento, clases nuevas).
    Sin dependencias. Guía: 06-framework/framework-ui.md. Pasa tal cual al tema.
-   1 Menú móvil · 2 Pestañas / acordeón · 3 Visor de proyecto */
+   1 Menú móvil · 2 Pestañas / acordeón · 3 Visor de proyecto · 4 Copiar enllaç (artículo) */
 
 /* 1. Menú móvil (Agencia, Menú mobile y Accesibilidad): <dialog> modal, foco atrapado por el navegador,
    foco devuelto al botón que lo abrió; se cierra con «Tancar», Esc o al elegir un enlace; bloquea el scroll. */
@@ -272,4 +272,20 @@
       obrir(primera, { historia: false, origen: null });
     }
   }
+})();
+
+/* 4. Copiar enllaç ([data-copiar-enllac], «Compartir» del artículo): copia con la Clipboard API (Prompt §3) la URL
+   del atributo o, si va vacío, la de la página. Sin aviso visible: [pendiente] el «Copiat» de la agencia no está
+   decidido (Agencia, Puntos abiertos). El del visor (3) sigue con su propio botón. */
+(function () {
+  'use strict';
+
+  document.addEventListener('click', function (event) {
+    var boto = event.target.closest('[data-copiar-enllac]');
+    if (!boto) { return; }
+    var url = new URL(boto.getAttribute('data-copiar-enllac') || location.href, location.href).href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).catch(function () {});
+    }
+  });
 })();

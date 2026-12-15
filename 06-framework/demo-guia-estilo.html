@@ -119,7 +119,7 @@
     <div class="demo-bloc" lang="es">
       <div class="contenidor">
         <h1 class="t-titol">Guía de estilo · framework de Raons</h1>
-        <p class="demo-nota t-cos">Todos y solo los recursos de <code>framework.css</code>, con textos e imágenes del paquete. Cómo se usan: <code>framework-ui.md</code>. Arriba, la navegación y las dos franjas; abajo, los componentes en el orden de la Home y, al final, el pie. El menú móvil se abre con «Menú» por debajo de 1024 px y el visor, con cualquier tarjeta de proyecto.</p>
+        <p class="demo-nota t-cos">Todos y solo los recursos de <code>framework.css</code>, con textos e imágenes del paquete. Cómo se usan: <code>framework-ui.md</code>. Arriba, la navegación y las dos franjas; abajo, los componentes en el orden de la Home, la lectura de artículo y, al final, el pie. El menú móvil se abre con «Menú» por debajo de 1024 px y el visor, con cualquier tarjeta de proyecto.</p>
       </div>
     </div>
 
@@ -647,6 +647,71 @@
         </ul>
       </div>
     </section>
+
+    <!-- 9. Lectura de artículo (.lectura, .compartir, .media, .cita, .llista-numerada--lectura, .carrusel--media, .reixa--parella). T1 -->
+    <div class="demo-bloc" lang="es">
+      <div class="contenidor">
+        <h2 class="t-subtitol" id="demo-lectura">Lectura de artículo</h2>
+        <p class="demo-nota t-cos"><code>.lectura</code> sobre <code>.quadern</code>: en el lateral, <code>.compartir</code> (fijo al bajar en desktop, en fila arriba en móvil; «Copiar enllaç» con <code>[data-copiar-enllac]</code>). Cabecera con franja de superficie a todo el ancho en desktop; en la plantilla, la navegación lleva <code>.capcalera--superficie@d</code> para continuarla. Cuerpo con los bloques Gutenberg admitidos: párrafo, subtítulo, título de sección, <code>.media</code> (<code>--destacada</code>, <code>--video</code>, <code>--mitja</code>, <code>--terc</code>), <code>.cita</code>, medios en 3 columnas (<code>.carrusel--media</code>, carrusel en móvil), en 2 (<code>.reixa--parella</code>) y la lista <code>.llista-numerada--lectura</code>. Plantilla completa: <code>07-maquetacion/article.html</code>.</p>
+      </div>
+    </div>
+    <article class="lectura" aria-labelledby="lectura-titol">
+      <div class="contenidor quadern">
+        <aside class="quadern__lateral lectura__lateral" aria-labelledby="compartir-titol">
+          <div class="compartir lectura__compartir">
+            <h3 class="t-etiqueta t-etiqueta--majuscules tinta-ocre" id="compartir-titol">Compartir</h3>
+            <ul class="compartir__llista">
+              <li><a class="boto boto--contorn t-cos" href="#">LinkedIn</a></li>
+              <li><button class="boto boto--contorn t-cos" type="button" data-copiar-enllac>Copiar enllaç</button></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="quadern__panell">
+          <header class="lectura__capcalera">
+            <h3 class="t-portada" id="lectura-titol">Com podem impulsar les metodologies deliberatives en el món local?</h3>
+            <p class="lectura__meta t-cos tinta-secundaria"><time datetime="2024-11-04">4 de novembre de 2024</time> <span>Raons</span></p>
+            <p class="lectura__entradeta t-subtitol">Assemblees ciutadanes, jurats o panells ciutadans… cada vegada hi ha més administracions que es plantegen impulsar mètodes deliberatius.</p>
+            <figure class="media media--destacada lectura__imatge">
+              <div class="media__marc"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/memoria-cercle-de-persones-hero.jpg" width="996" height="560" alt="" loading="lazy"></div>
+              <figcaption class="media__peu t-etiqueta tinta-secundaria">La deliberació al món local · Imatge: @claratanit</figcaption>
+            </figure>
+          </header>
+          <div class="lectura__cos">
+            <p class="t-entradeta">Des de Raons, arran de la nostra experiència en la dinamització de l’Assemblea Ciutadana pel Clima de Barcelona, ens hem proposat obrir un espai de reflexió.</p>
+            <figure class="media">
+              <div class="media__marc"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/memoria-fites-cartell.jpg" width="996" height="520" alt="" loading="lazy"></div>
+              <figcaption class="media__peu t-etiqueta tinta-secundaria">Presentació de la sessió · Fundació Platoniq</figcaption>
+            </figure>
+            <h4 class="lectura__encapcalament t-etiqueta t-etiqueta--majuscules tinta-ocre">El repte de la diversitat</h4>
+            <p class="t-entradeta">Actualment els processos participatius en l’àmbit local tenen el repte d’ampliar la diversitat de persones que participen.</p>
+            <figure class="media media--video">
+              <div class="media__marc"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/memoria-patis-entrevista.jpg" width="996" height="560" alt="" loading="lazy"></div>
+              <figcaption class="media__peu t-etiqueta tinta-secundaria">Vídeo · Oliver Escobar sobre processos deliberatius</figcaption>
+            </figure>
+            <figure class="cita">
+              <blockquote>
+                <p class="t-subtitol">“Cal donar temps a la deliberació i abordar dilemes polítics concrets.”</p>
+              </blockquote>
+              <figcaption class="cita__autoria t-etiqueta tinta-secundaria">Idea compartida a la taula rodona</figcaption>
+            </figure>
+            <ul class="carrusel carrusel--media">
+              <li><figure class="media media--terc"><div class="media__marc"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-1-poum-tarragona.jpg" width="321" height="220" alt="" loading="lazy"></div><figcaption class="media__peu t-etiqueta tinta-secundaria">Intervenció 1 · Fundació Platoniq</figcaption></figure></li>
+              <li><figure class="media media--terc"><div class="media__marc"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-3-protegim-escoles.jpg" width="321" height="220" alt="" loading="lazy"></div><figcaption class="media__peu t-etiqueta tinta-secundaria">Intervenció 2 · Fundació Platoniq</figcaption></figure></li>
+              <li><figure class="media media--terc"><div class="media__marc"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/memoria-patis-entrevista.jpg" width="321" height="220" alt="" loading="lazy"></div><figcaption class="media__peu t-etiqueta tinta-secundaria">Intervenció 3 · Fundació Platoniq</figcaption></figure></li>
+            </ul>
+            <div class="reixa reixa--parella">
+              <figure class="media media--mitja"><div class="media__marc"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-1-poum-tarragona.jpg" width="490" height="300" alt="" loading="lazy"></div><figcaption class="media__peu t-etiqueta tinta-secundaria">Intervenció 1 · Fundació Platoniq</figcaption></figure>
+              <figure class="media media--mitja"><div class="media__marc"><img src="/00-proyecto/raons-figma-ia/imagenes/fotos-proyectos/urbanisme-3-protegim-escoles.jpg" width="490" height="300" alt="" loading="lazy"></div><figcaption class="media__peu t-etiqueta tinta-secundaria">Intervenció 2 · Fundació Platoniq</figcaption></figure>
+            </div>
+            <h4 class="lectura__encapcalament t-titol tinta-ocre">Claus per impulsar processos deliberatius en el món local</h4>
+            <ol class="llista-numerada llista-numerada--lectura t-entradeta">
+              <li class="llista-numerada__element">Cal definir un dilema polític concret, que afecti les participants, generi controvèrsia i s’hagi d’abordar de manera complexa.</li>
+              <li class="llista-numerada__element">L’impuls del procés ha de ser divers i estar definit entre agents públics i socials.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </article>
   </main>
 
   <!-- Pie (.peu) -->

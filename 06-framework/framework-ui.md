@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · Sustituye a la versión de T4 del mismo día.** Framework hecho de nuevo en T4 (skill `crear-framework-ui`) y ajustado en T5 al maquetar la [Home](../07-maquetacion/home.md): `.t-cos-gran@d`, alto de la ilustración del hero en móvil, cinco espacios medidos en el Figma y, en T7, las cuatro correcciones de la revisión de fidelidad: logos que llenan su caja, divisor del visor a sangre, aire de las cifras y `--seccio-cos-gap` (detalle en [home.md](../07-maquetacion/home.md), «Evolución del framework»).
+> **Vigente · 2026-12-15 · Sustituye a la versión del mismo día anterior al Artículo.** Framework hecho de nuevo en T4 (skill `crear-framework-ui`) y ajustado en T5 al maquetar la [Home](../07-maquetacion/home.md): `.t-cos-gran@d`, alto de la ilustración del hero en móvil, cinco espacios medidos en el Figma y, en T7, las cuatro correcciones de la revisión de fidelidad: logos que llenan su caja, divisor del visor a sangre, aire de las cifras y `--seccio-cos-gap` (detalle en [home.md](../07-maquetacion/home.md), «Evolución del framework»). Ampliado en el plan sin parar, T1 · Maqueta del Artículo: `.lectura`, `.compartir`, `.media`, `.cita`, `.llista-numerada--lectura`, `.carrusel--media`, `.reixa--parella`, `.capcalera--superficie@d`, «Copiar enllaç» en el JS, títulos que parten una palabra larga y F33–F40 (detalle en [article.md](../07-maquetacion/article.md), «Evolución del framework»).
 
 # Cómo se maqueta con el framework de Raons
 
@@ -45,7 +45,8 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 | Zona | `--zona-contrari`, `--zona-revers`, `--zona-fosc`, `--zona-clar`, `--zona-clar-tinta` (y `--zona-fosc-tinta` en las oscuras) | H03 · lo que cada fondo dice a la inversión del hover; clara por defecto |
 | Letra | `--fs-*`, `--lh-*`, `--ls-*`, `--pes-regular` 400, `--pes-mitja` 500 | Solo los usa la sección 4 del CSS |
 | Layout | `--contingut-max` 1344, `--marge` 20→48, `--marge-nav` 20→52, `--col-quadern` 300 (240 de 1024 a 1199), `--gap-quadern` 48, `--mesura-text` 804 | |
-| Piezas | `--nav-alcada`, `--logo-*`, `--boto-*`, `--cercle-*`, `--icona-*`, `--franja-*`, `--portada-*`, `--carrusel-*`, `--logotip-*`, `--visor-*` | Medidas de componente, móvil → desktop |
+| Piezas | `--nav-alcada`, `--logo-*`, `--boto-*`, `--cercle-*`, `--icona-*`, `--franja-*`, `--portada-*`, `--carrusel-*` (y `--carrusel-media` 260), `--logotip-*`, `--visor-*`, `--lectura-pt` 28→48, `--llista-index` 52 | Medidas de componente, móvil → desktop |
+| Capas | `--capa-nav` 10, `--capa-lateral` 1 | Orden de apilado: la navegación y la columna sticky del artículo |
 
 ## 3. Estilos de texto
 
@@ -66,6 +67,7 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 - **Variantes `@d`:** `.t-entradeta@d`, `.t-cos-gran@d`, `.t-cos@d` y `.t-etiqueta@d` cambian de estilo desde 1024.
   - Ejemplo: `class="t-cos-gran t-entradeta@d"` es Cos Gran en móvil y Entradeta en desktop.
   - En el CSS se escribe `.t-entradeta\@d`.
+- **Palabras largas:** `.t-portada`, `.t-titol` y `.t-subtitol` llevan `overflow-wrap: break-word`. Solo parte una palabra que no cabe en la línea (por ejemplo, «interdepartamentalment» a 320); no cambia ningún corte normal (F13).
 - **Color del texto:** `.tinta-secundaria`, `.tinta-accent` y `.tinta-ocre`. La variante `.tinta-ocre--atenuada` es el ocre al 50 % desde 1024 (F04 · «Què fem» atenuado).
 
 ## 4. Layout
@@ -78,7 +80,7 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 - **`.quadern`:** columna lateral de 240/300 y panel (`__lateral`, `__panell`). Una sola columna por debajo de 1024.
 - **`.reixa`:** rejilla de columnas iguales. Se maneja con variables:
   - `--reixa-columnes`, `--reixa-gap`, `--reixa-gap-fila`.
-  - Variantes: `--xifres` (2 → 4), `--persones` (2 → 5) y `--logotips` (3 → 6).
+  - Variantes: `--xifres` (2 → 4), `--persones` (2 → 5), `--logotips` (3 → 6) y `--parella` (1 → 2, para dos piezas a medias; apiladas en móvil a la distancia de bloque).
 
 ## 5. Componentes y variantes
 
@@ -88,19 +90,23 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 | Círculo | `.cercle` + `--md` (30), `--sm` (20), `--groc`, `--invers` | Flecha o icono en círculo de 44 |
 | Botón | `.boto` + `--fosc`, `--groc`, `--contorn`, `--clar`, `--blanc` | Pill de 44 que se ajusta al texto. Lleva `.t-cos` |
 | Botón con flecha | `.boto-fletxa` > `.boto` + `.cercle` | Pill y círculo a 2 px, un solo enlace |
-| Navegación | `.capcalera` (`__interior`, `__marca`, `__logo`, `__accions`, `__menu`) | Sticky; «Menú» por debajo de 1024 |
+| Navegación | `.capcalera` (`__interior`, `__marca`, `__logo`, `__accions`, `__menu`) + `--superficie@d` | Sticky; «Menú» por debajo de 1024. `--superficie@d`: fondo superficie desde 1024, para seguir una cabecera de página en superficie (Artículo) |
 | Menú móvil | `dialog.menu-mobil` (`__capcalera`, `__llista`, `__enllac`, `__peu`) | Pantalla completa, sin divisores (F03) |
 | Franja | `.franja` (+ `--fosca`) | Aviso con enlace; en móvil solo la primera (A09) |
 | Portada | `.portada` (`__interior`, `__text`, `__titol`, `__intro`, `__accio`, `__il-lustracio`) | Hero de texto + ilustración |
 | Pestañas | `.pestanyes` + `.pestanyes__element` (+ `--actiu`, `--obert`) | Pestañas en desktop, acordeón en móvil. `[data-pestanyes]` activa el JS |
-| Lista numerada | `.llista-numerada` > `__element` | 01., 02.… con divisores; dos columnas automáticas en desktop (A16) |
-| Carrusel | `ul.carrusel` | F11 · Carrusel móvil: 280, gap 16, scroll-snap, sin barra ni flechas. En desktop, 3 columnas |
+| Lista numerada | `.llista-numerada` > `__element` (+ `--lectura`) | 01., 02.… con divisores; dos columnas automáticas en desktop (A16). `--lectura`: una columna, 32 arriba y abajo, texto a 52 del número y línea solo entre elementos (lista «Claus» del artículo) |
+| Carrusel | `ul.carrusel` (+ `--media`) | F11 · Carrusel móvil: 280, gap 16, scroll-snap, sin barra ni flechas. En desktop, 3 columnas. `--media`: medios en 3 columnas del artículo, 260 con gap 12 en móvil y gap 16 en desktop |
 | Tarjeta | `a.targeta` (`__imatge`, `__fletxa`, `__etiqueta`, `__titol`) | Proyecto. Foto en cover (F12) |
 | Cifra | `.xifra` (`__text`, `__enllac`) | Dato grande con texto y flecha |
 | Persona | `.persona` (`__foto`, `__peu`, `__xarxa`) | Foto 230 × 269, nombre y LinkedIn con la flecha ↗ (`cercle--sm` + `fletxa-diagonal`) en el mismo enlace, a `--persona-xarxa-gap` (F09, F09b) |
 | Logotipo | `.logotip` | Logo en gris y fundido con el fondo |
 | Pie | `.peu` (`__interior`, `__superior`, `__contacte`, `__enllacos`, `__grup`, `__marca`) | Pie oscuro |
 | Visor | `dialog.visor` (ver la [demo](demo-guia-estilo.html)) | Proyecto: hoja en móvil, ventana de 1208 × 804 en desktop |
+| Lectura | `article.lectura` sobre `.quadern` (`__lateral`, `__compartir`, `__capcalera`, `__meta`, `__entradeta`, `__imatge`, `__cos`, `__encapcalament`) | Página de texto largo (Artículo). Móvil: todo en papel, «Compartir» arriba. Desktop: cabecera en superficie a todo el ancho, cuerpo en blanco y «Compartir» sticky. Bloques del cuerpo a `--seccio-gap`; tras un encabezado, 24 |
+| Compartir | `.compartir` > `__llista` | Etiqueta y botones de contorno (LinkedIn, Copiar enllaç): fila en móvil, columna en desktop |
+| Media | `figure.media` > `__marc` > `img` + `__peu` (+ `--destacada`, `--video`, `--mitja`, `--terc`) | Imagen o vídeo con pie, en la proporción del Figma con la foto en cover (F12). Base 350 × 210 → 996 × 520; `--destacada` a sangre 390 × 220 → 996 × 560; `--video` → 996 × 560; `--mitja` → 490 × 300; `--terc` 260 × 160 → 321 × 220. Sin foto, la caja queda en `--bg-muted` |
+| Cita | `figure.cita` > `blockquote` + `__autoria` | Cita destacada entre dos líneas, texto en Subtítol y atribución en etiqueta |
 | Accesibilidad | `.visualment-amagat` | Texto solo para lectores de pantalla |
 
 **Estados** (DESIGN §6, provisionales):
@@ -123,6 +129,7 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
   - Las tarjetas `a[data-visor="slug"]` van dentro de `[data-visor-llista="Nom del servei"]`.
   - Controles: `[data-visor-comptador]`, `[data-visor-dades]`, `[data-visor-anterior]`, `[data-visor-seguent]`, `[data-visor-copiar]` y `[data-visor-tancar]`.
   - Recorre la lista en círculo (F05).
+- **Copiar enllaç:** `[data-copiar-enllac]` copia la URL de la página (o la del valor del atributo). Sin aviso visible: el «Copiat» del artículo está pendiente de decisión.
 
 ## 6. Cómo se monta una sección
 
@@ -163,10 +170,11 @@ Nada de estilos en línea (`style=""`) ni CSS por plantilla. Si falta algo, se a
 
 ## 9. Límites
 
-- **Construido solo lo que usan la Home y el visor.** No están:
+- **Construido solo lo que usan la Home, el visor y el Artículo.** No están:
   - la navegación de Monogràfics;
   - los radios 8 y 12;
-  - los componentes de Transparència, Memòria, Artículo y Monogràfic.
+  - los componentes de Transparència, Memòria y Monogràfic;
+  - del Artículo: «03 Final» (categoría y compartir al pie), el reproductor de vídeo y su icono, y el aviso «Copiat» (pendientes de decisión, ver [article.md](../07-maquetacion/article.md)).
   - Se añadirán al maquetar esas plantillas, con esta misma guía.
 - Un solo tema, claro (D09).
 - Sin JS, el menú móvil no abre. Los mismos enlaces están en el pie.
@@ -196,3 +204,11 @@ Se usa el estilo más cercano (R01). Cada uno se resuelve con «vale el estilo»
 | F30 | Cifras de Trajectòria (texto) y nombres del equipo en móvil | 14/20 | Cos 15/22 (Cos Gran desde 1024) |
 | F31 | Botón del hero en el primer pantallazo de escritorio | en 1440 × 900 queda a 884–928 (como el Figma, F06) | sin cambio: medio botón queda bajo el pliegue; en 1366 × 768 no se ve |
 | F32 | Logo de XES en alta resolución | caja de 104 × 104 | el archivo es de 68 × 68 y al ampliarlo se ve borroso: hace falta XES en alta resolución o SVG (doc de la agencia, línea 760) |
+| F33 | Espacio superior del artículo en desktop | nav → «Compartir» y título, 40 | `--space-48` (8 más) |
+| F34 | Título del artículo en móvil | 34/37 | Portada 40/43 |
+| F35 | Entradilla del artículo en móvil | 20/28 | Subtítol 22 |
+| F36 | Texto del artículo en móvil (párrafos y lista «Claus») | 17/26 | Entradeta 18/26 (como F17) |
+| F37 | Título de sección del artículo en móvil («Claus…») | 26/31 | Títol 28 |
+| F38 | Cita del artículo en móvil | 24/30 | Subtítol 22 (como F18) |
+| F39 | Cabecera → cuerpo del artículo en desktop | 40 | `--seccio-gap` 48 |
+| F40 | Espacio final del artículo en móvil | 78 | `--seccio-pb-gran` 64 + 32 del último elemento = 96 |

@@ -55,7 +55,7 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): al día el 2026-12-15, con la actualización de LMB 22mw 1.20 y el contrato visual validado.
-- Acción segura: el resto de maquetas HTML para enseñarlas a Raons (paso 19 de [plan-recorrido-lmb.md](temp/plan-recorrido-lmb.md)), en modo sin parar (`/lmb-sin-parar`).
+- **En curso:** modo sin parar (2026-12-15 → 2026-12-17) con el resto de maquetas HTML (paso 19 de [plan-recorrido-lmb.md](temp/plan-recorrido-lmb.md)). Plan y avance: [temp/sin-parar-2026-12-15.md](temp/sin-parar-2026-12-15.md).
 - Responsable: el desarrollador, con `crear-maqueta-template`; modelo y esfuerzo se fijan en el plan del modo sin parar.
 - Necesita: tu orden para cada paso.
 
