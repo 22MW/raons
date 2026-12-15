@@ -13,7 +13,7 @@ sources:
 
 # DESIGN · Raons
 
-> **Vigente · 2026-12-15 · Sustituye a la versión 1 del mismo día.** Contrato visual del proyecto (skill `gestionar-contrato-visual`, T1 de [sin-parar-2026-12-15-rehacer.md](../temp/sin-parar-2026-12-15-rehacer.md)). La versión 2 recoge las decisiones del 2026-12-15: F01 · Espaciado entre letras de la agencia, R01 · Framework de verdad, R02 · Clamp solo en 4 tamaños, y F02, F05–F07, F09, F11–F14. Estado **borrador** hasta tu visto bueno visual del piloto. Si algo de aquí choca con el Figma, manda el Figma, salvo decisión explícita.
+> **Vigente · 2026-12-15 · Sustituye a la versión 1 del mismo día.** Contrato visual del proyecto (skill `gestionar-contrato-visual`, T1 de plan del modo sin parar del 2026-12-15, ya cerrado). La versión 2 recoge las decisiones del 2026-12-15: F01 · Espaciado entre letras de la agencia, R01 · Framework de verdad, R02 · Clamp solo en 4 tamaños, y F02, F05–F07, F09, F11–F14. Estado **borrador** hasta tu visto bueno visual del piloto. Si algo de aquí choca con el Figma, manda el Figma, salvo decisión explícita.
 
 Fuentes: [contexto de identidad](contexto-identidad-visual.md) · [dirección de arte](direccion-arte.md) · [decisiones](../00-proyecto/decisiones.md) · [tokens.css](../00-proyecto/raons-figma-ia/tokens/tokens.css) · [documentación de la agencia](../00-proyecto/raons-figma-ia/documentacion-agencia/raons-web-documentacion-desarrollo.txt) (abreviada «Agencia») · [Prompt](../00-proyecto/raons-figma-ia/PROMPT-agente-desarrollo.md) §2–§4 y §9.
 

@@ -1,6 +1,6 @@
 # Dirección de arte · Raons
 
-> **Vigente · 2026-12-15 · Sustituye a la versión corta del 2026-12-15 (modo sin parar anterior), que no seguía la plantilla de la skill.** Skill `direccion-arte`, cargada y aplicada por el Jefe con el rol de Creativo (T1 de [sin-parar-2026-12-15-rehacer.md](../temp/sin-parar-2026-12-15-rehacer.md)). La dirección ya está cerrada en el Figma (D09): este documento la describe y la protege, no la reinterpreta. Fuentes: [contexto-identidad-visual.md](contexto-identidad-visual.md), [documentación de la agencia](../00-proyecto/raons-figma-ia/documentacion-agencia/raons-web-documentacion-desarrollo.txt), [capturas](../00-proyecto/raons-figma-ia/capturas/), [wireframes.md](../03-arquitectura/wireframes.md) y [decisiones.md](../00-proyecto/decisiones.md).
+> **Vigente · 2026-12-15 · Sustituye a la versión corta del 2026-12-15 (modo sin parar anterior), que no seguía la plantilla de la skill.** Skill `direccion-arte`, cargada y aplicada por el Jefe con el rol de Creativo (T1 de plan del modo sin parar del 2026-12-15, ya cerrado). La dirección ya está cerrada en el Figma (D09): este documento la describe y la protege, no la reinterpreta. Fuentes: [contexto-identidad-visual.md](contexto-identidad-visual.md), [documentación de la agencia](../00-proyecto/raons-figma-ia/documentacion-agencia/raons-web-documentacion-desarrollo.txt), [capturas](../00-proyecto/raons-figma-ia/capturas/), [wireframes.md](../03-arquitectura/wireframes.md) y [decisiones.md](../00-proyecto/decisiones.md).
 
 ## 1. Tesis visual
 

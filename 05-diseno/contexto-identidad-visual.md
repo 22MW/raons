@@ -1,6 +1,6 @@
 # Contexto de identidad visual · Raons
 
-> **Vigente · 2026-12-15 · Sustituye a la versión del 2026-12-15 (modo sin parar anterior), que no siguió la plantilla de la skill.** Skill `revisar-identidad-visual`, cargada y aplicada por el Jefe con el rol de Creativo (T1 de [sin-parar-2026-12-15-rehacer.md](../temp/sin-parar-2026-12-15-rehacer.md)).
+> **Vigente · 2026-12-15 · Sustituye a la versión del 2026-12-15 (modo sin parar anterior), que no siguió la plantilla de la skill.** Skill `revisar-identidad-visual`, cargada y aplicada por el Jefe con el rol de Creativo (T1 de plan del modo sin parar del 2026-12-15, ya cerrado).
 
 ## Fuentes revisadas
 

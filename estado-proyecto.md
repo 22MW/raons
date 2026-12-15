@@ -55,7 +55,7 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
-- Acción segura: modo sin parar cerrado el 2026-12-15 ([plan](temp/sin-parar-2026-12-15-rehacer.md)). Hechos: diseño, arquitectura, staging, framework en [06-framework/](06-framework/) y Home en [07-maquetacion/](07-maquetacion/), con las correcciones de fidelidad (T7), los cambios de Misha (F09b, A21) y un solo hover en toda la web (H03), revisados por Misha. Siguiente: contestar las decisiones pendientes y elegir el siguiente template.
+- Acción segura: modo sin parar cerrado el 2026-12-15. Hechos: diseño, arquitectura, staging, framework en [06-framework/](06-framework/) y Home en [07-maquetacion/](07-maquetacion/), con las correcciones de fidelidad (T7), los cambios de Misha (F09b, A21) y un solo hover en toda la web (H03), revisados por Misha. Siguiente: contestar las decisiones pendientes y elegir el siguiente template.
 - Responsable: Estratega (en la sesión principal, con `/lmb-recargar estratega`).
 - Aparte, cuando se decida: preparar el staging (enlaces permanentes, `.htaccess`, API y MCP de Novamira). Lo hace el subagente desarrollador; antes se pregunta modelo y esfuerzo.
 - Necesita: tu orden para cada paso.
