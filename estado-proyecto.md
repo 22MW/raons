@@ -42,8 +42,8 @@
 
 ## Siguiente paso
 
-- Git conectado con GitHub (`22MW/raons`, rama `main`), sin commits todavía.
-- Acción segura: corregir `.gitignore`, que excluye `estado-proyecto.md` y `00-proyecto/`; después, el primer commit y el push. Luego, el paso 1 del plan: síntesis del proyecto y primera versión, a partir del paquete.
+- Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
+- Acción segura: paso 1 del plan: síntesis del proyecto y primera versión, a partir del paquete.
 - Responsable: Jefe de Proyecto.
 - Necesita: tu orden para cada paso.
 
