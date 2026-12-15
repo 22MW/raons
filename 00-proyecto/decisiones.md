@@ -5,7 +5,7 @@
 ## Proyecto y método
 
 - 2026-12-15 · D01 · La web se construye en WordPress, con acceso por SSH, JetEngine y MCP.
-- 2026-12-15 · D02 · El [paquete Figma](raons-figma-ia/) es la fuente de todos los pasos LMB. Los documentos LMB lo citan; no lo copian ni lo rehacen.
+- 2026-12-15 · D02 · El [paquete Figma](raons-figma-ia/) es la fuente de todos los pasos LMB. Los documentos LMB pasan su información a su formato, sin cambiarla y citando la sección de origen; si hay dudas, manda el paquete.
 - 2026-12-15 · D03 · Auditoría de negocio hecha con el material del paquete, sin entrevista. Los textos no se crean ni se reescriben. Los documentos LMB pueden pasar el contenido del paquete a su formato habitual, sin cambiarlo y citando la fuente.
 - 2026-12-15 · D10 · Se siguen todos los pasos de LMB, sin saltar ninguno. La información del paquete se pasa a los documentos LMB, para que no falte nada al hacer framework, diseño y desarrollo.
 - 2026-12-15 · D08 · El proyecto se versiona con git (`22MW/raons`). Commits y push, solo con orden.

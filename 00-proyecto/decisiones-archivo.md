@@ -4,6 +4,7 @@
 
 ## Proyecto y método
 
+- 2026-12-15 · D02 (versión anterior) · «Los documentos LMB lo citan; no lo copian ni lo rehacen». Cambiada el 2026-12-15 para alinearla con D10: la información del paquete se pasa a los documentos LMB.
 - 2026-12-15 · D03 (versión anterior) · «Sin auditoría de negocio y sin crear ni reescribir textos». Cambiada el 2026-12-15: Misha pide seguir todos los pasos LMB (D10); la auditoría se hace con el material del paquete.
 
 ## URLs y SEO
