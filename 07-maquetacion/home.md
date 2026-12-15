@@ -64,7 +64,7 @@ Copiado del Figma tal cual, sin corregir:
   - Visor móvil: el Figma amplía ×1,12 sobre el grupo. Con `.enquadre--apropat` (32 % 64 %, ×1,12) la diferencia media de píxeles baja de 53 a 26,3.
   - Visor desktop: el Figma enseña la foto **estirada en horizontal** (×1,33; con ese estiramiento la diferencia cae de 31 a 6). No se reproduce sin deformar la foto; con la misma utilidad baja de 54,3 a 48,1.
   - Tarjetas: las móviles 1 y 2 y las desktop 1 y 3 ya coinciden con `cover` centrado. La tarjeta 3 va a 33 % vertical en móvil y centrada en desktop: un solo punto focal no sirve para las dos. Pendiente.
-- **Cortes de línea** (ver estudio de Inter abajo). Siguen distintos: panel Disseny 1440 (nuestra línea 2 mide 995 de 996 px y cabe «responguin»; el Figma parte), Participació 1440 punto 05 (430,9 px en 430), entradilla de Sostenibilitat 1440, fila 04 de «Què oferim» en móvil (308 frente a 305 px, +24 px de alto) y párrafos del visor 1440. En el título del hero móvil se fija la caja (340 px, medida) para que corte en 4 líneas.
+- **Cortes de línea** (ver estudio de Inter abajo). Siguen distintos: panel Disseny 1440 (nuestra línea 2 mide 995 de 996 px y cabe «responguin»; el Figma parte), Participació 1440 punto 05 (430,9 px en 430), entradilla de Sostenibilitat 1440, fila 04 de «Què oferim» en móvil (308 frente a 305 px, +24 px de alto). Los párrafos del visor 1440 ya coinciden (vuelta 2). En el título del hero móvil se fija la caja (340 px, medida) para que corte en 4 líneas.
 - **Participació ciutadana:** el Figma reparte «Què oferim» 5 + 3; se fuerza con `.oferim__element--salt`. En PHP habrá que decidir cómo se marca ese salto.
 - **Alto total:** desktop 5249 frente a 5248. Móvil con el servicio 1 abierto 7473 frente a 7455: Què fem +31 (fila 04 en dos líneas e ilustración móvil) y Equip −10 (iconos).
 
@@ -80,6 +80,8 @@ Medidas con tinta en las capturas (PIL) frente a las del Figma. Antes → despu�
 | Indicador del visor | Barra de 8 px, pulgar `--border-default`, radio 4, pista transparente con 19 px arriba y abajo; `scrollbar-width: thin` donde no hay `::-webkit-scrollbar` | El estilo calculado da `rgb(214,208,188)` y 8 px reservados. Chrome headless no pinta barras y a 1440 × 900 el texto del POUM cabe (508 de 510 px), así que en la captura no se ve. Sin comprobar a ojo |
 | Logo Pamapam | Copia en `assets/img/xarxes/` recortada 208 → 207 px (fuera la columna gris) | El original del paquete no se toca |
 | Tracking del Subtítol (32 px) | `--ls-subtitol` de −1px a −0,5px en desktop; menú móvil y título del visor móvil a −0,5px; cita del visor móvil 24/30 con −1 % | Menú: −5/−5 → +1/0 px; cita: −20/−12 → −3/−1; título del visor móvil 260/287 → 269/295 (272/296); cita móvil 250/322/231 cuadra |
+| Párrafos del visor 1440 (vuelta 2) | `.visor__text` con 27 px de relleno derecho (antes 11): caja de texto de 540 → 524 px; el indicador sigue en x 1303–1310 | «…participació de la» medía 528,3 px y partía tras «la»; ahora los 3 párrafos cortan como 658:2942 («participació de» 511, «per fer» 492, «la ciutadania,» 429) |
+| Titular del hero desktop (vuelta 2) | `.hero__titol` margen 12 → 16 y `.hero__intro` 171 → 167, para que la intro no se mueva | Tinta del titular 312 → 316 (316); líneas 395 y 474 (395, 475); intro 708 (707), CTA 881 (881), página 5249 |
 | Encuadre | Utilidad `.enquadre` (6.18) y `.enquadre--apropat` en el visor del POUM | Ver «Encuadre de imágenes» arriba |
 
 ### Estudio de Inter (punto 6)

@@ -937,11 +937,11 @@ address {
 
   .hero__titol {
     max-width: none;
-    margin-top: var(--space-12);
+    margin-top: var(--space-16);  /* tinta del titular en y 316 de 658:2636 */
   }
 
   .hero__intro {
-    margin-top: 171px;            /* intro en y 702 de 658:2636 */
+    margin-top: 167px;            /* intro en y 702 de 658:2636 */
   }
 
   .hero__cta {
@@ -1692,7 +1692,7 @@ address {
     gap: var(--space-24);
     min-height: 0;
     margin-right: -19px;          /* indicador de 8 px en x 1303–1310 (658:2942) */
-    padding: 2px 11px 0 0;
+    padding: 2px 27px 0 0;        /* texto a 524 px: la línea más larga de 658:2942 mide 520 */
     overflow-y: auto;
     scrollbar-gutter: stable;
     font-size: var(--fs-cos);
