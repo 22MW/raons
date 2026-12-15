@@ -1,8 +1,8 @@
-> **Vigente · 2026-12-15 · No sustituye a nada.**
+> **Vigente · 2026-12-15 · Sustituye a la versión del 2026-12-15 (T1).** A01, A03–A05 y A13 cerradas; C4 y N05–N07 incorporadas; componentes, flujos e incertidumbres en [sistema.md](sistema.md).
 
 # Stack del proyecto — Raons (raons.coop)
 
-Cómo se construye la web. Las reglas técnicas vienen del [Prompt](../00-proyecto/raons-figma-ia/PROMPT-agente-desarrollo.md) §3 y de [decisiones.md](../00-proyecto/decisiones.md) (Técnica); aquí se pasan a formato LMB y se completan con lo que el paquete no decide, marcado `A..` (propuesta, **para validar**). Versiones reales: [diagnostico-entorno.md](diagnostico-entorno.md) (2026-12-15). Datos: [arquitectura-datos.md](arquitectura-datos.md). SEO: [seo-tecnico.md](seo-tecnico.md).
+Cómo se construye la web. Las reglas técnicas vienen del [Prompt](../00-proyecto/raons-figma-ia/PROMPT-agente-desarrollo.md) §3 y de [decisiones.md](../00-proyecto/decisiones.md) (Técnica); aquí se pasan a formato LMB y se completan con lo que el paquete no decidía, marcado `A..` (ya **decidido** en [decisiones.md](../00-proyecto/decisiones.md)). Versiones reales: [diagnostico-entorno.md](diagnostico-entorno.md) (2026-12-15). Datos: [arquitectura-datos.md](arquitectura-datos.md). SEO: [seo-tecnico.md](seo-tecnico.md).
 
 Preferencias ya declaradas (no se vuelven a preguntar): tema a medida con plantillas PHP ligeras; sin maquetador ni Listing Grid; JetEngine para tipos, campos, relaciones y repeaters; Gutenberg solo en el cuerpo del artículo y limitado; Inter 400 y 500 en local (Prompt §3).
 
@@ -21,9 +21,9 @@ Preferencias ya declaradas (no se vuelven a preguntar): tema a medida con planti
 
 ## Maquetación
 
-**Elección:** sin maquetador. Ruta trasladada (D04 · Ruta visual trasladada): framework y maquetas HTML/CSS comparados con las capturas y, después, plantillas PHP del tema.
+**Elección:** sin maquetador. Ruta trasladada (D04 · Ruta visual trasladada): framework y maquetas HTML/CSS comparados con las capturas y, después, plantillas PHP del tema. Framework, demo y guía en `06-framework/`; maquetas en `07-maquetacion/`; nada de maquetas en `web/` (C4 · Carpetas de framework y maquetas).
 
-**Autoridad de estilos recomendada:** `framework_css_externo`. El `framework.css` del paso de framework es la hoja que carga el tema en producción y la única fuente de estilos. No hay estilos globales de builder ni `theme.json` con estilos de diseño (solo lo mínimo para el editor del artículo). Se confirma al elegir la ruta visual.
+**Autoridad de estilos recomendada:** `framework_css_externo`. El `framework.css` de `06-framework/` (C4) se copia tal cual al tema y es la única fuente de estilos (R01 · Framework de verdad). No hay estilos globales de builder ni `theme.json` con estilos de diseño (solo lo mínimo para el editor del artículo). Se confirma al elegir la ruta visual.
 
 ## Tema
 
@@ -32,7 +32,7 @@ Preferencias ya declaradas (no se vuelven a preguntar): tema a medida con planti
 | Vista | Plantilla |
 | --- | --- |
 | Home | `front-page.php` (página estática como portada) |
-| Visor de proyecto | `single-projecte.php`: pinta la Home con el visor abierto (A01) |
+| Visor de proyecto | `single-projecte.php`: pinta la Home con el visor abierto (A01 · URL de proyecto = Home con visor) |
 | Transparència | plantilla de página `page-transparencia.php` |
 | Memòria | `single-memoria.php` |
 | Artículo | `single.php` |
@@ -55,13 +55,13 @@ Formas de fila de Transparència: una plantilla parcial por forma (`template-par
 | Plugin | Para qué | Notas |
 | --- | --- | --- |
 | JetEngine | Tipos, campos, relaciones, opciones | Instalado. Responsable único del modelo de datos |
-| Plugin SEO: Rank Math (gratuito) | Títulos, metadescripciones, Open Graph, schema básico, sitemap, robots | A03, para validar. Alternativa: sin plugin (ver abajo) |
-| Redirecciones | Las 346 redirecciones del inventario | A04: módulo de Redirecciones de Rank Math si importa el CSV en el staging; si no, plugin Redirection. Un solo responsable, nunca los dos |
-| Safe SVG | Subir SVG saneados (ilustraciones de servicio, logos de redes cuando lleguen en SVG) | A05. WordPress no admite SVG por defecto |
-| Yoast Duplicate Post | Duplicar memorias, monogràfics y proyectos con sus campos | A05. Lo pide el Prompt §5.2; comprobar que copia los campos de JetEngine |
-| Novamira (+ Pro) | Canal MCP de trabajo | Solo staging. En producción, desactivado salvo decisión |
+| Plugin SEO: Rank Math (gratuito) | Títulos, metadescripciones, Open Graph, schema básico, sitemap, robots | A03 · Rank Math gratuito, decidido |
+| Redirecciones | Las 346 redirecciones del inventario | A04 · Redirecciones en Rank Math, decidido: su módulo si importa el CSV en el staging; si no, plugin Redirection. Un solo responsable, nunca los dos |
+| Safe SVG | Subir SVG saneados (ilustraciones de servicio, logos de redes cuando lleguen en SVG) | A05 · Plugins de apoyo, decidido. WordPress no admite SVG por defecto |
+| Yoast Duplicate Post | Duplicar memorias, monogràfics y proyectos con sus campos | A05, decidido. Lo pide el Prompt §5.2; comprobar que copia los repeaters de JetEngine ([sistema.md](sistema.md) §7) |
+| Novamira (+ Pro) | Canal MCP de trabajo | Solo staging, en `.mcp.json` junto al MCP de JetEngine (N07). En producción, desactivado salvo decisión |
 
-Sin plugin de caché, seguridad ni copias por ahora: dependen del alojamiento de producción, que está sin definir `[pendiente]`. Ordenar arrastrando en el listado: no en V1 (manda el campo «Ordre», Prompt §5.3).
+Sin plugin de caché, seguridad ni copias por ahora: dependen del alojamiento de producción, que está sin definir `[pendiente]`. Ordenar arrastrando en el listado: no en V1 (manda el campo «Ordre», Prompt §5.3; A13 · Orden manual). Comentarios cerrados en todo el sitio: el formulario de comentarios no está en el diseño (Prompt §1, sin formularios). Sin Ninja Forms ni otro plugin de formularios (ver A12 en [seo-tecnico.md](seo-tecnico.md)).
 
 ## Editor de bloques (Prompt §3)
 
@@ -78,10 +78,10 @@ Sin plugin de caché, seguridad ni copias por ahora: dependen del alojamiento de
 
 ## Funcionamiento (Prompt §3, sin librerías)
 
-- **Visor de proyecto (A01):** cada tarjeta es un enlace real a `/projectes/[nom]/`. Con JavaScript, se intercepta el clic, se pide esa misma URL, se extrae el visor y se abre en `<dialog>` con History API; atrás cierra. Sin JavaScript, el enlace abre la Home con el visor abierto. No hace falta la API REST.
+- **Visor de proyecto (A01):** cada tarjeta es un enlace real a `/projectes/[nom]/`. Con JavaScript, se intercepta el clic, se pide esa misma URL, se extrae el visor y se abre en `<dialog>` con History API; atrás cierra; anterior/siguiente en círculo (F05). Sin JavaScript, el enlace abre la Home con el visor abierto. No hace falta la API REST. Contrato y estados en [sistema.md](sistema.md) §3 y §5.
 - **Gráficos de la Memòria:** SVG en línea generado en PHP desde los campos (donut con `stroke-dasharray`, barras), con el dato también en texto.
-- Acordeones con `button` + `aria-expanded`; índice con IntersectionObserver; carruseles con scroll-snap; «Copiar enllaç» con Clipboard API.
-- **Inter:** woff2 400 y 500 dentro del tema, precarga de la 400. Imágenes con tamaños registrados según la tabla de la agencia, `srcset`, carga diferida salvo la primera.
+- Acordeones con `button` + `aria-expanded`; índice con IntersectionObserver; carruseles con scroll-snap (proyectos de cada servicio en móvil, F11); «Copiar enllaç» con Clipboard API.
+- **Inter:** woff2 400 y 500 dentro del tema, precarga de la 400. Imágenes con tamaños registrados según la tabla de la agencia, `srcset`, carga diferida salvo la primera; recorte con `object-fit: cover` centrado, sin punto focal (F12).
 
 ## Preferencias y sustituciones
 
@@ -97,7 +97,7 @@ Sin plugin de caché, seguridad ni copias por ahora: dependen del alojamiento de
 | Bricks, Elementor, Divi, Listing Grid | Prohibidos por el Prompt §3 |
 | Tema de bloques (editor del sitio) | Daría a Raons acceso al diseño (D09) y complica clavar las capturas |
 | ACF | D01: JetEngine |
-| Sin plugin SEO (el tema hace metas, schema y sitemap nativo `/wp-sitemap.xml`) | Viable y más ligero, pero Raons no podría editar títulos y metadescripciones sin campos nuevos. Queda como alternativa de A03 |
+| Sin plugin SEO (el tema hace metas, schema y sitemap nativo `/wp-sitemap.xml`) | Viable y más ligero, pero Raons no podría editar títulos y metadescripciones sin campos nuevos. Descartado con A03 |
 | Redirecciones en `.htaccess` | No editables por Raons, sin registro de 404 y con nginx delante gestionado por Plesk |
 | Visor por API REST | Más código y depende de la API; el enlace real sirve también a buscadores |
 
@@ -116,8 +116,6 @@ web/
 
 Sin plugin propio: la lógica es de presentación y vive en el tema. Si apareciera lógica de datos que deba sobrevivir a un cambio de tema, se valora entonces.
 
-## Avisos para implementar
+## Ajustes del staging (N05–N07)
 
-- Staging indexable: poner «Disuadir a los motores de búsqueda» o contraseña en Plesk antes de cargar contenido (diagnóstico §9).
-- Zona horaria `Europe/Madrid` (las fechas de los artículos se muestran) y `DISALLOW_FILE_EDIT` activado: Raons no debe poder editar el tema desde el panel.
-- `WP_ENVIRONMENT_TYPE` = `staging` en el staging.
+Decididos: «Disuadir a los motores de búsqueda» sin contraseña en Plesk (N05); `WP_ENVIRONMENT_TYPE=staging`, zona horaria `Europe/Madrid` y `DISALLOW_FILE_EDIT` (N06); `.mcp.json` con solo Novamira y JetEngine, nunca en git (N07). Aplicados y comprobados el 2026-12-15: ver «Cambios del 2026-12-15 · N05–N07» en [diagnostico-entorno.md](diagnostico-entorno.md) (incluye el aviso de que regenerar `.mcp.json` vuelve a añadir entradas que hay que quitar).

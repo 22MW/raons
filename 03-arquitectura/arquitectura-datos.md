@@ -1,8 +1,8 @@
-> **Vigente · 2026-12-15 · No sustituye a nada.**
+> **Vigente · 2026-12-15 · Sustituye a la versión del 2026-12-15 (T1).** A06–A11 y A13 cerradas; A12 abierta; F10 y F12 incorporadas; flujos e interfaces en [sistema.md](sistema.md).
 
 # Arquitectura de datos — Raons (raons.coop)
 
-Modelo de contenido en WordPress con JetEngine (D01 · WordPress con JetEngine). Pasa al formato LMB la propuesta de la agencia y las decisiones de Misha del [Prompt](../00-proyecto/raons-figma-ia/PROMPT-agente-desarrollo.md) §5.1–§5.3, sin cambiarla (D02 · El paquete es la fuente). Lo que añado para poder reproducir el diseño va marcado con su código `A..` (propuesta, **para validar**); lo que no está en el paquete va como `[pendiente]`. Vistas: [wireframes.md](wireframes.md). Stack y versiones: [stack.md](stack.md).
+Modelo de contenido en WordPress con JetEngine (D01 · WordPress con JetEngine). Pasa al formato LMB la propuesta de la agencia y las decisiones de Misha del [Prompt](../00-proyecto/raons-figma-ia/PROMPT-agente-desarrollo.md) §5.1–§5.3, sin cambiarla (D02 · El paquete es la fuente). Lo que se añadió para poder reproducir el diseño va con su código `A..`, ya **decidido** en [decisiones.md](../00-proyecto/decisiones.md) salvo A12 (abierta); lo que no está en el paquete va como `[pendiente]`. Vistas: [wireframes.md](wireframes.md). Stack y versiones: [stack.md](stack.md).
 
 Convenciones (WP-N1): claves de tipo en singular, sin acentos; campos en minúsculas con guion bajo. Todos los tipos se registran con JetEngine; los campos, con meta boxes de JetEngine; los globales, con una Options Page de JetEngine.
 
@@ -67,7 +67,7 @@ Añadir una forma = una plantilla PHP + su repeater + su miniatura, sin tocar la
 | Pestaña | Campos |
 | --- | --- |
 | Franges | `franges` (repeater, máx. 2: `tipus` Article/Monogràfic, `activa` switcher, `text`, `enllac`) (A09) |
-| Contacte | `email`, `telefon`, `adreca` (textarea), `linkedin` (url), `whatsapp` (url), `newsletter` (url, A12) |
+| Contacte | `email`, `telefon`, `adreca` (textarea), `linkedin` (url), `whatsapp` (url), `newsletter` (url; A12 · Destino de «Newsletter», **abierta**: hasta decidirlo, el enlace del pie no lleva a ningún sitio) |
 | Arxius | `cataleg_serveis` (media PDF), `curriculum_visual` (media PDF) |
 | Home | `hero_context`, `hero_titular`, `hero_intro` (A08) · `que_fem_intro` · `trajectoria` (repeater, 4: `xifra` text, `text`, `enllac`) · `equip_intro` · `formem_part_intro` · `xarxes` (repeater: `logo` media, `nom`, `enllac`) |
 | Monogràfics | `monografics_etiqueta`, `monografics_presentacio` (A11) |
@@ -102,20 +102,22 @@ erDiagram
 
 ## Editabilidad del contenido
 
-Actor: el equipo de Raons, con rol **Editor** de WordPress; Misha, administrador. Raons edita contenido y nunca el diseño: no hay maquetador, ni HTML/CSS libre, ni editor de archivos. Estado de todas las filas: **definido** (no implementado ni verificado). Procedencia: «acordado» = Prompt §5 y §9; «propuesto» = este documento.
+Actor: el equipo de Raons, con rol **Editor** de WordPress; Misha, administrador. Raons edita contenido y nunca el diseño: no hay maquetador, ni HTML/CSS libre, ni editor de archivos. Estado de todas las filas: **definido** (no implementado ni verificado). Procedencia: «acordado» = Prompt §5 y §9 o una decisión de [decisiones.md](../00-proyecto/decisiones.md).
+
+Reglas comunes a todas las filas: **un solo texto por campo** para desktop y móvil, la versión completa (F10); las fotos **se recortan por el centro**, sin campo de punto focal, y la guía de Raons dirá «lo importante, en el centro de la foto» (F12); el texto alternativo es el nativo del adjunto en la Mediateca (sin campo nuevo).
 
 | ID · superficie | Decisión · operaciones | Propietario · campo | Interfaz · consumidor | Reglas |
 | --- | --- | --- | --- | --- |
 | E01 · Cabecera y menús | acordado · editar enlaces | Menús nativos | Apariencia › Menús · nav y menú móvil | Logo y botones fijos en el tema |
-| E02 · Franjas destacadas | propuesto (A09) · activar, editar, máx. 2 | Opciones › Franges | Opcions globals · Home | Sin franja activa no se pinta nada |
-| E03 · Hero de la Home | propuesto (A08) · editar | Opciones › Home | Opcions globals · Home | Ilustración fija en el tema |
+| E02 · Franjas destacadas | acordado (A09) · activar, editar, máx. 2 | Opciones › Franges | Opcions globals · Home | Desktop: las activas; móvil: solo la primera. Sin franja activa no se pinta nada |
+| E03 · Hero de la Home | acordado (A08) · editar | Opciones › Home | Opcions globals · Home | Ilustración fija en el tema |
 | E04 · Què fem | acordado · editar, ordenar por `ordre`; 5 servicios | Servei | Serveis · Home | Texto del CTA y etiquetas fijos |
 | E05 · Proyectos y visor | acordado · crear, editar, borrar | Projecte | Projectes · visor, Home, Memòria | Campos opcionales vacíos no se pintan |
 | E06 · Trajectòria | acordado · editar 4 cifras | Opciones › Home | Opcions globals · Home | Cantidad fija: 4 |
 | E07 · Equip (Home) | acordado · crear, editar, ordenar | Persona (`tipus` = equip) | Transparència › Persones · Home, Transparència | Solo LinkedIn visible |
 | E08 · Formem part | acordado · añadir, quitar, reordenar | Opciones › Home › `xarxes` | Opcions globals · Home | Logos atenuados por CSS |
 | E09 · Contacto y pie | acordado · editar | Opciones › Contacte, Arxius | Opcions globals · pie, menú móvil | «raons.coop» fijo |
-| E10 · Hero de Transparència | propuesto (A08) · editar; línea de tiempo variable | Page Transparència | Editar página · Transparència | — |
+| E10 · Hero de Transparència | acordado (A08) · editar; línea de tiempo variable | Page Transparència | Editar página · Transparència | — |
 | E11 · Apartados e índice | acordado · crear, editar, ordenar | Apartat | Transparència › Apartats · índice, chips, anclas | `fons` de lista cerrada |
 | E12 · Subapartados y filas | acordado · crear, editar, ordenar; filas por arrastre | Subapartat | Transparència › Subapartats | Formas de lista cerrada |
 | E13 · Personas | acordado · igual que E07 | Persona | Transparència › Persones | — |
@@ -123,27 +125,19 @@ Actor: el equipo de Raons, con rol **Editor** de WordPress; Misha, administrador
 | E15 · Memorias | acordado · crear (duplicando), editar | Memòria | Transparència › Memòries | Bloques A y B obligatorios; Gràcies activable |
 | E16 · Artículos | acordado · crear, editar | Entrada nativa | Entradas · Artículo, franja, monogràfics | Solo los bloques de la lista |
 | E17 · Monogràfics | acordado · crear, editar, ordenar | Monogràfic | Monogràfics · listado y plantilla | Recursos máx. 8 |
-| E18 · Cabecera del listado | propuesto (A11) · editar | Opciones › Monogràfics | Opcions globals · `/monografics/` | — |
+| E18 · Cabecera del listado | acordado (A11) · editar | Opciones › Monogràfics | Opcions globals · `/monografics/` | — |
 | E19 · Páginas legales | acordado (N04) · editar texto | Page nativa | Páginas · plantilla sencilla | Párrafo, título y lista |
 | E20 · Fijo para Raons | acordado (D09) · no editable | Tema | — | Etiquetas de interfaz («Què oferim», «Projectes relacionats», «Copiar enllaç», «Compartir», «Totes les memòries», títulos de sección), colores, iconos, ilustración del hero |
-| E21 · Títulos y metadescripciones | propuesto (A03) · editar | Plugin SEO | Caja SEO de cada contenido | Plantillas por tipo en [seo-tecnico.md](seo-tecnico.md) |
+| E21 · Títulos y metadescripciones | acordado (A03) · editar | Rank Math | Caja SEO de cada contenido | Plantillas por tipo en [seo-tecnico.md](seo-tecnico.md) |
 
 Admin (Prompt §5.1): menú «Transparència» con Apartats, Subapartats, Persones, Memòries y Documents; el resto en su propio menú. Las opciones globales, con capacidad de Editor. Pruebas pendientes de la implementación: Editor cambia, guarda y ve el resultado; un campo vacío no deja hueco ni texto antiguo; Editor no accede a JetEngine, temas ni plugins.
 
-## Propuestas para validar (código provisional)
+## Decisiones de este modelo
 
-- A06 · Etiqueta del índice en Apartat: el índice del Figma usa textos cortos distintos del título («Qui en forma part» / «El nostre equip»). Punto abierto de la agencia.
-- A07 · «Sense capçalera» en Subapartat: en el Figma, Fonaments, Metodologia, Premis, Documentació y la primera tabla de Finances muestran las filas sin acordeón propio.
-- A08 · Textos sin dueño en el paquete: hero de la Home en opciones; hero de Transparència en su página.
-- A09 · Dos franjas a la vez: el desktop del Figma muestra la de Article y la de Monogràfic juntas (manda el Figma sobre «una franja con tipo»).
-- A10 · `valors` en los datos de la Memòria: números separados por comas para dibujar los segmentos del gráfico (p. ej. `52,38,27,14,9,12`); colores en el orden de los SVG del paquete.
-- A11 · Cabecera del listado de Monogràfics en opciones.
-- A12 · Enlace «Newsletter» en Contacte (destino `[pendiente]`).
-- A13 · Orden manual («Ordre» nativo) en Monogràfic y Document, y `ordre` en Grup de documents.
+Cerradas el 2026-12-15 en [decisiones.md](../00-proyecto/decisiones.md), con su motivo: A06 · Etiqueta del índice en Apartat · A07 · «Sense capçalera» en Subapartat · A08 · Heros en opciones (Home) y en su página (Transparència) · A09 · Dos franjas a la vez en desktop · A10 · `valors` en los datos de la Memòria · A11 · Cabecera del listado de Monogràfics en opciones · A13 · Orden manual en Monogràfic, Document y Grup de documents. **Abierta:** A12 · Destino de «Newsletter». Propuestas nuevas que tocan este modelo (A15 · Contexto del visor, A16 · «Què oferim» en dos columnas): [sistema.md](sistema.md) §9; ninguna añade campos.
 
 ## Pendientes
 
 - `fons`: los hex de Prompt §5.3 (`#fffdf8`, `#f7f5e9`, `#2a271e`) difieren en una unidad de [tokens.css](../00-proyecto/raons-figma-ia/tokens/tokens.css) (`--bg-surface`, `--bg-page`, `--bg-inverse`). Propuesta: usar los tokens (fosc sigue a `--bg-inverse` y al petróleo si se confirma). Lo cierra el contrato visual.
-- Punto focal de imágenes que cambian de proporción (Agencia «Imágenes»): sin campo en V1, se pregunta.
 - Títulos de los 3 proyectos de la Memòria, 6.º eje, subvenciones y demás relleno (Prompt §10).
 - Contenido a cargar: 3 proyectos y 1 artículo de la web actual (N02 · Solo lo de la maqueta).

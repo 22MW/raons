@@ -1,15 +1,14 @@
-> **Vigente · 2026-12-15 · No sustituye a nada.**
+> **Vigente · 2026-12-15 · Sustituye a la versión del 2026-12-15 (T1).** A01–A04 y A14 cerradas; A12 abierta; staging según N05.
 
 # SEO técnico y GEO — Raons (raons.coop)
 
-Solo SEO técnico y una primera versión de palabras clave para títulos, metadescripciones y URLs (D06 · SEO técnico y palabras clave desde el material). Los textos de la web no cambian (D09 · Diseño y textos tal cual). Fuentes: [planificacion-urls.csv](../02-estrategia/planificacion-urls.csv), [keywords.csv](../02-estrategia/keywords.csv), [inventario-urls.csv](../00-proyecto/auditoria-web-existente/inventario-urls.csv), [arquitectura-datos.md](arquitectura-datos.md) y [stack.md](stack.md). Lo marcado `A..` es propuesta **para validar**.
+Solo SEO técnico y una primera versión de palabras clave para títulos, metadescripciones y URLs (D06 · SEO técnico y palabras clave desde el material). Los textos de la web no cambian (D09 · Diseño y textos tal cual). Fuentes: [planificacion-urls.csv](../02-estrategia/planificacion-urls.csv), [keywords.csv](../02-estrategia/keywords.csv), [inventario-urls.csv](../00-proyecto/auditoria-web-existente/inventario-urls.csv), [arquitectura-datos.md](arquitectura-datos.md) y [stack.md](stack.md). Lo marcado `A..` está **decidido** en [decisiones.md](../00-proyecto/decisiones.md), salvo A12 (abierta).
 
 ## Enfoque técnico
 
-- Plugin SEO: **Rank Math gratuito** (A03 · Plugin SEO, para validar). Es el único responsable de `<title>`, metadescripción, canonical, Open Graph, schema JSON-LD, sitemap y `robots.txt`. El tema no imprime metadatos propios, para no duplicar.
-- Si Misha prefiere no usar plugin: el tema genera título y metadescripción desde los campos, JSON-LD propio y el sitemap nativo `/wp-sitemap.xml`. Las reglas de este documento valen igual.
+- Plugin SEO: **Rank Math gratuito** (A03 · Rank Math gratuito, decidido). Es el único responsable de `<title>`, metadescripción, canonical, Open Graph, schema JSON-LD, sitemap y `robots.txt`. El tema no imprime metadatos propios, para no duplicar.
 - Idioma: catalán, sin `hreflang` (una sola lengua, Paquete §1). El idioma del sitio ya es `ca` (diagnóstico): `language_attributes()` imprime `lang="ca"`; `og:locale` = `ca_ES`.
-- Staging: `noindex` mientras dure (ver [stack.md](stack.md)).
+- Staging: no indexable con «Disuadir a los motores de búsqueda» de WordPress, sin contraseña en Plesk (N05 · Staging no indexable). Se quita solo en producción.
 
 ## Títulos y metadescripciones por tipo de URL
 
@@ -28,7 +27,7 @@ Límites orientativos: título 50–60 caracteres, metadescripción 140–160, �
 
 Si `[Títol] · Raons Públiques` pasa de 60, se acorta el título SEO a mano en ese contenido, sin tocar el título visible.
 
-### Home: reparto de las palabras clave de prioridad 1 (para validar · A02)
+### Home: reparto de las palabras clave de prioridad 1 (A02 · Título y metadescripción de la Home, decidido)
 
 | Palabra clave | Dónde |
 | --- | --- |
@@ -76,13 +75,13 @@ Sin `BreadcrumbList`: el diseño no tiene migas visibles y no se añaden (D09). 
 
 ## GEO · política de bots de IA
 
-**Decisión:** `[pendiente]` (A14 · Bots de IA). Recomendación: **permitir** los rastreadores de búsqueda y de entrenamiento de IA. Motivo: la web es de transparencia y servicios públicos; que los asistentes citen a Raons ayuda al objetivo (contactos de administraciones). Antes de escribir `robots.txt` se comprueban los nombres vigentes de cada rastreador en sus fuentes oficiales.
+**Decisión:** se permiten los bots de buscadores y de IA, sin `llms.txt` (A14 · Bots permitidos, decidido). Motivo: la web es de transparencia y servicios públicos; que los asistentes citen a Raons ayuda al objetivo (contactos de administraciones). Antes de escribir `robots.txt` se comprueban los nombres vigentes de cada rastreador en sus fuentes oficiales.
 
-**`llms.txt`:** `no_aplica` (web pequeña, sin documentación extensa).
+**`llms.txt`:** no se hace (A14; web pequeña, sin documentación extensa).
 
 ## Sitemap
 
-- Origen: Rank Math, `/sitemap_index.xml` (sin plugin: `/wp-sitemap.xml`), enlazado desde `robots.txt`.
+- Origen: Rank Math, `/sitemap_index.xml`, enlazado desde `robots.txt`. El sitemap nativo de WordPress queda desactivado para no tener dos.
 - Incluye: Home, Transparència, entradas, proyectos, memorias y monogràfics (y su listado).
 - Excluye: legales, categorías, autores, adjuntos y tipos no públicos.
 
@@ -110,13 +109,20 @@ Reglas de implementación:
 - Riesgo aceptado con N02 · Solo lo de la maqueta: 339 URLs a la Home; los buscadores pueden tratarlas como «soft 404» y perder su valor. Alternativa no elegida: 410 o redirigir a temas afines.
 - Fuera del inventario: archivos subidos (`/wp-content/uploads/…`, PDF enlazados desde fuera) y feeds. `[pendiente]`: decidir si se copian los PDF con su misma ruta.
 
-### `/butlleti-electronic/` · pendiente
+### `/butlleti-electronic/` · A12 abierta
 
-Página actual con un formulario incrustado; el pie del Figma tiene un enlace «Newsletter» sin destino (A12). Opciones:
+**A12 · Destino de «Newsletter» sigue abierta**: se pregunta a Raons. Mientras tanto, el enlace «Newsletter» del pie no lleva a ningún sitio y la URL sigue `pendiente` en el inventario. Hechos que condicionan la respuesta:
 
-1. **Recomendada:** mantener la URL con la plantilla sencilla de las legales (como N04) y el contenido actual, y que «Newsletter» enlace ahí. Conserva la URL (D05) sin diseño nuevo. Inconveniente: un formulario de terceros dentro de la web (cookies y privacidad) cuando el paquete dice «sin formularios».
-2. «Newsletter» enlaza a la página del proveedor de la newsletter y `/butlleti-electronic/` redirige allí. Más limpio; depende de que exista esa página.
-3. Redirigir a `/` y quitar el destino de «Newsletter»: contradice el pie del Figma.
+- Hoy la página tiene un formulario de **Ninja Forms**. Eso choca con «Sin formularios» (Paquete §1) y la documentación de la agencia dice «sin formularios ni newsletter»; el pie del Figma sí tiene el enlace (manda el Figma).
+- La newsletter es una cuenta externa, no una parte de la web ([sistema.md](sistema.md) §1).
+
+Opciones:
+
+1. «Newsletter» enlaza a la página de alta del proveedor de la newsletter y `/butlleti-electronic/` redirige allí con 301. No mete formularios en la web; depende de que esa página exista.
+2. «Newsletter» enlaza a la cuenta donde Raons publica (LinkedIn u otra), y `/butlleti-electronic/` redirige a `/`.
+3. Mantener `/butlleti-electronic/` con el formulario actual en la plantilla de las legales. Conserva la URL (D05), pero añade un formulario y su plugin: va contra Paquete §1 y D09, y necesitaría decisión expresa.
+
+Recomendación: la 1, si Raons tiene ese proveedor; si no, la 2.
 
 ## Prerrequisitos (verificar, no rehacer)
 
@@ -126,7 +132,7 @@ Página actual con un formulario incrustado; el pie del Figma tiene un enlace «
 
 ## Pendiente para el Redactor
 
-- Metadescripciones escritas a mano de Transparència y legales, y revisión del título y la metadescripción de la Home (A02).
+- Metadescripciones escritas a mano de Transparència y legales. Las de la Home ya están decididas (A02).
 
 ## Riesgos
 
