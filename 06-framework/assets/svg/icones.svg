@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <!-- Raons · sprite de iconos. Vigente · 2026-12-15.
-       Dibujos sin cambios de los SVG aportados por Misha (temp/svg-nuevos/: right, up, close, download, in, mas, menos, logo).
+       Dibujos sin cambios de los SVG aportados por Misha (00-proyecto/raons-figma-ia/svg/iconos/: right, up, close, download, in, mas, menos, logo).
        Solo cambia el color: trazos y rellenos en currentColor para que lo ponga el framework.
        Se quitan los clipPath del tamaño exacto del viewBox (no recortaban nada). -->
 

@@ -59,7 +59,7 @@ Este brief no introduce decisiones. Si una fuente cambia, se regenera.
 - **Activos:**
   - Inter 400/500 (OFL).
   - Ilustraciones SVG y fotos del paquete (`00-proyecto/raons-figma-ia/`).
-  - Iconos de `temp/svg-nuevos`.
+  - Iconos de [`00-proyecto/raons-figma-ia/svg/iconos/`](../../00-proyecto/raons-figma-ia/svg/iconos/).
   - Fotos con `object-fit: cover`, sin encuadre manual (F12). La foto del visor nunca se deforma (F14).
 - **Restricciones:**
   - Solo los 20 colores de `tokens.css`.

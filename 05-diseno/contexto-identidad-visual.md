@@ -11,7 +11,7 @@
 | [PROMPT-agente-desarrollo.md](../00-proyecto/raons-figma-ia/PROMPT-agente-desarrollo.md) | Decisiones de Misha sobre el paquete | Completo |
 | [tokens.css](../00-proyecto/raons-figma-ia/tokens/tokens.css) | Derivado: extraído de las variables del Figma al montar el paquete | No es de la agencia. Espaciado entre letras en px por error (ver Conflictos) |
 | [svg/](../00-proyecto/raons-figma-ia/svg/) (16) y [imagenes/](../00-proyecto/raons-figma-ia/imagenes/) | Activos oficiales | Logos de «Formem part» en baja |
-| `temp/svg-nuevos/` (logo, flecha, flecha ↗, cerrar, descarga, LinkedIn, más, menos) | Activos oficiales aportados por Misha el 2026-12-15 | Revisados: sin scripts ni enlaces externos |
+| [`00-proyecto/raons-figma-ia/svg/iconos/`](../00-proyecto/raons-figma-ia/svg/iconos/) (logo, flecha, flecha ↗, cerrar, descarga, LinkedIn, más, menos) | Activos oficiales aportados por Misha el 2026-12-15 | Revisados: sin scripts ni enlaces externos |
 | Web actual [raons.coop](https://raons.coop/) | Identidad anterior | Solo se usa para contenido y URLs (N02–N04); no para el aspecto |
 
 ## Identidad obligatoria
@@ -24,7 +24,7 @@
 | Espaciado y radios | Escala 4 · 8 · 16 · 24 · 32 · 48 (en móvil también 12, 20, 28); radios 8, 12, 16, 32 y 999 | Agencia (Espaciado y radios) | Solo con tokens (R01). Espacio de sección de la agencia (F07) |
 | Rejilla | Desktop 1440: margen 48, 300 + 48 + 996, máximo 1344. Móvil 390: margen 20 | Agencia (Layout) | Tablet sin diseño (ver Ausentes) |
 | Ilustraciones | Las del paquete, sin redibujar | `svg/` | Faltan dos (ver Ausentes) |
-| Logo e iconos | Los SVG aportados por Misha | `temp/svg-nuevos/` | Color por el framework, sin tocar el dibujo |
+| Logo e iconos | Los SVG aportados por Misha | [`svg/iconos/`](../00-proyecto/raons-figma-ia/svg/iconos/) | Color por el framework, sin tocar el dibujo |
 | Fotos | Las del paquete; recorte por el centro | `imagenes/`, F12 · Fotos recortadas por el centro | Lo importante, en el centro de la foto |
 
 ## Material orientativo o prescindible
