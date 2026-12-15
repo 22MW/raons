@@ -21,7 +21,7 @@ Este documento solo añade lo propio de Claude Code. Si contradice una skill o u
 
 - **Quién lo hace:** código, maquetación y framework, el `desarrollador`; estructura, el `arquitecto`. El Jefe solo hace cambios literales (un texto, un enlace, un valor). Un hook pide permiso si el Jefe edita código.
 - **Roles conversacionales en la sesión principal:** Estratega, Creativo y Redactor. Antes de actuar como uno de ellos, carga su rol con `/lmb-recargar [rol]`. Necesitan diálogo, y los subagentes no lo tienen.
-- **Subagentes** (`.claude/agents/`): `arquitecto` y `desarrollador`. Al delegar, anuncia en cuál y por qué. Pásales las fuentes concretas, lo que falta, las restricciones y el resultado esperado.
+- **Subagentes** (`.claude/agents/`): `arquitecto` y `desarrollador`. Al delegar, anuncia en cuál y por qué. Pásales las fuentes concretas, la skill LMB que deben cargar (regla 15), lo que falta, las restricciones y el resultado esperado.
 - **Los subagentes no preguntan:** devuelven bloqueos. Preguntar al usuario es tarea de la sesión principal, antes o después de delegar.
 - **Roles retirados en el CORE:** el Maquetador ya no existe (framework, maquetas y presentación los hace el `desarrollador`) y el Copywriter se llama Redactor. Si un documento antiguo del proyecto los nombra, aplica esta equivalencia sin reescribirlo.
 
@@ -37,7 +37,7 @@ Si varias tareas seguidas son del mismo subagente y el contexto no ha cambiado, 
 
 - **Todo plan dice quién lo hace y con qué modelo y esfuerzo** (por defecto `22mw/modelos.json` y `00-proyecto/modelos.json`). **Antes de lanzar o continuar un subagente, se pregunta** con el formulario: quién, modelo y esfuerzo, con la opción de cambiarlos (regla 1). También dentro de «haz todo el plan»; un lanzamiento por pregunta. La primera vez, el formulario ofrece además cuánto vale el sí (permisos que duran, regla 1).
 - **Con permiso `subagentes` vigente o en modo sin parar** (`/lmb-sin-parar`), no se pregunta: se lanza con el modelo por defecto o el del plan y se dice en una línea. Los permisos vigentes salen en el recordatorio de cada mensaje.
-- El hook `.claude/hooks/modelo-subagente.py` bloquea `arquitecto` y `desarrollador` lanzados sin `model`.
+- El hook `.claude/hooks/modelo-subagente.py` bloquea `arquitecto` y `desarrollador` lanzados sin `model` o sin skill nombrada (o «sin skill: motivo»).
 
 ### Normas a la vista
 

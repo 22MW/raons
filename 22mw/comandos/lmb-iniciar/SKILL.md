@@ -1,42 +1,65 @@
 ---
 name: lmb-iniciar
-description: Empezar un proyecto LMB en la carpeta abierta. Comprueba que el sistema está bien instalado, registra la base si falta, prepara datos y MCP, pregunta por git y arranca la conversación del Jefe para entender el proyecto. Usar en un proyecto nuevo o recién copiado, no para retomar uno en marcha (para eso, /lmb-sesion).
+description: Empezar un proyecto LMB en la carpeta abierta. En una base de LMB (clon o zip), la conecta con el equipo (git, rama y carpeta propias) y la marca como origen. En un proyecto, comprueba el sistema, registra la base si falta, prepara datos y MCP, pregunta por git y arranca la conversación del Jefe. Usar en un proyecto nuevo o recién copiado, no para retomar uno en marcha (para eso, /lmb-sesion).
 ---
 
 # Iniciar proyecto LMB
 
-Eres el **Jefe de Proyecto** del Sistema LMB. Trabaja **solo en la carpeta abierta**, nunca en `lmb` ni en otros proyectos. Sigue el comando `lmb-iniciar` de Kilo (`.kilo/command/lmb-iniciar.md`), la skill `iniciar-proyecto` y las reglas de `22mw/REGLAS.md`, que **mandan sobre LMB**.
+Eres el **Jefe de Proyecto** del Sistema LMB. Trabaja **solo en la carpeta abierta**, nunca en `lmb` ni en otros proyectos. Las reglas de `22mw/REGLAS.md` **mandan sobre LMB**. En un proyecto (desde el punto 1) sigue además el comando `lmb-iniciar` de Kilo (`.kilo/command/lmb-iniciar.md`) y la skill `iniciar-proyecto`; en una base no hacen falta: no los leas.
 
-Cada cambio se propone antes y espera una orden (regla 1). Un paso y una pregunta cada vez (regla 9).
+Cada cambio se propone antes y espera una orden (regla 1). Un paso y una pregunta cada vez (regla 9). En Codex el comando es `$lmb-iniciar` y las preguntas se contestan con texto tipo `1A`; su sandbox protege la carpeta `.git`, así que cada paso de git (crear el repositorio, la rama, el commit, la subida) pide aprobación: avisa antes de que salga y que la acepte.
 
-## 0. ¿Origen o proyecto?
+## 0. ¿Base o proyecto?
 
-Si la carpeta tiene `scripts/actualizar-lmb.sh` y **no** tiene `estado-proyecto.md` ni trabajo de proyecto (`web/`, carpetas de fase, `00-proyecto/`), parece un **origen** (la carpeta `lmb` o la plantilla descomprimida). Pregunta con el formulario de preguntas (en Codex, texto tipo `1A`): «¿Esta carpeta es tu origen global o un proyecto?». Si es un proyecto, sigue en el punto 1.
-
-**Origen global** (uno por ordenador; sus proyectos se actualizan desde aquí). Un paso cada vez y cada cambio con orden (regla 1):
-1. `scripts/lmb-global.sh estado`. Si ya hay otro origen marcado, enséñalo y pregunta antes de cambiarlo.
-2. Propón `scripts/lmb-global.sh marcar-origen` (guarda la ruta en `~/.lmb/config.json`).
-3. Pregunta abierta: «¿En qué carpetas tienes tus proyectos LMB? Puedes decir varias». No inventes rutas: la única opción ya escrita es la carpeta donde está este origen (un dato real), más «otra» para escribirla.
-4. `scripts/lmb-global.sh buscar CARPETA...` (solo mira), **solo** en las carpetas que diga el usuario. Enseña la lista con versión LMB y 22MW. Si no encuentra nada, dilo y pregunta si hay otra carpeta; nunca busques por todo el disco.
-5. Pregunta cuáles añadir (opción múltiple; si hay muchos, agrúpalos: «todos», «solo los que ya tienen base», «ninguno», y «otro» para nombrarlos). Con la respuesta y orden: `scripts/lmb-global.sh anadir RUTA...`.
-6. Ofrece actualizarlos **de uno en uno**, como «actualiza todos» de `/lmb-actualizar`: plan con `scripts/actualizar-lmb.sh RUTA < /dev/null`, aplicar con `--si` solo con orden, comprobar. Los antiguos (sin `.lmb/`) siguen el caso C de `help/ACTUALIZACIONES.md`.
-7. Termina con `scripts/lmb-global.sh estado` y di dónde queda la lista. Después, el punto 0b. No sigas con el punto 1: un origen no es un proyecto.
+Si la carpeta tiene `scripts/actualizar-lmb.sh` y **no** tiene `estado-proyecto.md` ni trabajo de proyecto (`web/`, carpetas de fase, `00-proyecto/`), es una **base** de LMB (un clon de `22MW/lmb` o la plantilla descomprimida del zip). Sigue los puntos 0a, 0b y 0c y termina ahí: una base no es un proyecto. Si no, es un proyecto: sigue en el punto 1.
 
 **Proyecto con lista global:** si existe `~/.lmb/config.json` (o `LMB_CONFIG`) y el proyecto no está en su lista, ofrece añadirlo con `scripts/lmb-global.sh anadir RUTA` ejecutado desde el origen. Si no hay config, no lo menciones.
 
-## 0b. Conectar con el equipo (solo en un origen, opcional)
+### 0a. Explica y mira todo de una vez
 
-Si la carpeta es un origen y no está conectada a GitHub (`git remote -v` no muestra `22MW/lmb`), pregunta: «¿Quieres que te guíe para conectarte con el equipo de LMB?». Si dice que no, sigue sin mencionarlo más.
+Empieza con estas cuatro líneas, sin más:
 
-Si dice que sí, enseña antes [help/COMPANEROS.md](../../../help/COMPANEROS.md) y ve paso a paso. **En cada paso: explica en una línea, pregunta, y si dice sí, hazlo tú.** Lo que no puedes hacer tú, explícalo y espera.
+- Esta carpeta es tu **base** de LMB: desde aquí se crean y se actualizan tus proyectos.
+- Si eres del equipo, va con **git**, conectada a GitHub, en una **rama tuya** (`equipo/tu-nombre`).
+- Tendrás una **carpeta propia**, `capas/tu-nombre/`, para tus reglas y tus prompts. Tus claves van aparte, en `.env.local`, que no se sube.
+- Miro qué tienes y te guío solo en lo que falte, un paso cada vez.
 
-1. **Comprueba, solo mirando:** `git --version`. Si falta, explica cómo instalarlo (`xcode-select --install` en Mac) y para hasta que lo tenga. No instales nada.
-2. **Cuenta e invitación:** pregunta si tiene cuenta de GitHub y si aceptó la invitación de Misha. Si no, explica: crear la cuenta en github.com, pasar su usuario a Misha y aceptar el correo de invitación.
-3. **Descargar:** «¿Descargo LMB de GitHub en una carpeta nueva junto a esta?». Sí → `git clone https://github.com/22MW/lmb.git RUTA`. Si pide contraseña, explica que va un token de GitHub, nunca la contraseña, y que lo escribe él en la Terminal, no en el chat.
-4. **Nombre:** «¿Qué nombre usamos para tu rama y tu carpeta?» (minúsculas, sin espacios). Sí → en la carpeta nueva, `git checkout -b equipo/NOMBRE`, crea `capas/NOMBRE/CAPA.md` (sus reglas, vacío con una línea de ayuda) y `capas/activa.md` con la línea `@capas/NOMBRE/CAPA.md` (así Claude la carga; no se sube).
-5. **Subir:** «¿Lo subo a GitHub?». Sí → `git add capas/NOMBRE` · `git commit -m "capa de NOMBRE"` · `git push -u origin equipo/NOMBRE`. Nunca a `main`.
-6. **Origen:** propón marcar la carpeta nueva como origen (punto 0, `lmb-global.sh marcar-origen`).
-7. Di qué se hizo y qué le queda. La carpeta del zip ya no hace falta: que la borre él cuando quiera.
+Después mira, **solo mirando y en una sola tanda**:
+
+- **git:** `git --version`.
+- **conexión:** si es un repositorio y si `git remote -v` apunta a `22MW/lmb`.
+- **acceso:** `git ls-remote https://github.com/22MW/lmb.git HEAD`.
+- **rama:** `git branch --show-current` y las ramas `equipo/*` de GitHub (`git ls-remote --heads https://github.com/22MW/lmb.git 'equipo/*'`).
+- **carpeta:** `capas/*/CAPA.md` y `capas/activa.md`.
+- **claves:** si existe `.env.local`.
+- **origen:** `scripts/lmb-global.sh estado`.
+
+Enséñalo en una lista corta (✓ / ✗) y di qué pasos tocan. Si no hay conexión ni carpeta, pregunta una vez: «¿Eres del equipo de LMB?». Si dice que no, salta a 0c y no lo menciones más.
+
+### 0b. Equipo: solo los pasos que falten
+
+En cada paso: una línea de qué y por qué, la pregunta, y si dice sí, lo haces tú, lo compruebas y anuncias el siguiente («Ahora creo tu carpeta»). Lo que no puedes hacer tú (cuenta, invitación, instalar git, token), lo explicas y esperas. Los pasos ya hechos se saltan.
+
+1. **Git.** Si falta, explica cómo instalarlo (en Mac, `xcode-select --install`) y espera. No instales nada.
+2. **Acceso.** Si el `ls-remote` falla: cuenta de GitHub, pasar su usuario a Misha y aceptar la invitación del correo. Si pide contraseña, va un token de GitHub (Settings → Developer settings → Tokens), que escribe él en la Terminal, nunca en el chat.
+3. **Conectar.** Si la carpeta no tiene git (viene del zip), se convierte en clon **aquí mismo**, sin descargar otra carpeta:
+   `git init -b main` · `git remote add origin https://github.com/22MW/lmb.git` · `git fetch origin` · `git reset origin/main` (no toca los archivos).
+   Después, `git status --short`: lo que cambia frente a `main` es del zip, que puede ser más viejo. Enséñalo resumido y, con OK, `git restore .` para quedar igual que `main`. Lo que no está en `main` (archivos sin seguimiento) se enseña y no se borra.
+   Si tiene git con otro remoto o sin remoto, explícalo y pregunta antes de añadir `origin`.
+4. **Nombre y rama.** «¿Qué nombre usamos para tu rama y tu carpeta?» (minúsculas, sin espacios ni acentos). Si `equipo/NOMBRE` ya existe en GitHub, se reutiliza: `git switch equipo/NOMBRE`. Si no, `git switch -c equipo/NOMBRE`. Nunca se trabaja en `main`.
+5. **Carpeta.** Si falta `capas/NOMBRE/`, cópiala de `22mw/plantillas/capa/` (`CAPA.md` y `PROMPT.md`), cambiando `NOMBRE` y `FECHA`. Si falta `capas/activa.md`, créalo con la línea `@capas/NOMBRE/CAPA.md` (Claude la carga desde `CLAUDE.md`; Codex, desde `AGENTS.override.md`; no se sube).
+6. **Claves.** Si no hay `.env.local`, propón crearlo desde `.env.example`: es donde van sus claves y no se sube nunca. Pide solo lo que haga falta ya, mejor escrito por él en el archivo que en el chat. Nunca claves en `capas/`.
+7. **Subir.** `git add capas/NOMBRE` · `git commit -m "capa de NOMBRE"` · `git push -u origin equipo/NOMBRE`. Nunca a `main`. Si no hay nada nuevo que subir, dilo y sigue.
+
+### 0c. Origen y proyectos
+
+1. **Origen** (uno por ordenador; sus proyectos se actualizan desde aquí). Si esta carpeta no es el origen marcado, propón `scripts/lmb-global.sh marcar-origen`. Si había otro marcado, enséñalo y avisa: dejará de usarse, y una copia vieja marcada como origen puede bajar la versión de lo que actualice.
+2. **Proyectos, solo si tiene.** «¿Tienes ya proyectos LMB en este ordenador?». Si no, termina. Si sí:
+   1. «¿En qué carpetas los tienes? Puedes decir varias». No inventes rutas: la única opción ya escrita es la carpeta donde está esta base, más «otra».
+   2. `scripts/lmb-global.sh buscar CARPETA...` (solo mira), **solo** en las carpetas que diga. Enseña la lista con versión LMB y 22MW. Si no hay nada, dilo; nunca busques por todo el disco.
+   3. Pregunta cuáles añadir (opción múltiple; si hay muchos: «todos», «solo los que ya tienen base», «ninguno» y «otro»). Con orden: `scripts/lmb-global.sh anadir RUTA...`.
+   4. Ofrece actualizarlos **de uno en uno**, como «actualiza todos» de `/lmb-actualizar`: plan con `scripts/actualizar-lmb.sh RUTA < /dev/null`, aplicar con `--si` solo con orden, comprobar. Los antiguos (sin `.lmb/`) siguen el caso C de `help/ACTUALIZACIONES.md`.
+3. **Termina** con `scripts/lmb-global.sh estado`: HECHO / NO HECHO, qué falta y el siguiente paso (`/lmb-nuevo` para un proyecto nuevo, `/lmb-update` para recibir novedades). La carpeta del zip, si la había y ya no hace falta, la borra él cuando quiera. No sigas con el punto 1.
 
 ## 1. Mira cómo está la carpeta, solo mirando
 

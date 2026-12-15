@@ -18,7 +18,7 @@ Se ejecuta siempre desde la carpeta `lmb`, o desde las tareas del workspace de V
 | Pieza | En un proyecto | Con `--core-kilo` |
 |---|---|---|
 | CORE: `sistema-lmb/`, `.kilo/`, `vendor/design-skills/`, `tools/`, `guia/`, `AGENTS.md`, `kilo.example.jsonc`, `MANIFIESTO-PAQUETE.json` | Sí (ver «El CORE en un proyecto») | Sí |
-| Capa Claude: `CLAUDE.md`, `.claude/agents/`, `.claude/hooks/`, `.claude/settings.json` | Sí | No |
+| Capa Claude: `CLAUDE.md`, `.claude/agents/`, `.claude/hooks/`, `.claude/settings.json` (fusionado con el del proyecto) | Sí | No |
 | Capa Codex: `AGENTS.override.md`, `.codex/agents/` | Sí | No |
 | Datos: `.env.example`, `.mcp.example.json`, `scripts/` | Sí | No |
 | Capa personal: `22mw/` y manuales `help/` | Sí | No |
@@ -40,6 +40,17 @@ Dentro de esas carpetas, quita los archivos que la versión nueva ya no trae (po
 La capa (Claude, Codex, datos, `help/`) se copia siempre con `rsync`. Las huellas necesitan Node 22 o posterior: sin Node, un proyecto sin base se copia igualmente pero queda sin registrar, y uno con base no se actualiza. Con `--core-kilo`, antes de copiar se comprueba que el paquete coincide con su manifiesto.
 
 Los casos completos (versión nueva, proyecto ya migrado, proyecto antiguo) están en `help/ACTUALIZACIONES.md`.
+
+## Protecciones: se para sin tocar nada
+
+- **Destino que es una base LMB, no un proyecto.** Es una base el origen marcado en `~/.lmb/config.json` o un clon del repositorio `lmb` en la rama `main` o `equipo/NOMBRE`. Un proyecto lleva su propia rama (`proyecto/NOMBRE`) o su propio repositorio. Una base se actualiza con `/lmb-update`. `lmb-global.sh anadir` y `registrar` aplican el mismo criterio (`lmb-global.sh es-base RUTA` lo comprueba). Una base sin git que no esté marcada como origen (por ejemplo, un zip descomprimido) no se puede distinguir de un proyecto.
+- **Destino con la capa 22MW más nueva que el origen** (`22mw/VERSION`): se pararía bajando de versión. Si el destino no tiene versión legible, sigue como siempre.
+
+## `.claude/settings.json`: se fusiona, no se pisa
+
+Queda como el de `lmb` (hooks y permisos del sistema) más lo que el proyecto tenía y `lmb` no: las entradas de `permissions` (`allow`, `deny`, `ask`, `additionalDirectories`, sin duplicados) y las claves de primer nivel propias. Si hay conflicto en una misma clave, gana `lmb`. El plan indica cuántas entradas propias se conservan. Si el JSON del proyecto no se puede leer, avisa y usa el de `lmb` (el original queda en la copia de seguridad). Hace falta `python3`.
+
+---
 
 ## Qué NO toca nunca
 

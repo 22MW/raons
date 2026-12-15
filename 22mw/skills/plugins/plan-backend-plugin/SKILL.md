@@ -66,7 +66,6 @@ Definir siempre:
 - Carga de contenido: sin recargar siempre que se pueda ([punto 7](../22mw-back/22mw-framework-kit/README.md#7-ajax-todo-lo-que-se-pueda-sin-recargar)).
 - Día y noche: lo hace el kit, con el botón de la cabecera y la elección recordada en el navegador; con qué modo se abre se elige con `theme` en `setup()` ([punto 10](../22mw-back/22mw-framework-kit/README.md#10-modo-día-y-modo-noche)).
 - Componentes: header, menú, cards, formularios, switches, botones, avisos, editores.
-- Densidad visual: compacta, estándar o amplia.
 - Fallback si falla JS/AJAX.
 
 ---

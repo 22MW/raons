@@ -10,8 +10,9 @@
 #   scripts/lmb-global.sh lista                  una ruta por línea
 #
 # Archivo: ~/.lmb/config.json (otra ruta con la variable LMB_CONFIG).
-# Interno: es-origen (código 0 si el origen marcado es este lmb) y registrar RUTA
-# (añade el proyecto solo si el origen marcado es este lmb; lo usa actualizar-lmb.sh).
+# Interno: es-origen (código 0 si el origen marcado es este lmb), es-base RUTA (código 0 y el motivo
+# si la carpeta es una base LMB y no un proyecto) y registrar RUTA (añade el proyecto solo si el
+# origen marcado es este lmb y la carpeta no es una base; lo usa actualizar-lmb.sh).
 set -euo pipefail
 
 LMB="$(cd "$(dirname "$0")/.." && pwd)"
@@ -22,7 +23,7 @@ CMD="$1"; shift
 case "$CMD" in -h|--help) sed -n '2,12p' "$0"; exit 0 ;; esac
 
 exec python3 - "$LMB" "$CONFIG" "$CMD" "$@" <<'PY'
-import json, os, sys
+import json, os, re, subprocess, sys
 
 lmb, config, cmd, args = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
 SALTAR = {"node_modules", "app", ".git", "wp-content", "vendor", ".lmb-backups"}
@@ -65,6 +66,26 @@ def version_22(p):
             return f.read().strip() or "-"
     except Exception:
         return "-"
+
+def git(p, *a):
+    try:
+        r = subprocess.run(["git", "-C", p] + list(a), capture_output=True, text=True, timeout=15)
+        return r.stdout.strip() if r.returncode == 0 else ""
+    except Exception:
+        return ""
+
+def es_base(p, d):
+    """Motivo (texto) si la carpeta es una base LMB y no un proyecto; None si es un proyecto.
+    Base = el origen marcado, o un clon del repositorio «lmb» en la rama main o equipo/NOMBRE.
+    Un proyecto nacido de un clon lleva su propia rama (proyecto/NOMBRE) o su propio repositorio."""
+    r = absoluta(p)
+    if d and d.get("origen") and absoluta(d["origen"]) == r:
+        return "es el origen marcado en %s" % config
+    remoto = git(r, "config", "--get", "remote.origin.url")
+    rama = git(r, "symbolic-ref", "--short", "-q", "HEAD")
+    if re.search(r"[:/]lmb(\.git)?/*$", remoto, re.I) and (rama == "main" or rama.startswith("equipo/")):
+        return "es un clon del repositorio lmb en la rama %s" % rama
+    return None
 
 def es_este(d):
     return bool(d) and d.get("origen") and absoluta(d["origen"]) == lmb
@@ -154,8 +175,9 @@ elif cmd in ("anadir", "quitar"):
         if cmd == "anadir":
             if not os.path.isdir(r) or not es_lmb(r):
                 print("OMITIDO (no es un proyecto LMB): %s" % a); continue
-            if d.get("origen") and r == absoluta(d["origen"]):
-                print("OMITIDO (es el propio origen): %s" % a); continue
+            motivo = es_base(r, d)
+            if motivo:
+                print("OMITIDO (es una base LMB, no un proyecto: %s): %s" % (motivo, a)); continue
             if r in {absoluta(p) for p in d["proyectos"]}:
                 print("Ya estaba: %s" % r); continue
             d["proyectos"].append(r); print("Añadido: %s" % r)
@@ -174,11 +196,19 @@ elif cmd == "lista":
 elif cmd == "es-origen":
     sys.exit(0 if es_este(d) else 1)
 
+elif cmd == "es-base":
+    if not args:
+        sys.exit("ERROR: indica la carpeta.")
+    motivo = es_base(args[0], d)
+    if motivo:
+        print(motivo); sys.exit(0)
+    sys.exit(1)
+
 elif cmd == "registrar":
     if not args or not es_este(d):
         sys.exit(0)
     r = absoluta(args[0])
-    if r == lmb or not es_lmb(r) or r in {absoluta(p) for p in d["proyectos"]}:
+    if r == lmb or not es_lmb(r) or es_base(r, d) or r in {absoluta(p) for p in d["proyectos"]}:
         sys.exit(0)
     d["proyectos"].append(r); guardar(d)
     print("Proyecto añadido a la lista global (%s): %s" % (config, r))

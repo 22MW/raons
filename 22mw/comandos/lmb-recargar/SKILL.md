@@ -23,6 +23,10 @@ Roles válidos: `estratega`, `creativo`, `redactor`, `arquitecto`, `desarrollado
 - Los subagentes (`arquitecto`, `desarrollador` lanzados con `Agent`) no se recargan así: reciben su rol al arrancar.
 - Si el rol no está en la lista, dilo y no leas nada más.
 
+## 2b. La skill de la tarea en curso
+
+Si hay una tarea en marcha, mira qué skill LMB la cubre (regla 15). Si ya estaba cargada, vuelve a cargarla con `Skill`; si no se cargó, cárgala ahora y di qué pasos suyos faltan por hacer.
+
 ## 3. Responde en una línea
 
-Qué se ha recargado (por ejemplo: «Recargado: Jefe, reglas 22MW y AGENTS.md»; con rol, añade «y el rol de redactor»), y vuelve a lo que se estaba haciendo.
+Qué se ha recargado (por ejemplo: «Recargado: Jefe, reglas 22MW y AGENTS.md»; con rol, añade «y el rol de redactor»; con tarea en curso, «y la skill X»), y vuelve a lo que se estaba haciendo.

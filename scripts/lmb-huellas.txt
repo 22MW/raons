@@ -6,6 +6,7 @@
 04467f187b7511aba52cedd9a5ecef36db137199	help/MIGRACION.md
 045225e6885266d4c9d612b63a8dc6f427421482	.claude/agents/desarrollador.md
 0576d1d85572f64d28d4611715e5b9c869582c24	22mw/skills/general/screen-doc/references/capturas.md
+05ad55d93023249fab3cb12098fd7074acee4446	22mw/plantillas/capa/CAPA.md
 06843db7d2542184da54a4169f92854943c80cad	22mw/skills/general/screen-doc/scripts/docs-web.py
 07e93e4c6f535fa6ce1660aa3c19dee4be967a60	22mw/comandos/lmb-iniciar/SKILL.md
 07f559fc76ffddeb1c5879958ec5abc64b518095	scripts/actualizar-lmb.sh
@@ -20,6 +21,7 @@
 0d1ac867251be593267b2213c9f8a066174faf78	opcionales/rules/por-comparar/globales.md
 0d77ff2a8dd1079ec86bd0dfce6486ac8348c563	.claude/hooks/guardian-deploy.py
 0fc1685fc61fd1441d6ece6ac21f382560d7e714	22mw/skills/plugins/gestionar-memoria/references/tecnico-hooks.md
+10449de970c5fb8e3d392c47ab8647f39f60a853	scripts/README-actualizar-lmb.md
 104e520515045ad8b9c46a93f8aab4d3c12de902	.codex/rules/validacion-deploy.md
 10ee79967e60f1e5100839b01f84c36cbe5a16c1	22mw/guia/explicaciones.tsv
 11ed6cf864603ddbc8629c89ad249d8788f2bf85	22mw/skills/plugins/precheck-plugin/SKILL.md
@@ -56,6 +58,7 @@
 2b48dc4abe31465599fe68e7c84424ea9c5f50b8	scripts/lmb-guia.py
 2d2e76471275bbeb95235b105e0ee0ece38de91d	22mw/guia/plantilla.html
 2e0e38c63a62a412640833b517f8f2a46418cd27	22mw/VERSION
+2e142e96c7f9a463561ac532ad24b282d21bde52	help/MIGRACION.md
 2f573c4e8fe284825fdcf6245940106474524e6d	22mw/REGLAS.md
 2fa8551a9221f9fa7e701164ccc5dc63bdf5bbbc	.codex/agents/arquitecto.toml
 302b6c9ee7022fdc481d9215f170ece22a990f6c	.claude/rules/validaciones.md
@@ -97,6 +100,7 @@
 46b818af6cf8e05dae342d20b26572fc6e402050	22mw/comandos/lmb-prompt/SKILL.md
 472be3f8813d74d6a6c414804ed8153028d3bb0f	help/MIGRACION.md
 48b098dd26b79f9299d453da3f0821b96a831fdc	22mw/skills/general/screen-doc/references/wordpress.md
+48eddd90c580bf7857a606c5667a1f0483fcfa0a	help/COMPANEROS.md
 499aae011ef2be09ab45abd82136a88d06e3878f	.claude/hooks/guardian-deploy.py
 49bf76193e9da3e122ff2171d3f1b42d0d3b4e9a	22mw/guia/plantilla.html
 4af7e40ead5d95c717ce5b2c8ab1c5ad8019d1d6	22mw/skills/crocoblocks/crocoblocks-theme-builder-specialist/SKILL.md
@@ -116,6 +120,8 @@
 5625e59da8873d8077c1fb0feb605078b34b640e	22mw/VERSION
 56eacaccc52385b2006cf59b7df20e77887673ea	opcionales/prompts/migrar-web-existente.md
 56f03821ea1b56d37ec04639a91239c374f792d3	help/INSTALAR.md
+571d1e274b14d9ff09622a9bc034792d798a51d7	22mw/comandos/lmb-sin-parar/SKILL.md
+57b664253152ef60cfee8e0476ce766732f74495	22mw/REGLAS.md
 5818db3577ab14f5ec364925291ccd05cc197206	help/PLUGINS.md
 593c9bd1ca65ce8b444c23d185602835c614542c	.claude/agents/desarrollador.md
 594b25a96515c722c9ce6a68ff1ae641c762761b	22mw/guia/index.html
@@ -130,6 +136,7 @@
 5dc66e3831b96dec8e0fe0a5bad7b6cd4efa976c	.claude/agents/maquetador.md
 5f0f65f30c8fe10505f2ecdc04da52497bd005f9	.codex/agents/desarrollador.toml
 5f55b2114df6258f2320d081ca19219b486a5cc4	22mw/guia/index.html
+5fb5a6b4f547c3e89a6b8561ff25b1ad3104bdc6	22mw/VERSION
 5fd885e5abe46e5b90908e10a853b0913bc1323c	opcionales/prompts/conectar-espacio.md
 604e3324794ddfb4660b3e585d2cb24baa0b8192	22mw/guia/explicaciones.tsv
 60e21ac22f2d498a13b09915843a92576efd9ed1	22mw/skills/plugins/22mw-back/22mw-framework-kit/example/icon-file-example.svg
@@ -165,6 +172,7 @@
 737746b36802f91e7ce1c401800ca9c126a46b7b	.claude/agents/arquitecto.md
 7492aed14d9d417e1ff68693135fbc2e0549e184	22mw/comandos/lmb-sin-parar/SKILL.md
 76a40245705f1a75e859e1233c96e6e3109c1ce7	22mw/skills/plugins/gestionar-memoria/references/visual.html
+770a59fdbbdb0745286166971bc7a189f7e2399e	.codex/agents/desarrollador.toml
 774034ab9fcb8814f09bc4989e4bd06b0a746346	scripts/lmb-guia.py
 778fcc4a8af5adc85cbbee533bf697acdfea56e9	22mw/README.md
 7790b2fdf95a65ff233dba1efa5d72ceb2cba153	22mw/skills/crocoblocks/crocoblocks-responsive-qa/SKILL.md
@@ -176,6 +184,7 @@
 7c9f4401ef9d1266fcf92bc537b7acd999ab09ed	.claude/hooks/punto-control.py
 7cc1abbf39c4876b9402c4d976371958b22bca53	scripts/lmb-global.sh
 7e32cd56983e65ffbfcfeb39146e7ee67e986e10	22mw/VERSION
+7e485ea26cdd1aa0dc29a5b9dee71c4820b002df	22mw/skills/plugins/plan-backend-plugin/SKILL.md
 7e4c11ab8d449a686cd7d23650520ed12880c1fb	22mw/skills/plugins/diagnosticar-bug/SKILL.md
 7e9e7248ec05be3001dfe0d802e3faefceb78cd3	opcionales/rules/rol-jefe-proyecto.md
 809bdcb851dffb9d3e91db6a133ebe3d8026c994	22mw/VERSION
@@ -198,13 +207,19 @@
 8bc751ff27094451ad3e195ed8b2b766b702d175	22mw/guia/index.html
 8c3dfe75334a83c706f765e4eafcc6410cdddbca	22mw/skills/plugins/auditar-plugin/SKILL.md
 8ca0a24796c0c71be087ab2d202b43a3e9b18da0	.claude/agents/arquitecto.md
+8cbf063d00d2c62c0703bf51e67a36817e4bbee9	.codex/agents/arquitecto.toml
 8cfae42e4c117bffe5e823ba4555d90840542d0c	22mw/hooks/recordatorio.sh
 8d2bdf6e30cf41c3f7a7f12a618c6bb31e28460a	22mw/comandos/lmb-actualizar/SKILL.md
 8dbba0559bff9d3017ffcbeaa3574ac2fc4386e9	22mw/skills/plugins/22mw-back/22mw-framework-kit/fonts/afacad-latin.woff2
 8e05908ec026955fd964142dc23cb4f1e065df0d	.claude/hooks/guardian-deploy.py
 8fa6931f4a24eb25e9518d751cd3163365dbc84f	22mw/guia/index.html
+8fb0b735c1ae09e082a3e99f77b07bdcfb015a8c	help/MIGRACION.md
 8fce5da84084902ab4d7c21f9adb60046de97ef0	.codex/agents/arquitecto.toml
+91e5e082319060280d6b66652e59023c0e94fb2a	scripts/lmb-global.sh
+928c0ae98932acdf2e46f55b82ce47a0190349ff	22mw/guia/index.html
 92a2207abe159b1cea38be8eb18c6f9f79babd65	scripts/actualizar-lmb.sh
+9308af672d2a2c54da4e1178a4342fdac64cfe40	help/INSTALAR.md
+930c75d3730d2989f81208011b33832eaef5039c	scripts/actualizar-lmb.sh
 9459d4ba2a0d3cc475f89ed03a13a1517c04798e	22mw/VERSION
 9583afdc94ebdbe9066ff6aa7044df57a29b764f	.claude/hooks/git-orden.py
 95a270e373ad49eb23ff3d94cca355d5c7d4185d	.claude/rules/desarrollo-local.md
@@ -214,6 +229,8 @@
 9c2b8ad829ec715b75c54cc86d270aa8f421ca0f	scripts/lmb-skills.sh
 9c8261a106ced21fae07f171266d4a4a6aa28c33	22mw/comandos/lmb-iniciar/SKILL.md
 9c9c082647b64110ba77e12f463668804173e0bb	22mw/skills/plugins/22mw-back/22mw-framework-kit/fonts/fredoka-latin.woff2
+9cf0fc4c7b9213e6e28543231ba0c35527f6acb6	22mw/hooks/recordatorio.sh
+9d277daccf9f38e640660e21bc2aae37df58bac9	22mw/comandos/lmb-update/SKILL.md
 9d999bb19bfca97eab8ef904cfe5dd319d3e5c7b	22mw/comandos/lmb-skill-nueva/SKILL.md
 9df1e9b91e613c16a39d12361ca35d65b4560c2c	help/ACTUALIZACIONES.md
 9e7a3f60fef6daf6f0d37da8b5f0555a0f4566c0	22mw/guia/index.html
@@ -228,6 +245,8 @@ a879ad22c8862cd7a68a165a6284f629f7fdc07f	22mw/guia/plantilla.html
 a889b141947694aef3fe32362932e14d243cd779	22mw/skills/plugins/gestionar-memoria/references/decisiones.md
 a945bebc957f7c0fd5218a877c0137e347e69baf	22mw/comandos/lmb-migrar/SKILL.md
 aa67e06ff668c1b72267dcdca5dea16ad1134e7c	22mw/guia/index.html
+ab8a3480da91c84034d4a9f58252d9f23a1b9deb	22mw/guia/explicaciones.tsv
+ac1aeef49f76c9d8cc04776ce2d863ec4efe69a0	.claude/agents/arquitecto.md
 adc97d8e221320f57ec2a4fd5281b35069c37130	22mw/VERSION
 add366713f7af5df67c5e374899e027409866295	22mw/guia/explicaciones.tsv
 ae96fb9d9939605369dc216dd8835765cce76065	22mw/skills/plugins/gestionar-memoria/references/contexto-activo.md
@@ -254,8 +273,11 @@ b5f7c0f55460f24b7449eff8708c6572fdb264fb	22mw/skills/plugins/22mw-back/22mw-fram
 b7f986c474a8391156f261e0fedddacf8a1889bb	.codex/agents/maquetador.toml
 b92e12c50919daa5dc01438041134a8a8453a5ca	22mw/guia/prompts.md
 ba95368e21cef7727267289ecac981ca1a94e011	22mw/skills/plugins/22mw-back/22mw-framework-kit/example/logo-example-night.svg
+bbefdc3dc4fa020d250bb0232223e62d8c705681	22mw/guia/index.html
 bc40281396aacb187991dce2d3b0744959ff43c5	help/ACTUALIZACIONES.md
+bc4493477aed151f07aafa2ce2b3a3679e4e6de8	22mw/VERSION
 bc48f03f6e828f3bc323cf3c3cab725da507f39f	22mw/comandos/lmb-iniciar/SKILL.md
+bcbbd85449b36f8f8a19be8f1868977a48480bd2	.claude/agents/desarrollador.md
 bd3d2c85ef24c594b4d9111de6174bdd0aaa344e	22mw/guia/plantilla.html
 bd5723acd73a763d18dcde9571baab307ae8233a	22mw/skills/plugins/22mw-back/22mw-framework-kit/example/example.css
 be71e45d44acb34d366b4ba3fcbac4d67f592ff4	opcionales/rules/por-comparar/validaciones.md
@@ -266,6 +288,7 @@ c044b1a3269eb712509c550de8b5a4afb3b1ea0f	22mw/VERSION
 c068b2447cc22327bcac3f4884de3b32025c5bb2	22mw/VERSION
 c1b35279c6fb51d4e9053af7674e599c611c7888	scripts/lmb-env.py
 c239c60cba28a79a295acb60a122b8c46eb57271	22mw/VERSION
+c37db1c4907e2ed2f9c3ee69a022d30826ed383b	22mw/README.md
 c3b3ec92d489059c043bd0509aab0b7a58d3c805	help/MIGRACION.md
 c5e3046b2f9529d8076f8e606ee09f228413ff52	.claude/hooks/rol-subagente.py
 c71b587308f32c84cbbad485659d5b62d4a7fd61	scripts/lmb-base.mjs
@@ -334,7 +357,10 @@ f1a6ecf79807702a3131039b79b071f6d728b341	scripts/README-actualizar-lmb.md
 f2ada0f20a2618d63e513f696aa0d5f61874b485	22mw/README.md
 f2ca30061d9f9a957f8221b996717533e60e73be	opcionales/rules/flujo-trabajo.md
 f2d73bdee35a1c95228d9ac33d480362703ef76c	.claude/rules/globales.md
+f33e47405013bb4295e3c93cc66d0623ed476804	.claude/hooks/modelo-subagente.py
 f4e76389826331578966b15862d323576eddeb2d	22mw/hooks/recordatorio.sh
+f593ca05be9e474f9c250b1382656c2eb06aef2e	22mw/plantillas/capa/PROMPT.md
+f68129eafb6beaf2863f4252b0ca770971a1fb50	22mw/comandos/lmb-recargar/SKILL.md
 f768b222fa566a989a545c3afcdb01fed0d6da95	22mw/skills/crocoblocks/crocoblocks-component-builder-specialist/SKILL.md
 f768b222fa566a989a545c3afcdb01fed0d6da95	opcionales/skills/crocoblocks/crocoblocks-component-builder-specialist/SKILL.md
 f7f95870317d1c50bbef184ec31e2a7ee8b54349	22mw/comandos/lmb-iniciar/SKILL.md
@@ -351,4 +377,5 @@ fb700751b3dee009b7b04425c79eefb5491fec12	22mw/REGLAS.md
 fb7e8966c9bff95a54874fb52d0e165383f1bf82	22mw/skills/crocoblocks/crocoblocks-design-system-architect/SKILL.md
 fb7e8966c9bff95a54874fb52d0e165383f1bf82	opcionales/skills/crocoblocks/crocoblocks-design-system-architect/SKILL.md
 fbe38f5ca6b65c7b304352fb2f752c7c9c03cd72	.claude/agents/desarrollador.md
+fd59560a6c747f2392fa38cf061e2830be3cb4a8	22mw/comandos/lmb-iniciar/SKILL.md
 fff39d71742776daec17822f72ea77967b12ce5a	22mw/guia/explicaciones.tsv

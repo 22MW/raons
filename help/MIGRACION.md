@@ -22,7 +22,7 @@ CLAUDE.md                 capa Claude                      ┐
 .claude/agents/           arquitecto, desarrollador
 .claude/skills/           accesos a skills y comandos (*)  │ Claude
 .claude/hooks/guardian-deploy.py                           │
-.claude/hooks/modelo-subagente.py   modelo al delegar      │
+.claude/hooks/modelo-subagente.py   modelo y skill al delegar │
 .claude/hooks/punto-control.py      aviso de punto de control │
 .claude/hooks/sin_parar.py          permisos que duran y sin parar │
 .claude/settings.json     protección del CORE + hooks      │
@@ -36,6 +36,7 @@ CLAUDE.md                 capa Claude                      ┐
 22mw/skills/plugins/      pack de plugins (10, conectado)  │
 22mw/skills/general/      skills generales (1, conectado)  │
 22mw/skills/              CrocoBlocks y Elementor (sin conectar) │
+22mw/plantillas/capa/     carpeta de cada compañero        │
 22mw/guia/                guía para humanos (se genera)    ┘
 
 AGENTS.override.md        capa Codex (Codex lo lee en lugar de AGENTS.md) ┐
@@ -98,7 +99,7 @@ La cabecera `Basic` de WordPress no se guarda: el script la calcula con `LMB_WP_
 ## Protecciones
 
 - **`permissions.deny` en `.claude/settings.json`:** Claude no puede escribir ni editar el CORE.
-- **`modelo-subagente.py`:** bloquea lanzar `arquitecto` o `desarrollador` sin `model`. Modelos por defecto en `22mw/modelos.json`; cada proyecto los cambia en `00-proyecto/modelos.json` (que la actualización no toca), con `preguntar: false` para no preguntar. En Codex no hay hook: lo cubre `AGENTS.override.md`.
+- **`modelo-subagente.py`:** bloquea lanzar `arquitecto` o `desarrollador` sin `model` o sin skill LMB nombrada en el encargo (regla 15): entre comillas invertidas (`` `crear-framework-ui` ``) o justo después de «skill», o con «sin skill: motivo». Una skill suelta no cuenta, porque algunas son palabras corrientes. Apunta modelo y skills de cada lanzamiento en `$TMPDIR/lmb-subagentes.log`. Modelos por defecto en `22mw/modelos.json`; cada proyecto los cambia en `00-proyecto/modelos.json` (que la actualización no toca), con `preguntar: false` para no preguntar. En Codex no hay hook: lo cubre `AGENTS.override.md`.
 - **`punto-control.py`:** después de que vuelva el `arquitecto` o el `desarrollador`, de un `git commit`, `push` o `init`, o de una subida al servidor, recuerda a Claude que ponga al día el estado y los pendientes (regla 10). No escribe nada: solo avisa. Solo actúa si el proyecto tiene `estado-proyecto.md`. En Codex no hay hook: queda la regla y el recordatorio.
 - **`guardian-deploy.py`:** al subir archivos de verdad (`rsync`, `scp`, `sftp`, `lftp`, `ftp`, `curl -T`) bloquea un origen en la raíz o fuera de `web/`, credenciales, `.git` (también una carpeta que lo tenga y no lo excluya) y carpetas internas (`.claude`, `.kilo`, `.vscode`, `node_modules`). Si la subida lleva `_dev` (memoria de plugins), **pregunta**. Los `wp` que cambian WordPress (también por SSH) piden permiso con la ventana de Claude. Git no se ve afectado. Cada proyecto lo ajusta en `00-proyecto/guardian.json` (que la actualización no toca): `{"_dev": "preguntar|bloquear|permitir", "wpcli": "preguntar|no", "web": "web"}`. `web` dice dónde está la web si no es `web/` (por ejemplo, `"app/public"` en un sitio de Local como el taller de plugins). En Codex no hay este hook.
 - **`sin_parar.py`:** lee `temp/permisos.json` (permisos que duran, regla 1) y `temp/sin-parar.json` (modo sin parar, `/lmb-sin-parar`), con un máximo de 7 días. Con un permiso vigente, `git-orden.py` no pregunta por commit y push, `guardian-deploy.py` por los `wp` que cambian WordPress y `jefe-codigo.py` por el código del Jefe; las protecciones de subidas no cambian. El recordatorio de cada mensaje enseña lo vigente. Sin esos archivos, o caducados, todo como siempre. En Codex solo llega el recordatorio.

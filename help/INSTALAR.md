@@ -2,7 +2,7 @@
 
 ## 1. Instalar
 
-**Lo más fácil:** abre Claude en tu carpeta base de LMB y escribe `/lmb-nuevo`. Pregunta dónde y con qué nombre, crea la carpeta e instala el sistema. Después, `/lmb-iniciar` dentro del proyecto.
+**Lo más fácil:** abre Claude en tu carpeta base de LMB y escribe `/lmb-nuevo`. Pregunta dónde y con qué nombre, crea la carpeta e instala el sistema. Después, `/lmb-iniciar` dentro del proyecto (en Codex, `$lmb-iniciar`).
 
 A mano: abre la terminal en la carpeta del proyecto (puede estar vacía) y ejecuta:
 
@@ -62,7 +62,7 @@ Crea `.vscode/sftp.json` con tu conexión: SSH si la tienes; FTP solo si no hay 
 
 ## 6. Empezar
 
-Abre Claude o Codex en la carpeta del proyecto y escribe `/lmb-iniciar`. Qué hace cada comando, rol y skill: [guía 22MW](../22mw/guia/index.html).
+Abre Claude o Codex en la carpeta del proyecto y escribe `/lmb-iniciar` (en Codex, `$lmb-iniciar`). Qué hace cada comando, rol y skill: [guía 22MW](../22mw/guia/index.html).
 
 ---
 

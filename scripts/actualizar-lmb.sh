@@ -29,11 +29,52 @@ CORE_DIRS=(sistema-lmb .kilo vendor/design-skills tools guia)
 CORE_FILES=(AGENTS.md kilo.example.jsonc MANIFIESTO-PAQUETE.json)
 CAPA_DIRS=(.claude/agents .claude/hooks .codex/agents scripts 22mw help)
 RETIRADAS=(opcionales .claude/rules .codex/rules)   # carpetas antiguas de la capa: se retiran solo si no tienen cambios
-CAPA_FILES=(CLAUDE.md AGENTS.override.md .claude/settings.json .codex/hooks.json .env.example .mcp.example.json .vscode/sftp.example.json)
+CAPA_FILES=(CLAUDE.md AGENTS.override.md .codex/hooks.json .env.example .mcp.example.json .vscode/sftp.example.json)
+FUSION_FILES=(.claude/settings.json)    # se copian fusionando: lo del sistema manda y se conserva lo propio del proyecto
 IF_MISSING=(.gitignore)                 # solo se copian si el proyecto no tiene uno
 LINKS=(.claude/skills .agents/skills)   # carpetas de accesos: las rehace scripts/lmb-skills.sh
 
 die() { echo "ERROR: $*" >&2; exit 1; }
+GLOBAL_SH="$LMB/scripts/lmb-global.sh"
+FUSION=(); FUSION_TMP=()
+limpiar() { local t; for t in ${FUSION_TMP[@]+"${FUSION_TMP[@]}"}; do rm -f "$t"; done; }
+trap limpiar EXIT
+
+# Fusiona un JSON del sistema (ORIGEN) con el del proyecto (DESTINO) y escribe el resultado en SALIDA.
+# Gana el sistema; se suman las listas de permissions sin duplicados y las claves que solo tiene el proyecto.
+# Imprime cuántas entradas propias del proyecto se conservan. Si el del proyecto no se lee, usa el del sistema.
+fusionar_json() {
+  python3 - "$1" "$2" "$3" <<'PY'
+import json, os, sys
+o, d, salida = sys.argv[1:4]
+txt = open(o, encoding="utf-8").read()
+res = json.loads(txt)
+def escribir(t):
+    with open(salida, "w", encoding="utf-8") as f: f.write(t)
+if not os.path.isfile(d):
+    escribir(txt); print(0); sys.exit(0)
+try:
+    pr = json.load(open(d, encoding="utf-8"))
+    if not isinstance(pr, dict): raise ValueError("no es un objeto JSON")
+except Exception as e:
+    print("AVISO: %s del proyecto no se puede leer (%s): se usa el del sistema; el del proyecto queda en la copia de seguridad." % (os.path.basename(d), e), file=sys.stderr)
+    escribir(txt); print(0); sys.exit(0)
+n = 0
+for k, v in pr.items():
+    if k == "permissions" and isinstance(v, dict) and isinstance(res.get(k), dict):
+        rp = res[k]
+        for pk, pv in v.items():
+            if pk not in rp:
+                rp[pk] = pv; n += len(pv) if isinstance(pv, list) else 1
+            elif isinstance(pv, list) and isinstance(rp[pk], list):
+                for e in pv:
+                    if e not in rp[pk]: rp[pk].append(e); n += 1
+    elif k not in res:
+        res[k] = v; n += 1
+escribir(txt if n == 0 else json.dumps(res, ensure_ascii=False, indent=2) + "\n")
+print(n)
+PY
+}
 BASE_JS="$LMB/scripts/lmb-base.mjs"
 SKILLS_SH="$LMB/scripts/lmb-skills.sh"   # accesos de .claude/skills y .agents/skills
 
@@ -157,11 +198,28 @@ if [ "$MODO" = core ]; then
 else
   ORIGEN="$LMB"; DESTINO="$ARG"
   DIRS=("${CORE_DIRS[@]}" "${CAPA_DIRS[@]}"); FILES=("${CORE_FILES[@]}" "${CAPA_FILES[@]}"); LNKS=("${LINKS[@]}")
-  MISS=("${IF_MISSING[@]}")
+  MISS=("${IF_MISSING[@]}"); FUSION=("${FUSION_FILES[@]}")
 fi
 
 [ "$ORIGEN" != "$DESTINO" ] || die "Origen y destino son la misma carpeta."
 case "$DESTINO" in /|"$HOME"|"$HOME/") die "Destino no permitido: $DESTINO" ;; esac
+
+# --- Protecciones del destino (no cambian nada) ---
+if [ "$MODO" = proyecto ]; then
+  command -v python3 >/dev/null 2>&1 || die "Hace falta python3 para actualizar un proyecto."
+  # Una base LMB (otro clon de lmb, como la rama equipo/NOMBRE de un compañero) no es un proyecto.
+  if [ -f "$GLOBAL_SH" ] && motivo="$(bash "$GLOBAL_SH" es-base "$DESTINO" 2>/dev/null)"; then
+    die "El destino es una base LMB, no un proyecto ($motivo). No se ha cambiado nada: una base se actualiza con /lmb-update, no con este script."
+  fi
+  # No se baja la versión de la 22MW: si el destino tiene una más nueva que el origen, se para.
+  v_org="$(tr -d ' \t\r\n' < "$ORIGEN/22mw/VERSION" 2>/dev/null || true)"
+  v_des="$(tr -d ' \t\r\n' < "$DESTINO/22mw/VERSION" 2>/dev/null || true)"
+  if [ "$(printf '%s\n%s\n' "$v_org" "$v_des" | grep -Ecx '[0-9]+(\.[0-9]+)*')" -eq 2 ] &&
+     awk -v a="$v_des" -v b="$v_org" 'BEGIN { n = split(a, x, "."); m = split(b, y, "."); if (m > n) n = m
+       for (i = 1; i <= n; i++) { p = x[i] + 0; q = y[i] + 0; if (p > q) exit 0; if (p < q) exit 1 } exit 1 }'; then
+    die "El destino tiene la capa 22MW $v_des, más nueva que la del origen ($v_org). No se ha cambiado nada: se bajaría de versión. Actualiza antes el origen."
+  fi
+fi
 
 # --- Modo del CORE en el proyecto ---
 CORE_MODO=""
@@ -245,6 +303,16 @@ for f in "${FILES[@]}"; do
   else estado="cambiado"; TOTAL=$((TOTAL + 1)); fi
   printf '%-26s %s\n' "$f" "$estado"
 done
+for f in ${FUSION[@]+"${FUSION[@]}"}; do
+  [ -f "$ORIGEN/$f" ] || die "Falta en el origen: $f"
+  t="$(mktemp)"; FUSION_TMP+=("$t")
+  n="$(fusionar_json "$ORIGEN/$f" "$DESTINO/$f" "$t")" || die "No se pudo preparar $f."
+  if [ ! -e "$DESTINO/$f" ]; then estado="nuevo"; TOTAL=$((TOTAL + 1))
+  elif cmp -s "$t" "$DESTINO/$f"; then estado="igual"
+  else estado="cambiado"; TOTAL=$((TOTAL + 1)); fi
+  [ "$n" -gt 0 ] && estado="$estado (se conservan $n entradas propias del proyecto)"
+  printf '%-26s %s\n' "$f" "$estado"
+done
 if [ ${#LNKS[@]} -gt 0 ]; then
   if [ -d "$DESTINO/.kilo/skills" ] && "$SKILLS_SH" --comprobar "$DESTINO"; then estado="igual"
   else estado="se rehacen los accesos (skills de Kilo + comandos 22mw)"; TOTAL=$((TOTAL + 1)); fi
@@ -289,7 +357,7 @@ fi
 mkdir -p "$BACKUPS"
 BK="$BACKUPS/$(basename "$DESTINO")-$(date +%Y%m%d-%H%M%S).tar.gz"
 existentes=()
-TODO=("${DIRS[@]}" "${FILES[@]}")
+TODO=("${DIRS[@]}" "${FILES[@]}" ${FUSION[@]+"${FUSION[@]}"})
 [ "$CORE_MODO" = huellas ] && TODO+=("${CORE_DIRS[@]}" "${CORE_FILES[@]}")
 TODO+=(${RETIRAR[@]+"${RETIRAR[@]}"})
 for p in "${TODO[@]}" ${LNKS[@]+"${LNKS[@]}"}; do [ -e "$DESTINO/$p" ] || [ -L "$DESTINO/$p" ] && existentes+=("$p"); done
@@ -316,6 +384,12 @@ done
 for f in "${FILES[@]}"; do
   mkdir -p "$DESTINO/$(dirname "$f")"
   cp -p "$ORIGEN/$f" "$DESTINO/$f"
+done
+i=0
+for f in ${FUSION[@]+"${FUSION[@]}"}; do
+  mkdir -p "$DESTINO/$(dirname "$f")"
+  cat "${FUSION_TMP[$i]}" > "$DESTINO/$f"
+  i=$((i + 1))
 done
 for l in ${LNKS[@]+"${LNKS[@]}"}; do
   # Copia antigua de las skills (carpeta real sin accesos): se quita, está en la copia de seguridad.

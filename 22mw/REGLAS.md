@@ -1,6 +1,6 @@
 # Reglas 22MW
 
-> **Vigente · 2026-12-12 · Sustituye a la versión del 2026-12-09.** Nuevo: permisos que duran y modo sin parar (regla 1). Tus reglas de trabajo encima de LMB. Valen en Claude y en Codex. **Si chocan con LMB, mandan estas.**
+> **Vigente · 2026-12-15 · Sustituye a la versión del 2026-12-12.** Nuevo: skills LMB primero y enteras (regla 15). Tus reglas de trabajo encima de LMB. Valen en Claude y en Codex. **Si chocan con LMB, mandan estas.**
 
 ## Permiso
 
@@ -53,7 +53,7 @@
 
 ## Código
 
-15. **El framework manda** (2026-12-03). Todo el código (CSS, JS, PHP, componentes) usa el framework y el sistema modular decididos en el proyecto, y sigue sus reglas. Nada de estilos sueltos, inline o por fuera. Si al framework le falta algo, se añade al framework como componente o variable de diseño, con mi OK. Si algo sale mal, regla 4.
+15. **El sistema manda** (2026-12-03, ampliada 2026-12-15). Antes de cada trabajo se busca la skill LMB que lo cubre (también las de 22MW) y se carga; se siguen todos sus pasos y sus salidas van donde dice. Una skill de fuera (de Claude o de un plugin) solo si LMB no tiene ninguna, y se dice. Un paso que no se puede hacer se devuelve como bloqueo: no se salta. Al encargar, se nombra la skill; el subagente dice cuáles cargó y qué paso o salida no hizo. Todo el código (CSS, JS, PHP, componentes) usa el framework y el sistema modular decididos en el proyecto, y sigue sus reglas. Nada de estilos sueltos, inline o por fuera. Si al framework le falta algo, se añade al framework como componente o variable de diseño, con mi OK. Si algo sale mal, regla 4.
 
 ## Git
 

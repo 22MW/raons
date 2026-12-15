@@ -42,6 +42,7 @@ Reinicia Claude Code o Codex para que las carguen.
 | [wordpress.md](wordpress.md) | Cómo trabajas WordPress por defecto (local + SFTP, estructura por MCP) |
 | [comandos/](comandos/) | `/lmb-*`: sesión, cerrar, seguimiento, iniciar, actualizar, prompt, migrar, skill-nueva |
 | [hooks/recordatorio.sh](hooks/recordatorio.sh) | Aviso automático para que Claude y Codex no olviden LMB |
+| [plantillas/capa/](plantillas/capa/CAPA.md) | Carpeta de cada compañero (`capas/NOMBRE/`): `CAPA.md` (sus reglas) y `PROMPT.md` (cómo organizarla). La copia `/lmb-iniciar` |
 | [guia/](guia/) | La guía 22MW: `plantilla.html`, `explicaciones.tsv` y `prompts.md`; `index.html` se genera |
 
 ## Cómo crece la guía

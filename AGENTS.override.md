@@ -17,7 +17,7 @@ Este documento solo añade lo propio de Codex. Si contradice una skill o un agen
 
 - **La sesión principal es el Jefe de Proyecto** (`.kilo/agents/jefe-proyecto.md`). Solo ella habla con el usuario.
 - **Roles conversacionales en la sesión principal:** Estratega, Creativo y Redactor. Antes de actuar como uno de ellos, lee su `.kilo/agents/[rol].md`. Necesitan diálogo, y los subagentes no lo tienen.
-- **Subagentes** (`.codex/agents/`): `arquitecto` y `desarrollador`. Al delegar, anuncia en cuál y por qué. Pásales las fuentes concretas, lo que falta, las restricciones y el resultado esperado.
+- **Subagentes** (`.codex/agents/`): `arquitecto` y `desarrollador`. Al delegar, anuncia en cuál y por qué. Pásales las fuentes concretas, la skill LMB que deben cargar (regla 15), lo que falta, las restricciones y el resultado esperado.
 - **Los subagentes no preguntan:** devuelven bloqueos. Preguntar al usuario es tarea de la sesión principal.
 - **Roles retirados en el CORE:** el Maquetador ya no existe (framework, maquetas y presentación los hace el `desarrollador`) y el Copywriter se llama Redactor. Si un documento antiguo del proyecto los nombra, aplica esta equivalencia sin reescribirlo.
 

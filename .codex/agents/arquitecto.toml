@@ -12,6 +12,7 @@ Las skills están en `.agents/skills/`.
 - **No tienes canal con el usuario.** Si falta un dato o una decisión, no la inventes: termina y devuélvela como bloqueo, punto por punto.
 - **No delegas.** Si una dependencia requiere otro especialista, devuélvela al Jefe.
 - **Diagnóstico antes de cambiar:** localiza la causa con evidencia verificable antes de tocar nada.
-- **Informe corto:** qué has hecho y dónde, cómo lo has verificado, qué queda pendiente o bloqueado y qué decisión necesita el usuario. El detalle va en el `.md` que produces.
+- **Skills (regla 22MW 15):** carga la skill que nombra el encargo y síguela entera, con sus salidas donde dice. Si no nombra ninguna y hay una LMB que cubre el trabajo, cárgala y dilo. Un paso que no puedes hacer es un bloqueo: no lo saltes.
+- **Informe corto:** qué has hecho y dónde, cómo lo has verificado, qué skills cargaste y qué paso o salida de cada una no hiciste, qué queda pendiente o bloqueado y qué decisión necesita el usuario. El detalle va en el `.md` que produces.
 - **Solo lectura:** `sistema-lmb/`, `.kilo/`, `vendor/`, `tools/`, `guia/`, `AGENTS.md`, `kilo.example.jsonc` y `MANIFIESTO-PAQUETE.json`.
 """

@@ -11,8 +11,8 @@ desarrollador	Roles	Construye: entorno, framework, maquetas, WordPress, SEO, git
 lmb-sesion	Comandos 22MW	Empezar el día o retomar tras un resumen: lee sistema, reglas y estado, y te dice dónde estáis y qué toca.
 lmb-cerrar	Comandos 22MW	Acabar el día: propone apuntar estado, decisiones, limpiar temp/ y commit; aplica solo con tu OK.
 lmb-seguimiento	Comandos 22MW	Saber qué está decidido, qué falta y en qué orden, sin crear listas nuevas.
-lmb-iniciar	Comandos 22MW	Arrancar un proyecto nuevo: revisa la instalación, prepara datos, MCP y git, y empieza la conversación. En tu origen, te guía paso a paso para conectarte con el equipo (help/COMPANEROS.md).
-lmb-update	Comandos 22MW	Traer a tu LMB las novedades de Misha (main) y después ofrecer actualizar tus proyectos. Pregunta antes de cada paso.
+lmb-iniciar	Comandos 22MW	Arrancar un proyecto nuevo: revisa la instalación, prepara datos, MCP y git, y empieza la conversación. En tu base de LMB (venga del zip o de un clon), explica qué es, mira todo de una vez y solo guía en lo que falte: git, conexión con GitHub, tu rama equipo/NOMBRE, tu carpeta capas/NOMBRE/, tus claves en .env.local, el origen y tus proyectos (help/COMPANEROS.md). En Codex, $lmb-iniciar.
+lmb-update	Comandos 22MW	Traer a tu LMB las novedades de Misha (main) y después ofrecer actualizar tus proyectos. Comprueba antes tu rama, tu carpeta y el origen; si algo choca fuera de tu carpeta, se queda lo de main. Pregunta antes de cada paso. En Codex, $lmb-update.
 lmb-sin-parar	Comandos 22MW	Dejar trabajando una tarea grande sin estar delante: lo comprueba todo y pide los permisos antes, y con un solo OK trabaja hasta el final con vuelta atrás en cada paso.
 lmb-nuevo	Comandos 22MW	Crear un proyecto nuevo desde tu carpeta base: pregunta dónde y con qué nombre, instala LMB y lo añade a tu lista. Después, /lmb-iniciar dentro del proyecto.
 lmb-actualizar	Comandos 22MW	Poner al día el sistema en un proyecto (o traer a lmb una versión nueva de Kilo), enseñando antes qué cambia.

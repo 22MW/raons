@@ -28,6 +28,7 @@ Escríbelo en `temp/sin-parar-AAAA-MM-DD.md`, con:
 - Las tareas en orden, con sus dependencias, y cuáles pueden ir en paralelo.
 - Por cada tarea:
   - quién la hace (Jefe, `arquitecto` o `desarrollador`), con qué modelo y esfuerzo (`22mw/modelos.json`);
+  - qué skill LMB la cubre y qué salidas pide (regla 15); si no hay ninguna, «sin skill» y el motivo;
   - en qué entorno: local, staging o producción;
   - cómo se vuelve atrás: git, copia local o copia de la base de datos;
   - cómo se comprueba y cuándo está terminada.
@@ -113,7 +114,7 @@ El resto de reglas sigue igual.
 ### Cada tarea
 
 1. **Copia,** la del plan. Anota dónde queda.
-2. **Cambio.**
+2. **Cambio,** con la skill del plan cargada y seguida entera (regla 15). Un paso de la skill que no se puede hacer es un bloqueo: se anota, no se salta.
 3. **Comprobación mínima:** solo lo que se ha cambiado y lo que ese cambio podría romper, lo justo para estar seguro de que va bien. Capturas, solo las necesarias para ver lo nuevo. Un commit o un push no obligan a repetir todas las pruebas ni todas las capturas.
 4. **Si falla:**
    - **Por su culpa** (código, comando o configuración propios): diagnostica con pruebas, vuelve a lo último que funcionaba y rehazlo bien (regla 4). Tienes hasta 2 intentos; el tercer fallo se trata como uno de fuera.
@@ -122,7 +123,7 @@ El resto de reglas sigue igual.
 
 **Para del todo solo** si falla la vuelta atrás o si algo pone en riesgo datos vivos o producción. Entonces no se toca nada más y todo queda escrito.
 
-**Subagentes:** el encargo lleva la tarea, la copia, la comprobación mínima (la completa es al final), el límite de pruebas y la orden de volver atrás y devolver un bloqueo si algo falla por una causa de fuera.
+**Subagentes:** el encargo lleva la tarea, la skill que debe cargar y sus salidas, la copia, la comprobación mínima (la completa es al final), el límite de pruebas y la orden de volver atrás y devolver un bloqueo si algo falla por una causa de fuera. Al volver, compara las skills que dice haber cargado con las del plan; si falta una o una salida, la tarea no está hecha.
 
 ## Parte 3 · Cerrar
 
@@ -130,7 +131,7 @@ El resto de reglas sigue igual.
 2. Borra `temp/sin-parar.json` y quita los permisos añadidos a `.claude/settings.local.json`. Si Claude Code no te deja, di cuáles hay que quitar.
 3. Pon al día el estado y la documentación.
 4. Resumen:
-   - cada tarea, con su resultado: HECHO, NO HECHO, bloqueada (con el motivo) o preparada para ti (qué lanzar y cómo);
+   - cada tarea, con su resultado: HECHO, NO HECHO, bloqueada (con el motivo) o preparada para ti (qué lanzar y cómo), y la skill usada, con lo que de ella no se hizo;
    - las copias y cómo deshacer cada cosa;
    - qué se comprobó y qué no;
    - las capturas que esperan tu OK;
