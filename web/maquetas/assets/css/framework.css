@@ -1,0 +1,832 @@
+/* ==========================================================================
+   Raons · framework.css
+   Vigente · 2026-12-15 · Primera versión.
+   Fuente: Figma «Raons Site» (paquete congelado 00-proyecto/raons-figma-ia/) y 05-diseno/DESIGN.md.
+   Ruta trasladada (D04): esta hoja pasa tal cual al tema PHP (web/wp-content/themes/raons/assets/css/).
+   Documentación: 06-framework/framework-ui.md
+   Orden: 1 fuentes · 2 tokens · 3 base · 4 tipografía · 5 layout · 6 componentes · 7 accesibilidad
+   ========================================================================== */
+
+/* 1. Fuentes ---------------------------------------------------------------
+   Inter 4.1 (rsms/inter, release oficial, licencia SIL OFL 1.1), estática, 400 y 500.
+   Rutas relativas a esta hoja: valen igual en las maquetas y en el tema. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/inter-500.woff2") format("woff2");
+}
+
+/* 2. Tokens -----------------------------------------------------------------
+   Nombres de 00-proyecto/raons-figma-ia/tokens/tokens.css, sin cambios.
+   Tipografía fluida entre 390 y 1440 px (fórmula de la agencia: valor móvil → valor desktop). */
+:root {
+  /* Fondos */
+  --bg-page: #f7f4e9;
+  --bg-surface: #fffdf7;
+  --bg-muted: #eeeadd;
+  --bg-section-alt: #e9e4d2;
+  --bg-accent: #ffcb08;
+  --bg-accent-mid: #ffe071;
+  --bg-inverse: #29271d;        /* Token único: si se confirma, pasa a petróleo #0f475d (Paquete §4) */
+  --bg-inverse-warm: #4c3c04;
+  --bg-feature: #222223;
+  --bg-white: #ffffff;
+
+  /* Texto */
+  --text-primary: #29271d;
+  --text-secondary: #686354;
+  --text-inverse: #fffdf7;
+  --text-white: #ffffff;
+  --text-accent: #ffcb08;
+  --text-accent-muted: #a78b00; /* [pendiente] contraste en etiquetas de 12 px (≈3,2:1) */
+  --text-on-accent: #3b351c;
+  --text-legacy: #171714;
+
+  /* Bordes */
+  --border-default: #d6d0bc;
+  --border-strong: #29271d;
+  --border-ink-20: color-mix(in srgb, var(--text-primary) 20%, transparent); /* móvil: entre apartados */
+  --border-ink-12: color-mix(in srgb, var(--text-primary) 12%, transparent); /* móvil: entre filas */
+
+  /* Espaciado (Raons / Dimensions; 12, 20 y 28 solo en móvil) */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;             /* padding del pie desktop (Agencia, Footer) */
+
+  /* Radios */
+  --radius-8: 8px;
+  --radius-12: 12px;            /* tarjetas de memòries */
+  --radius-16: 16px;
+  --radius-32: 32px;            /* visor desktop */
+  --radius-pill: 999px;
+
+  /* Tipografía */
+  --font-family: "Inter", sans-serif;
+
+  /* 1 Portada: 72/76 −2px → 40/43 −0,8px (tracking medido en la captura móvil) */
+  --fs-portada: clamp(40px, 28.1px + 3.05vw, 72px);
+  --lh-portada: clamp(43px, 30.74px + 3.143vw, 76px);
+  --ls-portada: clamp(-2px, -0.354px - 0.114vw, -0.8px);
+
+  /* 2 Títol: 48/54 → 28/32. Tracking −1,5 % medido en la captura (tokens.css dice −1,5px; ver framework-ui.md).
+     Interlineado móvil derivado de la proporción desktop: provisional */
+  --fs-titol: clamp(28px, 20.6px + 1.9vw, 48px);
+  --lh-titol: clamp(32px, 23.83px + 2.095vw, 54px);
+  --ls-titol: -0.015em;
+
+  /* 3 Subtítol: 32/38 −1px → 22/26 −1 % (interlineado móvil derivado: provisional) */
+  --fs-subtitol: clamp(22px, 18.3px + 0.95vw, 32px);
+  --lh-subtitol: clamp(26px, 21.54px + 1.143vw, 38px);
+  --ls-subtitol: clamp(-1px, 0.07px - 0.0743vw, -0.22px);
+
+  /* 4 Entradeta: 24/31 → 18/26. Tracking −1 % medido en la captura (tokens.css dice −0,5px; ver framework-ui.md) */
+  --fs-entradeta: clamp(18px, 15.8px + 0.57vw, 24px);
+  --lh-entradeta: clamp(26px, 24.14px + 0.476vw, 31px);
+  --ls-entradeta: -0.01em;
+
+  /* 7 Cos Gran: 19/28 → 16/24 */
+  --fs-cos-gran: clamp(16px, 14.886px + 0.2857vw, 19px);
+  --lh-cos-gran: clamp(24px, 22.514px + 0.381vw, 28px);
+  --ls-cos-gran: 0;
+
+  /* 5 Cos: 16/24 → 15/22 */
+  --fs-cos: clamp(15px, 14.629px + 0.0952vw, 16px);
+  --lh-cos: clamp(22px, 21.257px + 0.1905vw, 24px);
+  --ls-cos: 0;
+
+  /* 6 Etiqueta: 12/16, 500, +2 % (medido; tokens.css dice 2px; ver framework-ui.md) */
+  --fs-etiqueta: 12px;
+  --lh-etiqueta: 16px;
+  --ls-etiqueta: 0.02em;
+
+  /* Interficie: 16/22, 500 */
+  --fs-interficie: 16px;
+  --lh-interficie: 22px;
+
+  /* Layout */
+  --contingut-max: 1344px;      /* desde 1440 px solo crece el margen */
+  --marge: 20px;                /* móvil */
+  --marge-nav: 20px;
+  --col-quadern: 300px;         /* columna izquierda del cuaderno */
+  --gap-quadern: 48px;
+  --nav-alcada: 72px;
+
+  /* Ritmo de sección: 48→80 arriba, 56→96 abajo (Agencia, Rejilla) */
+  --seccio-pt: clamp(48px, 36.11px + 3.048vw, 80px);
+  --seccio-pb: clamp(56px, 41.14px + 3.81vw, 96px);
+
+  /* Componentes */
+  --boto-alcada: 44px;
+  --cercle-xl: 44px;
+  --cercle-md: 30px;
+  --cercle-sm: 20px;
+
+  /* Foco (provisional, Agencia: 2px ink/900 a 2px) */
+  --focus-color: var(--border-strong);
+  --focus-amplada: 2px;
+  --focus-separacio: 2px;
+}
+
+/* Tablet provisional (Prompt §4): móvil hasta 1023, desktop desde 1024 con columna de 240 hasta 1199 */
+@media (min-width: 1024px) {
+  :root {
+    --marge: 48px;
+    --marge-nav: 52px;
+    --col-quadern: 240px;
+    --nav-alcada: 92px;
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    --col-quadern: 300px;
+  }
+}
+
+/* 3. Base -------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--nav-alcada); /* anclas bajo la nav sticky (Agencia, Accesibilidad) */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--fs-cos);
+  line-height: var(--lh-cos);
+  font-weight: 400;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, figure, blockquote, dl, dd {
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+address {
+  font-style: normal;
+}
+
+/* Listas con clase: sin viñetas ni sangría (las de contenido conservan las suyas) */
+:where(ul[class], ol[class]) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 4. Tipografía: estilos de texto del Figma ------------------------------------ */
+.t-portada {
+  font-size: var(--fs-portada);
+  line-height: var(--lh-portada);
+  letter-spacing: var(--ls-portada);
+  font-weight: 400;
+}
+
+.t-titol {
+  font-size: var(--fs-titol);
+  line-height: var(--lh-titol);
+  letter-spacing: var(--ls-titol);
+  font-weight: 400;
+}
+
+.t-subtitol {
+  font-size: var(--fs-subtitol);
+  line-height: var(--lh-subtitol);
+  letter-spacing: var(--ls-subtitol);
+  font-weight: 400;
+}
+
+.t-entradeta {
+  font-size: var(--fs-entradeta);
+  line-height: var(--lh-entradeta);
+  letter-spacing: var(--ls-entradeta);
+  font-weight: 400;
+}
+
+.t-cos-gran {
+  font-size: var(--fs-cos-gran);
+  line-height: var(--lh-cos-gran);
+  letter-spacing: var(--ls-cos-gran);
+  font-weight: 400;
+}
+
+.t-cos {
+  font-size: var(--fs-cos);
+  line-height: var(--lh-cos);
+  letter-spacing: var(--ls-cos);
+  font-weight: 400;
+}
+
+.t-etiqueta {
+  font-size: var(--fs-etiqueta);
+  line-height: var(--lh-etiqueta);
+  letter-spacing: var(--ls-etiqueta);
+  font-weight: 500;
+}
+
+.t-etiqueta--majuscules {
+  text-transform: uppercase;
+}
+
+.t-interficie {
+  font-size: var(--fs-interficie);
+  line-height: var(--lh-interficie);
+  font-weight: 500;
+}
+
+/* 5. Layout ------------------------------------------------------------------ */
+.contenidor {
+  width: 100%;
+  max-width: calc(var(--contingut-max) + 2 * var(--marge));
+  margin-inline: auto;
+  padding-inline: var(--marge);
+}
+
+/* Cuaderno: columna izquierda (etiquetas, índices, lista de servicios) + panel.
+   1440: 300 + 48 + 996. Móvil: una columna; la columna izquierda se reubica arriba. */
+.quadern {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-24);
+}
+
+@media (min-width: 1024px) {
+  .quadern {
+    grid-template-columns: var(--col-quadern) minmax(0, 1fr);
+    column-gap: var(--gap-quadern);
+  }
+}
+
+.quadern__lateral,
+.quadern__panell {
+  min-width: 0;
+}
+
+.seccio {
+  padding-block: var(--seccio-pt) var(--seccio-pb);
+}
+
+.seccio--superficie {
+  background-color: var(--bg-surface);
+}
+
+.seccio--fosca {
+  background-color: var(--bg-inverse);
+  color: var(--text-inverse);
+  --focus-color: var(--text-inverse);
+}
+
+/* 6. Componentes --------------------------------------------------------------- */
+
+/* 6.1 Icono (sprite assets/svg/icones.svg) */
+.icona {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* 6.2 Botón pill (v2 / Botó): 44 de alto, 9 × 18, texto 16. Se ajusta a su texto. */
+.boto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--boto-alcada);
+  padding: calc((var(--boto-alcada) - 26px) / 2) 18px; /* 9 + 24 + 9 + 2 de borde = 44 */
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 16px;                /* fijo en desktop y móvil (Agencia, Tipografía: «botones (16)») */
+  line-height: 24px;
+  font-weight: 400;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.boto--fosc {
+  background-color: var(--bg-inverse);
+  border-color: var(--bg-inverse);
+  color: var(--text-white);       /* blanco puro en la captura (text/invers) */
+}
+
+.boto--groc {
+  background-color: var(--bg-accent);
+  border-color: var(--bg-accent);
+  color: var(--text-on-accent);
+}
+
+/* Contorno: botones de la nav («Transparència», «Monogràfics», «Menú», «Tancar») */
+.boto--contorn {
+  background-color: transparent;
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+/* Claro sobre oscuro: «Escriu-nos a hola@raons.coop» del pie */
+.boto--clar {
+  background-color: var(--bg-page);
+  border-color: var(--bg-page);
+  color: var(--text-legacy);      /* #171714 en la captura del pie */
+}
+
+/* 6.3 Círculo de icono (v2): XL 44, MD 30, SM 20; contorno de 1 px. El color manda en contorno e icono. */
+.cercle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--cercle-xl);
+  height: var(--cercle-xl);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--text-primary);
+}
+
+.cercle--md {
+  width: var(--cercle-md);
+  height: var(--cercle-md);
+}
+
+.cercle--sm {
+  width: var(--cercle-sm);
+  height: var(--cercle-sm);
+}
+
+.cercle--groc {
+  background-color: var(--bg-accent);
+  color: var(--text-primary);
+}
+
+.cercle--invers {
+  color: var(--text-white);
+}
+
+.cercle__icona {
+  width: calc(100% + 2px);        /* el trazo original mide 46 en un círculo de 44 con su anillo */
+  height: calc(100% + 2px);
+  margin: -1px;
+}
+
+/* 6.4 Botón + flecha: pill seguido de un círculo de 44 a 2 px. Todo el conjunto es un único enlace. */
+.boto-fletxa {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+}
+
+.boto-fletxa > .boto {
+  min-width: 0;
+  white-space: normal;            /* solo parte en dos líneas si no cabe (320 px); a 390 y 1440 va en una */
+  text-wrap: balance;
+}
+
+/* Variante de 42 px (pill y círculo): botón del pie (captura 661:6602) */
+.boto-fletxa--42 {
+  --boto-alcada: 42px;
+  --cercle-xl: 42px;
+}
+
+/* 6.5 Navegación (capçalera): sticky; 92 / 72 de alto; padding 24 × 52 / 14 × 20 */
+.capcalera {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--nav-alcada);
+  padding-inline: var(--marge-nav);
+  background-color: var(--bg-page);
+}
+
+.capcalera--monografics {
+  background-color: var(--bg-accent);
+}
+
+.capcalera__interior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  height: 100%;
+  max-width: calc(var(--contingut-max) + 2 * (var(--marge) - var(--marge-nav)));
+  margin-inline: auto;
+}
+
+.capcalera__marca {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+/* Hueco del logo: 174 × 30 desktop, al 80 % en móvil. [pendiente] SVG del logo (Paquete §6). */
+.capcalera__logo {
+  display: block;
+  flex: none;
+  width: 139px;
+  height: 24px;
+}
+
+/* «/ monogràfics» junto al logo: 32 desktop, 17 móvil */
+.capcalera__seccio {
+  font-size: 17px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.capcalera__accions {
+  display: none;
+  gap: var(--space-8);
+}
+
+.capcalera__menu {
+  display: inline-flex;
+}
+
+@media (min-width: 1024px) {
+  .capcalera__logo {
+    width: 174px;
+    height: 30px;
+  }
+
+  .capcalera__seccio {
+    font-size: 32px;
+  }
+
+  .capcalera__accions {
+    display: flex;
+  }
+
+  .capcalera__menu {
+    display: none;
+  }
+}
+
+/* 6.6 Menú móvil: <dialog> modal a pantalla completa, fondo bg/page */
+.menu-mobil {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.menu-mobil[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-mobil::backdrop {
+  background-color: var(--bg-page);
+}
+
+.menu-mobil__capcalera {
+  flex: none;
+  border-bottom: 1px solid var(--border-ink-20);
+}
+
+.menu-mobil__llista {
+  flex: 1 0 auto;
+  padding: var(--space-16) var(--marge) 0;
+}
+
+.menu-mobil__enllac {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-block: var(--space-20);
+  /* Estilo 3 Subtítol a su tamaño desktop, 32/38 −1px (captura 686:9904) */
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -1px;
+}
+
+.menu-mobil__peu {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-24) var(--marge) var(--space-32);
+}
+
+.menu-mobil__etiqueta {
+  color: var(--text-accent-muted);
+}
+
+@media (min-width: 1024px) {
+  .menu-mobil {
+    display: none;
+  }
+}
+
+/* Bloquea el scroll de la página con el menú abierto (Agencia, Menú mobile) */
+.te-menu-obert {
+  overflow: hidden;
+}
+
+/* 6.7 Franja destacada: toda la franja es enlace. Desktop 64 de alto, 10 × 48, una línea.
+   Móvil: etiqueta encima del título (15 px) y solo la flecha. */
+.franja {
+  display: block;
+  background-color: var(--bg-accent);
+  color: var(--text-primary);     /* tinta en la captura, no text/on-accent */
+  text-decoration: none;
+  --focus-separacio: -4px;
+}
+
+.franja--fosca {
+  background-color: var(--bg-feature);
+  color: var(--text-accent);
+  --focus-color: var(--text-inverse);
+}
+
+.franja__interior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  min-height: 64px;
+  padding-block: var(--space-12);
+}
+
+.franja__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;                       /* móvil: 82 px de alto en la captura 686:9637 */
+  min-width: 0;
+}
+
+.franja__etiqueta {
+  font-size: var(--fs-etiqueta);
+  line-height: var(--lh-etiqueta);
+  letter-spacing: var(--ls-etiqueta);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.franja__guio,
+.franja__boto {
+  display: none;
+}
+
+.franja__titol {
+  font-size: var(--fs-cos);
+  line-height: 20px;
+}
+
+.franja .franja__boto {
+  color: var(--text-accent);      /* pill oscura con texto amarillo (captura 658:2656) */
+}
+
+.franja--fosca .franja__boto {
+  color: var(--bg-feature);       /* pill amarilla con texto del fondo (captura 661:6700) */
+}
+
+.franja__accio {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+@media (min-width: 1024px) {
+  .franja__interior {
+    padding-block: 10px;
+  }
+
+  .franja__text {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--space-20);
+  }
+
+  .franja__etiqueta {
+    font-size: var(--fs-cos);
+    line-height: var(--lh-cos);
+    letter-spacing: 0;
+    font-weight: 400;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  .franja__guio {
+    display: inline;
+  }
+
+  .franja__titol {
+    line-height: var(--lh-cos);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .franja__boto {
+    display: inline-flex;
+  }
+}
+
+/* 6.8 Pie: fondo oscuro; «Parlem del vostre projecte» + botón; 4 columnas; «raons.coop» 72 / 56 */
+.peu {
+  padding: var(--space-48) var(--marge) 40px;
+  background-color: var(--bg-inverse);
+  color: var(--text-white);       /* blanco puro en la captura */
+  --focus-color: var(--text-inverse);
+}
+
+.peu__interior {
+  max-width: calc(var(--contingut-max) + 2 * (var(--marge) - var(--space-64)));
+  margin-inline: auto;
+}
+
+.peu__superior {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;                      /* medido en la captura móvil 686:9880 */
+}
+
+.peu__contacte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+/* Texto del pie: 14/20 en móvil, 12/16 en desktop, tracking +2 % (medido en las capturas) */
+.peu__text {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: var(--ls-etiqueta);
+}
+
+/* «Parlem del vostre projecte»: 12/16 +2 % en desktop y en móvil */
+.peu__etiqueta {
+  font-size: var(--fs-etiqueta);
+  line-height: var(--lh-etiqueta);
+  letter-spacing: var(--ls-etiqueta);
+}
+
+.peu__enllacos {
+  display: grid;
+  grid-template-columns: minmax(0, 193px) minmax(0, 1fr); /* 2 × 2: segunda columna a 233 px (captura) */
+  column-gap: var(--space-20);
+  row-gap: var(--space-28);
+}
+
+.peu__grup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.peu__enllac:hover {
+  text-decoration: underline;
+}
+
+.peu__marca {
+  margin-top: 36px;               /* medido en la captura móvil */
+  font-size: clamp(56px, 50.06px + 1.524vw, 72px);
+  line-height: 1.0556;            /* 76 / 72 */
+  letter-spacing: var(--ls-portada);
+  color: var(--text-accent);
+}
+
+@media (min-width: 1024px) {
+  .peu {
+    padding: var(--space-64);
+  }
+
+  .peu__superior {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-48);
+  }
+
+  .peu__text {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .peu__enllacos {
+    display: flex;
+    justify-content: space-between;
+    flex: 0 1 759px;              /* bloque de 617 a 1376 px en la captura 1440 */
+    margin-top: var(--space-16);
+    gap: var(--space-48);
+  }
+
+  .peu__marca {
+    margin-top: 43px;             /* medido en la captura 1440 */
+  }
+}
+
+/* 7. Interacción y accesibilidad ----------------------------------------------
+   Hover y foco: opción provisional del contrato (DESIGN.md §6). Sin transiciones (D09). */
+a:not([class]):hover {
+  text-decoration: underline;
+}
+
+.boto--contorn:hover,
+.boto--clar:hover,
+.boto-fletxa:hover > .boto--contorn,
+.boto-fletxa:hover > .boto--clar {
+  background-color: var(--bg-accent);
+  border-color: var(--bg-accent);
+  color: var(--text-on-accent);
+}
+
+a:hover > .cercle,
+a:hover .franja__accio > .cercle,
+button:hover > .cercle,
+.boto-fletxa:hover > .cercle {
+  background-color: var(--bg-accent);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: var(--focus-amplada) solid var(--focus-color);
+  outline-offset: var(--focus-separacio);
+}
+
+.visualment-amagat {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

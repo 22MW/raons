@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Framework visual · Raons</title>
+  <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/framework.css">
+  <link rel="stylesheet" href="assets/css/demo.css">
+</head>
+<body>
+
+  <!-- 6.5 Navegación -->
+  <header class="capcalera">
+    <div class="capcalera__interior">
+      <a class="capcalera__marca" href="/">
+        <span class="capcalera__logo demo-hueco" lang="es">Logo: falta SVG</span>
+        <span class="visualment-amagat">Raons</span>
+      </a>
+      <nav class="capcalera__accions" aria-label="Principal">
+        <a class="boto boto--contorn" href="/transparencia/">Transparència</a>
+        <a class="boto boto--contorn" href="/monografics/">Monogràfics</a>
+      </nav>
+      <button class="boto boto--contorn capcalera__menu" type="button" aria-controls="menu-mobil" aria-expanded="false" data-menu-obrir>Menú</button>
+    </div>
+  </header>
+
+  <!-- 6.7 Franja destacada (amarilla y oscura) -->
+  <a class="franja" href="/articles/">
+    <span class="contenidor franja__interior">
+      <span class="franja__text">
+        <span class="franja__etiqueta">Article</span>
+        <span class="franja__guio" aria-hidden="true">—</span>
+        <span class="franja__titol">Com podem impulsar les metodologies deliberatives en el món local?</span>
+      </span>
+      <span class="franja__accio" aria-hidden="true">
+        <span class="boto boto--fosc franja__boto">Article</span>
+        <span class="cercle"><svg class="icona cercle__icona" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+      </span>
+    </span>
+  </a>
+  <a class="franja franja--fosca" href="/monografics/">
+    <span class="contenidor franja__interior">
+      <span class="franja__text">
+        <span class="franja__etiqueta">Monogràfic</span>
+        <span class="franja__guio" aria-hidden="true">—</span>
+        <span class="franja__titol">Com podem impulsar les metodologies deliberatives en el món local?</span>
+      </span>
+      <span class="franja__accio" aria-hidden="true">
+        <span class="boto boto--groc franja__boto">Monogràfics</span>
+        <span class="cercle cercle--groc"><svg class="icona cercle__icona" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+      </span>
+    </span>
+  </a>
+
+  <main>
+    <div class="contenidor demo-cap" lang="es">
+      <h1 class="t-titol">Framework visual · Raons</h1>
+      <p class="t-cos demo-nota">Guía del framework (ruta trasladada, D04). Todo sale de <code>assets/css/framework.css</code>; las anotaciones en gris son de la demo. Textos de ejemplo copiados del paquete Figma. Documentación: <code>06-framework/framework-ui.md</code>.</p>
+    </div>
+
+    <!-- Color -->
+    <section class="demo-bloc" aria-labelledby="demo-color">
+      <div class="contenidor">
+        <h2 class="t-etiqueta t-etiqueta--majuscules demo-titol-bloc" id="demo-color" lang="es">Color · tokens de tokens.css</h2>
+        <ul class="demo-colors">
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--bg-page"></span><span class="t-etiqueta demo-mostra__nom">--bg-page #f7f4e9</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--bg-surface"></span><span class="t-etiqueta demo-mostra__nom">--bg-surface #fffdf7</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--bg-muted"></span><span class="t-etiqueta demo-mostra__nom">--bg-muted #eeeadd</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--bg-section-alt"></span><span class="t-etiqueta demo-mostra__nom">--bg-section-alt #e9e4d2</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--bg-accent"></span><span class="t-etiqueta demo-mostra__nom">--bg-accent #ffcb08</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--bg-accent-mid"></span><span class="t-etiqueta demo-mostra__nom">--bg-accent-mid #ffe071</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--bg-inverse"></span><span class="t-etiqueta demo-mostra__nom">--bg-inverse #29271d</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--bg-inverse-warm"></span><span class="t-etiqueta demo-mostra__nom">--bg-inverse-warm #4c3c04</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--bg-feature"></span><span class="t-etiqueta demo-mostra__nom">--bg-feature #222223</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--bg-white"></span><span class="t-etiqueta demo-mostra__nom">--bg-white #ffffff</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--text-primary"></span><span class="t-etiqueta demo-mostra__nom">--text-primary #29271d</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--text-secondary"></span><span class="t-etiqueta demo-mostra__nom">--text-secondary #686354</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--text-inverse"></span><span class="t-etiqueta demo-mostra__nom">--text-inverse #fffdf7</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--text-white"></span><span class="t-etiqueta demo-mostra__nom">--text-white #ffffff</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--text-accent"></span><span class="t-etiqueta demo-mostra__nom">--text-accent #ffcb08</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--text-accent-muted"></span><span class="t-etiqueta demo-mostra__nom">--text-accent-muted #a78b00</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--text-on-accent"></span><span class="t-etiqueta demo-mostra__nom">--text-on-accent #3b351c</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--text-legacy"></span><span class="t-etiqueta demo-mostra__nom">--text-legacy #171714</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--border-default"></span><span class="t-etiqueta demo-mostra__nom">--border-default #d6d0bc</span></li>
+          <li class="demo-mostra"><span class="demo-mostra__color demo-color--border-strong"></span><span class="t-etiqueta demo-mostra__nom">--border-strong #29271d</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tipografía -->
+    <section class="demo-bloc" aria-labelledby="demo-tipus">
+      <div class="contenidor">
+        <h2 class="t-etiqueta t-etiqueta--majuscules demo-titol-bloc" id="demo-tipus" lang="es">Tipografía · Inter 400 y 500, fluida entre 390 y 1440</h2>
+        <div class="demo-tipus">
+          <p class="t-etiqueta demo-tipus__meta" lang="es">1 Portada · .t-portada<br>72/76 −2px → 40/43 −0,8px</p>
+          <p class="t-portada">Transformem entorns posant les persones al centre.</p>
+        </div>
+        <div class="demo-tipus">
+          <p class="t-etiqueta demo-tipus__meta" lang="es">2 Títol · .t-titol<br>48/54 −1,5 % → 28/32</p>
+          <p class="t-titol">Urbanisme participatiu</p>
+        </div>
+        <div class="demo-tipus">
+          <p class="t-etiqueta demo-tipus__meta" lang="es">3 Subtítol · .t-subtitol<br>32/38 −1px → 22/26</p>
+          <p class="t-subtitol">Transparència</p>
+        </div>
+        <div class="demo-tipus">
+          <p class="t-etiqueta demo-tipus__meta" lang="es">4 Entradeta · .t-entradeta<br>24/31 −1 % → 18/26</p>
+          <p class="t-entradeta">Des de 2009 impliquem persones en processos d’innovació social urbana per pensar, construir i transformar col·lectivament els entorns on vivim.</p>
+        </div>
+        <div class="demo-tipus">
+          <p class="t-etiqueta demo-tipus__meta" lang="es">7 Cos Gran · .t-cos-gran<br>19/28 → 16/24</p>
+          <p class="t-cos-gran">Modificacions de planejament</p>
+        </div>
+        <div class="demo-tipus">
+          <p class="t-etiqueta demo-tipus__meta" lang="es">5 Cos · .t-cos<br>16/24 → 15/22</p>
+          <p class="t-cos">Combinem factors socials, econòmics, ambientals i físics per abordar la planificació territorial des d’una mirada integral. Facilitem el diàleg entre administracions, agents i ciutadania per analitzar necessitats, explorar alternatives i construir solucions compartides.</p>
+        </div>
+        <div class="demo-tipus">
+          <p class="t-etiqueta demo-tipus__meta" lang="es">6 Etiqueta · .t-etiqueta (+ --majuscules)<br>12/16 500 +2 %</p>
+          <p class="t-etiqueta t-etiqueta--majuscules">Què oferim</p>
+        </div>
+        <div class="demo-tipus">
+          <p class="t-etiqueta demo-tipus__meta" lang="es">Interficie · .t-interficie<br>16/22 500</p>
+          <p class="t-interficie">Projectes relacionats</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Espaciado y radios -->
+    <section class="demo-bloc" aria-labelledby="demo-espai" lang="es">
+      <div class="contenidor">
+        <h2 class="t-etiqueta t-etiqueta--majuscules demo-titol-bloc" id="demo-espai">Espaciado y radios</h2>
+        <div class="demo-fila">
+          <div class="demo-espai demo-espai--4"><span class="demo-espai__barra"></span><span class="t-etiqueta">4</span></div>
+          <div class="demo-espai demo-espai--8"><span class="demo-espai__barra"></span><span class="t-etiqueta">8</span></div>
+          <div class="demo-espai demo-espai--12"><span class="demo-espai__barra"></span><span class="t-etiqueta">12 m</span></div>
+          <div class="demo-espai demo-espai--16"><span class="demo-espai__barra"></span><span class="t-etiqueta">16</span></div>
+          <div class="demo-espai demo-espai--20"><span class="demo-espai__barra"></span><span class="t-etiqueta">20 m</span></div>
+          <div class="demo-espai demo-espai--24"><span class="demo-espai__barra"></span><span class="t-etiqueta">24</span></div>
+          <div class="demo-espai demo-espai--28"><span class="demo-espai__barra"></span><span class="t-etiqueta">28 m</span></div>
+          <div class="demo-espai demo-espai--32"><span class="demo-espai__barra"></span><span class="t-etiqueta">32</span></div>
+          <div class="demo-espai demo-espai--48"><span class="demo-espai__barra"></span><span class="t-etiqueta">48</span></div>
+          <div class="demo-espai demo-espai--64"><span class="demo-espai__barra"></span><span class="t-etiqueta">64 pie</span></div>
+        </div>
+        <h3 class="t-etiqueta t-etiqueta--majuscules demo-subtitol-bloc">Radios</h3>
+        <div class="demo-fila">
+          <span class="demo-radi demo-radi--8 t-etiqueta">8</span>
+          <span class="demo-radi demo-radi--12 t-etiqueta">12</span>
+          <span class="demo-radi demo-radi--16 t-etiqueta">16</span>
+          <span class="demo-radi demo-radi--32 t-etiqueta">32</span>
+          <span class="demo-radi demo-radi--pill t-etiqueta">999</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rejilla -->
+    <section class="demo-bloc" aria-labelledby="demo-quadern" lang="es">
+      <div class="contenidor">
+        <h2 class="t-etiqueta t-etiqueta--majuscules demo-titol-bloc" id="demo-quadern">Rejilla · .contenidor + .quadern</h2>
+        <div class="quadern">
+          <div class="quadern__lateral demo-caixa demo-caixa--groga"><p class="t-etiqueta">.quadern__lateral · 300 (240 entre 1024 y 1199)</p></div>
+          <div class="quadern__panell demo-caixa"><p class="t-etiqueta">.quadern__panell · 996 a 1440 · gap 48 · contenido máx. 1344 · margen 48 / 20</p></div>
+        </div>
+        <p class="t-cos demo-nota">Móvil hasta 1023 (una columna); desktop desde 1024 (provisional, Prompt §4).</p>
+      </div>
+    </section>
+
+    <!-- Botones -->
+    <section class="demo-bloc" aria-labelledby="demo-botons">
+      <div class="contenidor">
+        <h2 class="t-etiqueta t-etiqueta--majuscules demo-titol-bloc" id="demo-botons" lang="es">Botón pill · .boto (Fosc, Groc, Contorn) y botón + flecha · .boto-fletxa</h2>
+        <div class="demo-llista">
+          <a class="boto boto--fosc" href="/articles/">Article</a>
+          <a class="boto boto--groc" href="/monografics/">Monogràfics</a>
+          <a class="boto boto--contorn" href="/transparencia/">Transparència</a>
+        </div>
+        <h3 class="t-etiqueta t-etiqueta--majuscules demo-subtitol-bloc" lang="es">Botón + flecha</h3>
+        <div class="demo-llista">
+          <a class="boto-fletxa" href="#">
+            <span class="boto boto--fosc">Explica’ns el teu projecte</span>
+            <span class="cercle" aria-hidden="true"><svg class="icona cercle__icona" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+          </a>
+          <div class="demo-item">
+            <span class="boto-fletxa">
+              <span class="boto boto--fosc">Catàleg Serveis PDF</span>
+              <span class="demo-hueco demo-hueco--icona" lang="es">desc.</span>
+            </span>
+            <span class="t-etiqueta demo-nota" lang="es">Icono de descarga: falta SVG</span>
+          </div>
+        </div>
+        <p class="t-cos demo-nota" lang="es">Hover provisional: Contorn y Clar pasan a amarillo; el círculo de flecha, a amarillo. Fosc y Groc no cambian. Foco: contorno de 2 px a 2 px (tinta sobre claro; claro sobre oscuro).</p>
+      </div>
+    </section>
+
+    <!-- Sobre oscuro -->
+    <section class="demo-bloc demo-bloc--fosc" aria-labelledby="demo-fosc">
+      <div class="contenidor">
+        <h2 class="t-etiqueta t-etiqueta--majuscules demo-subtitol-bloc" id="demo-fosc" lang="es">Sobre oscuro · .boto--clar, .boto--groc, .cercle--invers</h2>
+        <div class="demo-llista">
+          <a class="boto-fletxa" href="mailto:hola@raons.coop">
+            <span class="boto boto--clar">Escriu-nos a hola@raons.coop</span>
+            <span class="cercle cercle--invers" aria-hidden="true"><svg class="icona cercle__icona" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+          </a>
+          <a class="boto-fletxa" href="/monografics/">
+            <span class="boto boto--groc">Monogràfics</span>
+            <span class="cercle cercle--groc" aria-hidden="true"><svg class="icona cercle__icona" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Círculos e iconos -->
+    <section class="demo-bloc" aria-labelledby="demo-cercles" lang="es">
+      <div class="contenidor">
+        <h2 class="t-etiqueta t-etiqueta--majuscules demo-titol-bloc" id="demo-cercles">Círculo de icono · .cercle XL 44, --md 30, --sm 20, --groc</h2>
+        <div class="demo-llista">
+          <span class="cercle"><svg class="icona cercle__icona" aria-hidden="true" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+          <span class="cercle cercle--md"><svg class="icona cercle__icona" aria-hidden="true" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+          <span class="cercle cercle--sm"><svg class="icona cercle__icona" aria-hidden="true" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+          <span class="cercle cercle--groc"><svg class="icona cercle__icona" aria-hidden="true" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+          <span class="cercle cercle--md cercle--groc"><svg class="icona cercle__icona" aria-hidden="true" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+        </div>
+        <h3 class="t-etiqueta t-etiqueta--majuscules demo-subtitol-bloc">Iconos pendientes del frame «v2 · Components» (no se dibujan)</h3>
+        <div class="demo-llista">
+          <span class="demo-hueco demo-hueco--icona">plus</span>
+          <span class="demo-hueco demo-hueco--icona">minus</span>
+          <span class="demo-hueco demo-hueco--icona">close</span>
+          <span class="demo-hueco demo-hueco--icona">desc.</span>
+          <span class="demo-hueco demo-hueco--icona">in</span>
+          <span class="demo-hueco demo-hueco--icona">enlace</span>
+        </div>
+        <p class="t-cos demo-nota">Disponible: flecha (trazo del SVG del paquete). Las demás direcciones de flecha saldrán del mismo frame cuando llegue.</p>
+      </div>
+    </section>
+
+    <!-- Menú móvil -->
+    <section class="demo-bloc" aria-labelledby="demo-menu" lang="es">
+      <div class="contenidor">
+        <h2 class="t-etiqueta t-etiqueta--majuscules demo-titol-bloc" id="demo-menu">Menú móvil · &lt;dialog class="menu-mobil"&gt;</h2>
+        <p class="t-cos demo-nota">Por debajo de 1024 px, el botón «Menú» de la nav lo abre. Se cierra con «Tancar», Esc o al elegir un enlace; bloquea el scroll y devuelve el foco al botón. Para verlo abierto: <code>framework-demo.html?menu=obert</code> a 390 px.</p>
+      </div>
+    </section>
+
+    <!-- Ilustración del paquete -->
+    <section class="demo-bloc" aria-labelledby="demo-il" lang="es">
+      <div class="contenidor">
+        <h2 class="t-etiqueta t-etiqueta--majuscules demo-titol-bloc" id="demo-il">Ilustración · SVG del paquete</h2>
+        <img class="demo-il-lustracio" src="assets/svg/home-hero-ilustracion.svg" width="452" height="452" alt="">
+      </div>
+    </section>
+  </main>
+
+  <!-- 6.8 Pie -->
+  <footer class="peu">
+    <div class="peu__interior">
+      <div class="peu__superior">
+        <div class="peu__contacte">
+          <p class="peu__etiqueta">Parlem del vostre projecte</p>
+          <a class="boto-fletxa boto-fletxa--42" href="mailto:hola@raons.coop">
+            <span class="boto boto--clar">Escriu-nos a hola@raons.coop</span>
+            <span class="cercle cercle--invers" aria-hidden="true"><svg class="icona cercle__icona" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+          </a>
+        </div>
+        <div class="peu__enllacos peu__text">
+          <address class="peu__grup">
+            <span>Carrer de la Concòrdia 30<br>Barcelona</span>
+            <span>931 814 025</span>
+          </address>
+          <ul class="peu__grup">
+            <li><a class="peu__enllac" href="#">LinkedIn</a></li>
+            <li><a class="peu__enllac" href="#">Canal de WhatsApp</a></li>
+            <li><a class="peu__enllac" href="#">Newsletter</a></li>
+          </ul>
+          <ul class="peu__grup">
+            <li><a class="peu__enllac" href="/#que-fem">Serveis</a></li>
+            <li><a class="peu__enllac" href="/transparencia/">Transparència</a></li>
+            <li><a class="peu__enllac" href="/monografics/">Monogràfics</a></li>
+          </ul>
+          <ul class="peu__grup">
+            <li><a class="peu__enllac" href="/politica-de-privadesa/">Privacitat</a></li>
+            <li><a class="peu__enllac" href="/avis-legal/">Avís legal</a></li>
+            <li><a class="peu__enllac" href="/politica-de-cookies/">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="peu__marca">raons.coop</p>
+    </div>
+  </footer>
+
+  <!-- 6.6 Menú móvil -->
+  <dialog class="menu-mobil" id="menu-mobil" aria-label="Menú">
+    <div class="capcalera menu-mobil__capcalera">
+      <div class="capcalera__interior">
+        <a class="capcalera__marca" href="/">
+          <span class="capcalera__logo demo-hueco" lang="es">Logo: falta SVG</span>
+          <span class="visualment-amagat">Raons</span>
+        </a>
+        <button class="boto boto--contorn" type="button" data-menu-tancar>Tancar</button>
+      </div>
+    </div>
+    <ul class="menu-mobil__llista">
+      <li>
+        <a class="menu-mobil__enllac" href="/transparencia/">Transparència
+          <span class="cercle" aria-hidden="true"><svg class="icona cercle__icona" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="menu-mobil__enllac" href="/monografics/">Monogràfics
+          <span class="cercle" aria-hidden="true"><svg class="icona cercle__icona" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+        </a>
+      </li>
+    </ul>
+    <div class="menu-mobil__peu">
+      <p class="t-etiqueta t-etiqueta--majuscules menu-mobil__etiqueta">Parlem del vostre projecte</p>
+      <a class="boto-fletxa" href="mailto:hola@raons.coop">
+        <span class="boto boto--fosc">Explica’ns el teu projecte</span>
+        <span class="cercle" aria-hidden="true"><svg class="icona cercle__icona" focusable="false"><use href="assets/svg/icones.svg#fletxa"></use></svg></span>
+      </a>
+      <p class="t-cos">hola@raons.coop · 931 814 025</p>
+    </div>
+  </dialog>
+
+  <script src="assets/js/framework.js" defer></script>
+  <script src="assets/js/demo.js" defer></script>
+</body>
+</html>
