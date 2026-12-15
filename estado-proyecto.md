@@ -31,7 +31,7 @@
 | Colores, tipografía, rejilla, componentes | [05-diseno/DESIGN.md](05-diseno/DESIGN.md) (borrador), [identidad](05-diseno/contexto-identidad-visual.md) y [dirección de arte](05-diseno/direccion-arte.md); valores en [tokens.css](00-proyecto/raons-figma-ia/tokens/tokens.css) |
 | Textos e imágenes | `textos-completos/`, `imagenes/_indice-imagenes.md` y `svg/` del [paquete](00-proyecto/raons-figma-ia/) |
 | Maqueta de la Home (piloto) | [07-maquetacion/home.md](07-maquetacion/home.md) y [home.html](web/maquetas/home.html) |
-| Framework visual (clases, tokens, componentes) | [06-framework/framework-ui.md](06-framework/framework-ui.md) y [web/maquetas/](web/maquetas/) |
+| Framework visual (guía de maquetación, tokens, componentes) | [06-framework/framework-ui.md](06-framework/framework-ui.md), [framework.css](06-framework/framework.css) y [demo](06-framework/demo-guia-estilo.html) |
 | Plan de pasos LMB (temporal) | [temp/plan-recorrido-lmb.md](temp/plan-recorrido-lmb.md) |
 
 ## Punto de control
@@ -55,7 +55,7 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): primer commit subido el 2026-12-15, con el sistema, el paquete Figma, el estado y las decisiones.
-- Acción segura: modo sin parar en marcha ([plan](temp/sin-parar-2026-12-15-rehacer.md)). Hechos T1 (diseño con sus skills, `DESIGN.md` v2), T2 (`arquitectura-sistema`, [sistema.md](03-arquitectura/sistema.md)) y T3 (staging N05–N07). Sigue T4: framework desde cero en `06-framework/`.
+- Acción segura: modo sin parar en marcha ([plan](temp/sin-parar-2026-12-15-rehacer.md)). Hechos T1–T4: diseño, arquitectura, staging y framework rehecho en [06-framework/](06-framework/) con sus skills y auditoría. Sigue T5: Home de nuevo en `07-maquetacion/`.
 - Responsable: Estratega (en la sesión principal, con `/lmb-recargar estratega`).
 - Aparte, cuando se decida: preparar el staging (enlaces permanentes, `.htaccess`, API y MCP de Novamira). Lo hace el subagente desarrollador; antes se pregunta modelo y esfuerzo.
 - Necesita: tu orden para cada paso.
