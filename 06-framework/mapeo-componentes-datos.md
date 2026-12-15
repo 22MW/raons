@@ -12,7 +12,7 @@ De dónde saca cada componente del [framework](framework-ui.md) sus datos en el 
 | --- | --- | --- | --- | --- |
 | `.capcalera` · todas | Menú nativo «Principal» | Enlaces del menú | `.boto--contorn` por enlace | Logo fijo (SVG del sprite) enlazado a `/` |
 | `.menu-mobil` · todas, < 1024 | Menú «Principal» + opciones · Contacte | Enlaces; `email`, `telefon` | Enlaces `.t-titol` con flecha; CTA `mailto:` + `email` (A18, propuesta) | Sin `telefon`, solo el email |
-| `.franja` · Home | Opciones · Franges | `franges` (máx. 2): `tipus`, `activa`, `text`, `enllac` | `tipus` en etiqueta y en botón; `tipus` Monogràfic → `.franja--fosca` | Solo las `activa`; 0 activas, no se pinta nada. En móvil, solo la primera (A09) |
+| `.franja` · Home | Opciones · Franges | `franja_groga` y `franja_fosca`: `activa`, `etiqueta`, `text`, `text_boto`, `enllac` (A21) | `etiqueta` en la etiqueta, `text` en el título, `text_boto` en el botón, `enllac` en toda la franja; `franja_fosca` → `.franja--fosca` | Solo las `activa`, amarilla primero; 0 activas, no se pinta nada. En móvil, solo la primera activa (A09). |
 | `.portada` · Home | Opciones · Home | `hero_context`, `hero_titular`, `hero_intro` (A08) | Contexto `.t-cos-gran t-entradeta@d`, titular `.t-portada`, intro `.t-entradeta`; CTA `mailto:` + `email` | Ilustración fija del tema. Sin `hero_context` o `hero_intro`, su línea no se pinta |
 | `.seccio__capcalera` · Home, Què fem | Opciones · Arxius | `cataleg_serveis` (PDF) | `.boto-fletxa` con icono `descarrega`; enlace al archivo | Sin PDF, no se pinta el botón |
 | `.seccio__intro` · Home | Opciones · Home | `que_fem_intro`, `equip_intro`, `formem_part_intro` | `.t-entradeta` | Vacío, no se pinta |
@@ -31,4 +31,4 @@ De dónde saca cada componente del [framework](framework-ui.md) sus datos en el 
 
 - **A12 · Destino de «Newsletter»:** abierta. Hasta decidirlo, el enlace no se pinta.
 - **A15 · Contexto del visor fuera de un servicio** y **A18 · Destinos internos:** propuestas. El mapeo las sigue tal cual.
-- La etiqueta «Monogràfic» o «Article» de la franja sale del valor de `tipus`. Si hiciera falta otro texto, no hay campo.
+- **A21 · Franjas: todo editable desde Opciones:** etiqueta, texto, texto del botón y URL son campos; ya no sale nada fijo de un `tipus`.

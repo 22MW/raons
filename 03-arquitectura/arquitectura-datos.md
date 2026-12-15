@@ -66,7 +66,7 @@ Añadir una forma = una plantilla PHP + su repeater + su miniatura, sin tocar la
 
 | Pestaña | Campos |
 | --- | --- |
-| Franges | `franges` (repeater, máx. 2: `tipus` Article/Monogràfic, `activa` switcher, `text`, `enllac`) (A09) |
+| Franges | Dos grupos fijos, `franja_groga` y `franja_fosca`, con los mismos campos: `activa` (switcher), `etiqueta`, `text`, `text_boto`, `enllac` (url) (A09, A21) |
 | Contacte | `email`, `telefon`, `adreca` (textarea), `linkedin` (url), `whatsapp` (url), `newsletter` (url; A12 · Destino de «Newsletter», **abierta**: hasta decidirlo, el enlace del pie no lleva a ningún sitio) |
 | Arxius | `cataleg_serveis` (media PDF), `curriculum_visual` (media PDF) |
 | Home | `hero_context`, `hero_titular`, `hero_intro` (A08) · `que_fem_intro` · `trajectoria` (repeater, 4: `xifra` text, `text`, `enllac`) · `equip_intro` · `formem_part_intro` · `xarxes` (repeater: `logo` media, `nom`, `enllac`) |
@@ -109,7 +109,7 @@ Reglas comunes a todas las filas: **un solo texto por campo** para desktop y mó
 | ID · superficie | Decisión · operaciones | Propietario · campo | Interfaz · consumidor | Reglas |
 | --- | --- | --- | --- | --- |
 | E01 · Cabecera y menús | acordado · editar enlaces | Menús nativos | Apariencia › Menús · nav y menú móvil | Logo y botones fijos en el tema |
-| E02 · Franjas destacadas | acordado (A09) · activar, editar, máx. 2 | Opciones › Franges | Opcions globals · Home | Desktop: las activas; móvil: solo la primera. Sin franja activa no se pinta nada |
+| E02 · Franjas destacadas | acordado (A09, A21) · activar o desactivar cada una; editar etiqueta, texto, texto del botón y URL | Opciones › Franges (`franja_groga`, `franja_fosca`) | Opcions globals · Home | Se ve una, cualquiera de las dos, o las dos. Desktop: las activas, amarilla primero; móvil: solo la primera activa. Sin franja activa no se pinta nada. El color lo da el grupo, no un campo |
 | E03 · Hero de la Home | acordado (A08) · editar | Opciones › Home | Opcions globals · Home | Ilustración fija en el tema |
 | E04 · Què fem | acordado · editar, ordenar por `ordre`; 5 servicios | Servei | Serveis · Home | Texto del CTA y etiquetas fijos |
 | E05 · Proyectos y visor | acordado · crear, editar, borrar | Projecte | Projectes · visor, Home, Memòria | Campos opcionales vacíos no se pintan |
