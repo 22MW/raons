@@ -42,7 +42,7 @@
 
 - Vigente: [00-proyecto/raons-figma-ia/](00-proyecto/raons-figma-ia/), el paquete congelado del Figma «Raons Site» (15/12/2026). Manda el Figma sobre la documentación de la agencia.
 - Vigentes del proyecto: [síntesis](00-proyecto/descubrimiento.md) y [primera versión](00-proyecto/primera-version.md) (`RAONS-WEB-V1`, acordada el 2026-12-15) y [auditoría de negocio](01-consultoria/auditoria-negocio.md) (validada el 2026-12-15) y [palabras clave](02-estrategia/keywords.csv), [URLs](02-estrategia/planificacion-urls.csv) e [inventario de la web actual](00-proyecto/auditoria-web-existente/inventario-urls.csv) (2026-12-15).
-- Pendiente de crear: arquitectura, identidad, dirección de arte y contrato visual (ver el plan).
+- Creados en el modo sin parar (2026-12-15), pendientes de validar: [arquitectura](03-arquitectura/) (propuestas A01–A14) y [diseño](05-diseno/) (identidad, dirección de arte y `DESIGN.md` en borrador).
 
 ## Entorno
 
