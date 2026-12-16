@@ -41,7 +41,7 @@
 - Paquete §3 · Cuerpo del artículo con Gutenberg limitado a los bloques de la lista del paquete.
 - Paquete §3 · Inter 400 y 500 alojada en el servidor (woff2), sin servicios de terceros.
 - 2026-12-15 · A05 · Plugins de apoyo: Safe SVG y Yoast Duplicate Post.
-- 2026-12-15 · A13 · Orden manual: orden nativo en Monogràfic y Document; campo `ordre` en Grup de documents.
+- 2026-12-16 · A71 · Orden manual por arrastre también en los grupos de documentos (`grup_document`), como en A55; desaparece su campo `ordre`. Monogràfic y Document siguen con orden nativo (de A13).
 - 2026-12-15 · A19 · Comentarios cerrados en todo el sitio (deducido de «Sin formularios», Paquete §1).
 
 ## Panel de administración
@@ -91,6 +91,7 @@
 - 2026-12-16 · H05 · Tarjeta de persona clicable entera hacia el LinkedIn (un solo enlace estirado); al pasar el ratón solo cambia la flecha, el «in» no. Sin LinkedIn, tarjeta no clicable, sin «in» ni flecha.
 - 2026-12-16 · F82 · El framework es la ley: siempre se usa; antes de crear o ajustar una pieza se busca una parecida y se reutiliza; nunca dos componentes ni dos estilos para lo mismo (caso: pestañas de «Què fem» e índice de Transparència, unificados). Regla general, para llevar a `lmb`.
 - 2026-12-16 · F83 · Piezas repetidas unificadas: foto en cover, reseteos, foco, radio, barra y pie del visor (1–6); acordeón de «Què fem» en móvil = lista de pestañas (A); botón del índice = círculo amarillo de 40 (B); parte común de `.fila` y `.taula__fila` (E). No se unifican la 7, C, D ni F (función distinta o riesgo).
+- 2026-12-16 · F84 · Logo de la cabecera: el original de Raons (marca y letras, sin el lema, de [material-raons/logo/](material-raons/logo/)); el exportado del Figma salía deformado y con otra marca. Se pregunta a la agencia si su marca era intencionada.
 - 2026-12-16 · A70 · El botón flotante del índice no lleva hover: solo aparece en móvil; conserva el foco de teclado.
 - 2026-12-16 · A72 · El Artículo solo lleva compartir en el panel lateral (LinkedIn y Copiar enllaç), como pinta el Figma; no hay bloque final (sustituye a A22).
 - 2026-12-16 · A24 · Al copiar el enlace, el propio botón dice «Copiat» un momento (también para lector de pantalla), sin piezas nuevas.

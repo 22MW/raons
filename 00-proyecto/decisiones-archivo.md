@@ -20,3 +20,7 @@
 ## Contenido
 
 - 2026-12-15 · F09 (versión anterior) · «Equipo: solo LinkedIn como enlace, sin la flecha ↗ del Figma». Cambiada el 2026-12-15 por F09b: Misha quiere la flecha como en el Figma.
+
+## Técnica
+
+- 2026-12-15 · A13 · Orden manual: orden nativo en Monogràfic y Document; campo `ordre` en Grup de documents. **Archivada 2026-12-16:** el campo `ordre` de Grup de documents pasa a arrastre (A71).
