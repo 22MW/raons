@@ -189,9 +189,9 @@
 
   /* 2.10 Medidas de componentes (Agencia, Componentes e Imágenes) */
   --nav-alcada: 72px;
-  --logo-amplada: 139px;        /* 80 % de 174 × 30 */
+  --logo-amplada: 134.5px;      /* logo original de Raons (F84), proporción 244,59 × 43,63: 24 de alto en móvil, 30 en desktop */
   --logo-alcada: 24px;
-  --logo-compacte-amplada: 125px; /* logo junto al nombre de sección («/ monogràfics», 715:1598); desktop 174 */
+  --logo-compacte-amplada: 123.3px; /* logo junto al nombre de sección («/ monogràfics», 715:1598): 22 de alto; desktop 30 */
   --logo-compacte-alcada: 22px;
   --boto-alcada: 44px;
   --boto-padding-block: 9px;
@@ -321,11 +321,11 @@
     --fila-dibuix-pb: var(--space-16);
     --fila-any-pb: var(--space-48);
     --rajoles-espai: calc(var(--space-48) + var(--space-16));
-    --logo-compacte-amplada: 174px;
+    --logo-compacte-amplada: 168.2px;
     --logo-compacte-alcada: 30px;
 
     --nav-alcada: 92px;
-    --logo-amplada: 174px;
+    --logo-amplada: 168.2px;
     --logo-alcada: 30px;
     --franja-padding-block: 10px;
     --franja-alcada: 64px;
@@ -1041,7 +1041,7 @@ button {
   white-space: normal;          /* a 320 px el texto puede partir antes que desbordar */
 }
 
-/* 7.5 Navegación: sticky, 92 / 72 de alto, logo 174 × 30 (80 % en móvil) */
+/* 7.5 Navegación: sticky, 92 / 72 de alto, logo original de Raons de 30 de alto en desktop y 24 en móvil (F84) */
 .capcalera {
   position: sticky;
   top: 0;
@@ -1083,7 +1083,7 @@ button {
   --logo-cubs: currentColor;
 }
 
-/* Logo + nombre de sección («/ monogràfics», 658:5248 y 715:1598). El logo va más pequeño en móvil (125 × 22);
+/* Logo + nombre de sección («/ monogràfics», 658:5248 y 715:1598). El logo va más pequeño en móvil (22 de alto);
    si no cabe en una línea (320), el nombre pasa debajo del logo dentro de la misma altura */
 .capcalera__identitat {
   display: flex;
