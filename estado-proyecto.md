@@ -36,7 +36,7 @@
 
 ## Punto de control
 
-- Hito actual: paso 20 hecho en el staging (2026-12-16, noche): GeneratePress + hijo `raons` activo y Home piloto en https://raons.construccio.link/, con textos fijos provisionales a falta del modelo de JetEngine. Antes: maquetas cerradas a falta de la agencia (/maquetas/ y /maquetas-admin/).
+- Hito actual: web entera en WordPress en el staging (sin parar, 2026-12-16/17): Home, proyectos, Artículo, legales, 404, Monogràfics, Memòria y Transparència desde JetEngine, plugin `raons-functions` 0.1.0 activo, Rank Math, Safe SVG y Duplicate Post. Commits d3609de a 6c845c0 con push. Plan y registro: [temp/sin-parar-2026-12-16.md](temp/sin-parar-2026-12-16.md); resumen técnico: [temp/paso20-tema-home.md](temp/paso20-tema-home.md).
 - Estado: `en_curso`.
 - Última decisión relevante: A64 · GeneratePress como padre y hijo `raons` (2026-12-16, noche), con A65 · Plugins extra.
 
