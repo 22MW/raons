@@ -186,7 +186,6 @@
   --fila-dibuix-pb: var(--space-32);            /* aire bajo esas filas en móvil (715:946: 35, F67); desktop 16 */
   --fila-any-pb: 40px;                          /* aire bajo cada año de premios (715:946: 42); desktop 48 */
   --rajoles-espai: var(--space-24);             /* entradilla → tarjetas de año → botón (715:946); desktop 64 */
-  --index-boto: 40px;                           /* botón flotante del índice (682:8229) */
 
   /* 2.10 Medidas de componentes (Agencia, Componentes e Imágenes) */
   --nav-alcada: 72px;
@@ -199,13 +198,14 @@
   --boto-padding-inline: 18px;
   --boto-fletxa-gap: 2px;
   --cercle-xl: 44px;
+  --cercle-lg: 40px;            /* botón flotante del índice (682:8229) */
   --cercle-md: 30px;
   --cercle-sm: 20px;
   --persona-xarxa-gap: 2px;     /* LinkedIn y ↗ del equipo, casi juntos (658:2636) */
   --pestanya-alcada: var(--cercle-md);       /* lista de pestañas (7.9): chip de 30 del índice móvil (682:8229); desktop 44 */
   --pestanya-padding-block: var(--space-4);  /* desktop 8 (658:3592) */
   --pestanya-separacio: var(--space-12);     /* entre pestañas; desktop 4: una cada 48 (658:3592, F68) */
-  --icona-xl: 24px;             /* dibujo dentro del círculo XL */
+  --icona-xl: 24px;             /* dibujo dentro del círculo XL (y del LG) */
   --icona-md: 16px;
   --icona-sm: 12px;
   --franja-padding-block: var(--space-12);
@@ -411,6 +411,15 @@ button {
   letter-spacing: inherit;
   text-align: inherit;
   cursor: pointer;
+}
+
+/* Diálogos (menú móvil y visor): sin la caja por defecto del navegador; cada uno fija su tamaño (F83) */
+dialog {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 /* Listas con clase: sin viñetas ni sangría */
@@ -870,6 +879,14 @@ button {
 
 /* 7. Componentes ------------------------------------------------------------------ */
 
+/* 7.0 Foto en cover: la foto llena su caja y se recorta por el centro, nunca se deforma (F12, F14). La caja
+   (su proporción y su fondo) la pone cada pieza. Una sola regla para todas (F83) */
+:is(.targeta__imatge, .persona__foto, .visor__imatge, .media__marc, .obertura__imatge, .destacat__imatge, .imatge-banda) > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* 7.1 Icono del sprite (assets/svg/icones.svg). Toma el color del texto. */
 .icona {
   display: block;
@@ -896,6 +913,10 @@ button {
   border-radius: var(--radius-pill);
   background-color: var(--cercle-fons, transparent);
   color: var(--cercle-tinta, var(--text-primary));
+}
+
+.cercle--lg {
+  --cercle-mida: var(--cercle-lg);
 }
 
 .cercle--md {
@@ -1004,6 +1025,14 @@ button {
   align-items: center;
   gap: var(--boto-fletxa-gap);
   max-width: 100%;
+}
+
+/* Radio de pastilla solo para que el contorno del foco siga la forma: una sola regla (F83) */
+.boto-fletxa,
+.xifra__enllac,
+.persona__xarxa,
+.visor__tancar,
+.visor__navegacio > button {
   border-radius: var(--radius-pill);
 }
 
@@ -1086,15 +1115,11 @@ button {
   }
 }
 
-/* 7.6 Menú móvil: <dialog> a pantalla completa, fondo bg-page, sin divisores entre enlaces (F03) */
+/* 7.6 Menú móvil: <dialog> a pantalla completa, fondo bg-page, sin divisores entre enlaces (F03).
+   En Monogràfics lleva .zona-groga y se pinta en amarillo, como su cabecera (A31) */
 .menu-mobil {
   width: 100%;
-  max-width: none;
   height: 100%;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
   background-color: var(--bg-page);
   color: var(--text-primary);
 }
@@ -1110,6 +1135,7 @@ button {
 
 .menu-mobil__capcalera {
   flex: none;
+  background-color: transparent;   /* toma el color del menú (amarillo en Monogràfics, A31) */
   border-bottom: var(--linia) solid var(--border-tinta-20);
 }
 
@@ -1284,7 +1310,9 @@ button {
    aria-current). Lista vertical de pastillas que se ajustan a su texto, sin bordes, solo fondo; la activa, amarilla;
    el hover pinta como la activa (G1, §8). Medidas del índice de Transparència (658:3592, 682:8229): 30 de alto, 4 × 12
    y 12 entre pestañas en móvil; 44, 8 × 12 y 4 en desktop (--pestanya-*). La letra la pone la clase .t-* del HTML.
-   --clara: reposo en crema (--bg-page) para verse sobre cualquier apartado cuando la lista flota o va sticky (T1). */
+   --clara: reposo en crema (--bg-page) para verse sobre cualquier apartado cuando la lista flota o va sticky (T1).
+   El acordeón de «Què fem» en móvil usa la misma pieza para el nombre de cada servicio (.pestanyes__nom con
+   .llista-pestanyes__pestanya, 12 de relleno; abierto = amarilla), F83 · A. */
 .llista-pestanyes {
   display: flex;
   flex-direction: column;
@@ -1306,7 +1334,9 @@ button {
   color: var(--text-primary);
 }
 
-.llista-pestanyes__pestanya:is([aria-selected="true"], [aria-current="true"]) {
+/* Activa: pestaña seleccionada, apartado del índice en pantalla o, en el acordeón de móvil, el nombre abierto */
+.llista-pestanyes__pestanya:is([aria-selected="true"], [aria-current="true"]),
+.pestanyes__element--obert .llista-pestanyes__pestanya {
   background-color: var(--bg-accent);
 }
 
@@ -1336,12 +1366,6 @@ button {
 
 .pestanyes__nom {
   flex: 1;
-  padding: var(--boto-padding-block) var(--space-16);
-  border-radius: var(--radius-pill);
-}
-
-.pestanyes__element--obert .pestanyes__nom {
-  background-color: var(--bg-accent);
 }
 
 .pestanyes__boto .icona--menys,
@@ -1585,12 +1609,6 @@ button {
   background-color: var(--bg-muted);
 }
 
-.targeta__imatge > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .targeta__fletxa {
   position: absolute;
   right: var(--space-8);
@@ -1734,7 +1752,6 @@ button {
 
 .xifra__enllac {
   margin-top: var(--space-12);
-  border-radius: var(--radius-pill);
 }
 
 .xifra__enllac > .cercle {
@@ -1767,12 +1784,6 @@ button {
   background-color: var(--bg-muted);
 }
 
-.persona__foto > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .persona__peu {
   display: flex;
   align-items: flex-start;
@@ -1793,7 +1804,6 @@ button {
   gap: var(--persona-xarxa-gap);   /* LinkedIn + ↗ (F09b): la flecha es dibujo, dentro del mismo enlace */
   flex: none;
   margin-top: var(--space-4);
-  border-radius: var(--radius-pill);
   --icona-mida: var(--cercle-sm);
 }
 
@@ -1807,11 +1817,6 @@ button {
 /* El foco se ve alrededor de toda la tarjeta, no solo del icono */
 .persona__xarxa:focus-visible {
   outline: none;
-}
-
-.persona__xarxa:focus-visible::after {
-  outline: var(--focus-amplada) solid var(--focus-color);
-  outline-offset: var(--focus-separacio);
 }
 
 /* 7.15 Logotipo de red: atenuado (escala de grises) y fundido con el fondo (E08) */
@@ -1909,12 +1914,7 @@ button {
   position: fixed;
   inset: var(--visor-marge-superior) 0 0;
   width: 100%;
-  max-width: none;
   height: auto;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
   border-radius: var(--radius-16) var(--radius-16) 0 0;
   background-color: var(--bg-surface);
   color: var(--text-primary);
@@ -1938,12 +1938,17 @@ button {
   background-color: var(--border-default);
 }
 
-.visor__barra {
+/* Barra superior e inferior del visor: misma fila (F83); cada una pone su línea */
+.visor__barra,
+.visor__peu {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-16);
   padding: var(--space-12) var(--marge);
+}
+
+.visor__barra {
   border-bottom: var(--linia) solid var(--border-default);
 }
 
@@ -1953,7 +1958,6 @@ button {
 
 .visor__tancar {
   flex: none;
-  border-radius: var(--radius-pill);
 }
 
 .visor__cos {
@@ -1983,12 +1987,6 @@ button {
   aspect-ratio: 390 / 260;
   margin: var(--space-24) calc(-1 * var(--marge)) 0;
   background-color: var(--bg-muted);
-}
-
-.visor__imatge > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;            /* F14: nunca se deforma */
 }
 
 .visor__dades {
@@ -2021,11 +2019,6 @@ button {
 }
 
 .visor__peu {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-16);
-  padding: var(--space-12) var(--marge);
   border-top: var(--linia) solid var(--border-default);
   background-color: var(--bg-surface);
 }
@@ -2033,10 +2026,6 @@ button {
 .visor__navegacio {
   display: flex;
   gap: var(--boto-fletxa-gap);
-}
-
-.visor__navegacio > button {
-  border-radius: var(--radius-pill);
 }
 
 /* Bloquea el scroll de la página con el menú o el visor abiertos */
@@ -2259,6 +2248,21 @@ button {
   }
 }
 
+/* Final del artículo (03 Final, 658:5205, solo desktop): categoría y compartir (LinkedIn, X, Copiar enllaç) al pie del
+   panel, después del cuerpo. Reutiliza .compartir (7.19); en móvil no se pinta (el «Compartir» va arriba, 715:1472) */
+.lectura__final {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .lectura__final {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap-quadern);
+    margin-top: var(--seccio-gap);
+  }
+}
+
 /* 7.20 Media: imagen o vídeo con su pie. Caja de la proporción del Figma con la foto recortada por el centro (F12).
    Móvil → desktop: base 350 × 210 → 996 × 520 · --destacada a sangre 390 × 220 → 996 × 560 · --video 350 × 210 → 996 × 560
    · --mitja 350 × 210 → 490 × 300 · --terc 260 × 160 → 321 × 220 */
@@ -2266,12 +2270,6 @@ button {
   margin-inline: var(--media-sang, 0);
   aspect-ratio: var(--media-proporcio, 350 / 210);
   background-color: var(--bg-muted);
-}
-
-.media__marc > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .media__peu {
@@ -2346,9 +2344,6 @@ button {
 }
 
 .obertura__imatge > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;            /* F12 */
   background-color: var(--bg-muted);
 }
 
@@ -2385,12 +2380,6 @@ button {
 .destacat__imatge {
   aspect-ratio: 350 / 260;
   background-color: var(--bg-muted);
-}
-
-.destacat__imatge > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;            /* F12 */
 }
 
 .destacat__text {
@@ -2609,12 +2598,6 @@ li:first-child > .recurs--compacte {
 .imatge-banda {
   aspect-ratio: 390 / 260;
   background-color: var(--bg-muted);
-}
-
-.imatge-banda > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 @media (min-width: 1024px) {
@@ -2842,20 +2825,11 @@ rect.grafic__segment {
    botón amarillo flotante abajo a la izquierda que abre la lista (682:8229, DESIGN §4). La lista es la lista de
    pestañas (7.9, F80) con --clara: los no activos en crema, para verse sobre el apartado oscuro (T1); el actual,
    amarillo; el hover, como el actual (G1). Aquí solo se coloca y se abre. El JS marca el actual con aria-current y
-   abre/cierra el flotante; sin JS, en móvil no se pinta (todo el contenido queda abierto y a la vista). */
+   abre/cierra el flotante; sin JS, en móvil no se pinta (todo el contenido queda abierto y a la vista).
+   El botón flotante es el círculo amarillo del framework en su tamaño 40 (.cercle.cercle--groc.cercle--lg, F83 · B);
+   .index__boto solo lo oculta en desktop. */
 .index {
   display: none;
-}
-
-.index__boto {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: var(--index-boto);
-  height: var(--index-boto);
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-accent);
-  color: var(--text-primary);
 }
 
 .index--js {
@@ -3016,11 +2990,18 @@ rect.grafic__segment {
    Variantes: --dues (el texto ocupa las columnas 2 y 3: formas 1, 3, 4 y personas en dos columnas),
    --dibuix (dibujo + título + texto: Missió/Visió/Valors, 183 · 136 · 581), --dibuix-ample (Eixos, 183 · 302 · 415),
    --any (año + premios con viñetas en desktop) y --grup (grupo de documentos). */
-.fila {
+/* Parte común de la fila de datos y de la fila de la tabla (F83 · E): cuadrícula con la línea encima en móvil;
+   en desktop, alineada por la primera línea y con la línea gris debajo (más abajo, en la media query) */
+.fila,
+.taula__fila {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-16);
   padding-block: var(--space-16);
   border-top: var(--linia) solid var(--border-tinta-12);
+}
+
+.fila {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .fila__etiqueta {
@@ -3059,7 +3040,7 @@ rect.grafic__segment {
   object-fit: contain;
 }
 
-/* --fos: dibujo con fondo blanco en el archivo (eixos de Metodologia, 04 a 09, RGB sin transparencia), fundido
+/* --fos: dibujo con fondo blanco en el archivo (eixos de Metodologia, eix-01 a eix-06, RGB sin transparencia), fundido
    con el fondo de la banda como .logotip (multiply: el blanco toma el color de debajo). T8 · Correcciones de fidelidad */
 .fila__dibuix--fos > img {
   mix-blend-mode: multiply;
@@ -3073,12 +3054,6 @@ rect.grafic__segment {
   margin-top: var(--space-8);
 }
 
-.fila__vinyetes {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 /* Grupo de documentos: en móvil sin línea propia (la ponen los documentos) */
 .fila--grup {
   padding-block: var(--space-16) 0;
@@ -3090,12 +3065,16 @@ rect.grafic__segment {
 }
 
 @media (min-width: 1024px) {
-  .fila {
-    grid-template-columns: minmax(0, 298fr) minmax(0, 136fr) minmax(0, 466fr);
+  .fila,
+  .taula__fila {
     column-gap: var(--space-48);
     align-items: baseline;
     border-top: 0;
     border-bottom: var(--linia) solid var(--border-default);
+  }
+
+  .fila {
+    grid-template-columns: minmax(0, 298fr) minmax(0, 136fr) minmax(0, 466fr);
   }
 
   .fila__nom {
@@ -3206,11 +3185,7 @@ rect.grafic__segment {
 }
 
 .taula__fila {
-  display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--space-16);
-  padding-block: var(--space-16);
-  border-top: var(--linia) solid var(--border-tinta-12);
 }
 
 .taula__fila > * {
@@ -3241,10 +3216,6 @@ rect.grafic__segment {
 
   .taula__fila {
     grid-template-columns: minmax(0, 56fr) minmax(0, 338fr) minmax(0, 338fr) minmax(0, 120fr);
-    column-gap: var(--space-48);
-    align-items: baseline;
-    border-top: 0;
-    border-bottom: var(--linia) solid var(--border-default);
   }
 
   .taula__capcalera > .taula__fila {
@@ -3402,12 +3373,15 @@ rect.grafic__segment {
   .targeta:hover .targeta__titol,
   .recurs:hover .recurs__titol,
   .peu__grup a:hover,
+  .capcalera__seccio:hover,
   .lectura__cos a:hover {
     text-decoration: underline;
   }
 }
 
-:focus-visible {
+/* Con el enlace estirado de la tarjeta de persona, el contorno va en su ::after */
+:focus-visible,
+.persona__xarxa:focus-visible::after {
   outline: var(--focus-amplada) solid var(--focus-color);
   outline-offset: var(--focus-separacio);
 }

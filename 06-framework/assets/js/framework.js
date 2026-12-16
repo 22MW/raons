@@ -1,7 +1,7 @@
 /* Raons · framework.js
    Vigente · 2026-12-15 · Sustituye a web/maquetas/assets/js/framework.js (mismo comportamiento, clases nuevas).
    Sin dependencias. Guía: 06-framework/framework-ui.md. Pasa tal cual al tema.
-   1 Menú móvil · 2 Pestañas / acordeón · 3 Visor de proyecto · 4 Copiar enllaç (artículo) · 5 Gràfic de dades (Memòria)
+   1 Menú móvil · 2 Pestañas / acordeón · 3 Visor de proyecto · 4 Copiar enllaç (artículo y visor, con aviso «Copiat») · 5 Gràfic de dades (Memòria)
    · 6 Acordió (apartados de Transparència) · 7 Índex de página (Transparència) */
 
 /* 1. Menú móvil (Agencia, Menú mobile y Accesibilidad): <dialog> modal, foco atrapado por el navegador,
@@ -188,6 +188,8 @@
     if (dades) {
       dadesBarra.replaceChildren(dades.cloneNode(true));
     }
+    // «Copiar enllaç»: lo atiende el módulo 4 con la URL de este proyecto (A24: el botón dice «Copiat»)
+    copiar.setAttribute('data-copiar-enllac', targeta.getAttribute('href'));
     anterior.hidden = llista.length < 2;
     seguent.hidden = llista.length < 2;
     cos.scrollTop = 0;
@@ -238,14 +240,6 @@
     canviar((posicio + 1) % llista.length);
   });
 
-  // «Copiar enllaç»: copia la URL del proyecto. Sin aviso visible: [pendiente] no está diseñado (Agencia, Puntos abiertos).
-  copiar.addEventListener('click', function () {
-    var url = new URL(llista[posicio].getAttribute('href'), location.href).href;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).catch(function () {});
-    }
-  });
-
   dialog.addEventListener('close', function () {
     document.documentElement.classList.remove('te-visor-obert');
     if (ambHistoria) {
@@ -275,24 +269,44 @@
   }
 })();
 
-/* 4. Copiar enllaç ([data-copiar-enllac], «Compartir» del artículo): copia con la Clipboard API (Prompt §3) la URL
-   del atributo o, si va vacío, la de la página. Sin aviso visible: [pendiente] el «Copiat» de la agencia no está
-   decidido (Agencia, Puntos abiertos). El del visor (3) sigue con su propio botón. */
+/* 4. Copiar enllaç ([data-copiar-enllac]: «Compartir» del artículo y botón del visor, que recibe su URL del módulo 3):
+   copia con la Clipboard API (Prompt §3) la URL del atributo o, si va vacío, la de la página. Aviso (A24): el propio
+   botón dice «Copiat» dos segundos y vuelve a su texto; el botón es una región aria-live="polite", así que el lector
+   de pantalla lo anuncia. Sin pieza nueva. */
 (function () {
   'use strict';
+
+  var TEMPS_AVIS = 2000;
+  var AVIS = 'Copiat';
+
+  document.querySelectorAll('[data-copiar-enllac], [data-visor-copiar]').forEach(function (boto) {
+    boto.setAttribute('aria-live', 'polite');
+  });
+
+  function avisar(boto) {
+    if (boto.getAttribute('data-copiat') === null) {
+      boto.setAttribute('data-copiat', boto.textContent);
+    }
+    boto.textContent = AVIS;
+    clearTimeout(boto.copiatTemps);
+    boto.copiatTemps = setTimeout(function () {
+      boto.textContent = boto.getAttribute('data-copiat');
+      boto.removeAttribute('data-copiat');
+    }, TEMPS_AVIS);
+  }
 
   document.addEventListener('click', function (event) {
     var boto = event.target.closest('[data-copiar-enllac]');
     if (!boto) { return; }
     var url = new URL(boto.getAttribute('data-copiar-enllac') || location.href, location.href).href;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).catch(function () {});
+      navigator.clipboard.writeText(url).then(function () { avisar(boto); }, function () {});
     }
   });
 })();
 
 /* 5. Gràfic de dades (Memòria, A10 y A20): dibuja el SVG de cada [data-grafic="donut|barres"] desde
-   [data-grafic-valors] («52, 38, 27»: números separados por comas o punto y coma; decimales con punto).
+   [data-grafic-valors] («52; 38; 27»: números separados por «;»; decimal con coma o punto: «12,5; 30» son 12.5 y 30; A33).
    El dibujo es decorativo (aria-hidden): la cifra (.grafic__valor) y el texto ya están en el HTML (Agencia, Accesibilidad).
    Donut: base 100 si la cifra lleva «%» (el resto queda en el fondo del anillo); si no, la suma de los valores.
    Barras: alto proporcional al mayor. Si un valor no se puede leer o no cuadra, no se dibuja nada y el dato
@@ -306,10 +320,10 @@
 
   function llegir(text) {
     if (!text || !text.trim()) { return null; }
-    var parts = text.split(/[;,]/);
+    var parts = text.split(';');
     var valors = [];
     for (var i = 0; i < parts.length; i++) {
-      var part = parts[i].trim();
+      var part = parts[i].trim().replace(',', '.');
       if (!/^\d+(\.\d+)?$/.test(part)) { return null; }
       valors.push(parseFloat(part));
     }

@@ -32,7 +32,7 @@ Tesis y tokens en DESIGN §1–5; aquí no se repiten.
 
 | Pieza | Clases |
 | --- | --- |
-| Navegación | `.capcalera.zona-groga` con `__identitat` (logo + `__seccio` «/ monogràfics») y botones Transparència y Home |
+| Navegación | `.capcalera.zona-groga` con `__identitat` (logo + `a.capcalera__seccio` «/ monogràfics», enlace al listado, A30) y botones Transparència y Home |
 | Cabecera del listado | `section.obertura.zona-groga` > `.quadern` con `__lateral--desktop` (etiqueta) y panel en `.t-titol` |
 | Lista del listado | `.seccio--compacta` > `ul.reixa--apilada` de `a.targeta.targeta--llista` (`__imatge`, `__cos`, `__titol`, `__text`, `__accio`) |
 | Cabecera del monogràfic | `section.obertura.obertura--imatge.zona-groga` (`__entradeta`, `__imatge`) |
@@ -40,7 +40,7 @@ Tesis y tokens en DESIGN §1–5; aquí no se repiten.
 | Contingut destacat | `.seccio--fosca.seccio--blocs-gran` > `.quadern__panell.destacat` (`__imatge`, `__text`, `__etiqueta`, `__titol`, `__entradeta`, `__accio`); botón `.boto--groc` + `.cercle--accent` |
 | Continguts y Recursos | `.seccio--blocs` con dos `.quadern--etiquetat`: `ul.reixa--files` de `a.targeta.targeta--fila`; `ul` de `a.recurs` con `.pastilla` y `.cercle--md` |
 | Altres monogràfics | `nav.anterior-seguent.zona-groga` > `__llista`, `.boto-fletxa` con `.cercle` y `.boto--fosc-accent` |
-| Pie y menú móvil | `.peu` y `dialog.menu-mobil` (el menú, con Transparència y Home) |
+| Pie y menú móvil | `.peu` y `dialog.menu-mobil.zona-groga` (el menú, en amarillo, A31, con Transparència y Home) |
 | Texto y color | `.t-portada`, `.t-titol`, `.t-subtitol(@d)`, `.t-entradeta(@d)`, `.t-cos-gran`, `.t-cos`, `.t-etiqueta(--majuscules)`; `.tinta-ocre(@d)`, `.tinta-sobre-accent(@d)`, `.tinta-accent`, `.tinta-secundaria` |
 
 **Monogràfic sin destacado:** la misma plantilla sin la sección oscura. Entre «Sobre» y Continguts quedan 48 + 72 = 120 en desktop, como `658:5387`. **Móvil derivado** (no hay captura): el de `715:1680` quitando el bloque oscuro; entre «Sobre» y Continguts, 32 + 40 = 72.
@@ -89,8 +89,8 @@ Cantidades probadas: las del Figma (6 monogràfics, 6 contenidos, 4 recursos). T
 ## 7. Pendientes y supuestos
 
 - **Decisiones nuevas para Misha** (no resueltas, también en el informe del Desarrollador):
-  - **«/ monogràfics» como enlace al listado:** hoy es texto. El Figma no lo dice.
-  - **Cabecera del menú móvil en Monogràfics:** no está dibujada; hoy va en papel, como en la Home.
+  - **«/ monogràfics» como enlace al listado:** resuelto (A30): enlaza a `monografics.html`, subrayado en hover.
+  - **Menú móvil en Monogràfics:** resuelto (A31): `dialog.menu-mobil.zona-groga`, en amarillo como la cabecera; la etiqueta del pie del menú va en `.tinta-sobre-accent`.
   - **Colores de edición distintos del amarillo:** solo hay `.zona-groga` ([pendiente] Prompt §10).
 - **Contenido `[pendiente]`:** URLs de los artículos de Continguts y del destacado, archivos de los recursos y URL de «Directori de projectes» (no están en el paquete; `href="#"`).
 - **Revisión de fidelidad (T7) y correcciones (T8):** informes [listado](qa/monografics/fidelidad-listado.md), [monogràfic](qa/monografics/fidelidad-monografic.md) y [con destacado](qa/monografics/fidelidad-monografic-destacat.md); corregido o registrado en T8 lo encargado (nav a 48, F79, F80). Quedan para Misha, sin tocar: pie común en móvil (A43), color de las pastillas de anterior · siguiente (A44), título de página a 36 en móvil (A45) y la ele geminada (A46).

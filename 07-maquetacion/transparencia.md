@@ -47,6 +47,8 @@ Tesis y tokens en DESIGN §1–5; aquí no se repiten.
 
 ## 4. Contenido y editabilidad
 
+**Dibujos de los eixos (2026-12-16):** los seis son los PNG de 521 px de [material-raons/eixos-metodologics/](../00-proyecto/material-raons/eixos-metodologics/) (`eix-01` a `eix-06`, el mismo orden que antes tenían `04` a `09`), mostrados a 165 y con `.fila__dibuix--fos` (siguen siendo RGB). El título repetido del sexto eje se deja (A66, espera a la agencia).
+
 **Texto del paquete tal cual,** con sus rarezas: «Algo mes» en 2019, el sexto eje repetido, «Contingut temporal…» en los eixos, personas repetidas en Equip y la última fila de Consell Rector igual a «Quan ens reunim».
 
 **Editabilidad** ([arquitectura-datos.md](../03-arquitectura/arquitectura-datos.md), «Editabilidad del contenido»; `data-camp` en el HTML; filas en [mapeo-componentes-datos.md](../06-framework/mapeo-componentes-datos.md)). Las piezas nuevas encajan en las filas acordadas; no hace falta ningún campo nuevo.
@@ -54,7 +56,7 @@ Tesis y tokens en DESIGN §1–5; aquí no se repiten.
 | ID | Bloque | Origen |
 | --- | --- | --- |
 | E10 | Cabecera | Page Transparència: `hero_titol`, `hero_intro`, `origen_titol`, `origen_col_1/2`, repeater `linia_temps` (`any`, `text`) |
-| E11 | Apartados e índice | Apartat: título, `etiqueta_index` (A06), `intro`, `ordre`, `fons` (crema, beix, fosc), `imatge_capcalera`, `no_es_plega`; ancla = slug |
+| E11 | Apartados e índice | Apartat: título, `etiqueta_index` (A06), `intro`, `fons` (crema, beix, fosc), `imatge_capcalera`, `no_es_plega`; ancla = slug |
 | E12 | Subapartados y filas | Subapartat: título, `intro`, `sense_capcalera` (A07), `forma` y su repeater (formas 1–8) |
 | E13 | Personas | Persona por `persones_tipus` (forma 9): título, `etiqueta`, `perfil` |
 | E14 | Documentos | Document por `grup_document` (forma 11): título, `fitxer` |
@@ -67,7 +69,7 @@ Cantidades: las del Figma (8 apartados, 4 años, 4 memorias, 9 documentos). Cont
 | Decisión | Cómo se ve |
 | --- | --- |
 | Prompt §5.3 y §9 · Acordeón | Todo plegado al cargar; varios abiertos a la vez; sin autocierre; un enlace `#ancla` (o la URL con `#equip`) abre su apartado y sus antecesores |
-| Prompt §5.3 · Orden | Fonaments, Metodologia, Memòries… (orden de `658:3592` y del campo `ordre`) |
+| Prompt §5.3 · Orden | Fonaments, Metodologia, Memòries… (orden de `658:3592`; en WordPress, el orden nativo y el arrastre, A55) |
 | A06 · Etiqueta del índice | Índice con las 8 etiquetas cortas |
 | A07 · Sense capçalera | Filas sueltas en Fonaments, Metodologia, Premis, Finances y Documentació |
 | A08 · Hero en su página | Campos de la Page en E10 |
@@ -119,7 +121,7 @@ Todo lo nuevo va al framework (OK previo de Misha para piezas nuevas, plan sin p
 | Documento sin descripción | `.recurs--compacte` |
 | Página actual en la navegación | `.boto--actual` |
 | Entradilla en tinta solo en móvil | `.tinta-secundaria@d` |
-| T8 (T1): los dibujos de los eixos `04-…` a `09-…png` son RGB con fondo blanco y se veían como cuadrados blancos sobre la banda superficie de Metodologia | `.fila__dibuix--fos`: `mix-blend-mode: multiply` en la imagen, como `.logotip`. Los archivos del paquete no se tocan |
+| T8 (T1): los dibujos de los eixos son RGB con fondo blanco y se veían como cuadrados blancos sobre la banda superficie de Metodologia | `.fila__dibuix--fos`: `mix-blend-mode: multiply` en la imagen, como `.logotip`. Los archivos del paquete no se tocan |
 | T8 (T2): tabla de Subvencions pegada a la entradilla (Figma: ~35 de tinta a tinta en desktop, ~22 en móvil) | `.subapartat__intro + .taula` a `--files-espai` (16 → 32), la misma distancia que las filas: ~37 y ~19 |
 | T8 (T3): «Memòria» de la tarjeta de año más pequeña que el Figma en desktop (67 frente a 78 de ancho) | En el HTML, `t-cos t-cos-gran@d` (19 desde 1024: 79 de ancho). La tarjeta crece 4 en desktop |
 

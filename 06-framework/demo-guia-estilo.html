@@ -70,6 +70,11 @@
     .demo-radi--16 { border-radius: var(--radius-16); }
     .demo-radi--32 { border-radius: var(--radius-32); }
     .demo-radi--pill { border-radius: var(--radius-pill); }
+    /* Estados de la lista de pestañas fijados para verlos sin ratón ni teclado: repiten los valores reales de framework.css (hover = activa; foco = contorno de 2 px) */
+    .demo-estats { display: flex; flex-wrap: wrap; gap: var(--space-24); }
+    .demo-estat { display: grid; justify-items: start; gap: var(--space-8); }
+    .demo-estat--hover { background-color: var(--bg-accent); }
+    .demo-estat--foco { outline: var(--focus-amplada) solid var(--focus-color); outline-offset: var(--focus-separacio); }
   </style>
 </head>
 <body>
@@ -253,6 +258,7 @@
           <span class="pastilla pastilla--ocre t-etiqueta">PDF</span>
           <a class="boto boto--contorn boto--actual t-cos" href="#" aria-current="page">Actual</a>
           <span class="cercle cercle--md cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+          <span class="cercle cercle--lg cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
         </div>
         <ul class="demo-icones">
           <li class="demo-icona"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span><span class="t-etiqueta">#fletxa</span></li>
@@ -264,7 +270,7 @@
           <li class="demo-icona"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span><span class="t-etiqueta">#menys</span></li>
           <li class="demo-icona"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></span><span class="t-etiqueta">#linkedin</span></li>
         </ul>
-        <p class="demo-nota t-cos" lang="es"><code>.boto</code> + <code>--fosc</code> · <code>--groc</code> · <code>--contorn</code> · <code>--clar</code> · <code>--blanc</code>; <code>.boto-fletxa</code> = pill + círculo a 2 px; <code>.cercle</code> + <code>--md</code> · <code>--sm</code> · <code>--groc</code> · <code>--invers</code> · <code>--ocre</code> · <code>--fosc</code> (en la tarjeta de año de Transparència); <code>.boto--actual</code> (página actual); <code>.pastilla--ocre</code>; <code>.icona</code> + <code>--esquerra</code>. Iconos: sprite <code>assets/svg/icones.svg</code>, color por <code>currentColor</code>.</p>
+        <p class="demo-nota t-cos" lang="es"><code>.boto</code> + <code>--fosc</code> · <code>--groc</code> · <code>--contorn</code> · <code>--clar</code> · <code>--blanc</code>; <code>.boto-fletxa</code> = pill + círculo a 2 px; <code>.cercle</code> + <code>--lg</code> (40, botón flotante del índice) · <code>--md</code> · <code>--sm</code> · <code>--groc</code> · <code>--invers</code> · <code>--ocre</code> · <code>--fosc</code> (en la tarjeta de año de Transparència); <code>.boto--actual</code> (página actual); <code>.pastilla--ocre</code>; <code>.icona</code> + <code>--esquerra</code>. Iconos: sprite <code>assets/svg/icones.svg</code>, color por <code>currentColor</code>.</p>
       </div>
     </section>
 
@@ -320,6 +326,42 @@
       </div>
     </section>
 
+    <!-- 3c. Lista de pestañas · estados (F82, H04): reposo, hover, activa y foco. La pieza es una sola (.llista-pestanyes__pestanya):
+         la usan las pestañas de servicios, el acordeón de «Què fem» en móvil y el índice de Transparència -->
+    <section class="demo-bloc" aria-labelledby="demo-pestanyes-estats">
+      <div class="contenidor">
+        <h2 class="t-subtitol" id="demo-pestanyes-estats" lang="es">Lista de pestañas: reposo, hover, activa y foco</h2>
+        <div class="demo-estats">
+          <div class="demo-estat">
+            <p class="t-etiqueta" lang="es">Reposo</p>
+            <div class="llista-pestanyes"><a class="llista-pestanyes__pestanya t-cos-gran" href="#">Urbanisme participatiu</a></div>
+          </div>
+          <div class="demo-estat">
+            <p class="t-etiqueta" lang="es">Hover (al pasar el ratón)</p>
+            <div class="llista-pestanyes"><a class="llista-pestanyes__pestanya demo-estat--hover t-cos-gran" href="#">Urbanisme participatiu</a></div>
+          </div>
+          <div class="demo-estat">
+            <p class="t-etiqueta" lang="es">Activa</p>
+            <div class="llista-pestanyes"><a class="llista-pestanyes__pestanya t-cos-gran" href="#" aria-current="true">Urbanisme participatiu</a></div>
+          </div>
+          <div class="demo-estat">
+            <p class="t-etiqueta" lang="es">Foco (teclado)</p>
+            <div class="llista-pestanyes"><a class="llista-pestanyes__pestanya demo-estat--foco t-cos-gran" href="#">Urbanisme participatiu</a></div>
+          </div>
+        </div>
+        <div class="demo-estats">
+          <div class="demo-estat zona-fosca demo-fons">
+            <p class="t-etiqueta" lang="es">Variante <code>--clara</code> (sobre oscuro: reposo en crema)</p>
+            <div class="llista-pestanyes llista-pestanyes--clara">
+              <a class="llista-pestanyes__pestanya t-cos-gran" href="#">Fonaments</a>
+              <a class="llista-pestanyes__pestanya t-cos-gran" href="#" aria-current="true">Metodologia</a>
+            </div>
+          </div>
+        </div>
+        <p class="demo-nota t-cos" lang="es"><code>.llista-pestanyes</code> > <code>.llista-pestanyes__pestanya</code>: pastilla que se ajusta a su texto, sin borde. Reposo: sin fondo (<code>--clara</code>: crema). Hover: se pinta como la activa, sin subrayado (H04). Activa: amarilla (<code>aria-selected="true"</code> en pestañas de servicios, <code>aria-current="true"</code> en el índice; en el acordeón de móvil, el nombre abierto). Foco: contorno de 2 px a 2 px (F02). Medidas: móvil 30 de alto y 12 entre pestañas; desktop 44 y 4. Hover y foco de arriba se fijan con clases de la demo para verlos; en las pestañas reales se ven al pasar el ratón y con Tab (sección «Què fem» e índice de Transparència).</p>
+      </div>
+    </section>
+
     <!-- 4. Portada (hero) -->
     <section class="portada" aria-labelledby="portada-titol">
       <div class="contenidor portada__interior">
@@ -361,7 +403,7 @@
         <article class="pestanyes__element pestanyes__element--actiu" id="urbanisme-participatiu">
           <h3 class="pestanyes__capcalera">
             <button class="pestanyes__boto" type="button" aria-expanded="false" aria-controls="urbanisme-participatiu-cos">
-              <span class="pestanyes__nom t-entradeta">1 — Urbanisme participatiu</span>
+              <span class="pestanyes__nom llista-pestanyes__pestanya t-entradeta">1 — Urbanisme participatiu</span>
               <span class="cercle" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span>
             </button>
           </h3>
@@ -425,7 +467,7 @@
         <article class="pestanyes__element" id="disseny-col-laboratiu-d-equipaments">
           <h3 class="pestanyes__capcalera">
             <button class="pestanyes__boto" type="button" aria-expanded="false" aria-controls="disseny-col-laboratiu-d-equipaments-cos">
-              <span class="pestanyes__nom t-entradeta">2 — Disseny col·laboratiu d’equipaments</span>
+              <span class="pestanyes__nom llista-pestanyes__pestanya t-entradeta">2 — Disseny col·laboratiu d’equipaments</span>
               <span class="cercle" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span>
             </button>
           </h3>
@@ -447,7 +489,7 @@
         <article class="pestanyes__element" id="administracio-deliberativa">
           <h3 class="pestanyes__capcalera">
             <button class="pestanyes__boto" type="button" aria-expanded="false" aria-controls="administracio-deliberativa-cos">
-              <span class="pestanyes__nom t-entradeta">3 — Administració deliberativa</span>
+              <span class="pestanyes__nom llista-pestanyes__pestanya t-entradeta">3 — Administració deliberativa</span>
               <span class="cercle" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span>
             </button>
           </h3>
@@ -473,7 +515,7 @@
         <article class="pestanyes__element" id="sostenibilitat-i-ciencia-ciutadana">
           <h3 class="pestanyes__capcalera">
             <button class="pestanyes__boto" type="button" aria-expanded="false" aria-controls="sostenibilitat-i-ciencia-ciutadana-cos">
-              <span class="pestanyes__nom t-entradeta">4 — Sostenibilitat i ciència ciutadana</span>
+              <span class="pestanyes__nom llista-pestanyes__pestanya t-entradeta">4 — Sostenibilitat i ciència ciutadana</span>
               <span class="cercle" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span>
             </button>
           </h3>
@@ -497,7 +539,7 @@
         <article class="pestanyes__element" id="participacio-ciutadana">
           <h3 class="pestanyes__capcalera">
             <button class="pestanyes__boto" type="button" aria-expanded="false" aria-controls="participacio-ciutadana-cos">
-              <span class="pestanyes__nom t-entradeta">5 — Participació ciutadana</span>
+              <span class="pestanyes__nom llista-pestanyes__pestanya t-entradeta">5 — Participació ciutadana</span>
               <span class="cercle" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span>
             </button>
           </h3>
@@ -656,7 +698,7 @@
     <div class="demo-bloc" lang="es">
       <div class="contenidor">
         <h2 class="t-subtitol" id="demo-lectura">Lectura de artículo</h2>
-        <p class="demo-nota t-cos"><code>.lectura</code> sobre <code>.quadern</code>: en el lateral, <code>.compartir</code> (fijo al bajar en desktop, en fila arriba en móvil; «Copiar enllaç» con <code>[data-copiar-enllac]</code>). Cabecera con franja de superficie a todo el ancho en desktop; en la plantilla, la navegación lleva <code>.capcalera--superficie@d</code> para continuarla. Cuerpo con los bloques Gutenberg admitidos: párrafo, subtítulo, título de sección, <code>.media</code> (<code>--destacada</code>, <code>--video</code>, <code>--mitja</code>, <code>--terc</code>), <code>.cita</code>, medios en 3 columnas (<code>.carrusel--media</code>, carrusel en móvil), en 2 (<code>.reixa--parella</code>) y la lista <code>.llista-numerada--lectura</code>. Plantilla completa: <code>07-maquetacion/article.html</code>.</p>
+        <p class="demo-nota t-cos"><code>.lectura</code> sobre <code>.quadern</code>: en el lateral, <code>.compartir</code> (fijo al bajar en desktop, en fila arriba en móvil; «Copiar enllaç» con <code>[data-copiar-enllac]</code>). Cabecera con franja de superficie a todo el ancho en desktop; en la plantilla, la navegación lleva <code>.capcalera--superficie@d</code> para continuarla. Cuerpo con los bloques Gutenberg admitidos: párrafo, subtítulo, título de sección, <code>.media</code> (<code>--destacada</code>, <code>--video</code>, <code>--mitja</code>, <code>--terc</code>), <code>.cita</code>, medios en 3 columnas (<code>.carrusel--media</code>, carrusel en móvil), en 2 (<code>.reixa--parella</code>) y la lista <code>.llista-numerada--lectura</code>. Al final del panel, <code>.lectura__final</code> (solo desktop, A22): categoría y un segundo <code>.compartir</code> con LinkedIn, X y Copiar enllaç. Al copiar, el propio botón dice «Copiat» dos segundos (A24; <code>aria-live</code> puesto por el JS). Plantilla completa: <code>07-maquetacion/article.html</code>.</p>
       </div>
     </div>
     <article class="lectura" aria-labelledby="lectura-titol">
@@ -713,6 +755,20 @@
               <li class="llista-numerada__element">L’impuls del procés ha de ser divers i estar definit entre agents públics i socials.</li>
             </ol>
           </div>
+          <footer class="lectura__final">
+            <div>
+              <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Categoria</h4>
+              <p class="t-cos">Participació</p>
+            </div>
+            <div class="compartir">
+              <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Compartir</h4>
+              <ul class="compartir__llista">
+                <li><a class="boto boto--contorn t-cos" href="#">LinkedIn</a></li>
+                <li><a class="boto boto--contorn t-cos" href="#">X</a></li>
+                <li><button class="boto boto--contorn t-cos" type="button" data-copiar-enllac>Copiar enllaç</button></li>
+              </ul>
+            </div>
+          </footer>
         </div>
       </div>
     </article>
@@ -750,7 +806,7 @@
       <div class="capcalera__interior">
         <div class="capcalera__identitat">
           <a class="capcalera__marca" href="/" aria-label="Raons, inici"><svg class="capcalera__logo" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#logo"></use></svg></a>
-          <p class="capcalera__seccio t-entradeta t-subtitol@d">/ monogràfics</p>
+          <a class="capcalera__seccio t-entradeta t-subtitol@d" href="/07-maquetacion/monografics.html">/ monogràfics</a>
         </div>
       </div>
     </div>
@@ -842,7 +898,7 @@
           </li>
           <li class="grafic grafic--donut">
             <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Projectes</p>
-            <div class="grafic__figura" data-grafic="donut" data-grafic-valors="52, 38, 27, 14, 9, 12"><p class="grafic__valor t-subtitol">152</p></div>
+            <div class="grafic__figura" data-grafic="donut" data-grafic-valors="52; 38; 27; 14; 9; 12"><p class="grafic__valor t-subtitol">152</p></div>
             <p class="grafic__text t-cos">52 participació · 38 urbanisme · 27 adm. deliberativa · 14 equipaments · 9 sostenibilitat · 12 altres</p>
           </li>
           <li class="grafic grafic--donut">
@@ -852,7 +908,7 @@
           </li>
           <li class="grafic grafic--barres">
             <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Pressupost</p>
-            <div class="grafic__figura" data-grafic="barres" data-grafic-valors="356, 349"><p class="grafic__valor t-subtitol">356 mil €</p></div>
+            <div class="grafic__figura" data-grafic="barres" data-grafic-valors="356; 349"><p class="grafic__valor t-subtitol">356 mil €</p></div>
             <p class="grafic__text t-cos">ingressos · 349 mil € despeses</p>
           </li>
         </ul>
@@ -918,7 +974,7 @@
     <div lang="ca">
     <div class="contenidor quadern">
       <nav class="quadern__lateral index" aria-label="Índex de Transparència" data-index>
-        <button class="index__boto" type="button" aria-expanded="false" aria-controls="demo-t-index-llista" aria-label="Índex de la pàgina" data-index-boto hidden></button>
+        <button class="index__boto cercle cercle--groc cercle--lg" type="button" aria-expanded="false" aria-controls="demo-t-index-llista" aria-label="Índex de la pàgina" data-index-boto hidden></button>
         <ul class="index__llista llista-pestanyes llista-pestanyes--clara" id="demo-t-index-llista">
           <li><a class="llista-pestanyes__pestanya t-cos t-cos-gran@d" href="#demo-t-fonaments">Fonaments</a></li>
           <li><a class="llista-pestanyes__pestanya t-cos t-cos-gran@d" href="#demo-t-metodologia">Metodologia</a></li>
@@ -967,8 +1023,8 @@
           <div class="apartat__cos" id="demo-t-metodologia-cos">
           <div class="subapartat subapartat--sense-capcalera">
             <ul class="llista-files">
-              <li class="fila fila--dibuix-ample"><div class="fila__dibuix fila__dibuix--fos"><img src="/00-proyecto/raons-figma-ia/imagenes/transparencia-ilustraciones/04-eix-activacio-agents-i-dinamitzacio.png" width="165" height="165" alt="" loading="lazy"></div><p class="fila__nom t-entradeta tinta-ocre">Activació d’agents i dinamització</p><p class="fila__text t-cos t-cos-gran@d">Contingut temporal: Serveix com a guia visual mentre s'espera el text o la dada definitiva.</p></li>
-              <li class="fila fila--dibuix-ample"><div class="fila__dibuix fila__dibuix--fos"><img src="/00-proyecto/raons-figma-ia/imagenes/transparencia-ilustraciones/05-eix-treball-collaboratiu-i-co-creacio.png" width="165" height="165" alt="" loading="lazy"></div><p class="fila__nom t-entradeta tinta-ocre">Treball col·laboratiu i de co-creació</p><p class="fila__text t-cos t-cos-gran@d">Contingut temporal: Serveix com a guia visual mentre s'espera el text o la dada definitiva.</p></li>
+              <li class="fila fila--dibuix-ample"><div class="fila__dibuix fila__dibuix--fos"><img src="/00-proyecto/material-raons/eixos-metodologics/eix-01.png" width="165" height="165" alt="" loading="lazy"></div><p class="fila__nom t-entradeta tinta-ocre">Activació d’agents i dinamització</p><p class="fila__text t-cos t-cos-gran@d">Contingut temporal: Serveix com a guia visual mentre s'espera el text o la dada definitiva.</p></li>
+              <li class="fila fila--dibuix-ample"><div class="fila__dibuix fila__dibuix--fos"><img src="/00-proyecto/material-raons/eixos-metodologics/eix-02.png" width="165" height="165" alt="" loading="lazy"></div><p class="fila__nom t-entradeta tinta-ocre">Treball col·laboratiu i de co-creació</p><p class="fila__text t-cos t-cos-gran@d">Contingut temporal: Serveix com a guia visual mentre s'espera el text o la dada definitiva.</p></li>
             </ul>
           </div>
           </div>

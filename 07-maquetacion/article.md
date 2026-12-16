@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Artículo maquetado sobre el framework de T4 en el plan sin parar, T1 · Maqueta del Artículo (skills `preparar-contexto-visual`, `crear-maqueta-template` y `auditar-ui`). Corregido en T8 · Correcciones de fidelidad (2026-12-16): ver §8 y el [informe](qa/article/informe.md), «T8».
+> **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Artículo maquetado sobre el framework de T4 en el plan sin parar, T1 · Maqueta del Artículo (skills `preparar-contexto-visual`, `crear-maqueta-template` y `auditar-ui`). Corregido en T8 · Correcciones de fidelidad (2026-12-16): ver §8 y el [informe](qa/article/informe.md), «T8». Plan sin parar, T1 (2026-12-16): «03 Final» (A22) y aviso «Copiat» (A24): ver §8.
 
 # Maqueta · Artículo
 
@@ -69,14 +69,15 @@ Ver [framework-ui.md](../06-framework/framework-ui.md) §5. Los marcados con (T1
 
 | ID | Bloque | `data-camp` |
 | --- | --- | --- |
-| E16 | Artículo (entrada nativa) | `article.post_title`, `post_date`, `autoria`, `post_excerpt` (entradilla), `imatge_destacada` y `imatge_destacada.pie`, `post_content` (cuerpo con los bloques de la lista) |
-| E20 | Fijo para Raons | «Compartir», «Copiar enllaç», «LinkedIn» |
+| E16 | Artículo (entrada nativa) | `article.post_title`, `post_date`, `autoria`, `post_excerpt` (entradilla), `imatge_destacada` y `imatge_destacada.pie`, `post_content` (cuerpo con los bloques de la lista), `categoria` (nativa, en el «03 Final», sin enlace) |
+| E20 | Fijo para Raons | «Compartir», «Categoria», «Copiar enllaç», «LinkedIn», «X» |
 | E01 | Cabecera y menús | menús nativos |
 | E09 | Contacto y pie | `contacte.*`, como la Home |
 
 **Enlaces:**
 - **LinkedIn:** `share-offsite` con la URL del artículo de [seo-tecnico.md](../03-arquitectura/seo-tecnico.md) (`/articles/monlocal/`); en WordPress, el enlace permanente.
-- **Copiar enllaç:** copia la URL de la página (`[data-copiar-enllac]`).
+- **Copiar enllaç:** copia la URL de la página (`[data-copiar-enllac]`) y el botón dice «Copiat» dos segundos (A24).
+- **X:** `x.com/intent/post` con la URL del artículo, solo en el «03 Final».
 
 ## 5. Decisiones aplicadas
 
@@ -100,15 +101,15 @@ Ver [framework-ui.md](../06-framework/framework-ui.md) §5. Los marcados con (T1
 | Desktop: «Compartir» a 140 frente a 132; alto total 6864 frente a 6836 | F33 (48 frente a 40) y F39 |
 | Móvil: alto total 6047 frente a 5900 | F34 (título +24), F35 (una línea más en la entradilla), F36 (párrafos con más líneas), F40 |
 | Pie de la imagen de cabecera en móvil a 12 frente a ~9–10 | Mismo `.media__peu` para todos los pies (12, el del cuerpo): F78 · Pie de la foto de cabecera del artículo en móvil (T8) |
-| Sin «03 Final» | Pendiente (§7) |
+| «03 Final» maquetado con la composición supuesta | La captura no lo dibuja; solo hay los textos de las capas (A22, §8) |
 | Vídeo sin icono de reproducción | Pendiente (§7) |
 
 ## 7. Pendientes y supuestos
 
 - **Decisiones nuevas para Misha** (no resueltas; anotar en decisiones pendientes como «Propuesto»):
-  - **«03 Final» del artículo** (`658:5205`: categoría + compartir con LinkedIn, X y Copiar enllaç). Está en las capas y en el wireframe, pero no en la captura. No se maqueta hasta saber si va.
+  - **Composición del «03 Final»** (A22, `658:5205`): la captura no lo dibuja y no hay Figma a mano; se ha maquetado con los textos de las capas (Categoria · Participació; Compartir · LinkedIn, X, Copiar enllaç) y las piezas existentes (etiqueta, `.compartir`), en dos grupos al pie del panel y solo en desktop. Falta compararlo con el Figma.
   - **Vídeo del cuerpo:** no hay vídeo real en el paquete (archivo o incrustado, por decidir) ni icono de reproducción en el sprite (Prompt §6: no se dibuja). Se ve el fotograma con su pie.
-  - **Aviso «Copiat»:** la agencia lo propone; sin decidir. Hoy no hay aviso visible (como en el visor de la Home).
+  - **Aviso «Copiat»:** hecho (A24): el propio botón dice «Copiat» un momento y lo anuncia el lector de pantalla.
 - **Supuestos:** la autoría «Raons» es texto (`autoria`), no un usuario de WordPress. Los textos alternativos de las fotos van vacíos (`alt=""`) porque el paquete no los da; en WordPress salen del adjunto.
 - **Para Misha** ([framework-ui.md](../06-framework/framework-ui.md) §10): F33 a F40 y F78 (pie de la foto de cabecera en móvil, T8); el contraste del ocre en etiquetas de 12 px (P1 abierto del contrato).
 - **Revisión de fidelidad independiente:** hecha en T7 ([fidelidad.md](qa/article/fidelidad.md), `fix`). En T8 solo se registra el pie de la foto en §10 (F78); el reparto de columnas del pie común queda para Misha (A43).
@@ -125,12 +126,13 @@ Todo lo que faltaba se ha añadido al framework, con OK previo de Misha para com
 | Etiqueta y botones de compartir: fila en móvil, columna en desktop | `.compartir` (7.19) |
 | Imágenes y vídeo con pie en 5 proporciones | `.media` (7.20) + `--destacada`, `--video`, `--mitja`, `--terc` |
 | Cita entre dos líneas | `.cita` (7.21) |
+| «03 Final» (A22): categoría y compartir al pie del panel, solo desktop | `.lectura__final` (7.19) con etiqueta, texto y un segundo `.compartir`; sin pieza nueva más que el contenedor |
 | Medios en 3 columnas: 260 con gap 12 en móvil | `.carrusel--media` y token `--carrusel-media` |
 | Medios en 2 columnas (2 × 490, gap 16) | `.reixa--parella` |
 | Lista «Claus» en una columna, texto a 52 del número | `.llista-numerada--lectura` y token `--llista-index` |
 | QA: una palabra larga desbordaba el título a 320 | `overflow-wrap: break-word` en `.t-portada`, `.t-titol` y `.t-subtitol` (§4); no cambia ningún corte normal |
 
-**JS:** módulo 4 de [framework.js](../06-framework/assets/js/framework.js), `[data-copiar-enllac]` (Clipboard API, sin aviso).
+**JS:** módulo 4 de [framework.js](../06-framework/assets/js/framework.js), `[data-copiar-enllac]` (Clipboard API; el botón dice «Copiat» y lleva `aria-live`, A24).
 
 **Demo:** sección 9 «Lectura de artículo» en [demo-guia-estilo.html](../06-framework/demo-guia-estilo.html).
 

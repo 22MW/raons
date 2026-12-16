@@ -75,7 +75,7 @@
           </li>
           <li class="grafic grafic--donut">
             <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Fonts d’ingressos</p>
-            <div class="grafic__figura" data-grafic="donut" data-grafic-valors="82, 18">
+            <div class="grafic__figura" data-grafic="donut" data-grafic-valors="82; 18">
               <p class="grafic__valor t-subtitol">82%</p>
             </div>
             <p class="grafic__text t-cos">facturació · 18% subvencions</p>
@@ -89,7 +89,7 @@
           </li>
           <li class="grafic grafic--donut">
             <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Projectes</p>
-            <div class="grafic__figura" data-grafic="donut" data-grafic-valors="52, 38, 27, 14, 9, 12">
+            <div class="grafic__figura" data-grafic="donut" data-grafic-valors="52; 38; 27; 14; 9; 12">
               <p class="grafic__valor t-subtitol">152</p>
             </div>
             <p class="grafic__text t-cos">52 participació · 38 urbanisme · 27 adm. deliberativa · 14 equipaments · 9 sostenibilitat · 12 altres</p>
@@ -103,14 +103,14 @@
           </li>
           <li class="grafic grafic--donut">
             <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Clients</p>
-            <div class="grafic__figura" data-grafic="donut" data-grafic-valors="37, 6, 3">
+            <div class="grafic__figura" data-grafic="donut" data-grafic-valors="37; 6; 3">
               <p class="grafic__valor t-subtitol">46</p>
             </div>
             <p class="grafic__text t-cos">37 adm. pública · 6 entitats · 3 empreses</p>
           </li>
           <li class="grafic grafic--barres">
             <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Pressupost</p>
-            <div class="grafic__figura" data-grafic="barres" data-grafic-valors="356, 349">
+            <div class="grafic__figura" data-grafic="barres" data-grafic-valors="356; 349">
               <p class="grafic__valor t-subtitol">356 mil €</p>
             </div>
             <p class="grafic__text t-cos">ingressos · 349 mil € despeses</p>
@@ -154,11 +154,13 @@
     <!-- E15 + E05 · 04 Projectes destacats (658:5012 · 715:1903): relación memoria.projectes (máx. 3). Cada tarjeta abre el
          visor único de la Home (Paquete §9) y recorre esta lista (A15), en círculo (F05).
          Títulos y textos del Figma: relleno (Prompt §10), no coinciden con los proyectos de las mismas fotos; el visor muestra
-         el proyecto real. [pendiente: qué campo del proyecto da el texto de la tarjeta; nombre de la lista en el contador] -->
+         el proyecto real. A34: el texto de la tarjeta sale de `el_repte` del proyecto, recortado [pendiente: el recorte por CSS necesita una
+         pieza de recorte de líneas que el framework no tiene (bloqueo, se pide); mientras, se ve el texto del Figma entero].
+         A35: el nombre de la lista del contador del visor es «Memòria 2025» (data-visor-llista; en el tema, el título de la memoria) -->
     <section class="seccio seccio--superficie seccio--pb-gran" aria-labelledby="projectes-titol">
       <div class="contenidor">
         <h2 class="t-titol t-portada@d tinta-ocre" id="projectes-titol">Projectes destacats de l'any</h2>
-        <ul class="seccio__cos reixa reixa--tres" data-visor-llista="" data-camp="memoria.projectes">
+        <ul class="seccio__cos reixa reixa--tres" data-visor-llista="Memòria 2025" data-camp="memoria.projectes">
           <li>
             <a class="targeta targeta--gran" href="/projectes/proces-participatiu-poum-de-tarragona/" data-visor="proces-participatiu-poum-de-tarragona">
               <span class="targeta__imatge">
@@ -166,7 +168,7 @@
                 <span class="cercle cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
               </span>
               <span class="targeta__titol t-entradeta t-subtitol@d" data-camp="projecte.post_title">Pla d’acció de barri amb el veïnat de Sant Andreu</span>
-              <span class="targeta__text t-cos tinta-secundaria">Diagnosi participada amb el veïnat de Sant Andreu per definir les prioritats del barri. Vam recollir propostes en tallers, passejades i enquestes, i les vam convertir en un pla d’acció compartit amb l’Ajuntament.</span>
+              <span class="targeta__text t-cos tinta-secundaria" data-camp="projecte.el_repte">Diagnosi participada amb el veïnat de Sant Andreu per definir les prioritats del barri. Vam recollir propostes en tallers, passejades i enquestes, i les vam convertir en un pla d’acció compartit amb l’Ajuntament.</span>
             </a>
           </li>
           <li>
@@ -176,7 +178,7 @@
                 <span class="cercle cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
               </span>
               <span class="targeta__titol t-entradeta t-subtitol@d">Cocreació del pati de l’escola Pia</span>
-              <span class="targeta__text t-cos tinta-secundaria">Cocreació del nou pati de l’escola Pia amb alumnat, famílies i equip docent. Del diagnòstic al disseny: un pati més verd, més divers i obert al barri fora de l’horari escolar.</span>
+              <span class="targeta__text t-cos tinta-secundaria" data-camp="projecte.el_repte">Cocreació del nou pati de l’escola Pia amb alumnat, famílies i equip docent. Del diagnòstic al disseny: un pati més verd, més divers i obert al barri fora de l’horari escolar.</span>
             </a>
           </li>
           <li>
@@ -186,7 +188,7 @@
                 <span class="cercle cercle--groc targeta__fletxa" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
               </span>
               <span class="targeta__titol t-entradeta t-subtitol@d">Assemblea ciutadana sobre urbanisme</span>
-              <span class="targeta__text t-cos tinta-secundaria">Acompanyament a l’Ajuntament de Viladecans per actualitzar el Reglament de Participació. Diagnosi, tallers amb entitats i propostes de nous mecanismes de relació amb la ciutadania.</span>
+              <span class="targeta__text t-cos tinta-secundaria" data-camp="projecte.el_repte">Acompanyament a l’Ajuntament de Viladecans per actualitzar el Reglament de Participació. Diagnosi, tallers amb entitats i propostes de nous mecanismes de relació amb la ciutadania.</span>
             </a>
           </li>
         </ul>
@@ -292,7 +294,7 @@
   <dialog class="visor" id="visor" aria-labelledby="visor-titol-1" data-visor-dialog>
     <div class="visor__nansa" aria-hidden="true"></div>
     <div class="visor__barra">
-      <p class="visor__comptador t-etiqueta t-etiqueta--majuscules tinta-ocre" data-visor-comptador>Projecte 1 de 3</p>
+      <p class="visor__comptador t-etiqueta t-etiqueta--majuscules tinta-ocre" data-visor-comptador>Projecte 1 de 3 · Memòria 2025</p>
       <div data-visor-dades></div>
       <button class="visor__tancar" type="button" data-visor-tancar aria-label="Tancar"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#tancar"></use></svg></span></button>
     </div>

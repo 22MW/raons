@@ -59,7 +59,7 @@ Tesis y tokens en DESIGN §1–5; aquí no se repiten.
 | Fites | `fites_etiqueta`, `fites_titol`, `fites_imatge`, repeater `fites` (`titol`, `text`) |
 | Gràcies | `gracies_activa`, `gracies_text`; título fijo |
 
-**Gráfico desde los datos (A10, A20):** `data-grafic-valors` lleva los números de los segmentos.
+**Gráfico desde los datos (A10, A20, A33):** `data-grafic-valors` lleva los números de los segmentos, separados por «;» (decimal con coma o punto).
 - Donut con «%» en la cifra: base 100 y el resto en el anillo de fondo (44 → 44 de 100). Sin «%»: la base es la suma (37, 6, 3 → 46).
 - Barras: altura proporcional a la mayor (356 y 349).
 - **Probado (A20):** con «abc», vacío, «82, -18», «120» con «%», «0» y «356 mil», no se dibuja y queda la cifra en texto; sin JS, igual. Captura [sin JS](qa/memoria/memoria-sin-js-390.jpg).
@@ -92,9 +92,9 @@ Cantidades: las del Figma (8 datos, 3 proyectos, 4 fites). Vacíos: §7.
 ## 7. Pendientes y supuestos
 
 - **Decisiones nuevas para Misha** (no resueltas, también en el informe del Desarrollador):
-  - **Formato de `valors`:** números separados por comas o punto y coma, decimales con punto y base 100 si la cifra lleva «%». «12,5» se lee como dos valores.
-  - **Texto de las tarjetas de proyecto:** qué campo del proyecto lo da (el Figma pone relleno, Prompt §10).
-  - **Contador del visor desde la Memòria:** hoy «Projecte 1 de 3» sin nombre de lista; ¿«Memòria 2025»?
+  - **Formato de `valors`:** resuelto (A33): números separados por «;», decimal con coma o punto («12,5; 30» son 12,5 y 30), base 100 si la cifra lleva «%».
+  - **Texto de las tarjetas de proyecto:** decidido (A34): sale de `el_repte` del proyecto, recortado. El HTML lo marca (`data-camp="projecte.el_repte"`) pero el recorte por CSS está **bloqueado**: el framework no tiene una pieza de recorte de líneas y hay que crearla (con OK). Mientras, se ve el texto del Figma entero.
+  - **Contador del visor desde la Memòria:** resuelto (A35): «Projecte 1 de 3 · Memòria 2025» (`data-visor-llista="Memòria 2025"`; en el tema, el título de la memoria).
   - **«Memoria» sin acento** en anterior · siguiente: ¿errata? En el tema saldrá del título de cada memoria.
 - **Contenido `[pendiente]`:** archivo PDF, enlaces de los bloques A y B y vídeo del B (no están en el paquete; `href="#"`).
 - **Revisión de fidelidad (T7) y correcciones (T8):** [fidelidad.md](qa/memoria/fidelidad.md); hecho en T8 F81 y el título equilibrado. El reparto de columnas del pie común en móvil queda para Misha (A43).

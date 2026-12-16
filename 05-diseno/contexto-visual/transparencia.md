@@ -21,7 +21,7 @@ Este brief no introduce decisiones. Si una fuente cambia, se regenera.
 - **Primer viewport:**
   - Desktop: nav (Transparència como página actual), índice sticky a la izquierda con el activo en pill amarilla, título en Portada, entradilla, «Origen i història» en dos columnas y la línea de tiempo.
   - Móvil: nav, título, entradilla, «Origen i història» y el botón flotante amarillo abajo a la izquierda.
-- **Secuencia:** hero (título, entradilla, origen en dos columnas, línea de tiempo) → 8 apartados en el orden de «ordre» (Fonaments, Metodologia, Memòries, Premis, Equip, Organització, Finances, Documentació) → pie.
+- **Secuencia:** hero (título, entradilla, origen en dos columnas, línea de tiempo) → 8 apartados en el orden nativo de WordPress (A55; Fonaments, Metodologia, Memòries, Premis, Equip, Organització, Finances, Documentació) → pie.
 - **Recurso firma:** la fila tabular de tres columnas (nombre · etiqueta ocre · descripción) definida una vez y reutilizada por todas las formas; las tarjetas amarillas de memòries en el bloque oscuro.
 - **Densidad y variación:** media-alta dentro de los apartados (filas y listas), espaciosa fuera. Variación solo la del Figma (D09): fondo por apartado en desktop (crema, beix, fosc); en móvil, lista con divisores sobre superficie (Paquete §9).
 - **DESIGN_VARIANCE: 1.** D09: Figma cerrado.
@@ -36,7 +36,7 @@ Este brief no introduce decisiones. Si una fuente cambia, se regenera.
   - Índice: texto corto de cada apartado (A06): Fonaments, Metodologia, Memòries, Premis i reconeixements, Qui en forma part, Com ens governem, Comptes i recursos, Documents (la lista del móvil y de la agencia; el «Fonaments» repetido de `658:4492` es un error del Figma, wireframe).
   - Subapartados «sin cabecera» (A07): filas de Fonaments, Metodologia, Premis, Finances (primer bloque) y Documentació.
   - Destinos sin dato en el paquete (PDF de memòries y documentos, «Curriculum Visual PDF», memòries de otros años): `[pendiente]`.
-- **Activos:** `transparencia-ilustraciones/01–09` (dibujos de 124 → 72; el 09 es el duplicado del 6.º eje, Paquete §6), `equipo/foto-grupal-equipo.jpg` (996 × 521 → 350 × 200, recorte por el centro, F12). Iconos del sprite (`mes`, `menys`, `fletxa`, `descarrega`). El icono de menú del botón flotante no está en el paquete (Prompt §6: no dibujarlo).
+- **Activos:** `transparencia-ilustraciones/01–03` (Missió, Visió, Valors) y, para los seis eixos, `material-raons/eixos-metodologics/eix-01` a `eix-06` (521 px; dibujos de 124 → 72; el sexto repite el título del quinto, A66), `equipo/foto-grupal-equipo.jpg` (996 × 521 → 350 × 200, recorte por el centro, F12). Iconos del sprite (`mes`, `menys`, `fletxa`, `descarrega`). El icono de menú del botón flotante no está en el paquete (Prompt §6: no dibujarlo).
 - **Restricciones:** 20 colores, tema claro, Inter 400/500, sin sombras ni degradados (D09); estilos solo de `framework.css` (D11, R01); `clamp()` solo en los 4 fluidos (R02); sin cortes forzados (F13); hover único (H03); foco F02.
 - **Defaults rechazados:** animación de apertura, autocierre de acordeones, migas, buscador, filtros, tablas con cebra; ningún apartado o campo fuera del paquete.
 - **Libertad de ejecución:** solo técnica (BEM, tokens, semántica de tabla y listas, JS genérico). Medidas fuera de escala al token más cercano y a [framework-ui.md](../../06-framework/framework-ui.md) §10 (F65 en adelante).

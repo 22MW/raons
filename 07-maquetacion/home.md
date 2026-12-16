@@ -87,7 +87,7 @@ Ver [framework-ui.md](../06-framework/framework-ui.md) §5.
 | E01 | Cabecera y menús | menús nativos; logo y «Menú» fijos |
 | E02 | Franjas: grupos fijos `franja_groga` y `franja_fosca`, solo las activas, amarilla primero; en móvil solo la 1.ª activa (A09, A21) | `franja_groga.*` y `franja_fosca.*`: `etiqueta`, `text`, `text_boto`, `enllac` |
 | E03 | Hero (A08) | `home.hero_context/hero_titular/hero_intro` |
-| E04 | Què fem (5, por `ordre`) | `servei.post_title/ordre/descripcio/ilustracio/que_oferim.element/projectes`, `arxius.cataleg_serveis` |
+| E04 | Què fem (5, orden nativo, A55) | `servei.post_title/descripcio/ilustracio/que_oferim.element/projectes`, `arxius.cataleg_serveis` (el número del acordeón es la posición en la lista) |
 | E05 | Proyectos y visor | `projecte.post_title/servei/client/imatge_destacada/subtitol/dates/el_repte/que_vam_fer/cita/cita_atribucio` |
 | E06 | Trajectòria (4 fijas) | `home.trajectoria.xifra/text/enllac` |
 | E07 | Equip (LinkedIn con ↗, F09 y F09b) | `persona.post_title/imatge_destacada/linkedin`, `home.equip_intro` |
@@ -179,6 +179,7 @@ Todo lo que faltaba se ha añadido al framework (C4). Esta plantilla no tiene de
 | Cifras y nombres: Cos Gran en desktop, Cos en móvil | Variante nueva `.t-cos-gran@d` (tipografía, §4) |
 | Ilustración del hero móvil 320 × 318 (caja 320 × 266) | Token `--portada-il-lustracio-alcada` (266 móvil, `auto` desktop); `object-fit: contain`; margen 56 |
 | Filas del acordeón demasiado altas | `.pestanyes__boto` con `padding-block` de 16 (filas de 102 con dos líneas) |
+| F83 · A (2026-12-16): el nombre del acordeón de móvil era otra versión de la lista de pestañas | `.pestanyes__nom` pasa a ser `.llista-pestanyes__pestanya` (relleno 12 en lugar de 16; abierto = amarilla). Cambia el alto de la fila en móvil. Sin `ordre` (A55): el número es la posición |
 | Espacios de cifra y persona en móvil | `.xifra__enllac` a 12 en móvil y `.persona__peu` a 8 en móvil y 16 en desktop |
 
 **T7 · Correcciones de la revisión de fidelidad (T6).** Medidas en tinta frente a `658:2636` y `686:9963`; detalle en el [informe](qa/home/informe.md) §7.
