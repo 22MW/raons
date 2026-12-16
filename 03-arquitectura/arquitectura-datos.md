@@ -66,7 +66,7 @@ Añadir una forma = una plantilla PHP + su repeater + su miniatura, sin tocar la
 
 | Pestaña | Campos |
 | --- | --- |
-| Franges | Dos grupos fijos, `franja_groga` y `franja_fosca`, con los mismos campos: `activa` (switcher), `etiqueta`, `text`, `text_boto`, `enllac` (url) (A09, A21) |
+| Franges | Dos grupos fijos, `franja_groga` y `franja_fosca`, con los mismos campos: `activa` (switcher), `etiqueta`, `text`, `text_boto`, `enllac` (url) (A09, A21). En JetEngine, 10 campos con el prefijo del grupo: `franja_groga_activa` … `franja_fosca_enllac` (A78: JetEngine no tiene grupos en una Options Page) |
 | Contacte | `email`, `telefon`, `adreca` (textarea), `linkedin` (url), `whatsapp` (url), `newsletter` (url; A12 · Destino de «Newsletter», **abierta**: hasta decidirlo, el enlace del pie no lleva a ningún sitio) |
 | Arxius | `cataleg_serveis` (media PDF), `curriculum_visual` (media PDF) |
 | Home | `hero_context`, `hero_titular`, `hero_intro` (A08) · `que_fem_intro` · `trajectoria` (repeater, 4: `xifra` text, `text`, `enllac`) · `equip_intro` · `formem_part_intro` · `xarxes` (repeater: `logo` media, `nom`, `enllac`) |

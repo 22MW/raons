@@ -1,8 +1,8 @@
 <?php
 /**
  * Home · Visor de proyecto (dialog.visor). Un artículo por proyecto de los servicios; los campos vacíos no se pintan (F10).
- * $args['obert'] (opcional): ID del proyecto abierto por URL directa (A01, single-projecte.php). El servidor lo pinta abierto;
- * sin lista no hay flechas (A15) y «Copiar enllaç» copia la URL de la página.
+ * $args['obert'] (opcional): ID del proyecto abierto por URL directa (A01, single-projecte.php). El servidor lo pinta abierto
+ * (sin JS se ve igual) y lo marca con data-visor-obert; framework.js lo reabre como modal, con flechas, y al cerrar vuelve a la Home (A79).
  */
 $raons_obert = isset( $args['obert'] ) ? (int) $args['obert'] : 0;
 
@@ -42,7 +42,7 @@ $raons_dades = function ( $p ) {
 	return array( $servei_id, $files );
 };
 ?>
-<dialog class="visor" id="visor" aria-labelledby="<?php echo esc_attr( $raons_titol_id ); ?>" data-visor-dialog<?php echo $raons_obert ? ' open' : ''; ?>>
+<dialog class="visor" id="visor" aria-labelledby="<?php echo esc_attr( $raons_titol_id ); ?>" data-visor-dialog<?php if ( $raons_obert ) : ?> open data-visor-obert="<?php echo esc_attr( $raons_projectes[ $raons_obert ]->post_name ); ?>" data-visor-inici="<?php echo esc_url( home_url( '/' ) ); ?>"<?php endif; ?>>
   <div class="visor__nansa" aria-hidden="true"></div>
   <div class="visor__barra">
     <p class="visor__comptador t-etiqueta t-etiqueta--majuscules tinta-ocre" data-visor-comptador><?php echo esc_html( $raons_llistes[ $raons_primer ] ); ?></p>

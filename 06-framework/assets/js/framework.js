@@ -147,7 +147,9 @@
 /* 3. Visor de proyecto: <dialog> único. Cada tarjeta es un enlace real a /projectes/[slug]/ (A01);
    con JS abre el visor y pone esa URL con History API. Esc, «Tancar» y el botón atrás cierran.
    Anterior / siguiente recorren en círculo (F05) las tarjetas de la lista desde la que se abrió.
-   Entrada directa: ?projecte=[slug] abre el visor al cargar (en el tema, lo pinta el servidor). */
+   Entrada directa: ?projecte=[slug] abre el visor al cargar. En el tema (A01, A79), la URL /projectes/[slug]/ pinta la Home
+   con el visor ya abierto y data-visor-obert="[slug]" (sin JS se ve igual); el JS lo vuelve a abrir como modal, con fondo y
+   flechas, y al cerrarlo la URL pasa a data-visor-inici (la Home). */
 (function () {
   'use strict';
 
@@ -171,6 +173,7 @@
   var nomLlista = '';
   var origen = null;
   var ambHistoria = false;
+  var urlInici = null;
 
   function mostrar(index) {
     posicio = index;
@@ -216,7 +219,7 @@
 
   function canviar(index) {
     var href = mostrar(index);
-    if (ambHistoria) {
+    if (ambHistoria || urlInici) {
       history.replaceState({ visor: href }, '', href);
     }
   }
@@ -242,6 +245,10 @@
 
   dialog.addEventListener('close', function () {
     document.documentElement.classList.remove('te-visor-obert');
+    if (urlInici) {
+      history.replaceState(null, '', urlInici);
+      urlInici = null;
+    }
     if (ambHistoria) {
       ambHistoria = false;
       if (history.state && history.state.visor) {
@@ -260,11 +267,19 @@
     }
   });
 
-  var directe = new URLSearchParams(location.search).get('projecte');
+  var obertServidor = dialog.getAttribute('data-visor-obert');
+  var directe = obertServidor || new URLSearchParams(location.search).get('projecte');
   if (directe) {
     var primera = document.querySelector('a[data-visor="' + CSS.escape(directe) + '"]');
+    if (obertServidor) {
+      dialog.removeAttribute('open');
+      urlInici = dialog.getAttribute('data-visor-inici') || '/';
+    }
     if (primera) {
       obrir(primera, { historia: false, origen: null });
+    } else if (obertServidor) {
+      dialog.showModal();
+      document.documentElement.classList.add('te-visor-obert');
     }
   }
 })();
