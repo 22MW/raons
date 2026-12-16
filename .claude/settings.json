@@ -1,5 +1,15 @@
 {
   "permissions": {
+    "allow": [
+      "Read(**)",
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "ClaudeInChromeDomain(localhost:8000)"
+    ],
     "deny": [
       "Edit(/.kilo/**)",
       "Edit(/vendor/**)",
@@ -9,15 +19,6 @@
       "Edit(/sistema-lmb/**)",
       "Edit(/guia/**)",
       "Edit(/MANIFIESTO-PAQUETE.json)"
-    ],
-    "allow": [
-      "Read(**)",
-      "Bash(ls:*)",
-      "Bash(find:*)",
-      "Bash(grep:*)",
-      "Bash(git status)",
-      "Bash(git diff:*)",
-      "Bash(git log:*)"
     ]
   },
   "hooks": {
