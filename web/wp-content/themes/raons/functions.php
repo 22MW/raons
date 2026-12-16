@@ -12,3 +12,4 @@ require get_stylesheet_directory() . '/inc/generatepress.php';
 require get_stylesheet_directory() . '/inc/recursos.php';
 require get_stylesheet_directory() . '/inc/plantilla.php';
 require get_stylesheet_directory() . '/inc/blocs.php';
+require get_stylesheet_directory() . '/inc/transparencia.php';
