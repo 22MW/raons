@@ -1,0 +1,53 @@
+/* raons-functions · estilos de admin propios del plugin (no los del framework del front, A59).
+   Las pantallas de edición conservan el aspecto de WordPress y JetEngine; esto solo añade notas, dibujos y el arrastre. */
+
+/* Nota «Què controla aquesta pantalla» (A53) */
+.raons-nota { margin: 12px 0 16px; padding: 8px 12px; background: #fffdf7; border: 1px solid #d6d0bc; border-left: 4px solid #ffcd00; max-width: 960px; }
+.raons-nota p { margin: 4px 0; font-size: 13px; line-height: 1.5; }
+.raons-nota .raons-nota__titol { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #686354; }
+#post-body-content .raons-nota { margin-top: 16px; }
+
+/* Dibujos de `forma` (A52): cada opción del radio de JetEngine como tarjeta con su dibujo.
+   El radio queda oculto pero enfocable (JetEngine lo oculta con display: none), para elegir también con teclado. */
+.cx-radio-input[name="forma"], .cx-radio-input[name="fons"] { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cx-radio-item:has(> .cx-radio-input[name="forma"]), .cx-radio-item:has(> .cx-radio-input[name="fons"]) { position: relative; }
+.cx-radio-input[name="fons"]:focus-visible + label { outline: 2px solid #2271b1; outline-offset: 2px; }
+.cx-radio-item:has(> .cx-radio-input[name="forma"]) { display: inline-block; vertical-align: top; width: 132px; margin: 0 8px 8px 0; }
+.cx-radio-input[name="forma"] + label { display: block; width: 100%; box-sizing: border-box; position: relative; border: 1px solid #c3c4c7; border-radius: 4px; background: #fff; padding: 6px; text-align: center; font-size: 12px; line-height: 1.25; cursor: pointer; }
+.cx-radio-input[name="forma"] + label::before { content: ""; display: block; aspect-ratio: 80 / 56; margin-bottom: 6px; border-radius: 3px; background: #f6f7f7 var(--raons-dibuix, none) center / contain no-repeat; }
+.cx-radio-input[name="forma"]:checked + label { border-color: #2271b1; box-shadow: 0 0 0 2px #2271b1; }
+.cx-radio-input[name="forma"]:focus-visible + label { box-shadow: 0 0 0 3px #72aee6; }
+.cx-radio-input[name="forma"] + label .cx-radio-item { display: none; }
+.cx-radio-input[name="forma"][value="dues_columnes"] + label { --raons-dibuix: url("../img/formes/dues_columnes.svg"); }
+.cx-radio-input[name="forma"][value="tres_columnes"] + label { --raons-dibuix: url("../img/formes/tres_columnes.svg"); }
+.cx-radio-input[name="forma"][value="etiqueta_valor"] + label { --raons-dibuix: url("../img/formes/etiqueta_valor.svg"); }
+.cx-radio-input[name="forma"][value="llista_numerada"] + label { --raons-dibuix: url("../img/formes/llista_numerada.svg"); }
+.cx-radio-input[name="forma"][value="taula"] + label { --raons-dibuix: url("../img/formes/taula.svg"); }
+.cx-radio-input[name="forma"][value="missio_visio_valors"] + label { --raons-dibuix: url("../img/formes/missio_visio_valors.svg"); }
+.cx-radio-input[name="forma"][value="eixos"] + label { --raons-dibuix: url("../img/formes/eixos.svg"); }
+.cx-radio-input[name="forma"][value="premis"] + label { --raons-dibuix: url("../img/formes/premis.svg"); }
+.cx-radio-input[name="forma"][value="persones"] + label { --raons-dibuix: url("../img/formes/persones.svg"); }
+.cx-radio-input[name="forma"][value="memories"] + label { --raons-dibuix: url("../img/formes/memories.svg"); }
+.cx-radio-input[name="forma"][value="documents"] + label { --raons-dibuix: url("../img/formes/documents.svg"); }
+
+/* Cuadradito de color en `fons` (A52): crema = --bg-surface, beix = --bg-page, fosc = --bg-inverse de framework.css */
+.cx-radio-input[name="fons"] + label .cx-lable-content::after { content: ""; display: inline-block; width: 18px; height: 18px; margin-left: 8px; vertical-align: middle; border: 1px solid #8c8f94; border-radius: 3px; background: var(--raons-fons, transparent); }
+.cx-radio-input[name="fons"][value="crema"] + label { --raons-fons: #fffdf7; }
+.cx-radio-input[name="fons"][value="beix"] + label { --raons-fons: #f7f4e9; }
+.cx-radio-input[name="fons"][value="fosc"] + label { --raons-fons: #29271d; }
+
+/* Subapartados del apartat (A60) */
+.raons-subapartats { margin: 0; }
+.raons-subapartats li { display: flex; gap: 8px; margin: 0 0 6px; }
+.raons-subapartats .raons-subapartats__ordre { min-width: 1.5em; color: #646970; font-variant-numeric: tabular-nums; }
+.raons-subapartats .raons-subapartats__forma { color: #646970; }
+
+/* Arrastre (A48, A56, A71) */
+.column-raons_ordre { width: 64px; }
+.raons-asa { cursor: grab; border: 1px solid transparent; background: none; padding: 2px 6px; font-size: 16px; line-height: 1; color: #8c8f94; letter-spacing: -2px; }
+.raons-asa:hover, .raons-asa:focus { color: #1d2327; border-color: #c3c4c7; border-radius: 3px; }
+.raons-asa:focus-visible { outline: 2px solid #2271b1; outline-offset: 1px; }
+.raons-ordre-desat { margin-left: 8px; color: #00a32a; }
+.raons-ordre-error { margin-left: 8px; color: #d63638; }
+tr.ui-sortable-helper { display: table; background: #f6f7f7; box-shadow: 0 2px 6px rgba(0, 0, 0, .15); }
+tr.raons-placeholder { visibility: visible !important; background: #f0f6fc; outline: 1px dashed #2271b1; }

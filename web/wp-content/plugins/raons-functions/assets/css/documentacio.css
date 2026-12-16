@@ -1,0 +1,31 @@
+/* raons-functions · página «Documentació»: aspecto de L'apòstrof (doc-viewer.php), A59. Estilos de admin propios del plugin. */
+#raons-doc{--raons-line:#dcdcde;--raons-mut:#646970;--raons-acc:#2271b1;display:flex;margin:20px 20px 0 0;background:#fff;border:1px solid var(--raons-line);min-height:calc(100vh - 80px)}
+#raons-doc nav{width:270px;flex:none;border-right:1px solid var(--raons-line);padding:16px;background:#f6f7f7}
+#raons-doc nav h1{font-size:15px;margin:0 0 12px;padding:0}
+#raons-doc nav input{width:100%;margin-bottom:12px}
+#raons-doc nav h2{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--raons-mut);margin:16px 0 4px;padding:0}
+#raons-doc nav a{display:block;padding:6px 8px;color:#1d2327;text-decoration:none;border-radius:3px}
+#raons-doc nav a:hover{background:#e8e8e8}
+#raons-doc nav a.on{background:var(--raons-acc);color:#fff}
+#raons-doc main{flex:1;min-width:0;padding:28px clamp(16px,4vw,56px);max-width:940px}
+#raons-doc main h1{font-size:28px;margin-top:0}
+#raons-doc main h2{margin-top:2em;border-bottom:1px solid var(--raons-line);padding-bottom:4px;font-size:21px}
+#raons-doc main h3{margin-top:1.6em;font-size:16px}
+#raons-doc main p,#raons-doc main li{font-size:14px;line-height:1.65}
+#raons-doc main code{background:#f0f0f1;padding:1px 5px;border-radius:3px;font-size:.92em}
+#raons-doc main pre{background:#f0f0f1;padding:12px 14px;overflow:auto;border-radius:4px}
+#raons-doc main pre code{background:none;padding:0}
+#raons-doc main blockquote{margin:1em 0;padding:4px 14px;border-left:3px solid var(--raons-acc);background:#f6f7f7;color:#2c3338}
+#raons-doc main blockquote p{margin:.4em 0}
+#raons-doc main table{border-collapse:collapse;width:100%;display:block;overflow:auto;margin:1em 0}
+#raons-doc main th,#raons-doc main td{border:1px solid var(--raons-line);padding:6px 10px;text-align:left;vertical-align:top;font-size:13px}
+#raons-doc main th{background:#f6f7f7}
+#raons-doc main a{color:var(--raons-acc)}
+#raons-doc mark{background:#ffe58a;color:#000}
+#raons-doc .raons-res{margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid var(--raons-line)}
+#raons-doc .raons-res a{display:block;font-weight:600;color:var(--raons-acc);cursor:pointer;margin-bottom:4px}
+#raons-doc .raons-res p{margin:2px 0;color:var(--raons-mut)}
+#raons-doc .raons-copy{margin:0 0 16px}
+#raons-doc iframe{width:100%;height:calc(100vh - 140px);border:1px solid var(--raons-line);background:#fff}
+#raons-doc.is-frame main{max-width:none}
+@media (max-width:782px){#raons-doc{display:block;margin-right:10px}#raons-doc nav{width:auto;border-right:0;border-bottom:1px solid var(--raons-line)}}
