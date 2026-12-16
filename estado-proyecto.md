@@ -36,7 +36,7 @@
 
 ## Punto de control
 
-- Hito actual: Home piloto rehecha con las skills de LMB (2026-12-15) en [07-maquetacion/home.html](07-maquetacion/home.html), sobre el framework de [06-framework/](06-framework/): revisión de fidelidad independiente y sus correcciones, cambios de Misha (F09b, A21) y un solo hover en toda la web (H03). Checkpoint visual: **visto bueno de Misha a la Home como piloto (2026-12-15)**. Contrato visual validado: [DESIGN.md](05-diseno/DESIGN.md) versión 3, con identidad y dirección de arte (2026-12-15).
+- Hito actual: maquetas de todas las plantillas hechas (2026-12-16). Antes: Home piloto rehecha con las skills de LMB (2026-12-15) en [07-maquetacion/home.html](07-maquetacion/home.html), sobre el framework de [06-framework/](06-framework/): revisión de fidelidad independiente y sus correcciones, cambios de Misha (F09b, A21) y un solo hover en toda la web (H03). Checkpoint visual: **visto bueno de Misha a la Home como piloto (2026-12-15)**. Contrato visual validado: [DESIGN.md](05-diseno/DESIGN.md) versión 3, con identidad y dirección de arte (2026-12-15).
 - Estado: `en_curso`.
 - Última decisión relevante: H03 · Un solo hover en toda la web (2026-12-15); antes, D11 · Autoridad de estilos (`framework.css`, único) y A15–A21 cerradas.
 
@@ -55,8 +55,9 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): al día el 2026-12-15, con la actualización de LMB 22mw 1.20 y el contrato visual validado.
-- **En curso:** modo sin parar (2026-12-15 → 2026-12-17) con el resto de maquetas HTML (paso 19 de [plan-recorrido-lmb.md](temp/plan-recorrido-lmb.md)). Plan y avance: [temp/sin-parar-2026-12-15.md](temp/sin-parar-2026-12-15.md).
-- Responsable: el desarrollador, con `crear-maqueta-template`; modelo y esfuerzo se fijan en el plan del modo sin parar.
+- **Hecho (2026-12-16):** todas las maquetas HTML en [07-maquetacion/](07-maquetacion/), con [índice](07-maquetacion/index.html) (http://localhost:8000/07-maquetacion/index.html): Artículo, legales, 404, Monogràfics (3), Memòria y Transparència, sobre el framework de [06-framework/](06-framework/) (0 estilos sueltos). Revisión de fidelidad independiente por plantilla y correcciones. Comparación con el Figma: [temp/comparar-maquetas.html](temp/comparar-maquetas.html). Detalle: [temp/sin-parar-2026-12-15.md](temp/sin-parar-2026-12-15.md).
+- Acción segura: (1) tu revisión visual de las maquetas; (2) decidir las pendientes A22–A46 y D12 de [temp/decisiones-pendientes.md](temp/decisiones-pendientes.md); (3) subir las maquetas al staging para enseñarlas a Raons (fuera del guardián: se decide aparte); (4) paso 20, WordPress.
+- Responsable: Misha para (1)–(3); el desarrollador para (4).
 - Necesita: tu orden para cada paso.
 
 ## Bloqueos
