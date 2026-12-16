@@ -202,6 +202,9 @@
   --cercle-md: 30px;
   --cercle-sm: 20px;
   --persona-xarxa-gap: 2px;     /* LinkedIn y ↗ del equipo, casi juntos (658:2636) */
+  --pestanya-alcada: var(--cercle-md);       /* lista de pestañas (7.9): chip de 30 del índice móvil (682:8229); desktop 44 */
+  --pestanya-padding-block: var(--space-4);  /* desktop 8 (658:3592) */
+  --pestanya-separacio: var(--space-12);     /* entre pestañas; desktop 4: una cada 48 (658:3592, F68) */
   --icona-xl: 24px;             /* dibujo dentro del círculo XL */
   --icona-md: 16px;
   --icona-sm: 12px;
@@ -334,6 +337,9 @@
     --il-lustracio-servei: 252px;
     --logotip-amplada: 194px;
     --logotip-alcada: 104px;
+    --pestanya-alcada: var(--boto-alcada);
+    --pestanya-padding-block: var(--space-8);
+    --pestanya-separacio: var(--space-4);
   }
 }
 
@@ -1272,7 +1278,39 @@ button {
   }
 }
 
-/* 7.9 Pestañas: lista vertical + panel en desktop; acordeón en móvil (cerrado por defecto, sin autocierre).
+/* 7.9 Pestañas.
+   Lista de pestañas (.llista-pestanyes > __pestanya): la única pieza para elegir un apartado de una lista (F80). La
+   usan las pestañas de servicios (.pestanyes: button role=tab + aria-selected) y el índice de página (7.32: enlaces +
+   aria-current). Lista vertical de pastillas que se ajustan a su texto, sin bordes, solo fondo; la activa, amarilla;
+   el hover pinta como la activa (G1, §8). Medidas del índice de Transparència (658:3592, 682:8229): 30 de alto, 4 × 12
+   y 12 entre pestañas en móvil; 44, 8 × 12 y 4 en desktop (--pestanya-*). La letra la pone la clase .t-* del HTML.
+   --clara: reposo en crema (--bg-page) para verse sobre cualquier apartado cuando la lista flota o va sticky (T1). */
+.llista-pestanyes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--pestanya-separacio);
+}
+
+.llista-pestanyes--clara {
+  --pestanya-fons: var(--bg-page);
+}
+
+.llista-pestanyes__pestanya {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--pestanya-alcada);
+  padding: var(--pestanya-padding-block) var(--space-12);
+  border-radius: var(--radius-pill);
+  background-color: var(--pestanya-fons, transparent);
+  color: var(--text-primary);
+}
+
+.llista-pestanyes__pestanya:is([aria-selected="true"], [aria-current="true"]) {
+  background-color: var(--bg-accent);
+}
+
+/* Pestañas: lista vertical + panel en desktop; acordeón en móvil (cerrado por defecto, sin autocierre).
    Sin JS todo queda abierto. El mismo marcado sirve a las dos vistas (framework.js). */
 .pestanyes__llista,
 .pestanyes__il-lustracions {
@@ -1342,18 +1380,9 @@ button {
 }
 
 @media (min-width: 1024px) {
+  /* La lista es una .llista-pestanyes: aquí solo se muestra (con JS y desde 1024) */
   .pestanyes--js .pestanyes__llista {
     display: flex;
-    flex-direction: column;     /* pestañas seguidas, sin hueco: paso de 52 en el Figma */
-  }
-
-  .pestanyes__pestanya {
-    padding: var(--space-12) var(--space-20);
-    border-radius: var(--radius-pill);
-  }
-
-  .pestanyes__pestanya[aria-selected="true"] {
-    background-color: var(--bg-accent);
   }
 
   .pestanyes--js .pestanyes__il-lustracions {
@@ -1724,7 +1753,15 @@ button {
   }
 }
 
-/* 7.14 Persona: foto con el mismo encuadre (230 × 269), nombre y LinkedIn (F09: solo LinkedIn) */
+/* 7.14 Persona: foto con el mismo encuadre (230 × 269), nombre y LinkedIn (F09: solo LinkedIn).
+   Toda la tarjeta es zona de clic y de toque hacia LinkedIn: un único enlace (`.persona__xarxa`, con su aria-label)
+   cuyo ::after se estira a toda la tarjeta, sin envolverla en un <a>. Al pasar el ratón por cualquier parte solo cambia
+   el círculo de la flecha (H03); el «in» no cambia. Sin LinkedIn, se omite `.persona__xarxa`: la tarjeta no es
+   clicable y no lleva ni «in» ni flecha. */
+.persona {
+  position: relative;
+}
+
 .persona__foto {
   aspect-ratio: 230 / 269;
   background-color: var(--bg-muted);
@@ -1750,9 +1787,7 @@ button {
   }
 }
 
-/* El icono mide 20: la zona tocable se amplía a 44 sin mover el dibujo (Agencia, Accesibilidad) */
 .persona__xarxa {
-  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--persona-xarxa-gap);   /* LinkedIn + ↗ (F09b): la flecha es dibujo, dentro del mismo enlace */
@@ -1762,10 +1797,21 @@ button {
   --icona-mida: var(--cercle-sm);
 }
 
+/* Enlace estirado: sin posición propia, el ::after se ancla a .persona y cubre foto, nombre e icono */
 .persona__xarxa::after {
   content: "";
   position: absolute;
-  inset: calc((var(--cercle-sm) - var(--cercle-xl)) / 2);
+  inset: 0;
+}
+
+/* El foco se ve alrededor de toda la tarjeta, no solo del icono */
+.persona__xarxa:focus-visible {
+  outline: none;
+}
+
+.persona__xarxa:focus-visible::after {
+  outline: var(--focus-amplada) solid var(--focus-color);
+  outline-offset: var(--focus-separacio);
 }
 
 /* 7.15 Logotipo de red: atenuado (escala de grises) y fundido con el fondo (E08) */
@@ -2792,34 +2838,13 @@ rect.grafic__segment {
   }
 }
 
-/* 7.32 Índice de página (Transparència). Desktop: columna sticky del cuaderno con los apartados; el actual, en pill
-   amarilla (658:3592). Móvil: botón amarillo flotante abajo a la izquierda que abre la lista en chips oscuros
-   (682:8229, DESIGN §4). El JS marca el actual con aria-current y abre/cierra el flotante; sin JS, en móvil no se
-   pinta (todo el contenido queda abierto y a la vista). */
+/* 7.32 Índice de página (Transparència). Desktop: columna sticky del cuaderno con los apartados (658:3592). Móvil:
+   botón amarillo flotante abajo a la izquierda que abre la lista (682:8229, DESIGN §4). La lista es la lista de
+   pestañas (7.9, F80) con --clara: los no activos en crema, para verse sobre el apartado oscuro (T1); el actual,
+   amarillo; el hover, como el actual (G1). Aquí solo se coloca y se abre. El JS marca el actual con aria-current y
+   abre/cierra el flotante; sin JS, en móvil no se pinta (todo el contenido queda abierto y a la vista). */
 .index {
   display: none;
-}
-
-.index__llista {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-12);
-}
-
-.index__enllac {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--cercle-md);
-  padding: var(--space-4) var(--space-12);
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-inverse);
-  color: var(--text-inverse);
-}
-
-.index__enllac[aria-current="true"] {
-  background-color: var(--bg-accent);
-  color: var(--text-primary);
 }
 
 .index__boto {
@@ -2862,17 +2887,6 @@ rect.grafic__segment {
 
   .index--js:not(.index--obert) .index__llista {
     display: flex;
-  }
-
-  .index__llista {
-    gap: var(--space-4);
-  }
-
-  .index__enllac {
-    min-height: var(--boto-alcada);
-    padding-block: var(--space-8);
-    background-color: transparent;
-    color: var(--text-primary);
   }
 
   .index__boto {
@@ -3298,9 +3312,12 @@ rect.grafic__segment {
 }
 
 /* 8. Estados (provisionales, DESIGN §6) ------------------------------------------------
-   H03 · Hover: el icono se invierte (su fondo y su dibujo se intercambian). En un botón con texto e icono
-   solo cambia el icono; un botón sin icono hace él mismo la inversión. Si el fondo nuevo coincide con la zona,
-   va sin relleno, con borde y dibujo del color contrario a la zona. Enlaces de texto: subrayado.
+   H03 · Hover, ampliada el 2026-12-16 (revisión de Misha, pendiente de confirmar en decisiones):
+   - El icono se invierte (su fondo y su dibujo se intercambian). En un botón con texto e icono solo cambia el
+     icono; un botón sin icono hace él mismo la inversión. Si el fondo nuevo coincide con la zona, va sin relleno,
+     con borde y dibujo del color contrario a la zona. El «in» de la tarjeta de persona no cambia (H1).
+   - Lista de pestañas (.llista-pestanyes__pestanya: pestañas e índice): sin subrayado; se pinta como la activa.
+   - Enlaces de texto: subrayado.
    Foco: contorno de 2 px a 2 px, claro sobre oscuro (F02). */
 
 /* Zonas: cada fondo declara su caso (2.13). Clara por defecto en :root */
@@ -3330,19 +3347,19 @@ rect.grafic__segment {
   --invers-tinta: var(--zona-revers);
 }
 
-/* Relleno amarillo o claro con dibujo oscuro: pasa a oscuro con el dibujo de su relleno */
-.cercle--groc {
-  --invers-fons: var(--zona-fosc);
-  --invers-vora: var(--zona-fosc-tinta, var(--bg-inverse));
-  --invers-tinta: var(--zona-fosc-tinta, var(--cercle-fons));
-}
-
 .boto--groc,
 .boto--clar,
 .boto--blanc {
   --invers-fons: var(--zona-fosc);
   --invers-vora: var(--zona-fosc-tinta, var(--bg-inverse));
   --invers-tinta: var(--zona-fosc-tinta, var(--boto-fons));
+}
+
+/* Relleno amarillo o claro con dibujo oscuro: pasa a oscuro con el dibujo de su relleno */
+.cercle--groc {
+  --invers-fons: var(--zona-fosc);
+  --invers-vora: var(--zona-fosc-tinta, var(--bg-inverse));
+  --invers-tinta: var(--zona-fosc-tinta, var(--cercle-fons));
 }
 
 /* Contorno amarillo sobre oscuro: se rellena de amarillo con el dibujo oscuro */
@@ -3360,10 +3377,9 @@ rect.grafic__segment {
   --invers-tinta: var(--text-primary);
 }
 
-/* Relleno oscuro con dibujo claro (botón Fosc e iconos con relleno propio, como LinkedIn): pasa a claro */
+/* Relleno oscuro con dibujo claro: pasa a claro */
 .boto--fosc,
-.boto--fosc-accent,
-.icona {
+.boto--fosc-accent {
   --invers-fons: var(--zona-clar);
   --invers-vora: var(--zona-clar-tinta, var(--bg-white));
   --invers-tinta: var(--zona-clar-tinta, var(--bg-inverse));
@@ -3377,20 +3393,16 @@ rect.grafic__segment {
     color: var(--invers-tinta);
   }
 
-  /* El icono con relleno propio recibe la inversión dentro del sprite (--icona-fons, --icona-vora, --icona-tinta) */
-  :is(a, button):hover > .icona {
-    --icona-fons: var(--invers-fons);
-    --icona-vora: var(--invers-vora);
-    --icona-tinta: var(--invers-tinta);
+  /* Lista de pestañas (pestañas e índice): el hover es el estado activo, sin subrayado */
+  .llista-pestanyes__pestanya:hover {
+    background-color: var(--bg-accent);
   }
 
   .franja:hover .franja__titol,
   .targeta:hover .targeta__titol,
   .recurs:hover .recurs__titol,
   .peu__grup a:hover,
-  .lectura__cos a:hover,
-  .pestanyes__pestanya:hover,
-  .index__enllac:hover {
+  .lectura__cos a:hover {
     text-decoration: underline;
   }
 }

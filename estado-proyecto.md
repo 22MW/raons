@@ -2,7 +2,7 @@
 
 > **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Memoria breve: dónde estamos y qué sigue. No es un historial.
 >
-> **Última revisión de la documentación:** 2026-12-16 (cierre de sesión).
+> **Última revisión de la documentación:** 2026-12-16 (cierre de la sesión de la revisión del diseño).
 
 ## Proyecto
 
@@ -36,9 +36,9 @@
 
 ## Punto de control
 
-- Hito actual: maquetas de todas las plantillas hechas (2026-12-16). Antes: Home piloto rehecha con las skills de LMB (2026-12-15) en [07-maquetacion/home.html](07-maquetacion/home.html), sobre el framework de [06-framework/](06-framework/): revisión de fidelidad independiente y sus correcciones, cambios de Misha (F09b, A21) y un solo hover en toda la web (H03). Checkpoint visual: **visto bueno de Misha a la Home como piloto (2026-12-15)**. Contrato visual validado: [DESIGN.md](05-diseno/DESIGN.md) versión 3, con identidad y dirección de arte (2026-12-15).
+- Hito actual: revisión del diseño de Misha hecha y maquetas en el staging (https://raons.construccio.link/maquetas/), con el email de dudas enviado a la agencia (2026-12-16). Antes: maquetas de todas las plantillas (2026-12-16) y Home piloto con visto bueno (2026-12-15).
 - Estado: `en_curso`.
-- Última decisión relevante: H03 · Un solo hover en toda la web (2026-12-15); antes, D11 · Autoridad de estilos (`framework.css`, único) y A15–A21 cerradas.
+- Última decisión relevante: F82 · El framework es la ley (2026-12-16), con H03 ampliada por H04 · Pestañas e índices como el activo y H05 · Tarjeta de persona clicable entera.
 
 ## Fuentes
 
@@ -54,16 +54,18 @@
 
 ## Siguiente paso
 
-- Git en GitHub (`22MW/raons`, rama `main`): al día el 2026-12-15, con la actualización de LMB 22mw 1.20 y el contrato visual validado.
+- Git en GitHub (`22MW/raons`, rama `main`): commit local del 2026-12-16 con la revisión del diseño, sin push. Quedan sin guardar los cambios de la actualización del sistema LMB (renombre a `22lmb-*`, `22mw/`, `help/`, `scripts/`), que se deciden aparte.
 - **Hecho (2026-12-16):** todas las maquetas HTML en [07-maquetacion/](07-maquetacion/), con [índice](07-maquetacion/index.html) (http://localhost:8000/07-maquetacion/index.html): Artículo, legales, 404, Monogràfics (3), Memòria y Transparència, sobre el framework de [06-framework/](06-framework/) (0 estilos sueltos). Revisión de fidelidad independiente por plantilla y correcciones. Comparación con el Figma: [temp/comparar-maquetas.html](temp/comparar-maquetas.html).
 - Hecho (2026-12-16): ejemplo del panel de Transparència ([temp/ejemplo-admin-transparencia.html](temp/ejemplo-admin-transparencia.html)) y análisis del arquitecto «JetEngine o plugin propio» ([temp/analisis-admin-jetengine.md](temp/analisis-admin-jetengine.md)): decidido JetEngine más un plugin propio pequeño, `raons-functions` (A51), y el resto del panel, A47–A61, en el bloque «Panel de administración» de [decisiones.md](00-proyecto/decisiones.md). Llevado a `stack.md`, `arquitectura-datos.md` y `sistema.md` (arquitecto). Arrastre en los cuatro tipos (A55) y `wireframes.md` sin `ordre`, también hechos. Falta, para cuando se monte WordPress: quitar `ordre` de maquetas, `mapeo-componentes-datos.md` y el contexto visual de Transparència (desarrollador); A62 y A63 van con la tarea del tema y los plugins (A64, A65).
-- Acción segura: (1) tu revisión del diseño con [temp/comparar-maquetas.html](temp/comparar-maquetas.html), decidiendo a la vez A22–A46 y D12 de [temp/decisiones-pendientes.md](temp/decisiones-pendientes.md) en formularios con capturas; (2) tarea del tema y los plugins (A64, A65, y con ellas A62 y A63), con el stack de otra web de Misha; (3) opcional: subir las maquetas al staging para enseñarlas a Raons (fuera del guardián: se decide aparte); (4) paso 20, WordPress.
-- Responsable: Misha para (1) y (3); el arquitecto para (2); el desarrollador para (4).
+- Hecho (2026-12-16): revisión del diseño. En el framework: tarjeta del equipo clicable entera (H05), pestañas e índices como el activo al pasar el ratón (H04), índice de Transparència en crema sin borde y pestañas de la Home e índice unificados en `.llista-pestanyes` (F82). Decididas A22–A25, A30–A32 y A44; D12 y A29 se piden a la agencia, A28 a Raons y A27 va con la tarea de plugins.
+- Hecho (2026-12-16): maquetas en el staging, https://raons.construccio.link/maquetas/ (abiertas, sin indexar). Se suben desde `web/maquetas/`, una copia generada con las rutas bajo `/maquetas/` (no va a git); tras cada cambio, regenerarla y subir solo esa carpeta. Se deshace borrando `maquetas/` del servidor. Email a la agencia enviado el 2026-12-16 con lo aplicado, 14 dudas (A26, A33–A43, A45, A46, vídeo, petróleo y ocre) y el material que falta.
+- Acción segura: (1) el desarrollador aplica A22 · «03 Final» del artículo, A24 · Aviso «Copiat», A30 · «/ monogràfics» como enlace y A31 · Menú móvil amarillo, y añade a la guía de estilo la lista de pestañas con sus estados; (2) Misha decide la lista de piezas repetidas del framework ([temp/duplicados-framework.md](temp/duplicados-framework.md)); (3) tarea del tema y los plugins (A64, A65, y con ellas A62 y A63), con el stack de otra web de Misha; (4) cuando responda la agencia, aplicar sus respuestas y resubir las maquetas; (5) paso 20, WordPress.
+- Responsable: el desarrollador para (1) y (4); Misha para (2); el arquitecto para (3); el desarrollador para (5).
 - Necesita: tu orden para cada paso.
 
 ## Bloqueos
 
-- Ninguno. Esperan a Raons: A12 · Destino de «Newsletter», F32 · Logo de XES en alta resolución, las dos ilustraciones que faltan, el color petróleo, el contraste del ocre y la tablet.
+- Ninguno. Esperan a la agencia: las 14 dudas del email, D12 · 404, A29 · Estilos de las legales, el icono del índice y dos ilustraciones. Esperan a Raons: A12 · Destino de «Newsletter», F32 · Logo de XES en alta resolución y A28 · Texto legal desfasado.
 
 ## Contexto condicional
 

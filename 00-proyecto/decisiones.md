@@ -86,7 +86,13 @@
 - 2026-12-15 · F12 · Las fotos se recortan por el centro, sin campo de punto focal. La guía de Raons dirá «lo importante, en el centro de la foto».
 - 2026-12-15 · F13 · No se fuerzan los cortes de línea del Figma: los textos se editarán.
 - 2026-12-15 · F14 · La foto del visor desktop no se deforma: el estiramiento del Figma es un fallo.
-- 2026-12-15 · H03 · Un solo hover en toda la web, definido una vez en el framework: el icono invierte fondo y dibujo; si el resultado coincide con el fondo de la zona, va sin relleno, con borde y dibujo del color contrario. En un botón con texto e icono solo cambia el icono; un botón sin icono se invierte él mismo; los enlaces de texto se subrayan. La agencia no diseñó el hover; esta regla sustituye su propuesta provisional.
+- 2026-12-15, ampliada 2026-12-16 · H03 · Un solo hover en toda la web, definido una vez en el framework: el icono invierte fondo y dibujo; si el resultado coincide con el fondo de la zona, va sin relleno, con borde y dibujo del color contrario. En un botón con texto e icono solo cambia el icono; un botón sin icono se invierte él mismo; los enlaces de texto se subrayan. La agencia no diseñó el hover; esta regla sustituye su propuesta provisional.
+- 2026-12-16 · H04 · Pestañas e índices (lista de pestañas común) no se subrayan al pasar el ratón: se pintan como la activa. Amplía H03.
+- 2026-12-16 · H05 · Tarjeta de persona clicable entera hacia el LinkedIn (un solo enlace estirado); al pasar el ratón solo cambia la flecha, el «in» no. Sin LinkedIn, tarjeta no clicable, sin «in» ni flecha.
+- 2026-12-16 · F82 · El framework es la ley: siempre se usa; antes de crear o ajustar una pieza se busca una parecida y se reutiliza; nunca dos componentes ni dos estilos para lo mismo (caso: pestañas de «Què fem» e índice de Transparència, unificados). Regla general, para llevar a `lmb`.
+- 2026-12-16 · A22 · El Artículo lleva el bloque final con categoría y compartir (LinkedIn, X, Copiar enllaç), nodo `658:5205`.
+- 2026-12-16 · A24 · Al copiar el enlace, el propio botón dice «Copiat» un momento (también para lector de pantalla), sin piezas nuevas.
+- 2026-12-16 · A44 · Pastillas de anterior · siguiente del monogràfic en el oscuro general; no se añade el marrón del Figma (D09).
 - 2026-12-15 · D11 · Autoridad de estilos: `06-framework/framework.css` es la única fuente de estilos (ruta D04); el tema WordPress lo carga tal cual, sin `theme.json` de estilos ni CSS propio por plantilla.
 - 2026-12-15 · F15–F31 · Las medidas del Figma que no encajan en la escala se ajustan al estilo o token más cercano, como están en [framework-ui.md](../06-framework/framework-ui.md) §10.
 
@@ -101,6 +107,8 @@
 - 2026-12-15 · F09b · Equipo: icono de LinkedIn y, a su lado, la flecha ↗ del Figma. La flecha es dibujo, dentro del mismo enlace a LinkedIn. Sustituye a F09.
 - 2026-12-15 · F10 · Un solo texto para desktop y móvil cuando el Figma los da distintos: la versión completa («Ajuntament de Tarragona», «novembre 2022 - novembre 2023», «Municipal»).
 - 2026-12-15 · A16 · «Què oferim» en dos columnas que se reparten solas, sin campo; el 5 + 3 de Participació puede salir 4 + 4 (como F13).
+- 2026-12-16 · A23 · Los vídeos del cuerpo del artículo se suben como archivo propio a WordPress, no incrustados.
+- 2026-12-16 · A25 · Los prefijos de relleno del paquete («Títol —», «Cos de text —») se dejan en las maquetas; en WordPress entran los textos reales.
 
 ## Transparència
 
@@ -118,3 +126,6 @@
 - 2026-12-15 · A15 · El visor recorre la lista del bloque que lo abre (servicio o memoria); por URL directa, la del servicio del proyecto; un proyecto sin lista se abre solo, sin contador ni flechas.
 - 2026-12-15 · A17 · Anterior/siguiente de Memòria y «Altres monogràfics» en círculo, como el visor (F05); con un solo elemento no se pinta.
 - 2026-12-15 · A20 · Si los valores del gráfico de la Memòria no se pueden leer, el gráfico no se dibuja y el dato queda en texto.
+- 2026-12-16 · A30 · «/ monogràfics» de la cabecera amarilla enlaza al listado.
+- 2026-12-16 · A31 · El menú móvil abierto en Monogràfics va en amarillo, como su cabecera.
+- 2026-12-16 · A32 · Monogràfics solo en amarillo en la primera versión; si quieren otros colores, se añade un campo de color.

@@ -73,6 +73,7 @@ Cantidades: las del Figma (8 apartados, 4 años, 4 memorias, 9 documentos). Cont
 | A08 · Hero en su página | Campos de la Page en E10 |
 | DESIGN §7 | Acordeón e índice sin animación |
 | H03, F02 | Hover y foco del framework (el hover de las piezas nuevas no se ha probado con ratón) |
+| T1 · Índice visible sobre Memòries (2026-12-16) | Pastillas no activas en crema (`--bg-page`), sin borde, en desktop y móvil (lista de pestañas común `.llista-pestanyes--clara`, F82); la activa, amarilla; el hover (G1), amarillo, sin subrayado. Sin cambios en el HTML |
 | D09, D11, R01, R02 | Solo tokens y clases del framework; sin clamp nuevos |
 
 ## 6. Desviaciones

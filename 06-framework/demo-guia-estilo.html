@@ -271,8 +271,8 @@
     <!-- 3b. Hover (H03): un solo comportamiento -->
     <section class="demo-bloc" aria-labelledby="demo-hover">
       <div class="contenidor">
-        <h2 class="t-subtitol" id="demo-hover" lang="es">Hover: el icono se invierte (H03)</h2>
-        <p class="demo-nota t-cos" lang="es">Al pasar el ratón, el icono intercambia su fondo y su dibujo: amarillo con flecha negra → negro con flecha amarilla; contorno o blanco → negro con flecha blanca. Si el fondo nuevo coincide con la zona, va sin relleno, con borde y dibujo del color contrario (sobre oscuro, blancos). Botón con texto e icono: solo cambia el icono. Botón sin icono: se invierte él mismo. Enlaces de texto: subrayado. La zona la declaran <code>.zona-groga</code>, <code>.zona-fosca</code>, <code>.seccio--fosca</code>, <code>.peu</code> y <code>.franja--fosca</code>; el resto es zona clara.</p>
+        <h2 class="t-subtitol" id="demo-hover" lang="es">Hover: círculo invertido, pestañas e índices como el activo (H03)</h2>
+        <p class="demo-nota t-cos" lang="es">Al pasar el ratón, el círculo de icono (<code>.cercle</code>, también el de la flecha de <code>.boto-fletxa</code> y de la tarjeta de persona) se invierte según su zona (en papel, a negro). Botón con texto e icono: solo cambia el círculo. Botón sin icono (<code>a.boto</code>): se invierte él mismo según su zona. Lista de pestañas (<code>.llista-pestanyes__pestanya</code>, la misma en las pestañas de servicios y en el índice, F82): sin subrayado, se pinta como su estado activo (amarillo). Enlaces de texto: subrayado. Tarjeta de persona: pasa el ratón por cualquier parte y solo cambia el círculo; el «in» no cambia. La zona la declaran <code>.zona-groga</code>, <code>.zona-fosca</code>, <code>.seccio--fosca</code>, <code>.peu</code> y <code>.franja--fosca</code>; la usan el círculo y los botones sin icono.</p>
         <div class="demo-hover">
         <div class="demo-fons demo-fons--paper" data-zona="paper">
           <p class="t-etiqueta" lang="es">Papel</p>
@@ -283,7 +283,6 @@
             <a class="boto-fletxa" href="#"><span class="boto boto--fosc t-cos">Amb fletxa</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
             <a class="demo-enllac-icona" href="#" aria-label="Fletxa de contorn"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
             <a class="demo-enllac-icona" href="#" aria-label="Fletxa groga"><span class="cercle cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
-            <a class="persona__xarxa" href="#" aria-label="LinkedIn"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg><span class="cercle cercle--sm" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa-diagonal"></use></svg></span></a>
           </div>
         </div>
         <div class="demo-fons demo-fons--blanc" data-zona="blanc">
@@ -295,7 +294,6 @@
             <a class="boto-fletxa" href="#"><span class="boto boto--fosc t-cos">Amb fletxa</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
             <a class="demo-enllac-icona" href="#" aria-label="Fletxa de contorn"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
             <a class="demo-enllac-icona" href="#" aria-label="Fletxa groga"><span class="cercle cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
-            <a class="persona__xarxa" href="#" aria-label="LinkedIn"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg><span class="cercle cercle--sm" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa-diagonal"></use></svg></span></a>
           </div>
         </div>
         <div class="zona-groga demo-fons" data-zona="groc">
@@ -344,12 +342,12 @@
         </div>
         <div class="seccio__cos quadern pestanyes" data-pestanyes>
           <div class="quadern__lateral">
-            <div class="pestanyes__llista" role="tablist" aria-label="Serveis" aria-orientation="vertical">
-              <button class="pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-urbanisme-participatiu" aria-controls="urbanisme-participatiu-cos" aria-selected="true" tabindex="0">Urbanisme participatiu</button>
-              <button class="pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-disseny-col-laboratiu-d-equipaments" aria-controls="disseny-col-laboratiu-d-equipaments-cos" aria-selected="false" tabindex="-1">Disseny col·laboratiu d’equipaments</button>
-              <button class="pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-administracio-deliberativa" aria-controls="administracio-deliberativa-cos" aria-selected="false" tabindex="-1">Administració deliberativa</button>
-              <button class="pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-sostenibilitat-i-ciencia-ciutadana" aria-controls="sostenibilitat-i-ciencia-ciutadana-cos" aria-selected="false" tabindex="-1">Sostenibilitat i ciència ciutadana</button>
-              <button class="pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-participacio-ciutadana" aria-controls="participacio-ciutadana-cos" aria-selected="false" tabindex="-1">Participació ciutadana</button>
+            <div class="pestanyes__llista llista-pestanyes" role="tablist" aria-label="Serveis" aria-orientation="vertical">
+              <button class="llista-pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-urbanisme-participatiu" aria-controls="urbanisme-participatiu-cos" aria-selected="true" tabindex="0">Urbanisme participatiu</button>
+              <button class="llista-pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-disseny-col-laboratiu-d-equipaments" aria-controls="disseny-col-laboratiu-d-equipaments-cos" aria-selected="false" tabindex="-1">Disseny col·laboratiu d’equipaments</button>
+              <button class="llista-pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-administracio-deliberativa" aria-controls="administracio-deliberativa-cos" aria-selected="false" tabindex="-1">Administració deliberativa</button>
+              <button class="llista-pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-sostenibilitat-i-ciencia-ciutadana" aria-controls="sostenibilitat-i-ciencia-ciutadana-cos" aria-selected="false" tabindex="-1">Sostenibilitat i ciència ciutadana</button>
+              <button class="llista-pestanyes__pestanya t-cos-gran" type="button" role="tab" id="pestanya-participacio-ciutadana" aria-controls="participacio-ciutadana-cos" aria-selected="false" tabindex="-1">Participació ciutadana</button>
             </div>
             <div class="pestanyes__il-lustracions" aria-hidden="true">
               <img class="pestanyes__il-lustracio--activa" src="/00-proyecto/raons-figma-ia/svg/panel-urbanisme-participatiu-ilustracion.svg" width="252" height="252" alt="" data-pestanya-il-lustracio="urbanisme-participatiu">
@@ -559,7 +557,7 @@
       </div>
     </section>
 
-    <!-- 7. Personas (.reixa--persones, .persona) -->
+    <!-- 7. Personas (.reixa--persones, .persona): la tarjeta entera es el enlace a LinkedIn (enlace estirado); la última, sin LinkedIn, no es clicable -->
     <section class="seccio seccio--pagina seccio--pb-gran" aria-labelledby="equip-titol">
       <div class="contenidor">
         <h2 class="t-portada" id="equip-titol">Un equip plural</h2>
@@ -569,63 +567,62 @@
             <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/lucia-zandigiacomi.jpg" width="230" height="269" alt="" loading="lazy"></div>
             <div class="persona__peu">
               <p class="t-cos-gran tinta-secundaria">Lucia Zandigiacomi</p>
-              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Lucia Zandigiacomi"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Lucia Zandigiacomi"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg><span class="cercle cercle--sm" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa-diagonal"></use></svg></span></a>
             </div>
           </li>
           <li class="persona">
             <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/carlos-lopez.jpg" width="230" height="269" alt="" loading="lazy"></div>
             <div class="persona__peu">
               <p class="t-cos-gran tinta-secundaria">Carlos López</p>
-              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Carlos López"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Carlos López"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg><span class="cercle cercle--sm" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa-diagonal"></use></svg></span></a>
             </div>
           </li>
           <li class="persona">
             <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/alicia-calvo.jpg" width="230" height="269" alt="" loading="lazy"></div>
             <div class="persona__peu">
               <p class="t-cos-gran tinta-secundaria">Alicia Calvo</p>
-              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Alicia Calvo"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Alicia Calvo"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg><span class="cercle cercle--sm" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa-diagonal"></use></svg></span></a>
             </div>
           </li>
           <li class="persona">
             <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/andres-martinez-de-la-riva.jpg" width="230" height="269" alt="" loading="lazy"></div>
             <div class="persona__peu">
               <p class="t-cos-gran tinta-secundaria">Andrés Martínez de la Riva</p>
-              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Andrés Martínez de la Riva"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Andrés Martínez de la Riva"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg><span class="cercle cercle--sm" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa-diagonal"></use></svg></span></a>
             </div>
           </li>
           <li class="persona">
             <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/maria-vila.jpg" width="230" height="269" alt="" loading="lazy"></div>
             <div class="persona__peu">
               <p class="t-cos-gran tinta-secundaria">Maria Vila</p>
-              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Maria Vila"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Maria Vila"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg><span class="cercle cercle--sm" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa-diagonal"></use></svg></span></a>
             </div>
           </li>
           <li class="persona">
             <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/maria-barenys.jpg" width="230" height="269" alt="" loading="lazy"></div>
             <div class="persona__peu">
               <p class="t-cos-gran tinta-secundaria">Maria Barenys</p>
-              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Maria Barenys"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Maria Barenys"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg><span class="cercle cercle--sm" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa-diagonal"></use></svg></span></a>
             </div>
           </li>
           <li class="persona">
             <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/oriol-agullo.jpg" width="230" height="269" alt="" loading="lazy"></div>
             <div class="persona__peu">
               <p class="t-cos-gran tinta-secundaria">Oriol Agulló</p>
-              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Oriol Agulló"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Oriol Agulló"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg><span class="cercle cercle--sm" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa-diagonal"></use></svg></span></a>
             </div>
           </li>
           <li class="persona">
             <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/renata-pasero.jpg" width="230" height="269" alt="" loading="lazy"></div>
             <div class="persona__peu">
               <p class="t-cos-gran tinta-secundaria">Renata Pasero</p>
-              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Renata Pasero"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
+              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Renata Pasero"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg><span class="cercle cercle--sm" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa-diagonal"></use></svg></span></a>
             </div>
           </li>
           <li class="persona">
             <div class="persona__foto"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/uri-josa.jpg" width="230" height="269" alt="" loading="lazy"></div>
             <div class="persona__peu">
               <p class="t-cos-gran tinta-secundaria">Uri Josa</p>
-              <a class="persona__xarxa" href="#" aria-label="LinkedIn de Uri Josa"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></a>
             </div>
           </li>
         </ul>
@@ -922,15 +919,15 @@
     <div class="contenidor quadern">
       <nav class="quadern__lateral index" aria-label="Índex de Transparència" data-index>
         <button class="index__boto" type="button" aria-expanded="false" aria-controls="demo-t-index-llista" aria-label="Índex de la pàgina" data-index-boto hidden></button>
-        <ul class="index__llista" id="demo-t-index-llista">
-          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-fonaments">Fonaments</a></li>
-          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-metodologia">Metodologia</a></li>
-          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-memories">Memòries</a></li>
-          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-premis">Premis i reconeixements</a></li>
-          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-equip">Qui en forma part</a></li>
-          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-organitzacio">Com ens governem</a></li>
-          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-finances">Comptes i recursos</a></li>
-          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-documentacio">Documents</a></li>
+        <ul class="index__llista llista-pestanyes llista-pestanyes--clara" id="demo-t-index-llista">
+          <li><a class="llista-pestanyes__pestanya t-cos t-cos-gran@d" href="#demo-t-fonaments">Fonaments</a></li>
+          <li><a class="llista-pestanyes__pestanya t-cos t-cos-gran@d" href="#demo-t-metodologia">Metodologia</a></li>
+          <li><a class="llista-pestanyes__pestanya t-cos t-cos-gran@d" href="#demo-t-memories">Memòries</a></li>
+          <li><a class="llista-pestanyes__pestanya t-cos t-cos-gran@d" href="#demo-t-premis">Premis i reconeixements</a></li>
+          <li><a class="llista-pestanyes__pestanya t-cos t-cos-gran@d" href="#demo-t-equip">Qui en forma part</a></li>
+          <li><a class="llista-pestanyes__pestanya t-cos t-cos-gran@d" href="#demo-t-organitzacio">Com ens governem</a></li>
+          <li><a class="llista-pestanyes__pestanya t-cos t-cos-gran@d" href="#demo-t-finances">Comptes i recursos</a></li>
+          <li><a class="llista-pestanyes__pestanya t-cos t-cos-gran@d" href="#demo-t-documentacio">Documents</a></li>
         </ul>
       </nav>
 

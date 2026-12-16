@@ -69,3 +69,6 @@ web/wp-content/backups*/
 
 # NUNCA excluir: .kilo/, .claude/ (salvo settings.local.json), sistema-lmb/,
 # help/, CLAUDE.md, .mcp.example.json, kilo.example.jsonc, vendor/design-skills/
+
+# === Copia de las maquetas para subir al staging (se genera; no se versiona) ===
+web/maquetas/
