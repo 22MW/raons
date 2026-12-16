@@ -1,7 +1,8 @@
 /* Raons · framework.js
    Vigente · 2026-12-15 · Sustituye a web/maquetas/assets/js/framework.js (mismo comportamiento, clases nuevas).
    Sin dependencias. Guía: 06-framework/framework-ui.md. Pasa tal cual al tema.
-   1 Menú móvil · 2 Pestañas / acordeón · 3 Visor de proyecto · 4 Copiar enllaç (artículo) · 5 Gràfic de dades (Memòria) */
+   1 Menú móvil · 2 Pestañas / acordeón · 3 Visor de proyecto · 4 Copiar enllaç (artículo) · 5 Gràfic de dades (Memòria)
+   · 6 Acordió (apartados de Transparència) · 7 Índex de página (Transparència) */
 
 /* 1. Menú móvil (Agencia, Menú mobile y Accesibilidad): <dialog> modal, foco atrapado por el navegador,
    foco devuelto al botón que lo abrió; se cierra con «Tancar», Esc o al elegir un enlace; bloquea el scroll. */
@@ -378,4 +379,149 @@
     if (tipus === 'barres') { dibuix = barres(valors); }
     if (dibuix) { figura.insertBefore(dibuix, figura.firstChild); }
   });
+})();
+
+/* 6. Acordió ([data-acordio]): bloques plegables (apartados y subapartados de Transparència, Prompt §5.3).
+   El HTML llega abierto (sin JS se ve todo). El JS los pliega todos al cargar, cerrados por defecto y sin autocierre
+   (Paquete §9). Cada bloque tiene un botón [data-acordio-boto] con aria-controls = id de su panel; el bloque recibe
+   data-acordio="obert" | "tancat". El panel plegado lleva hidden="until-found": la búsqueda del navegador lo abre.
+   Un enlace o una URL a un ancla (#equip) abre los bloques que la contienen antes de bajar. */
+(function () {
+  'use strict';
+
+  var botons = Array.prototype.slice.call(document.querySelectorAll('[data-acordio-boto]'));
+  if (!botons.length) { return; }
+
+  function panell(boto) {
+    return document.getElementById(boto.getAttribute('aria-controls'));
+  }
+
+  function posar(boto, obert) {
+    var cos = panell(boto);
+    var bloc = boto.closest('[data-acordio]');
+    boto.setAttribute('aria-expanded', obert ? 'true' : 'false');
+    if (cos) {
+      if (obert) {
+        cos.removeAttribute('hidden');
+      } else {
+        cos.hidden = 'until-found';
+      }
+    }
+    if (bloc) { bloc.setAttribute('data-acordio', obert ? 'obert' : 'tancat'); }
+  }
+
+  // Abre todos los bloques que contienen el destino (y el destino, si es un bloque)
+  function obrirDesti(id) {
+    if (!id) { return null; }
+    var desti = document.getElementById(decodeURIComponent(id));
+    if (!desti) { return null; }
+    var bloc = desti.closest('[data-acordio]');
+    while (bloc) {
+      var boto = bloc.querySelector('[data-acordio-boto]');
+      if (boto) { posar(boto, true); }
+      bloc = bloc.parentElement ? bloc.parentElement.closest('[data-acordio]') : null;
+    }
+    return desti;
+  }
+
+  botons.forEach(function (boto) {
+    posar(boto, false);
+    boto.addEventListener('click', function () {
+      posar(boto, boto.getAttribute('aria-expanded') !== 'true');
+    });
+    var cos = panell(boto);
+    if (cos) {
+      cos.addEventListener('beforematch', function () { posar(boto, true); });
+    }
+  });
+
+  // Al cargar con ancla, el navegador ya bajó con todo abierto: tras plegar, se vuelve al destino
+  var inicial = obrirDesti(window.location.hash.slice(1));
+  if (inicial) { inicial.scrollIntoView(); }
+
+  document.addEventListener('click', function (event) {
+    var enllac = event.target.closest('a[href^="#"]');
+    if (enllac) { obrirDesti(enllac.getAttribute('href').slice(1)); }
+  });
+
+  window.addEventListener('hashchange', function () {
+    obrirDesti(window.location.hash.slice(1));
+  });
+})();
+
+/* 7. Índex de página ([data-index]): lista de anclas de los apartados (Transparència).
+   Marca con aria-current="true" el apartado que se está leyendo (IntersectionObserver; Prompt §1). En móvil es un
+   botón flotante [data-index-boto] que abre y cierra la lista (682:8229); se cierra al elegir, con Esc o al tocar
+   fuera. Sin JS el índice móvil no se pinta: todo el contenido está abierto. */
+(function () {
+  'use strict';
+
+  function initIndex(nav) {
+    var boto = nav.querySelector('[data-index-boto]');
+    var enllacos = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var destins = enllacos.map(function (enllac) {
+      return document.getElementById(enllac.getAttribute('href').slice(1));
+    });
+
+    nav.classList.add('index--js');
+
+    function marcar(i) {
+      enllacos.forEach(function (enllac, j) {
+        if (i === j) {
+          enllac.setAttribute('aria-current', 'true');
+        } else {
+          enllac.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function obrir(obert) {
+      if (!boto) { return; }
+      nav.classList.toggle('index--obert', obert);
+      boto.setAttribute('aria-expanded', obert ? 'true' : 'false');
+    }
+
+    if (boto) {
+      boto.hidden = false;
+      boto.addEventListener('click', function () {
+        obrir(!nav.classList.contains('index--obert'));
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && nav.classList.contains('index--obert')) {
+          obrir(false);
+          boto.focus();
+        }
+      });
+      document.addEventListener('click', function (event) {
+        if (!nav.contains(event.target)) { obrir(false); }
+      });
+    }
+
+    enllacos.forEach(function (enllac) {
+      enllac.addEventListener('click', function () { obrir(false); });
+    });
+
+    marcar(0);
+
+    if (!('IntersectionObserver' in window)) { return; }
+
+    // Apartado actual: el último cuyo inicio ha pasado el 40 % superior de la pantalla
+    var visibles = [];
+    var observador = new IntersectionObserver(function (entrades) {
+      entrades.forEach(function (entrada) {
+        var i = destins.indexOf(entrada.target);
+        visibles[i] = entrada.isIntersecting;
+      });
+      for (var i = visibles.length - 1; i >= 0; i--) {
+        if (visibles[i]) { marcar(i); return; }
+      }
+    }, { rootMargin: '0px 0px -60% 0px' });
+
+    destins.forEach(function (desti, i) {
+      visibles[i] = false;
+      if (desti) { observador.observe(desti); }
+    });
+  }
+
+  document.querySelectorAll('[data-index]').forEach(initIndex);
 })();

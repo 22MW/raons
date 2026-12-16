@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · No sustituye a nada** (nuevo en T4; filas de Monogràfics en T3 y de la Memòria en T4 del plan sin parar).
+> **Vigente · 2026-12-15 · No sustituye a nada** (nuevo en T4; filas de Monogràfics en T3, de la Memòria en T4 y de Transparència en T5 del plan sin parar).
 
 # Mapeo de componentes y datos
 
@@ -44,6 +44,15 @@ De dónde saca cada componente del [framework](framework-ui.md) sus datos en el 
 | `.destacat--alta` + `.llista-numerada--detall` · Memòria | Memòria | `fites_etiqueta`, `fites_titol`, `fites_imatge`, `fites` (repeater: `titol`, `text`) | Un `<li>` por fita; número por CSS | Sin fites, no se pinta la sección |
 | `.anterior-seguent--compacta` · Memòria | Memòria (vecinas por `any`, en círculo, A17) | título y URL de la anterior y la siguiente | `.boto--fosc` con texto oculto «Memòria anterior/següent:» | Con una sola memoria, no se pinta |
 | `.text-centrat--ample` · Memòria («Gràcies») | Memòria | `gracies_activa`, `gracies_text` | Título «Gràcies» fijo `.t-portada` ocre; texto `.t-entradeta` | Solo si `gracies_activa` |
+| `.presentacio` + `.linia-temps` · Transparència | Page Transparència (A08, E10) | `hero_titol`, `hero_intro`, `origen_titol`, `origen_col_1`, `origen_col_2`, `linia_temps` (`any`, `text`) | Título `.t-portada` (h1); intro `.t-entradeta`; `origen_titol` en etiqueta ocre; columnas `.t-cos-gran t-cos@d`; año `.t-titol tinta-ocre`, texto `.t-cos t-cos-gran@d tinta-secundaria` | Sin `origen_col_2`, una columna. Sin filas de `linia_temps`, no se pinta la línea |
+| `.index` · Transparència | Apartat (por `ordre`, E11) | `etiqueta_index` (A06; vacía → título), slug | Un `a.index__enllac` por apartado a `#slug`; el JS marca el actual | Sin apartados, no se pinta |
+| `.apartat` · Transparència | Apartat (por `ordre`, E11) | título, `intro`, `fons`, `imatge_capcalera`, `no_es_plega`, slug | `id` = slug; título `.t-titol tinta-ocre` en `button.apartat__boto`; `fons`: crema → sin modificador, beix → `--pagina`, fosc → `--fosc zona-fosca`; `no_es_plega` → `--fix`, sin botón; `imatge_capcalera` → `figure.media.apartat__imatge` | Sin `intro`, no se pinta. Sin subapartados ni forma propia (10, 11), no se pinta el apartado |
+| `.subapartat` · Transparència | Subapartat (por `ordre`, del apartado, E12) | título, `intro`, `sense_capcalera`, `forma` y su repeater | `sense_capcalera` → `--sense-capcalera` (sin título ni plegado, A07); la forma elige la variante de `.fila` (abajo) | Sin filas, no se pinta |
+| `.fila` · Transparència | Subapartat · repeater de su `forma` | 1 `nom`, `descripcio` · 2 `nom`, `etiqueta`, `descripcio` · 3 `etiqueta`, `valor` · 4 + `titol_llista`, `items` · 6 y 7 `imatge`, `titol`, `text` · 8 `any`, `premis` | 1 y 3 → `.fila--dues`; 2 → `.fila`; 4 → `.fila--dues` con `ol.llista-numerada--fila` (un ítem por línea de `items`); 6 → `--dibuix`, 7 → `--dibuix-ample`; 8 → `--any` con `ul.fila__vinyetes` (un premio por línea) | Sin `etiqueta`, la columna queda vacía. Sin `items`, la forma 4 se ve como la 1 |
+| `.fila` · Transparència (forma 9) | Persona (`tipus` según `persones_tipus`, por `ordre`, E13) | título, `etiqueta`, `perfil` | 3 columnas → `.fila`; 2 columnas → `.fila--dues` | Sin `etiqueta`, la columna queda vacía |
+| `.taula` · Transparència (forma 5) | Subapartat · repeater `taula` | `any`, `administracio`, `concepte`, `import` | Una fila de tabla por fila del repeater; cabecera fija en catalán | Sin filas, no se pinta |
+| `.rajoles` + `.rajola` · Transparència (forma 10) | Memòria (todas, por `any` descendente, E15) + Opciones · Arxius | `any`, URL; `curriculum_visual` | «Memòria» fijo; año `.t-titol`; botón «Curriculum Visual PDF» con icono `descarrega` al archivo | Sin `curriculum_visual`, no se pinta el botón |
+| `.fila--grup` + `.recurs--compacte` · Transparència (forma 11) | Document por `grup_document` (por `ordre` del término y «Ordre» del documento, E14) | nombre del término; título y `fitxer` del documento | Grupo `h3`; documento `a.recurs.recurs--compacte` al PDF con `.pastilla--ocre` «PDF» + icono `descarrega` | Grupo sin documentos, no se pinta |
 
 ## Pendientes de este mapeo
 

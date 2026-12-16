@@ -86,7 +86,8 @@
   --peu-pb: var(--space-48);
   --peu-padding-inline: var(--marge);
 
-  /* 2.6 Radios (solo los usados; 8 y 12 llegarán con sus componentes) */
+  /* 2.6 Radios (solo los usados; 8 llegará con su componente) */
+  --radius-12: 12px;            /* tarjeta de año de Memòries (Agencia, Radios; 658:3592) */
   --radius-16: 16px;
   --radius-32: 32px;
   --radius-pill: 999px;
@@ -159,6 +160,34 @@
   --banda-pb: var(--space-48);    /* 715:1786: 47; desktop 80 */
   --dades-espai: 40px;            /* del texto a la rejilla de datos (715:1786: 40); desktop 80 (658:4886: 82) */
 
+  /* Transparència (658:3592 desktop, 715:946 móvil). Presentación: cabecera de la página */
+  --presentacio-pt: var(--space-32);            /* nav → título (715:946: 31); desktop 40 (658:3592: 38, F65) */
+  --presentacio-pb: var(--space-48);            /* línea de tiempo → primer apartado (715:946: 50); desktop 32 */
+  --presentacio-intro-gap: var(--space-16);     /* título → entradilla; desktop 40 */
+  --presentacio-etiqueta-gap: var(--space-20);  /* entradilla → «Origen i història»; desktop 40 (658:3592: 38) */
+  --presentacio-text-gap: var(--space-16);      /* etiqueta → texto (715:946: 15); desktop 24 (658:3592: 27) */
+  --presentacio-temps-gap: var(--space-24);     /* texto → línea de tiempo; desktop 56 */
+  --linia-temps-punt: 16px;                     /* punto ocre de cada fecha (715:946 y 658:3592) */
+  /* Apartados y subapartados plegables (Prompt §5.3) */
+  --apartat-pt: var(--space-28);                /* 686:9993: 28; desktop 48 (658:4492) */
+  --apartat-pb: var(--space-28);
+  --apartat-intro-gap: var(--space-8);          /* título → entradilla plegado (686:9993: ~9, F66); desktop 12 */
+  --apartat-intro-gap-obert: var(--space-20);   /* abierto (715:946: 19); desktop 24 (658:3592) */
+  --apartat-cos-gap: var(--space-16);           /* entradilla → contenido; desktop 24 */
+  --apartat-imatge-gap: var(--space-24);        /* entradilla → foto de cabecera; desktop 48 */
+  --apartat-fix-pt: var(--space-48);            /* apartado que no se pliega (Memòries, 715:946); desktop 80 */
+  --apartat-fix-pb: var(--space-48);            /* desktop 120 (658:3592) */
+  --subapartat-pt: var(--space-16);             /* desktop 40 */
+  --subapartat-pb: var(--space-16);             /* desktop 24 */
+  --subapartat-intro-gap: var(--space-12);      /* desktop 16 */
+  --subapartat-files-gap: var(--space-16);      /* título → filas sin entradilla; desktop 24 */
+  --files-espai: var(--space-16);               /* entradilla → filas; desktop 32 */
+  --fila-dibuix: 72px;                          /* dibujo de las filas Missió/Eixos (715:946); desktop 124 (658:3592) */
+  --fila-dibuix-pb: var(--space-32);            /* aire bajo esas filas en móvil (715:946: 35, F67); desktop 16 */
+  --fila-any-pb: 40px;                          /* aire bajo cada año de premios (715:946: 42); desktop 48 */
+  --rajoles-espai: var(--space-24);             /* entradilla → tarjetas de año → botón (715:946); desktop 64 */
+  --index-boto: 40px;                           /* botón flotante del índice (682:8229) */
+
   /* 2.10 Medidas de componentes (Agencia, Componentes e Imágenes) */
   --nav-alcada: 72px;
   --logo-amplada: 139px;        /* 80 % de 174 × 30 */
@@ -208,6 +237,7 @@
   --capa-nav: 10;
   --capa-lateral: 1;            /* columna sticky del artículo, sobre el fondo a sangre de la cabecera */
   --capa-barra: 5;              /* barra sticky de la Memòria, bajo la nav (Agencia, Barras sticky) */
+  --capa-index: 5;              /* índice flotante de Transparència en móvil, sobre los apartados y bajo la nav */
   --durada-visor: 300ms;        /* hoja del visor móvil (DESIGN §7) */
   --corba-visor: ease-out;
 
@@ -265,6 +295,29 @@
     --dades-espai: 80px;           /* 658:4886: 82 */
     --grafic-donut: 161px;
     --grafic-barres: 138px;
+    --presentacio-pt: 40px;
+    --presentacio-pb: var(--space-32);
+    --presentacio-intro-gap: 40px;
+    --presentacio-etiqueta-gap: 40px;
+    --presentacio-text-gap: var(--space-24);
+    --presentacio-temps-gap: calc(var(--space-48) + var(--space-8));
+    --apartat-pt: var(--space-48);
+    --apartat-pb: var(--space-48);
+    --apartat-intro-gap: var(--space-12);
+    --apartat-intro-gap-obert: var(--space-24);
+    --apartat-cos-gap: var(--space-24);
+    --apartat-imatge-gap: var(--space-48);
+    --apartat-fix-pt: 80px;
+    --apartat-fix-pb: var(--seccio-pb-gran);
+    --subapartat-pt: 40px;
+    --subapartat-pb: var(--space-24);
+    --subapartat-intro-gap: var(--space-16);
+    --subapartat-files-gap: var(--space-24);
+    --files-espai: var(--space-32);
+    --fila-dibuix: 124px;
+    --fila-dibuix-pb: var(--space-16);
+    --fila-any-pb: var(--space-48);
+    --rajoles-espai: calc(var(--space-48) + var(--space-16));
     --logo-compacte-amplada: 174px;
     --logo-compacte-alcada: 30px;
 
@@ -557,6 +610,11 @@ button {
 
   .tinta-sobre-accent\@d {
     color: var(--text-on-accent);
+  }
+
+  /* Texto oscuro en móvil y gris en desktop (nombres y entradillas de Transparència, 715:946 frente a 658:3592) */
+  .tinta-secundaria\@d {
+    color: var(--text-secondary);
   }
 }
 
@@ -861,6 +919,18 @@ button {
   --cercle-tinta: var(--text-accent);
 }
 
+/* Contorno y dibujo ocre: abrir y cerrar los apartados de Transparència, descarga de documentos (658:3592) */
+.cercle--ocre {
+  --cercle-tinta: var(--text-accent-muted);
+}
+
+/* Relleno oscuro con flecha amarilla: tarjeta de año de Memòries, sobre amarillo (658:3592, 715:946) */
+.cercle--fosc {
+  --cercle-fons: var(--bg-inverse);
+  --cercle-tinta: var(--text-accent);
+  border-color: var(--bg-inverse);
+}
+
 /* 7.3 Botón pill (v2 / Botó): 44 de alto, 9 × 18, texto Cos. Se ajusta a su texto, nunca a todo el ancho */
 .boto {
   display: inline-flex;
@@ -913,6 +983,13 @@ button {
   --boto-fons: var(--bg-white);
   --boto-vora: var(--bg-white);
   --boto-tinta: var(--text-legacy);
+}
+
+/* Página actual en la navegación («Transparència» en su página, 658:3592): relleno beige y borde suave.
+   Va con aria-current="page" */
+.boto--actual {
+  --boto-fons: var(--bg-section-alt);
+  --boto-vora: var(--border-default);
 }
 
 /* 7.4 Botón + flecha: pill seguido de un círculo de 44 a 2 px. Todo es un único enlace. */
@@ -1386,6 +1463,32 @@ button {
 @media (min-width: 1024px) {
   .llista-numerada__text {
     margin-top: var(--space-8);
+  }
+}
+
+/* Variante de fila (requisitos de una fila de Transparència, 658:3592 y 715:946): una columna. Móvil: el texto
+   cuelga del número a 8 y sin divisores, 8 arriba y abajo. Desktop: texto a --llista-index del número, 16 arriba
+   y abajo y línea solo entre elementos. Número y texto con la .t-* del <ol> */
+.llista-numerada--fila {
+  columns: auto;
+}
+
+.llista-numerada--fila > .llista-numerada__element {
+  column-gap: var(--space-8);
+  padding-block: var(--space-8);
+  border-bottom: 0;
+}
+
+@media (min-width: 1024px) {
+  .llista-numerada--fila > .llista-numerada__element {
+    grid-template-columns: var(--llista-index) minmax(0, 1fr);
+    column-gap: 0;
+    padding-block: var(--space-16);
+    border-bottom: var(--linia) solid var(--border-default);
+  }
+
+  .llista-numerada--fila > .llista-numerada__element:last-child {
+    border-bottom: 0;
   }
 }
 
@@ -2388,6 +2491,36 @@ li:first-child > .recurs {
   color: var(--text-inverse);
 }
 
+/* Ocre con texto claro: documentos de Transparència (658:3592, 715:946). Etiqueta de 12 px: 3,0:1, como el ocre
+   en etiquetas (pendiente del contrato, §9) */
+.pastilla--ocre {
+  background-color: var(--text-accent-muted);
+}
+
+/* Recurso compacto: fila de documento de Transparència (658:3592, 715:946). Título y formato + icono en una línea,
+   centrados, 16 arriba y abajo, también la primera fila. Divisor tinta al 12 % en móvil (debajo de todas);
+   en desktop, gris y solo entre documentos del grupo */
+.recurs--compacte {
+  align-items: center;
+  padding-block: var(--space-16);
+  border-bottom-color: var(--border-tinta-12);
+}
+
+li:first-child > .recurs--compacte {
+  padding-top: var(--space-16);
+}
+
+@media (min-width: 1024px) {
+  .recurs--compacte {
+    padding-bottom: var(--space-16);
+    border-bottom-color: var(--border-default);
+  }
+
+  li:last-child > .recurs--compacte {
+    border-bottom: 0;
+  }
+}
+
 /* 7.25 Anterior · siguiente: franja con dos botones + flecha (A17, en círculo; con un solo elemento no se pinta).
    Móvil: a la izquierda, en dos líneas si no caben (24 arriba y abajo). Desktop: centrados, 96 arriba y abajo (658:5387) */
 .anterior-seguent {
@@ -2557,6 +2690,598 @@ rect.grafic__segment {
   }
 }
 
+/* 7.30 Presentació: cabecera de una página institucional (Transparència, 658:3592 y 715:946): título, entradilla,
+   etiqueta, texto en dos columnas desde 1024 y línea de tiempo. Sobre el papel, en el panel del cuaderno. */
+.presentacio {
+  padding-block: var(--presentacio-pt) var(--presentacio-pb);
+}
+
+.presentacio__intro {
+  margin-top: var(--presentacio-intro-gap);
+}
+
+.presentacio__etiqueta {
+  margin-top: var(--presentacio-etiqueta-gap);
+}
+
+.presentacio__text {
+  display: grid;
+  row-gap: var(--space-12);
+  margin-top: var(--presentacio-text-gap);
+}
+
+.presentacio__temps {
+  margin-top: var(--presentacio-temps-gap);
+}
+
+@media (min-width: 1024px) {
+  .presentacio__text {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-48);
+  }
+}
+
+/* 7.31 Línea de tiempo: fechas con un punto ocre sobre una línea oscura. Móvil: vertical, la fecha a 36 de la línea
+   (715:946). Desktop: horizontal, una columna igual por fecha con 24 de aire a la derecha (4 × 249, 658:3592).
+   Cuántas fechas: las que tenga el campo (A08); las columnas se reparten solas. */
+.linia-temps {
+  position: relative;
+  display: grid;
+  row-gap: var(--space-28);
+}
+
+.linia-temps::before {
+  content: "";
+  position: absolute;
+  top: var(--space-12);
+  bottom: 0;
+  left: var(--space-16);
+  border-left: var(--linia) solid var(--border-strong);
+}
+
+.linia-temps__element {
+  position: relative;
+  padding-left: calc(var(--space-32) + var(--space-4));
+}
+
+.linia-temps__element::before {
+  content: "";
+  position: absolute;
+  top: var(--space-4);
+  left: calc(var(--space-16) - var(--linia-temps-punt) / 2);
+  width: var(--linia-temps-punt);
+  height: var(--linia-temps-punt);
+  border-radius: var(--radius-pill);
+  background-color: var(--text-accent-muted);
+}
+
+.linia-temps__text {
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .linia-temps {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .linia-temps::before {
+    top: calc(var(--linia-temps-punt) / 2);
+    right: 0;
+    bottom: auto;
+    left: 0;
+    border-top: var(--linia) solid var(--border-strong);
+    border-left: 0;
+  }
+
+  .linia-temps__element {
+    padding: var(--space-28) var(--space-24) 0 0;
+  }
+
+  .linia-temps__element::before {
+    top: 0;
+    left: 0;
+  }
+}
+
+/* 7.32 Índice de página (Transparència). Desktop: columna sticky del cuaderno con los apartados; el actual, en pill
+   amarilla (658:3592). Móvil: botón amarillo flotante abajo a la izquierda que abre la lista en chips oscuros
+   (682:8229, DESIGN §4). El JS marca el actual con aria-current y abre/cierra el flotante; sin JS, en móvil no se
+   pinta (todo el contenido queda abierto y a la vista). */
+.index {
+  display: none;
+}
+
+.index__llista {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.index__enllac {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cercle-md);
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-inverse);
+  color: var(--text-inverse);
+}
+
+.index__enllac[aria-current="true"] {
+  background-color: var(--bg-accent);
+  color: var(--text-primary);
+}
+
+.index__boto {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--index-boto);
+  height: var(--index-boto);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-accent);
+  color: var(--text-primary);
+}
+
+.index--js {
+  position: fixed;
+  bottom: var(--marge);
+  left: var(--marge);
+  z-index: var(--capa-index);
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--space-32) + var(--space-8));
+}
+
+.index--js:not(.index--obert) .index__llista {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .index,
+  .index--js {
+    position: sticky;
+    top: var(--nav-alcada);
+    bottom: auto;
+    left: auto;
+    z-index: var(--capa-lateral);
+    display: block;
+    align-self: start;
+    padding-top: var(--space-48);
+  }
+
+  .index--js:not(.index--obert) .index__llista {
+    display: flex;
+  }
+
+  .index__llista {
+    gap: var(--space-4);
+  }
+
+  .index__enllac {
+    min-height: var(--boto-alcada);
+    padding-block: var(--space-8);
+    background-color: transparent;
+    color: var(--text-primary);
+  }
+
+  .index__boto {
+    display: none;
+  }
+}
+
+/* 7.33 Apartat: bloque plegable de Transparència (Prompt §5.3): título con círculo +/− y entradilla siempre a la
+   vista; el resto (__cos) se pliega. Fondo de borde a borde (sombra sin desenfoque, como .lectura). Móvil: todo en
+   superficie y una línea bajo cada uno (Paquete §9). Desktop: el fondo del campo `fons` (--pagina, superficie por
+   defecto, --fosc) y sin líneas. --fix: no se pliega (Memòries). El JS ([data-acordio]) pone data-acordio="obert"
+   o "tancat" y oculta __cos con hidden="until-found" (la búsqueda del navegador lo abre); sin JS todo abierto.
+   Fondo y línea de borde a borde con border-image (su desborde no crea scroll horizontal). La línea es la tinta al
+   20 % ya mezclada con el fondo (la misma mezcla que --border-tinta-20, opaca). */
+.apartat {
+  --apartat-fons: var(--bg-surface);
+  --apartat-linia: color-mix(in srgb, var(--text-primary) 20%, var(--apartat-fons));
+  padding-block: var(--apartat-pt) var(--apartat-pb);
+  background-color: var(--apartat-fons);
+  border-image: linear-gradient(to top, var(--apartat-linia) var(--linia), var(--apartat-fons) var(--linia)) fill 0 / 0 / 0 100vmax;
+}
+
+.apartat--fosc {
+  --apartat-fons: var(--bg-inverse);
+  --apartat-linia: var(--apartat-fons);
+}
+
+.apartat--fix {
+  padding-block: var(--apartat-fix-pt) var(--apartat-fix-pb);
+}
+
+.apartat__boto,
+.subapartat__boto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  width: 100%;
+}
+
+.apartat__intro {
+  max-width: var(--mesura-text);   /* 804, como la entradilla de sección (F69) */
+  margin-top: var(--apartat-intro-gap);
+}
+
+.apartat[data-acordio="obert"] .apartat__intro {
+  margin-top: var(--apartat-intro-gap-obert);
+}
+
+/* El panel plegable no lleva cajas propias (hidden="until-found" conserva su caja): el aire va en sus hijos */
+.apartat__cos > :first-child {
+  margin-top: var(--apartat-cos-gap);
+}
+
+.apartat__cos > .apartat__imatge:first-child {
+  margin-top: var(--apartat-imatge-gap);
+}
+
+.apartat__imatge + .subapartat {
+  margin-top: var(--apartat-cos-gap);
+}
+
+@media (min-width: 1024px) {
+  .apartat {
+    --apartat-linia: var(--apartat-fons);
+  }
+
+  .apartat--pagina {
+    --apartat-fons: var(--bg-page);
+  }
+}
+
+/* Icono del círculo: + plegado, − abierto (aria-expanded del botón) */
+[aria-expanded="true"] > .cercle > .icona--mes,
+[aria-expanded="false"] > .cercle > .icona--menys {
+  display: none;
+}
+
+/* 7.34 Subapartat: dentro de un apartado, encadenado a él. Con cabecera: título + círculo MD, se pliega entero
+   (entradilla y filas). --sense-capcalera (A07): sin título ni pliegue, solo sus filas.
+   Móvil: línea encima de cada uno (tinta 20 %). Desktop: línea debajo (gris). */
+.subapartat {
+  padding-block: var(--subapartat-pt) var(--subapartat-pb);
+  border-top: var(--linia) solid var(--border-tinta-20);
+}
+
+.subapartat__cos > .subapartat__intro {
+  margin-top: var(--subapartat-intro-gap);
+}
+
+.subapartat__cos > .llista-files:first-child {
+  margin-top: var(--subapartat-files-gap);
+}
+
+.subapartat__intro + .llista-files {
+  margin-top: var(--files-espai);
+}
+
+.subapartat--sense-capcalera {
+  padding-block: 0;
+  border-top: 0;
+}
+
+@media (min-width: 1024px) {
+  .subapartat {
+    border-top: 0;
+    border-bottom: var(--linia) solid var(--border-default);
+  }
+
+  /* Sin cabecera: 24 encima y 48 debajo (96 hasta el final del apartado, 658:3592) */
+  .subapartat--sense-capcalera {
+    padding-block: var(--space-24) var(--space-48);
+    border-bottom: 0;
+  }
+
+  /* En un subapartado con cabecera la línea del final es la suya: la última fila no lleva */
+  .subapartat__cos .fila:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* 7.35 Fila: una fila de datos de un subapartado (formas de Prompt §5.3). Móvil: todo apilado, línea encima
+   (tinta 12 %). Desktop: rejilla de 3 columnas del panel (298 · 136 · 466, gap 48; 658:3592) alineadas por la
+   primera línea, línea gris debajo.
+   Partes: __nom (col. 1), __etiqueta (col. 2), __text (col. 3), __dibuix, __llista-titol, __vinyetes.
+   Variantes: --dues (el texto ocupa las columnas 2 y 3: formas 1, 3, 4 y personas en dos columnas),
+   --dibuix (dibujo + título + texto: Missió/Visió/Valors, 183 · 136 · 581), --dibuix-ample (Eixos, 183 · 302 · 415),
+   --any (año + premios con viñetas en desktop) y --grup (grupo de documentos). */
+.fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--space-16);
+  border-top: var(--linia) solid var(--border-tinta-12);
+}
+
+.fila__etiqueta {
+  margin-top: var(--space-4);
+}
+
+.fila__etiqueta + .fila__text {
+  margin-top: var(--space-4);
+}
+
+.fila__llista-titol {
+  margin-top: var(--space-12);
+}
+
+.fila__llista-titol + .llista-numerada {
+  margin-top: var(--space-4);
+}
+
+/* Dibujo a la izquierda (72) con título y texto a 16 */
+.fila--dibuix,
+.fila--dibuix-ample {
+  grid-template-columns: var(--fila-dibuix) minmax(0, 1fr);
+  column-gap: var(--space-16);
+  padding-bottom: var(--fila-dibuix-pb);
+}
+
+.fila__dibuix {
+  grid-row: span 2;
+  width: var(--fila-dibuix);
+  height: var(--fila-dibuix);
+}
+
+.fila__dibuix > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fila--any {
+  padding-bottom: var(--fila-any-pb);
+}
+
+.fila--any .fila__text {
+  margin-top: var(--space-8);
+}
+
+.fila__vinyetes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Grupo de documentos: en móvil sin línea propia (la ponen los documentos) */
+.fila--grup {
+  padding-block: var(--space-16) 0;
+  border-top: 0;
+}
+
+.fila--grup + .fila--grup {
+  padding-top: var(--space-28);
+}
+
+@media (min-width: 1024px) {
+  .fila {
+    grid-template-columns: minmax(0, 298fr) minmax(0, 136fr) minmax(0, 466fr);
+    column-gap: var(--space-48);
+    align-items: baseline;
+    border-top: 0;
+    border-bottom: var(--linia) solid var(--border-default);
+  }
+
+  .fila__nom {
+    grid-column: 1;
+  }
+
+  .fila__etiqueta {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  .fila__text,
+  .fila__etiqueta + .fila__text {
+    grid-column: 3;
+    margin-top: 0;
+  }
+
+  .fila--dues .fila__text {
+    grid-column: 2 / -1;
+  }
+
+  .fila__llista-titol {
+    margin-top: var(--space-24);
+  }
+
+  .fila__llista-titol + .llista-numerada {
+    margin-top: var(--space-8);
+  }
+
+  .fila--dibuix {
+    grid-template-columns: minmax(0, 183fr) minmax(0, 136fr) minmax(0, 581fr);
+  }
+
+  .fila--dibuix-ample {
+    grid-template-columns: minmax(0, 183fr) minmax(0, 302fr) minmax(0, 415fr);
+  }
+
+  .fila--dibuix,
+  .fila--dibuix-ample {
+    column-gap: var(--space-48);
+    align-items: center;
+    padding-bottom: var(--fila-dibuix-pb);
+  }
+
+  .fila__dibuix {
+    grid-row: auto;
+  }
+
+  .fila--dibuix .fila__nom,
+  .fila--dibuix-ample .fila__nom {
+    grid-column: 2;
+  }
+
+  .fila--any {
+    grid-template-columns: minmax(0, 183fr) minmax(0, 765fr);
+    padding-block: var(--space-12) var(--fila-any-pb);
+  }
+
+  .fila--any .fila__text {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  .fila__vinyetes {
+    padding-left: var(--space-28);
+    list-style: disc;
+  }
+
+  .fila__vinyetes > li + li {
+    margin-top: var(--space-24);
+  }
+
+  .fila--grup {
+    padding-block: 0 var(--space-32);
+  }
+
+  .fila--grup + .fila--grup {
+    padding-top: 0;
+  }
+
+  .fila--grup .fila__text {
+    grid-column: 2 / -1;
+  }
+}
+
+/* 7.36 Tabla de datos (forma «Taula»: any · administració · concepte · import). Desktop: cabecera en etiquetas y
+   filas en 4 columnas (56 · 338 · 338 · 120, gap 48; 658:3592). Móvil: sin cabecera visible (queda para lectores
+   de pantalla) y cada fila apilada: año e importe arriba, administración y concepto debajo (715:946).
+   Lleva roles ARIA porque el display de las celdas cambia. */
+.taula,
+.taula > tbody {
+  display: block;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.taula > thead {
+  display: block;
+}
+
+.taula__capcalera {
+  position: absolute;
+  width: var(--linia);
+  height: var(--linia);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.taula__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-16);
+  padding-block: var(--space-16);
+  border-top: var(--linia) solid var(--border-tinta-12);
+}
+
+.taula__fila > * {
+  padding: 0;
+  text-align: left;
+}
+
+.taula__administracio,
+.taula__concepte {
+  grid-column: 1 / -1;
+}
+
+.taula__import {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: right;
+}
+
+@media (min-width: 1024px) {
+  .taula__capcalera {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .taula__fila {
+    grid-template-columns: minmax(0, 56fr) minmax(0, 338fr) minmax(0, 338fr) minmax(0, 120fr);
+    column-gap: var(--space-48);
+    align-items: baseline;
+    border-top: 0;
+    border-bottom: var(--linia) solid var(--border-default);
+  }
+
+  .taula__capcalera > .taula__fila {
+    padding-top: 0;
+    border-bottom: 0;
+  }
+
+  .taula__administracio,
+  .taula__concepte,
+  .taula__import {
+    grid-column: auto;
+    grid-row: auto;
+    text-align: left;
+  }
+
+  .subapartat__cos .taula > tbody > .taula__fila:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* 7.37 Rajola: tarjeta de año (Memòries de Transparència, 658:3592 y 715:946). Amarilla, radio 12, etiqueta, año y
+   flecha en círculo oscuro. Móvil: 2 por fila (gap 16), año a la izquierda y flecha a la derecha. Desktop: del ancho
+   de su contenido, en fila con 24 entre ellas; si no caben, bajan a la siguiente línea */
+.rajoles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+
+.rajola {
+  display: block;
+  padding: var(--space-12);
+  border-radius: var(--radius-12);
+}
+
+.rajola__peu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .rajoles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-24);
+  }
+
+  .rajola {
+    padding: var(--space-24);
+  }
+
+  .rajola__peu {
+    justify-content: flex-start;
+    margin-top: var(--space-8);
+  }
+}
+
+/* En un apartado (Memòries): entradilla → tarjetas → botón (__peu), 24 / 64 */
+.apartat__intro + .rajoles,
+.rajoles + .apartat__peu {
+  margin-top: var(--rajoles-espai);
+}
+
 /* 8. Estados (provisionales, DESIGN §6) ------------------------------------------------
    H03 · Hover: el icono se invierte (su fondo y su dibujo se intercambian). En un botón con texto e icono
    solo cambia el icono; un botón sin icono hace él mismo la inversión. Si el fondo nuevo coincide con la zona,
@@ -2612,6 +3337,14 @@ rect.grafic__segment {
   --invers-tinta: var(--bg-inverse);
 }
 
+/* Relleno oscuro con flecha amarilla sobre la tarjeta amarilla: el amarillo coincide con la tarjeta, así que queda
+   sin relleno, con borde y flecha oscuros */
+.cercle--fosc {
+  --invers-fons: transparent;
+  --invers-vora: var(--text-primary);
+  --invers-tinta: var(--text-primary);
+}
+
 /* Relleno oscuro con dibujo claro (botón Fosc e iconos con relleno propio, como LinkedIn): pasa a claro */
 .boto--fosc,
 .boto--fosc-accent,
@@ -2641,7 +3374,8 @@ rect.grafic__segment {
   .recurs:hover .recurs__titol,
   .peu__grup a:hover,
   .lectura__cos a:hover,
-  .pestanyes__pestanya:hover {
+  .pestanyes__pestanya:hover,
+  .index__enllac:hover {
     text-decoration: underline;
   }
 }

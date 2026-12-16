@@ -66,6 +66,7 @@
     .demo-radis { display: flex; flex-wrap: wrap; gap: var(--space-24); }
     .demo-radi { display: grid; gap: var(--space-8); }
     .demo-radi__mostra { width: calc(var(--space-48) * 2); height: calc(var(--space-48) * 2); border: var(--linia) solid var(--border-strong); }
+    .demo-radi--12 { border-radius: var(--radius-12); }
     .demo-radi--16 { border-radius: var(--radius-16); }
     .demo-radi--32 { border-radius: var(--radius-32); }
     .demo-radi--pill { border-radius: var(--radius-pill); }
@@ -165,6 +166,7 @@
         <p class="demo-nota t-cos">Sección (F07): <code>--seccio-pt</code> 56 → 80 y <code>--seccio-pb</code> 64 → 96 (<code>--seccio-pb-gran</code> 120). Más de 48: suma de tokens.</p>
         <h2 class="t-subtitol">Radios y líneas</h2>
         <ul class="demo-radis">
+          <li class="demo-radi"><span class="demo-radi__mostra demo-radi--12"></span><span class="t-etiqueta">--radius-12</span></li>
           <li class="demo-radi"><span class="demo-radi__mostra demo-radi--16"></span><span class="t-etiqueta">--radius-16</span></li>
           <li class="demo-radi"><span class="demo-radi__mostra demo-radi--32"></span><span class="t-etiqueta">--radius-32</span></li>
           <li class="demo-radi"><span class="demo-radi__mostra demo-radi--pill"></span><span class="t-etiqueta">--radius-pill</span></li>
@@ -246,6 +248,10 @@
           <span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
           <span class="cercle cercle--sm" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
           <span class="cercle cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
+          <span class="cercle cercle--ocre" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg></span>
+          <span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span>
+          <span class="pastilla pastilla--ocre t-etiqueta">PDF</span>
+          <a class="boto boto--contorn boto--actual t-cos" href="#" aria-current="page">Actual</a>
           <span class="cercle cercle--md cercle--groc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span>
         </div>
         <ul class="demo-icones">
@@ -258,7 +264,7 @@
           <li class="demo-icona"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span><span class="t-etiqueta">#menys</span></li>
           <li class="demo-icona"><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#linkedin"></use></svg></span><span class="t-etiqueta">#linkedin</span></li>
         </ul>
-        <p class="demo-nota t-cos" lang="es"><code>.boto</code> + <code>--fosc</code> · <code>--groc</code> · <code>--contorn</code> · <code>--clar</code> · <code>--blanc</code>; <code>.boto-fletxa</code> = pill + círculo a 2 px; <code>.cercle</code> + <code>--md</code> · <code>--sm</code> · <code>--groc</code> · <code>--invers</code>; <code>.icona</code> + <code>--esquerra</code>. Iconos: sprite <code>assets/svg/icones.svg</code>, color por <code>currentColor</code>.</p>
+        <p class="demo-nota t-cos" lang="es"><code>.boto</code> + <code>--fosc</code> · <code>--groc</code> · <code>--contorn</code> · <code>--clar</code> · <code>--blanc</code>; <code>.boto-fletxa</code> = pill + círculo a 2 px; <code>.cercle</code> + <code>--md</code> · <code>--sm</code> · <code>--groc</code> · <code>--invers</code> · <code>--ocre</code> · <code>--fosc</code> (en la tarjeta de año de Transparència); <code>.boto--actual</code> (página actual); <code>.pastilla--ocre</code>; <code>.icona</code> + <code>--esquerra</code>. Iconos: sprite <code>assets/svg/icones.svg</code>, color por <code>currentColor</code>.</p>
       </div>
     </section>
 
@@ -903,6 +909,230 @@
         </div>
       </div>
     </section>
+    <!-- 12. Transparència (.presentacio, .linia-temps, .index con el JS 7, .apartat y .subapartat con el JS 6, .fila y sus
+         variantes, .taula, .rajoles/.rajola, .cercle--ocre/--fosc, .pastilla--ocre, .recurs--compacte,
+         .llista-numerada--fila, .tinta-secundaria@d). T5 -->
+    <section class="demo-bloc" lang="es" aria-labelledby="demo-transparencia">
+      <div class="contenidor">
+        <h2 class="t-subtitol" id="demo-transparencia">Transparència</h2>
+        <p class="demo-nota t-cos">Plantilla completa: <code>07-maquetacion/transparencia.html</code>; aquí, cada lista con dos filas. Los apartados se pliegan con el JS (Acordió); sin JS, todo abierto. El índice es sticky en desktop y, por debajo de 1024, un botón flotante abajo a la izquierda que abre los chips (Índex).</p>
+      </div>
+    </section>
+    <div lang="ca">
+    <div class="contenidor quadern">
+      <nav class="quadern__lateral index" aria-label="Índex de Transparència" data-index>
+        <button class="index__boto" type="button" aria-expanded="false" aria-controls="demo-t-index-llista" aria-label="Índex de la pàgina" data-index-boto hidden></button>
+        <ul class="index__llista" id="demo-t-index-llista">
+          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-fonaments">Fonaments</a></li>
+          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-metodologia">Metodologia</a></li>
+          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-memories">Memòries</a></li>
+          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-premis">Premis i reconeixements</a></li>
+          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-equip">Qui en forma part</a></li>
+          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-organitzacio">Com ens governem</a></li>
+          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-finances">Comptes i recursos</a></li>
+          <li><a class="index__enllac t-cos t-cos-gran@d" href="#demo-t-documentacio">Documents</a></li>
+        </ul>
+      </nav>
+
+      <div class="quadern__panell">
+        <header class="presentacio">
+          <h2 class="t-portada">Una cooperativa d’iniciativa social</h2>
+          <p class="presentacio__intro t-entradeta">Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al Registre de Cooperatives de la Generalitat de Catalunya i regulada per la Llei 12/2015, de 9 de juliol, de cooperatives de Catalunya.</p>
+          <h2 class="presentacio__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Origen i història</h2>
+          <div class="presentacio__text t-cos-gran t-cos@d">
+            <p>L’any 2009, el concurs Racons Públics, organitzat per l’Ajuntament de Barcelona i el FAD, proposava triar un racó deteriorat a cada districte i convocar propostes per millorar l’espai públic. El grup de Cooperació Local d’Arquitectes Sense Fronteres va detectar que el concurs es limitava a professionals de l’arquitectura, el disseny i l’urbanisme, i que el veïnat no s’hi implicava.</p>
+            <p>Per això va néixer l’associació Raons Públiques: un col·lectiu d’educadores socials, urbanistes, antropòlogues, dissenyadores i arquitectes que va començar a activar els barris on es convocava el concurs. L’any 2013 ens vam establir a la seu actual del Poble-sec (c. Concòrdia, 30) i el 2015 ens vam constituir com a cooperativa.</p>
+          </div>
+          <ol class="presentacio__temps linia-temps">
+            <li class="linia-temps__element"><p class="t-titol tinta-ocre">2009</p><p class="linia-temps__text t-cos t-cos-gran@d tinta-secundaria">Naixem com a associació</p></li>
+            <li class="linia-temps__element"><p class="t-titol tinta-ocre">2013</p><p class="linia-temps__text t-cos t-cos-gran@d tinta-secundaria">Obrim el local del Poble-sec</p></li>
+            <li class="linia-temps__element"><p class="t-titol tinta-ocre">2015</p><p class="linia-temps__text t-cos t-cos-gran@d tinta-secundaria">Ens constituïm com a cooperativa</p></li>
+            <li class="linia-temps__element"><p class="t-titol tinta-ocre">2019</p><p class="linia-temps__text t-cos t-cos-gran@d tinta-secundaria">Algo mes</p></li>
+          </ol>
+        </header>
+
+        <section class="apartat" id="demo-t-fonaments" aria-labelledby="demo-t-fonaments-titol" data-acordio="obert">
+          <h2 class="t-titol tinta-ocre" id="demo-t-fonaments-titol"><button class="apartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-fonaments-cos" data-acordio-boto><span>Els nostres fonaments</span><span class="cercle cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h2>
+          <p class="apartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al Registre de Cooperatives</p>
+          <div class="apartat__cos" id="demo-t-fonaments-cos">
+          <div class="subapartat subapartat--sense-capcalera">
+            <ul class="llista-files">
+              <li class="fila fila--dibuix"><div class="fila__dibuix"><img src="/00-proyecto/raons-figma-ia/imagenes/transparencia-ilustraciones/01-missio.png" width="165" height="165" alt="" loading="lazy"></div><p class="fila__nom t-entradeta tinta-ocre">Missió</p><p class="fila__text t-cos t-cos-gran@d">Acompanyem comunitats i institucions en processos participatius per transformar els espais que compartim.</p></li>
+              <li class="fila fila--dibuix"><div class="fila__dibuix"><img src="/00-proyecto/raons-figma-ia/imagenes/transparencia-ilustraciones/02-visio.png" width="165" height="165" alt="" loading="lazy"></div><p class="fila__nom t-entradeta tinta-ocre">Visió</p><p class="fila__text t-cos t-cos-gran@d">Volem barris i ciutats construïts amb les persones, amb més capacitat de decisió i cura dels espais comuns.</p></li>
+            </ul>
+          </div>
+          </div>
+        </section>
+
+        <section class="apartat apartat--pagina" id="demo-t-metodologia" aria-labelledby="demo-t-metodologia-titol" data-acordio="obert">
+          <h2 class="t-titol tinta-ocre" id="demo-t-metodologia-titol"><button class="apartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-metodologia-cos" data-acordio-boto><span>La nostra metodologia</span><span class="cercle cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h2>
+          <p class="apartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">La nostra metodologia s’estructura en sis eixos vertebradors, que aporten una mirada integral a la vegada que garanteixen els resultats específics de cada projecte</p>
+          <div class="apartat__cos" id="demo-t-metodologia-cos">
+          <div class="subapartat subapartat--sense-capcalera">
+            <ul class="llista-files">
+              <li class="fila fila--dibuix-ample"><div class="fila__dibuix"><img src="/00-proyecto/raons-figma-ia/imagenes/transparencia-ilustraciones/04-eix-activacio-agents-i-dinamitzacio.png" width="165" height="165" alt="" loading="lazy"></div><p class="fila__nom t-entradeta tinta-ocre">Activació d’agents i dinamització</p><p class="fila__text t-cos t-cos-gran@d">Contingut temporal: Serveix com a guia visual mentre s'espera el text o la dada definitiva.</p></li>
+              <li class="fila fila--dibuix-ample"><div class="fila__dibuix"><img src="/00-proyecto/raons-figma-ia/imagenes/transparencia-ilustraciones/05-eix-treball-collaboratiu-i-co-creacio.png" width="165" height="165" alt="" loading="lazy"></div><p class="fila__nom t-entradeta tinta-ocre">Treball col·laboratiu i de co-creació</p><p class="fila__text t-cos t-cos-gran@d">Contingut temporal: Serveix com a guia visual mentre s'espera el text o la dada definitiva.</p></li>
+            </ul>
+          </div>
+          </div>
+        </section>
+
+        <section class="apartat apartat--fosc apartat--fix zona-fosca" id="demo-t-memories" aria-labelledby="demo-t-memories-titol">
+          <h2 class="t-titol tinta-accent" id="demo-t-memories-titol">Memòries</h2>
+          <p class="apartat__intro t-cos-gran t-entradeta@d">Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al Registre de Cooperatives de la Generalitat de Catalunya i regulada per la Llei 12/2015, de 9 de juliol, de cooperatives de Catalunya.</p>
+          <ul class="rajoles">
+            <li><a class="rajola zona-groga" href="/memories/2021/"><span class="t-cos">Memòria</span><span class="rajola__peu"><span class="t-titol">2021</span><span class="cercle cercle--fosc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span></a></li>
+            <li><a class="rajola zona-groga" href="/memories/2020/"><span class="t-cos">Memòria</span><span class="rajola__peu"><span class="t-titol">2020</span><span class="cercle cercle--fosc" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span></a></li>
+          </ul>
+          <div class="apartat__peu">
+            <a class="boto-fletxa" href="#"><span class="boto boto--clar t-cos">Curriculum Visual PDF</span><span class="cercle cercle--invers" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span></a>
+          </div>
+        </section>
+
+        <section class="apartat" id="demo-t-premis" aria-labelledby="demo-t-premis-titol" data-acordio="obert">
+          <h2 class="t-titol tinta-ocre" id="demo-t-premis-titol"><button class="apartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-premis-cos" data-acordio-boto><span>Premis i reconeixements</span><span class="cercle cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h2>
+          <p class="apartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">Raons Públiques SCCL és una cooperativa de treball associat inscrita amb el n. 14499 al Registre de Cooperatives</p>
+          <div class="apartat__cos" id="demo-t-premis-cos">
+          <div class="subapartat subapartat--sense-capcalera">
+            <ul class="llista-files">
+              <li class="fila fila--any"><p class="fila__nom t-entradeta tinta-ocre">2020</p><ul class="fila__text fila__vinyetes t-cos t-cos-gran@d"><li>Accèssit del Premi Catalunya de Territori Enric Lluch. Societat Catalana d’Ordenació del Territori. Juntament amb l’Àrea Metropolitana de Barcelona Raons va desenvolupar el projecte “Imagina Badia”, un procés participatiu per a l’elaboració del Pla d’Acció Local de Badia del Vallès.</li><li>12è Premi Catalunya d’Urbanisme Manuel de Solà Morales. Societat Catalana d’Ordenació del Territori. Pla d’Usos de Ciutat Vella de l’Ajuntament de Barcelona. Redacció: 300.000 km/s. Procés de participació: Raons.</li></ul></li>
+              <li class="fila fila--any"><p class="fila__nom t-entradeta tinta-ocre">2019</p><ul class="fila__text fila__vinyetes t-cos t-cos-gran@d"><li>Premi Biennal d’Arquitectura i Urbanisme Espanyol i Premi S + T + ARTS de la Comissió Europea del Pla d’usos de Ciutat Vella en el qual els Raons va dissenyar i desenvolupar el procés de participació ciutadana.</li><li>Premi Barcelona Innovació Educativa en l’àmbit districte conjuntament amb l’afa de l’escola Dovella pel projecte «Transformació i cocreació del pati de l’Escola Dovella».</li></ul></li>
+            </ul>
+          </div>
+          </div>
+        </section>
+
+        <section class="apartat apartat--pagina" id="demo-t-equip" aria-labelledby="demo-t-equip-titol" data-acordio="obert">
+          <h2 class="t-titol tinta-ocre" id="demo-t-equip-titol"><button class="apartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-equip-cos" data-acordio-boto><span>El nostre equip</span><span class="cercle cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h2>
+          <p class="apartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">Nou persones a l’equip i una xarxa de disset professionals que col·laboren en els projectes.</p>
+          <div class="apartat__cos" id="demo-t-equip-cos">
+            <figure class="media apartat__imatge"><div class="media__marc"><img src="/00-proyecto/raons-figma-ia/imagenes/equipo/foto-grupal-equipo.jpg" width="996" height="520" alt="" loading="lazy"></div></figure>
+          <div class="subapartat" data-acordio="obert">
+            <h3 class="t-subtitol tinta-ocre"><button class="subapartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-equip-equip-cos" data-acordio-boto><span>Equip</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h3>
+            <div class="subapartat__cos" id="demo-t-equip-equip-cos">
+              <p class="subapartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">Som nou persones. L’equip que porta els projectes del dia a dia.</p>
+              <ul class="llista-files">
+                <li class="fila"><p class="fila__nom t-entradeta tinta-secundaria@d">Alicia Calvo</p><p class="fila__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Sòcia</p><p class="fila__text t-cos t-cos-gran@d tinta-secundaria">Sociòloga especialitzada en dinamització comunitària, gènere i art teràpia</p></li>
+                <li class="fila"><p class="fila__nom t-entradeta tinta-secundaria@d">Maria Vila</p><p class="fila__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Sòcia</p><p class="fila__text t-cos t-cos-gran@d tinta-secundaria">Experta en gestió administrativa i financera d’entitats no lucratives</p></li>
+              </ul>
+            </div>
+          </div>
+          <div class="subapartat" data-acordio="obert">
+            <h3 class="t-subtitol tinta-ocre"><button class="subapartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-equip-collaboradores-cos" data-acordio-boto><span>Col·laboradores</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h3>
+            <div class="subapartat__cos" id="demo-t-equip-collaboradores-cos">
+              <p class="subapartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">Disset professionals que s’incorporen als projectes segons el que cada procés necessita.</p>
+              <ul class="llista-files">
+                <li class="fila fila--dues"><p class="fila__nom t-entradeta tinta-secundaria@d">Alice Lancien</p><p class="fila__text t-cos t-cos-gran@d tinta-secundaria">Urbanista especialitzada en metodologia de participació i facilitació de grups. Doctoranda a la UAB i la Universitat de Nanterre</p></li>
+                <li class="fila fila--dues"><p class="fila__nom t-entradeta tinta-secundaria@d">David Villota</p><p class="fila__text t-cos t-cos-gran@d tinta-secundaria">Formador internacional i catalitzador organitzatiu. Professor convidat al Màster en Ecologia Política (UAB)</p></li>
+              </ul>
+            </div>
+          </div>
+          <div class="subapartat" data-acordio="obert">
+            <h3 class="t-subtitol tinta-ocre"><button class="subapartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-equip-marc-cos" data-acordio-boto><span>Marc laboral</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h3>
+            <div class="subapartat__cos" id="demo-t-equip-marc-cos">
+              <p class="subapartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">Les treballadores segueixen el Conveni col·lectiu d’oficines i despatxos, actualitzat l’any 2021.</p>
+              <ul class="llista-files">
+                <li class="fila fila--dues"><p class="fila__nom t-etiqueta t-etiqueta--majuscules tinta-ocre">Conveni</p><p class="fila__text t-entradeta t-cos-gran@d tinta-secundaria@d">Oficines i despatxos</p></li>
+                <li class="fila fila--dues"><p class="fila__nom t-etiqueta t-etiqueta--majuscules tinta-ocre">Darrera actualització</p><p class="fila__text t-entradeta t-cos-gran@d tinta-secundaria@d">2021</p></li>
+              </ul>
+            </div>
+          </div>
+          <div class="subapartat" data-acordio="obert">
+            <h3 class="t-subtitol tinta-ocre"><button class="subapartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-equip-socia-cos" data-acordio-boto><span>Com s’entra a ser sòcia</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h3>
+            <div class="subapartat__cos" id="demo-t-equip-socia-cos">
+              <p class="subapartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">Hi ha dues maneres de formar part de la cooperativa. La sol·licitud es fa per escrit al Consell Rector, i la resolució es pot recórrer davant la primera Assemblea General.</p>
+              <ul class="llista-files">
+                <li class="fila fila--dues"><p class="fila__nom t-entradeta tinta-secundaria@d">Sòcies treballadores</p><div class="fila__text"><p class="t-cos t-cos-gran@d tinta-secundaria">Persones que, a través del seu treball, volen realitzar l’objecte social de la cooperativa i tenen la capacitat necessària per fer-ho.</p><p class="fila__llista-titol t-etiqueta t-etiqueta--majuscules tinta-ocre">Per a l’admissió cal</p><ol class="llista-numerada llista-numerada--fila t-cos t-cos-gran@d tinta-secundaria"><li class="llista-numerada__element">Ajustar-se al que assenyala l’article 6 dels Estatuts.</li><li class="llista-numerada__element">Tenir capacitat d’obrar d’acord amb el Codi Civil.</li><li class="llista-numerada__element">Superar un període de prova de fins a 6 mesos.</li><li class="llista-numerada__element">Subscriure l’aportació obligatòria, desemborsant-ne almenys el 25%. La resta, segons la Llei de cooperatives de Catalunya.</li></ol></div></li>
+                <li class="fila fila--dues"><p class="fila__nom t-entradeta tinta-secundaria@d">Sòcies col·laboradores</p><div class="fila__text"><p class="t-cos t-cos-gran@d tinta-secundaria">Persones físiques o jurídiques que, sense fer l’activitat principal, col·laboren en l’objecte social. Voten a l’Assemblea General, però el conjunt dels seus vots no pot superar el 10%.</p><p class="fila__llista-titol t-etiqueta t-etiqueta--majuscules tinta-ocre">Per a l’admissió cal</p><ol class="llista-numerada llista-numerada--fila t-cos t-cos-gran@d tinta-secundaria"><li class="llista-numerada__element">Tenir capacitat d’obrar d’acord amb el Codi Civil.</li><li class="llista-numerada__element">Subscriure i desemborsar l’aportació obligatòria que fixen els Estatuts.</li></ol></div></li>
+              </ul>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section class="apartat" id="demo-t-organitzacio" aria-labelledby="demo-t-organitzacio-titol" data-acordio="obert">
+          <h2 class="t-titol tinta-ocre" id="demo-t-organitzacio-titol"><button class="apartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-organitzacio-cos" data-acordio-boto><span>La nostra organització</span><span class="cercle cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h2>
+          <p class="apartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">Decidim en assemblea. Tres òrgans, tres àrees i un calendari fix de reunions.</p>
+          <div class="apartat__cos" id="demo-t-organitzacio-cos">
+          <div class="subapartat" data-acordio="obert">
+            <h3 class="t-subtitol tinta-ocre"><button class="subapartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-org-organs-cos" data-acordio-boto><span>Òrgans i àrees</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h3>
+            <div class="subapartat__cos" id="demo-t-org-organs-cos">
+              <p class="subapartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">Els Estatuts estableixen que l’Assemblea General i el Consell Rector regeixen, administren i representen la cooperativa.</p>
+              <ul class="llista-files">
+                <li class="fila fila--dues"><p class="fila__nom t-entradeta tinta-secundaria@d">Assemblea General</p><p class="fila__text t-cos t-cos-gran@d tinta-secundaria">Totes les persones sòcies. És l’òrgan d’expressió de la voluntat social.</p></li>
+                <li class="fila fila--dues"><p class="fila__nom t-entradeta tinta-secundaria@d">Consell Rector</p><p class="fila__text t-cos t-cos-gran@d tinta-secundaria">Òrgan de representació i govern. Estableix les directrius generals d’actuació.</p></li>
+              </ul>
+            </div>
+          </div>
+          <div class="subapartat" data-acordio="obert">
+            <h3 class="t-subtitol tinta-ocre"><button class="subapartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-org-reunim-cos" data-acordio-boto><span>Quan ens reunim</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h3>
+            <div class="subapartat__cos" id="demo-t-org-reunim-cos">
+              <ul class="llista-files">
+                <li class="fila"><p class="fila__nom t-entradeta tinta-secundaria@d">Oficines i despatxos</p><p class="fila__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Dues vegades al mes</p><p class="fila__text t-cos t-cos-gran@d tinta-secundaria">Es revisen propostes de projectes i incidències, i se n’aixeca acta.</p></li>
+                <li class="fila"><p class="fila__nom t-entradeta tinta-secundaria@d">Assemblea ordinària</p><p class="fila__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Cada tres mesos</p><p class="fila__text t-cos t-cos-gran@d tinta-secundaria">Assemblea general ordinària de sòcies per a les decisions estratègiques i societàries.</p></li>
+              </ul>
+            </div>
+          </div>
+          <div class="subapartat" data-acordio="obert">
+            <h3 class="t-subtitol tinta-ocre"><button class="subapartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-org-decideix-cos" data-acordio-boto><span>Com es decideix</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h3>
+            <div class="subapartat__cos" id="demo-t-org-decideix-cos">
+              <ul class="llista-files">
+                <li class="fila fila--dues"><p class="fila__nom t-entradeta tinta-secundaria@d">Majoria simple</p><p class="fila__text t-cos t-cos-gran@d tinta-secundaria">Per als acords ordinaris. L’Assemblea General adopta els acords per majoria simple dels vots socials presents i representats.</p></li>
+                <li class="fila fila--dues"><p class="fila__nom t-entradeta tinta-secundaria@d">Dues terceres parts</p><div class="fila__text"><p class="t-cos t-cos-gran@d tinta-secundaria">Cal el vot favorable de les dues terceres parts dels vots socials assistents en aquests casos:</p><p class="fila__llista-titol t-etiqueta t-etiqueta--majuscules tinta-ocre">Supòsits</p><ol class="llista-numerada llista-numerada--fila t-cos t-cos-gran@d tinta-secundaria"><li class="llista-numerada__element">Fusió, escissió, dissolució i transformació de la cooperativa.</li><li class="llista-numerada__element">Emissió d’obligacions i títols participatius.</li><li class="llista-numerada__element">Exigència de noves aportacions obligatòries al capital social.</li><li class="llista-numerada__element">Qualsevol modificació dels Estatuts socials.</li><li class="llista-numerada__element">Aprovació del Reglament de règim intern.</li></ol></div></li>
+              </ul>
+            </div>
+          </div>
+          <div class="subapartat" data-acordio="obert">
+            <h3 class="t-subtitol tinta-ocre"><button class="subapartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-org-consell-cos" data-acordio-boto><span>Consell Rector</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h3>
+            <div class="subapartat__cos" id="demo-t-org-consell-cos">
+              <p class="subapartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">Representa i governa la cooperativa. Estableix les directrius generals d’actuació, sempre subordinades a la política que fixa l’Assemblea General.</p>
+              <ul class="llista-files">
+                <li class="fila"><p class="fila__nom t-entradeta tinta-secundaria@d">Presidència, secretaria i tresoreria</p><p class="fila__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Composició</p><p class="fila__text t-cos t-cos-gran@d tinta-secundaria">La presidència representa la cooperativa i presideix els seus òrgans.</p></li>
+                <li class="fila"><p class="fila__nom t-entradeta tinta-secundaria@d">Votació secreta</p><p class="fila__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Elecció</p><p class="fila__text t-cos t-cos-gran@d tinta-secundaria">Els càrrecs s’elegeixen entre les persones sòcies, amb candidatures individuals.</p></li>
+              </ul>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section class="apartat apartat--pagina" id="demo-t-finances" aria-labelledby="demo-t-finances-titol" data-acordio="obert">
+          <h2 class="t-titol tinta-ocre" id="demo-t-finances-titol"><button class="apartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-finances-cos" data-acordio-boto><span>Les nostres finances</span><span class="cercle cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h2>
+          <p class="apartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">Finances ètiques, programari de codi obert i contractació pública a la vista.</p>
+          <div class="apartat__cos" id="demo-t-finances-cos">
+          <div class="subapartat subapartat--sense-capcalera">
+            <ul class="llista-files">
+              <li class="fila"><p class="fila__nom t-entradeta tinta-secundaria@d">Triodos Bank</p><p class="fila__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Finances ètiques</p><p class="fila__text t-cos t-cos-gran@d tinta-secundaria">Tots els recursos financers obtinguts dels nostres productes i serveis es dipositen en finances ètiques.</p></li>
+              <li class="fila"><p class="fila__nom t-entradeta tinta-secundaria@d">Coop57</p><p class="fila__etiqueta t-etiqueta t-etiqueta--majuscules tinta-ocre">Finances ètiques</p><p class="fila__text t-cos t-cos-gran@d tinta-secundaria">Periòdicament utilitzem el seu sistema de préstecs per assegurar la liquiditat de l’entitat.</p></li>
+            </ul>
+          </div>
+          <div class="subapartat" data-acordio="obert">
+            <h3 class="t-subtitol tinta-ocre"><button class="subapartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-fin-subvencions-cos" data-acordio-boto><span>Subvencions, contractes i convenis</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h3>
+            <div class="subapartat__cos" id="demo-t-fin-subvencions-cos">
+              <p class="subapartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">Publiquem la relació de subvencions, contractes i convenis amb administracions públiques.</p>
+              <table class="taula" role="table">
+                <thead class="taula__capcalera" role="rowgroup"><tr class="taula__fila" role="row"><th class="taula__any t-etiqueta t-etiqueta--majuscules tinta-ocre" role="columnheader" scope="col">Any</th><th class="taula__administracio t-etiqueta t-etiqueta--majuscules tinta-ocre" role="columnheader" scope="col">Administració</th><th class="taula__concepte t-etiqueta t-etiqueta--majuscules tinta-ocre" role="columnheader" scope="col">Concepte</th><th class="taula__import t-etiqueta t-etiqueta--majuscules tinta-ocre" role="columnheader" scope="col">Import</th></tr></thead>
+                <tbody role="rowgroup"><tr class="taula__fila" role="row"><td class="taula__any t-etiqueta tinta-ocre t-cos-gran@d tinta-secundaria@d" role="cell">2022</td><td class="taula__administracio t-entradeta t-cos-gran@d tinta-secundaria@d" role="cell">Administració</td><td class="taula__concepte t-cos t-cos-gran@d tinta-secundaria" role="cell">Concepte</td><td class="taula__import t-cos t-cos-gran@d tinta-secundaria@d" role="cell">Import</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section class="apartat" id="demo-t-documentacio" aria-labelledby="demo-t-documentacio-titol" data-acordio="obert">
+          <h2 class="t-titol tinta-ocre" id="demo-t-documentacio-titol"><button class="apartat__boto" type="button" aria-expanded="true" aria-controls="demo-t-documentacio-cos" data-acordio-boto><span>Documentació</span><span class="cercle cercle--ocre" aria-hidden="true"><svg class="icona icona--mes" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#mes"></use></svg><svg class="icona icona--menys" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#menys"></use></svg></span></button></h2>
+          <p class="apartat__intro t-cos-gran t-entradeta@d tinta-secundaria@d">Tot el paper en un sol lloc: documents de la cooperativa i contractació pública.</p>
+          <div class="apartat__cos" id="demo-t-documentacio-cos">
+          <div class="subapartat subapartat--sense-capcalera">
+            <ul class="llista-files">
+              <li class="fila fila--grup"><h3 class="fila__nom t-entradeta tinta-ocre tinta-secundaria@d">Memòries i balanços</h3><ul class="fila__text"><li><a class="recurs recurs--compacte" href="#"><span class="recurs__titol t-cos-gran tinta-secundaria@d">Balanç social 2021</span><span class="recurs__accio"><span class="pastilla pastilla--ocre t-etiqueta">PDF</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span></span></a></li><li><a class="recurs recurs--compacte" href="#"><span class="recurs__titol t-cos-gran tinta-secundaria@d">Balanç social 2020</span><span class="recurs__accio"><span class="pastilla pastilla--ocre t-etiqueta">PDF</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span></span></a></li><li><a class="recurs recurs--compacte" href="#"><span class="recurs__titol t-cos-gran tinta-secundaria@d">Balanç social 2019</span><span class="recurs__accio"><span class="pastilla pastilla--ocre t-etiqueta">PDF</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span></span></a></li><li><a class="recurs recurs--compacte" href="#"><span class="recurs__titol t-cos-gran tinta-secundaria@d">Balanç social 2018</span><span class="recurs__accio"><span class="pastilla pastilla--ocre t-etiqueta">PDF</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span></span></a></li></ul></li>
+              <li class="fila fila--grup"><h3 class="fila__nom t-entradeta tinta-ocre tinta-secundaria@d">Documents de la cooperativa</h3><ul class="fila__text"><li><a class="recurs recurs--compacte" href="#"><span class="recurs__titol t-cos-gran tinta-secundaria@d">Estatuts</span><span class="recurs__accio"><span class="pastilla pastilla--ocre t-etiqueta">PDF</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span></span></a></li><li><a class="recurs recurs--compacte" href="#"><span class="recurs__titol t-cos-gran tinta-secundaria@d">Pla d’igualtat</span><span class="recurs__accio"><span class="pastilla pastilla--ocre t-etiqueta">PDF</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span></span></a></li><li><a class="recurs recurs--compacte" href="#"><span class="recurs__titol t-cos-gran tinta-secundaria@d">Declaració de compromís ambiental (ODS)</span><span class="recurs__accio"><span class="pastilla pastilla--ocre t-etiqueta">PDF</span><span class="cercle cercle--md cercle--ocre" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#descarrega"></use></svg></span></span></a></li></ul></li>
+            </ul>
+          </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    </div>
   </main>
 
   <!-- Pie (.peu) -->
