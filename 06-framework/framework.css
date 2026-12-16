@@ -2248,21 +2248,6 @@ button {
   }
 }
 
-/* Final del artículo (03 Final, 658:5205, solo desktop): categoría y compartir (LinkedIn, X, Copiar enllaç) al pie del
-   panel, después del cuerpo. Reutiliza .compartir (7.19); en móvil no se pinta (el «Compartir» va arriba, 715:1472) */
-.lectura__final {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .lectura__final {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--gap-quadern);
-    margin-top: var(--seccio-gap);
-  }
-}
-
 /* 7.20 Media: imagen o vídeo con su pie. Caja de la proporción del Figma con la foto recortada por el centro (F12).
    Móvil → desktop: base 350 × 210 → 996 × 520 · --destacada a sangre 390 × 220 → 996 × 560 · --video 350 × 210 → 996 × 560
    · --mitja 350 × 210 → 490 × 300 · --terc 260 × 160 → 321 × 220 */

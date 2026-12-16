@@ -698,7 +698,7 @@
     <div class="demo-bloc" lang="es">
       <div class="contenidor">
         <h2 class="t-subtitol" id="demo-lectura">Lectura de artículo</h2>
-        <p class="demo-nota t-cos"><code>.lectura</code> sobre <code>.quadern</code>: en el lateral, <code>.compartir</code> (fijo al bajar en desktop, en fila arriba en móvil; «Copiar enllaç» con <code>[data-copiar-enllac]</code>). Cabecera con franja de superficie a todo el ancho en desktop; en la plantilla, la navegación lleva <code>.capcalera--superficie@d</code> para continuarla. Cuerpo con los bloques Gutenberg admitidos: párrafo, subtítulo, título de sección, <code>.media</code> (<code>--destacada</code>, <code>--video</code>, <code>--mitja</code>, <code>--terc</code>), <code>.cita</code>, medios en 3 columnas (<code>.carrusel--media</code>, carrusel en móvil), en 2 (<code>.reixa--parella</code>) y la lista <code>.llista-numerada--lectura</code>. Al final del panel, <code>.lectura__final</code> (solo desktop, A22): categoría y un segundo <code>.compartir</code> con LinkedIn, X y Copiar enllaç. Al copiar, el propio botón dice «Copiat» dos segundos (A24; <code>aria-live</code> puesto por el JS). Plantilla completa: <code>07-maquetacion/article.html</code>.</p>
+        <p class="demo-nota t-cos"><code>.lectura</code> sobre <code>.quadern</code>: en el lateral, <code>.compartir</code> (fijo al bajar en desktop, en fila arriba en móvil; «Copiar enllaç» con <code>[data-copiar-enllac]</code>). Cabecera con franja de superficie a todo el ancho en desktop; en la plantilla, la navegación lleva <code>.capcalera--superficie@d</code> para continuarla. Cuerpo con los bloques Gutenberg admitidos: párrafo, subtítulo, título de sección, <code>.media</code> (<code>--destacada</code>, <code>--video</code>, <code>--mitja</code>, <code>--terc</code>), <code>.cita</code>, medios en 3 columnas (<code>.carrusel--media</code>, carrusel en móvil), en 2 (<code>.reixa--parella</code>) y la lista <code>.llista-numerada--lectura</code>. Al copiar, el propio botón dice «Copiat» dos segundos (A24; <code>aria-live</code> puesto por el JS). Plantilla completa: <code>07-maquetacion/article.html</code>.</p>
       </div>
     </div>
     <article class="lectura" aria-labelledby="lectura-titol">
@@ -755,20 +755,6 @@
               <li class="llista-numerada__element">L’impuls del procés ha de ser divers i estar definit entre agents públics i socials.</li>
             </ol>
           </div>
-          <footer class="lectura__final">
-            <div>
-              <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Categoria</h4>
-              <p class="t-cos">Participació</p>
-            </div>
-            <div class="compartir">
-              <h4 class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Compartir</h4>
-              <ul class="compartir__llista">
-                <li><a class="boto boto--contorn t-cos" href="#">LinkedIn</a></li>
-                <li><a class="boto boto--contorn t-cos" href="#">X</a></li>
-                <li><button class="boto boto--contorn t-cos" type="button" data-copiar-enllac>Copiar enllaç</button></li>
-              </ul>
-            </div>
-          </footer>
         </div>
       </div>
     </article>

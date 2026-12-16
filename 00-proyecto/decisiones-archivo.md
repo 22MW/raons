@@ -15,6 +15,7 @@
 
 - 2026-12-15 · H03 (versión anterior) · Un solo hover en toda la web, definido una vez en el framework: el icono invierte fondo y dibujo; si el resultado coincide con el fondo de la zona, va sin relleno, con borde y dibujo del color contrario. En un botón con texto e icono solo cambia el icono; un botón sin icono se invierte él mismo; los enlaces de texto se subrayan. La agencia no diseñó el hover; esta regla sustituye su propuesta provisional. Ampliada el 2026-12-16 con H04 (pestañas e índices como el activo, sin subrayado) en la revisión del diseño de Misha.
 - 2026-12-15 · F01 (versión anterior) · «Espaciado entre letras de `tokens.css`, en px». Cambiada el 2026-12-15: la documentación de la agencia y las capturas lo dan en porcentaje; `tokens.css` lo extrajo en px por error.
+- 2026-12-16 · A22 · El Artículo lleva el bloque final con categoría y compartir (LinkedIn, X, Copiar enllaç), nodo `658:5205`. **Archivada 2026-12-16:** era inventada; el nodo está en las capas pero el Figma no lo pinta y compartir solo va al lado (A72).
 
 ## Contenido
 

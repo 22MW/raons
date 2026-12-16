@@ -90,7 +90,9 @@
 - 2026-12-16 · H04 · Pestañas e índices (lista de pestañas común) no se subrayan al pasar el ratón: se pintan como la activa. Amplía H03.
 - 2026-12-16 · H05 · Tarjeta de persona clicable entera hacia el LinkedIn (un solo enlace estirado); al pasar el ratón solo cambia la flecha, el «in» no. Sin LinkedIn, tarjeta no clicable, sin «in» ni flecha.
 - 2026-12-16 · F82 · El framework es la ley: siempre se usa; antes de crear o ajustar una pieza se busca una parecida y se reutiliza; nunca dos componentes ni dos estilos para lo mismo (caso: pestañas de «Què fem» e índice de Transparència, unificados). Regla general, para llevar a `lmb`.
-- 2026-12-16 · A22 · El Artículo lleva el bloque final con categoría y compartir (LinkedIn, X, Copiar enllaç), nodo `658:5205`.
+- 2026-12-16 · F83 · Piezas repetidas unificadas: foto en cover, reseteos, foco, radio, barra y pie del visor (1–6); acordeón de «Què fem» en móvil = lista de pestañas (A); botón del índice = círculo amarillo de 40 (B); parte común de `.fila` y `.taula__fila` (E). No se unifican la 7, C, D ni F (función distinta o riesgo).
+- 2026-12-16 · A70 · El botón flotante del índice no lleva hover: solo aparece en móvil; conserva el foco de teclado.
+- 2026-12-16 · A72 · El Artículo solo lleva compartir en el panel lateral (LinkedIn y Copiar enllaç), como pinta el Figma; no hay bloque final (sustituye a A22).
 - 2026-12-16 · A24 · Al copiar el enlace, el propio botón dice «Copiat» un momento (también para lector de pantalla), sin piezas nuevas.
 - 2026-12-16 · A44 · Pastillas de anterior · siguiente del monogràfic en el oscuro general; no se añade el marrón del Figma (D09).
 - 2026-12-15 · D11 · Autoridad de estilos: `06-framework/framework.css` es la única fuente de estilos (ruta D04); el tema WordPress lo carga tal cual, sin `theme.json` de estilos ni CSS propio por plantilla.
@@ -121,6 +123,9 @@
 
 - Paquete §9 · Memòria: bloques A y B siempre; «Gràcies» activable en cada memoria.
 - 2026-12-15 · A10 · Gráficos de la Memòria dibujados desde un subcampo `valors` con las cifras de cada segmento.
+- 2026-12-16 · A33 · `valors` se escribe separado por «;», con decimal con coma o punto («12,5; 30»), para que Raons lo escriba como en catalán sin ambigüedad (completa A10).
+- 2026-12-16 · A34 · El texto de las tarjetas de proyecto de la Memòria sale de `el_repte`, recortado a 3 líneas (A69) con una pieza de recorte del framework.
+- 2026-12-16 · A35 · Al abrir un proyecto desde la Memòria, el contador del visor dice «Memòria 2025» (como el servicio en la Home).
 - Paquete §9 · Proyectos de la Memòria: mismo visor único que los de la Home.
 - Paquete §9 · Monogràfics: el botón «Monogràfics» de la cabecera pasa a «Home». Listado y 2 plantillas (con y sin destacado). Recursos propios de cada monogràfic (6–8).
 - 2026-12-15 · A15 · El visor recorre la lista del bloque que lo abre (servicio o memoria); por URL directa, la del servicio del proyecto; un proyecto sin lista se abre solo, sin contador ni flechas.
