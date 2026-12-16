@@ -2,7 +2,7 @@
 
 > **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Memoria breve: dónde estamos y qué sigue. No es un historial.
 >
-> **Última revisión de la documentación:** 2026-12-15 (cierre de sesión).
+> **Última revisión de la documentación:** 2026-12-16 (cierre de sesión).
 
 ## Proyecto
 
@@ -55,10 +55,10 @@
 ## Siguiente paso
 
 - Git en GitHub (`22MW/raons`, rama `main`): al día el 2026-12-15, con la actualización de LMB 22mw 1.20 y el contrato visual validado.
-- **Hecho (2026-12-16):** todas las maquetas HTML en [07-maquetacion/](07-maquetacion/), con [índice](07-maquetacion/index.html) (http://localhost:8000/07-maquetacion/index.html): Artículo, legales, 404, Monogràfics (3), Memòria y Transparència, sobre el framework de [06-framework/](06-framework/) (0 estilos sueltos). Revisión de fidelidad independiente por plantilla y correcciones. Comparación con el Figma: [temp/comparar-maquetas.html](temp/comparar-maquetas.html). Detalle: [temp/sin-parar-2026-12-15.md](temp/sin-parar-2026-12-15.md).
+- **Hecho (2026-12-16):** todas las maquetas HTML en [07-maquetacion/](07-maquetacion/), con [índice](07-maquetacion/index.html) (http://localhost:8000/07-maquetacion/index.html): Artículo, legales, 404, Monogràfics (3), Memòria y Transparència, sobre el framework de [06-framework/](06-framework/) (0 estilos sueltos). Revisión de fidelidad independiente por plantilla y correcciones. Comparación con el Figma: [temp/comparar-maquetas.html](temp/comparar-maquetas.html).
 - Hecho (2026-12-16): ejemplo del panel de Transparència ([temp/ejemplo-admin-transparencia.html](temp/ejemplo-admin-transparencia.html)) y análisis del arquitecto «JetEngine o plugin propio» ([temp/analisis-admin-jetengine.md](temp/analisis-admin-jetengine.md)): decidido JetEngine más un plugin propio pequeño, `raons-functions` (A51), y el resto del panel, A47–A61, en el bloque «Panel de administración» de [decisiones.md](00-proyecto/decisiones.md). Llevado a `stack.md`, `arquitectura-datos.md` y `sistema.md` (arquitecto). Arrastre en los cuatro tipos (A55) y `wireframes.md` sin `ordre`, también hechos. Falta, para cuando se monte WordPress: quitar `ordre` de maquetas, `mapeo-componentes-datos.md` y el contexto visual de Transparència (desarrollador); A62 y A63 van con la tarea del tema y los plugins (A64, A65).
-- Acción segura: (1) tu revisión visual de las maquetas; (2) decidir las pendientes A22–A46 y D12 de [temp/decisiones-pendientes.md](temp/decisiones-pendientes.md); (3) subir las maquetas al staging para enseñarlas a Raons (fuera del guardián: se decide aparte); (4) paso 20, WordPress.
-- Responsable: Misha para (1)–(3); el desarrollador para (4).
+- Acción segura: (1) tu revisión del diseño con [temp/comparar-maquetas.html](temp/comparar-maquetas.html), decidiendo a la vez A22–A46 y D12 de [temp/decisiones-pendientes.md](temp/decisiones-pendientes.md) en formularios con capturas; (2) tarea del tema y los plugins (A64, A65, y con ellas A62 y A63), con el stack de otra web de Misha; (3) opcional: subir las maquetas al staging para enseñarlas a Raons (fuera del guardián: se decide aparte); (4) paso 20, WordPress.
+- Responsable: Misha para (1) y (3); el arquitecto para (2); el desarrollador para (4).
 - Necesita: tu orden para cada paso.
 
 ## Bloqueos

@@ -46,7 +46,7 @@
 
 ## Panel de administración
 
-- 2026-12-16 · A51 · Plugin propio `raons-functions` para la experiencia de edición: menú, miniaturas, notas, arrastre, duplicado de apartados y documentación. Sin tipos ni campos: los datos siguen en JetEngine (D01). Es el aviso del Paquete §3 sobre código propio. Análisis: [temp/analisis-admin-jetengine.md](../temp/analisis-admin-jetengine.md).
+- 2026-12-16 · A51 · Plugin propio `raons-functions` para la experiencia de edición: menú, miniaturas, notas, arrastre, duplicado de apartados y documentación. Sin tipos ni campos: los datos siguen en JetEngine (D01). Es el aviso del Paquete §3 sobre código propio. Detalle: [stack.md](../03-arquitectura/stack.md).
 - 2026-12-16 · A50 · Mismo estilo de panel en Transparència, Monogràfics y la página de opciones: miniaturas, solo los campos que tocan, ayuda corta y nota. Porque quien edita entiende de qué va y es fácil de explicar.
 - 2026-12-16 · A52 · Opciones `forma` y `fons` con dibujo, con estilos de admin sobre el radio de JetEngine; si el dibujo falla, queda el texto.
 - 2026-12-16 · A53 · Nota «Què controla aquesta pantalla», en catalán, en cada pantalla de edición y en cada lista.
