@@ -1,4 +1,4 @@
-> **DERIVADO / regenerable / no editar como fuente primaria** · 2026-12-15 · `contract_version: 3` (DESIGN.md validado) · Skill `preparar-contexto-visual`, preparada por el Desarrollador para T2 del [plan sin parar](../../temp/sin-parar-2026-12-15.md) (páginas legales y 404).
+> **DERIVADO / regenerable / no editar como fuente primaria** · 2026-12-15 · `contract_version: 3` (DESIGN.md validado) · Skill `preparar-contexto-visual`, preparada por el Desarrollador para T2 del plan sin parar del 2026-12-15 (cerrado; detalle en los commits T0–T8) (páginas legales y 404).
 
 # Brief visual derivado: Páginas legales y 404
 

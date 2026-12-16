@@ -1,4 +1,4 @@
-> **DERIVADO / regenerable / no editar como fuente primaria** · 2026-12-15 · `contract_version: 3` (DESIGN.md validado) · Skill `preparar-contexto-visual`, preparada por el Desarrollador para T4 del [plan sin parar](../../temp/sin-parar-2026-12-15.md) (maqueta de la Memòria anual).
+> **DERIVADO / regenerable / no editar como fuente primaria** · 2026-12-15 · `contract_version: 3` (DESIGN.md validado) · Skill `preparar-contexto-visual`, preparada por el Desarrollador para T4 del plan sin parar del 2026-12-15 (cerrado; detalle en los commits T0–T8) (maqueta de la Memòria anual).
 
 # Brief visual derivado: Memòria anual (`/memories/[any]/`, ejemplo 2025)
 
