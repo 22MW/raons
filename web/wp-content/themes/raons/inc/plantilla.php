@@ -101,3 +101,83 @@ function raons_projectes_servei( $servei_id ) {
 	}
 	return $out;
 }
+
+/**
+ * ¿Página de la zona Monogràfics? (listado y fichas): cabecera y menú móvil amarillos con el menú «Monogràfics» (A30, A31).
+ */
+function raons_zona_monografics() {
+	return is_post_type_archive( 'monografic' ) || is_singular( 'monografic' );
+}
+
+/**
+ * Anterior y siguiente en círculo (A17) dentro de una lista de entradas ya ordenada. Con una sola, vacío.
+ */
+function raons_veins( $entrades, $id ) {
+	$ids = wp_list_pluck( $entrades, 'ID' );
+	$n   = count( $ids );
+	$pos = array_search( $id, $ids, true );
+	if ( $n < 2 || false === $pos ) {
+		return array();
+	}
+	return array( 'anterior' => $entrades[ ( $pos - 1 + $n ) % $n ], 'seguent' => $entrades[ ( $pos + 1 ) % $n ] );
+}
+
+/**
+ * Imagen de un adjunto (ID) con srcset; sin adjunto, cadena vacía.
+ */
+function raons_imatge( $id, $mida = 'large', $attr = array() ) {
+	$id = absint( $id );
+	return $id ? wp_get_attachment_image( $id, $mida, false, array_merge( array( 'alt' => '', 'loading' => 'lazy' ), $attr ) ) : '';
+}
+
+/**
+ * Gráfico de la Memòria en SVG (A10, A20, A33; stack.md §Funcionamiento): la misma geometría que el módulo 5 de framework.js.
+ * $valors: «52; 38; 27» (decimal con coma o punto). Donut: base 100 si la cifra lleva «%»; si no, la suma.
+ * Barras: alto proporcional al mayor. Valores ilegibles o que no cuadran: cadena vacía (el dato queda en texto).
+ */
+function raons_grafic_svg( $tipus, $valors, $xifra ) {
+	$llista = array();
+	foreach ( explode( ';', (string) $valors ) as $part ) {
+		$part = str_replace( ',', '.', trim( $part ) );
+		if ( ! preg_match( '/^\d+(\.\d+)?$/', $part ) ) {
+			return '';
+		}
+		$llista[] = (float) $part;
+	}
+	$suma = array_sum( $llista );
+	if ( $suma <= 0 ) {
+		return '';
+	}
+	$num = function ( $n ) {
+		return rtrim( rtrim( number_format( $n, 3, '.', '' ), '0' ), '.' );
+	};
+	if ( 'donut' === $tipus ) {
+		$base = false !== strpos( (string) $xifra, '%' ) ? 100 : $suma;
+		if ( $suma > $base + 0.001 ) {
+			return '';
+		}
+		$c   = 80;
+		$attr = 'cx="80" cy="80" r="65" stroke-width="30"';
+		$out = '<svg class="grafic__dibuix" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><circle class="grafic__fons" ' . $attr . '></circle><g transform="rotate(-90 ' . $c . ' ' . $c . ')">';
+		$inici = 0;
+		foreach ( $llista as $v ) {
+			$out   .= '<circle class="grafic__segment" ' . $attr . ' pathLength="' . $num( $base ) . '" stroke-dasharray="' . $num( $v ) . ' ' . $num( $base ) . '" stroke-dashoffset="' . $num( -$inici ) . '"></circle>';
+			$inici += $v;
+		}
+		return $out . '</g></svg>';
+	}
+	if ( 'barres' === $tipus ) {
+		$amplada = 138;
+		$alcada  = 102;
+		$gap     = 17;
+		$maxim   = max( $llista );
+		$barra   = ( $amplada - $gap * ( count( $llista ) - 1 ) ) / count( $llista );
+		$out     = '<svg class="grafic__dibuix" viewBox="0 0 ' . $amplada . ' ' . $alcada . '" aria-hidden="true" focusable="false"><g>';
+		foreach ( $llista as $i => $v ) {
+			$h    = $v / $maxim * $alcada;
+			$out .= '<rect class="grafic__segment" x="' . $num( $i * ( $barra + $gap ) ) . '" y="' . $num( $alcada - $h ) . '" width="' . $num( $barra ) . '" height="' . $num( $h ) . '"></rect>';
+		}
+		return $out . '</g></svg>';
+	}
+	return '';
+}

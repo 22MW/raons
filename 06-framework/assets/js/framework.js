@@ -325,7 +325,8 @@
    El dibujo es decorativo (aria-hidden): la cifra (.grafic__valor) y el texto ya están en el HTML (Agencia, Accesibilidad).
    Donut: base 100 si la cifra lleva «%» (el resto queda en el fondo del anillo); si no, la suma de los valores.
    Barras: alto proporcional al mayor. Si un valor no se puede leer o no cuadra, no se dibuja nada y el dato
-   queda en texto (A20). Sin animación (DESIGN §7). Geometría en unidades del viewBox, como los SVG del paquete. */
+   queda en texto (A20). Sin animación (DESIGN §7). Geometría en unidades del viewBox, como los SVG del paquete.
+   En el tema el SVG ya llega dibujado desde PHP (stack.md §Funcionamiento): si existe .grafic__dibuix, no se toca. */
 (function () {
   'use strict';
 
@@ -399,6 +400,7 @@
   }
 
   document.querySelectorAll('[data-grafic]').forEach(function (figura) {
+    if (figura.querySelector('.grafic__dibuix')) { return; }   // ya dibujado en el servidor (tema, PHP): no se repite
     var valors = llegir(figura.getAttribute('data-grafic-valors'));
     if (!valors) { return; }
     var xifra = figura.querySelector('.grafic__valor');

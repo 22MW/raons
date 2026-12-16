@@ -2,7 +2,7 @@
 
 > **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Memoria breve: dónde estamos y qué sigue. No es un historial.
 >
-> **Última revisión de la documentación:** 2026-12-16 (sin parar, tarea 2: Artículo, legales y 404 en el staging).
+> **Última revisión de la documentación:** 2026-12-17 (sin parar, tarea 3: Monogràfics y Memòria en el staging).
 
 ## Proyecto
 
@@ -65,7 +65,8 @@
 - Hecho (2026-12-16, noche): Home desde datos en el staging. JetEngine con Servei, Projecte, Persona y «Opcions globals» (Home, Contacte, Arxius), contenido de la maqueta cargado, menús asignados y `/projectes/[slug]/` con el visor abierto. Franjas aún fijas (A78). Resumen y diferencias: [temp/paso20-tema-home.md](temp/paso20-tema-home.md). Copia previa: `/root/backups/raons-staging-20261216-2226.*`.
 - Hecho (2026-12-16, noche, sin parar): bloque 1. Franjas desde datos (A78), visor por URL como modal (A79, cambio en `framework.js`) y plugins Rank Math, Safe SVG y Duplicate Post configurados. Detalle: [temp/paso20-tema-home.md](temp/paso20-tema-home.md) y [plan](temp/sin-parar-2026-12-16.md).
 - Hecho (2026-12-16, noche, sin parar): tarea 2. Artículo (`single.php`, Gutenberg con lista cerrada y clases del framework por bloque, `autoria` en JetEngine, entradas en `/articles/`, muestra `/articles/monlocal/` enlazada desde la franja amarilla), 3 legales (`page.php`, menú Legal con las páginas) y 404. Copia previa `/root/backups/raons-staging-20261216-2344.*`. Detalle: [temp/paso20-tema-home.md](temp/paso20-tema-home.md).
-- Acción segura: (1) seguir el [plan sin parar](temp/sin-parar-2026-12-16.md): tarea 3 (Monogràfics y Memòria); (2) enviar la carta a la agencia y la respuesta del hilo de material; (3) tu OK visual a [temp/capturas-sin-parar/](temp/capturas-sin-parar/).
+- Hecho (2026-12-17, sin parar): tarea 3. Monogràfics (tipo, campos, listado y ficha con y sin destacado) y Memòria (tipo, campos, ficha con gráficos SVG en PHP) con los datos de la maqueta. Copia previa `/root/backups/raons-staging-20261216-2355.*`. Detalle: [temp/paso20-tema-home.md](temp/paso20-tema-home.md).
+- Acción segura: (1) seguir el [plan sin parar](temp/sin-parar-2026-12-16.md): tarea 4 (Transparència y `raons-functions`); (2) enviar la carta a la agencia y la respuesta del hilo de material; (3) tu OK visual a [temp/capturas-sin-parar/](temp/capturas-sin-parar/).
 - Responsable: Misha y el desarrollador (o el arquitecto para el modelo) para (1); Misha para (2) y (3).
 - Necesita: tu orden para cada paso.
 

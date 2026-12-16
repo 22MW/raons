@@ -1,6 +1,7 @@
 <?php
 /**
  * Home · Visor de proyecto (dialog.visor). Un artículo por proyecto de los servicios; los campos vacíos no se pintan (F10).
+ * $args['extra'] (opcional): IDs de proyectos de otra lista de la página (Memòria).
  * $args['obert'] (opcional): ID del proyecto abierto por URL directa (A01, single-projecte.php). El servidor lo pinta abierto
  * (sin JS se ve igual) y lo marca con data-visor-obert; framework.js lo reabre como modal, con flechas, y al cerrar vuelve a la Home (A79).
  */
@@ -16,6 +17,14 @@ foreach ( raons_entrades( 'servei' ) as $raons_s ) {
 			$raons_projectes[ $raons_p->ID ] = $raons_p;
 			$raons_llistes[ $raons_p->ID ]   = sprintf( 'Projecte %d de %d · %s', $raons_pos + 1, count( $raons_llista ), get_the_title( $raons_s ) );
 		}
+	}
+}
+// Proyectos de otra lista de la página (Memòria, A15): $args['extra'] = IDs; el contador lo pone el JS con data-visor-llista.
+foreach ( ( isset( $args['extra'] ) ? (array) $args['extra'] : array() ) as $raons_extra ) {
+	$raons_p = get_post( absint( $raons_extra ) );
+	if ( $raons_p && 'projecte' === $raons_p->post_type && 'publish' === $raons_p->post_status && ! isset( $raons_projectes[ $raons_p->ID ] ) ) {
+		$raons_projectes[ $raons_p->ID ] = $raons_p;
+		$raons_llistes[ $raons_p->ID ]   = '';
 	}
 }
 if ( $raons_obert && ! isset( $raons_projectes[ $raons_obert ] ) ) {
