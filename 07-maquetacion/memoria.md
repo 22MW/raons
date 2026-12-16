@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Plantilla de la Memòria anual (Single:Memòria, con la de 2025 de ejemplo) maquetada sobre el framework en el plan sin parar, T4 · Memòria anual (skills `preparar-contexto-visual`, `crear-maqueta-template` con Taste y `auditar-ui`).
+> **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Plantilla de la Memòria anual (Single:Memòria, con la de 2025 de ejemplo) maquetada sobre el framework en el plan sin parar, T4 · Memòria anual (skills `preparar-contexto-visual`, `crear-maqueta-template` con Taste y `auditar-ui`). Corregido en T8 · Correcciones de fidelidad (2026-12-16): ver §8 y el [informe](qa/memoria/informe.md), «T8».
 
 # Maqueta · Memòria anual
 
@@ -86,6 +86,7 @@ Cantidades: las del Figma (8 datos, 3 proyectos, 4 fites). Vacíos: §7.
 - **Barra de Pressupost:** proporcional a los datos (349 de 356, el 98 %); el Figma la pinta al 85 %. Lo manda A10.
 - **Texto de los datos:** en tinta (`--text-primary`); el Figma usa `#171714` (`--text-legacy`). Diferencia mínima, sin decidir.
 - **Alto frente al Figma:** desktop 5827 frente a 5806 (Projectes, F57); móvil 6249 frente a 6268.
+- **T8 · Correcciones de fidelidad:** texto de bienvenida en móvil en Entradeta 18/26 frente a ~17/24 (F81; una línea más).
 - **Barra a 320:** «PDF» baja de línea y la barra fija ocupa 144 de alto. El Figma no dibuja 320.
 
 ## 7. Pendientes y supuestos
@@ -96,6 +97,7 @@ Cantidades: las del Figma (8 datos, 3 proyectos, 4 fites). Vacíos: §7.
   - **Contador del visor desde la Memòria:** hoy «Projecte 1 de 3» sin nombre de lista; ¿«Memòria 2025»?
   - **«Memoria» sin acento** en anterior · siguiente: ¿errata? En el tema saldrá del título de cada memoria.
 - **Contenido `[pendiente]`:** archivo PDF, enlaces de los bloques A y B y vídeo del B (no están en el paquete; `href="#"`).
+- **Revisión de fidelidad (T7) y correcciones (T8):** [fidelidad.md](qa/memoria/fidelidad.md); hecho en T8 F81 y el título equilibrado. El reparto de columnas del pie común en móvil queda para Misha (A43).
 - **Títulos de las tarjetas:** los del Figma no coinciden con los proyectos de esas fotos; el visor muestra el proyecto real (slugs de la Home).
 - **Vacíos:** regla general del mapeo (un bloque sin elementos no se pinta).
 - **Supuesto:** las imágenes llevan `alt=""` porque son decorativas o el título va en el mismo enlace (como la Home).
@@ -117,8 +119,9 @@ Todo lo nuevo va al framework (OK previo de Misha para piezas nuevas, plan sin p
 | Fites con título y texto | `.llista-numerada--detall`, `.llista-numerada__text` |
 | Navegación entre memorias sin banda propia | `.anterior-seguent--compacta` |
 | Títulos de bloque Títol → Portada | `.t-portada@d` |
+| T8 (R2): a 1024 y 320 el título de bienvenida dejaba «gent» sola en la última línea | `text-wrap: pretty` en `.text-centrat__titol`. Se eligió `pretty` y no `balance`: `balance` cambiaba el corte de 1440 («Un any fent ciutat / amb la gent»), que hoy es el del Figma. Resultado: 1440 y 390 iguales; 1024 «… amb / la gent»; 320 «Un any fent / ciutat amb / la gent». No fuerza cortes (F13) |
 
-**JS:** módulo 5, «Gràfic de dades» (dibuja el SVG desde `data-grafic` y `data-grafic-valors`). **Demo:** sección «Memòria» en [demo-guia-estilo.html](../06-framework/demo-guia-estilo.html), con un gráfico sin valores para ver A20. **Guía:** [framework-ui.md](../06-framework/framework-ui.md) cabecera, §2–§5, §9 y §10 (F54–F64). **Datos:** filas de la Memòria en [mapeo-componentes-datos.md](../06-framework/mapeo-componentes-datos.md).
+**JS:** módulo 5, «Gràfic de dades» (dibuja el SVG desde `data-grafic` y `data-grafic-valors`). **Demo:** sección «Memòria» en [demo-guia-estilo.html](../06-framework/demo-guia-estilo.html), con un gráfico sin valores para ver A20. **Guía:** [framework-ui.md](../06-framework/framework-ui.md) cabecera, §2–§5, §9 y §10 (F54–F64; T8: F81). **Datos:** filas de la Memòria en [mapeo-componentes-datos.md](../06-framework/mapeo-componentes-datos.md).
 
 **Home, Artículo y Monogràfic:** sin cambios a 1440 y 390 (detalle en el [informe](qa/memoria/informe.md), §6).
 

@@ -119,3 +119,15 @@ Diales: DESIGN_VARIANCE 1, MOTION_INTENSITY 1, VISUAL_DENSITY 3. Taste está por
 - Decisiones nuevas: «03 Final», vídeo (fuente e icono) y aviso «Copiat» ([article.md](../../article.md) §7).
 - P1 de contraste y F33–F40 en [framework-ui.md](../../../06-framework/framework-ui.md) §10.
 - CWV, texto ampliado, otros navegadores y lector de pantalla: en staging, con el tema.
+
+## T8 · Correcciones de fidelidad (2026-12-16)
+
+Skills: `crear-maqueta-template` (corrección acotada sobre la fuente activa) y `auditar-ui` (solo lo cambiado). Fuente: [fidelidad.md](fidelidad.md).
+
+| Punto | Antes | Después |
+| --- | --- | --- |
+| A1 · Pie de la foto de cabecera en móvil | 12 frente a ≈ 9–10 del Figma, solo citado en [article.md](../../article.md) §6 | Registrado en [framework-ui.md](../../../06-framework/framework-ui.md) §10 como F78 · Pie de la foto de cabecera del artículo en móvil. Sin cambio visible |
+
+No tocado (decisión de Misha): reparto de columnas del pie común en móvil (A43).
+
+**Control (las demás no cambian):** capturas a página completa a 1440 y 390 de las 12 maquetas (Home, Artículo, tres legales, 404, índice, tres de Monogràfics, Memòria y Transparència plegada), del commit `a294bf7` servido en el puerto 8018 (ya parado) y de ahora, mismo script de Chrome headless con las imágenes diferidas forzadas, diferencia de píxeles. Iguales: Home, Artículo, legales, 404, índice, Memòria a 1440 y 390 y las tres de Monogràfics a 390. Cambian solo donde se esperaba: la navegación de las tres de Monogràfics a 1440 (zona x 48–1392, y 24–68) y Transparència a 1440 (4 px más alta, por la etiqueta de las tarjetas). Diferencias de pocos píxeles con el Figma no se persiguen (indicación de Misha).

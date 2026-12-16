@@ -127,3 +127,19 @@ Diales: listado 1 / 1 / 4 (EXPERIENCE), monogràfic 1 / 1 / 4 (READ). Taste est�
 - Decisiones nuevas ([monografics.md](../../monografics.md) §7): «/ monogràfics» como enlace, cabecera del menú móvil, colores de edición.
 - P1 de contraste del ocre: abierto en el contrato.
 - CWV, texto ampliado, otros navegadores y lector de pantalla: en staging, con el tema.
+
+## T8 · Correcciones de fidelidad (2026-12-16)
+
+Skills: `crear-maqueta-template` (corrección acotada sobre la fuente activa) y `auditar-ui` (solo lo cambiado). Fuentes: [listado](fidelidad-listado.md), [monogràfic](fidelidad-monografic.md) y [con destacado](fidelidad-monografic-destacat.md).
+
+| Punto | Antes | Después |
+| --- | --- | --- |
+| M1 · Margen lateral de la navegación | Logo en x 52 y último botón hasta x 1388 (el de la Home) frente a 48–1392 del Figma | `.capcalera--seccio` (`--marge-nav: var(--marge)`) en las tres páginas: logo en x 48 y botón hasta x 1392 a 1440 y 1024; móvil igual (20). Home sin cambios |
+| M2 · Títulos de las tarjetas del listado en móvil | 28 frente a ≈ 26, sin fila | F79 en §10. Sin cambio visible |
+| M3 · Encuadre de la foto del destacado en móvil | El Figma la amplía; la maqueta la recorta por el centro (F12) | F80 en §10 como diferencia aceptada por F12. Sin cambio visible |
+
+Capturas recapturadas (mismas rutas): [monografics-1440](monografics-1440.jpg), [monografics-390](monografics-390.jpg), [monografic-1440](monografic-1440.jpg), [monografic-390](monografic-390.jpg), [monografic-destacat-1440](monografic-destacat-1440.jpg), [monografic-destacat-390](monografic-destacat-390.jpg), [monografic-destacat-1024](monografic-destacat-1024.jpg) y [monografic-destacat-320](monografic-destacat-320.jpg). Detector sobre los tres HTML: mismos resultados que en T3 (JSON sin cambios). Sin scroll horizontal a 1440, 1024, 390 y 320.
+
+No tocado (decisiones de Misha): pie común en móvil (A43), color de las pastillas de anterior · siguiente (A44), título de página a 36 en móvil (A45) y ele geminada (A46).
+
+**Control (las demás no cambian):** capturas a página completa a 1440 y 390 de las 12 maquetas (Home, Artículo, tres legales, 404, índice, tres de Monogràfics, Memòria y Transparència plegada), del commit `a294bf7` servido en el puerto 8018 (ya parado) y de ahora, mismo script de Chrome headless con las imágenes diferidas forzadas, diferencia de píxeles. Iguales: Home, Artículo, legales, 404, índice, Memòria a 1440 y 390 y las tres de Monogràfics a 390. Cambian solo donde se esperaba: la navegación de las tres de Monogràfics a 1440 (zona x 48–1392, y 24–68) y Transparència a 1440 (4 px más alta, por la etiqueta de las tarjetas). Diferencias de pocos píxeles con el Figma no se persiguen (indicación de Misha).

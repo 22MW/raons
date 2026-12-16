@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Artículo maquetado sobre el framework de T4 en el plan sin parar, T1 · Maqueta del Artículo (skills `preparar-contexto-visual`, `crear-maqueta-template` y `auditar-ui`).
+> **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Artículo maquetado sobre el framework de T4 en el plan sin parar, T1 · Maqueta del Artículo (skills `preparar-contexto-visual`, `crear-maqueta-template` y `auditar-ui`). Corregido en T8 · Correcciones de fidelidad (2026-12-16): ver §8 y el [informe](qa/article/informe.md), «T8».
 
 # Maqueta · Artículo
 
@@ -99,7 +99,7 @@ Ver [framework-ui.md](../06-framework/framework-ui.md) §5. Los marcados con (T1
 | --- | --- |
 | Desktop: «Compartir» a 140 frente a 132; alto total 6864 frente a 6836 | F33 (48 frente a 40) y F39 |
 | Móvil: alto total 6047 frente a 5900 | F34 (título +24), F35 (una línea más en la entradilla), F36 (párrafos con más líneas), F40 |
-| Pie de la imagen de cabecera en móvil a 12 frente a ~7 | Mismo `.media__peu` para todos los pies (12, el del cuerpo) |
+| Pie de la imagen de cabecera en móvil a 12 frente a ~9–10 | Mismo `.media__peu` para todos los pies (12, el del cuerpo): F78 · Pie de la foto de cabecera del artículo en móvil (T8) |
 | Sin «03 Final» | Pendiente (§7) |
 | Vídeo sin icono de reproducción | Pendiente (§7) |
 
@@ -110,8 +110,8 @@ Ver [framework-ui.md](../06-framework/framework-ui.md) §5. Los marcados con (T1
   - **Vídeo del cuerpo:** no hay vídeo real en el paquete (archivo o incrustado, por decidir) ni icono de reproducción en el sprite (Prompt §6: no se dibuja). Se ve el fotograma con su pie.
   - **Aviso «Copiat»:** la agencia lo propone; sin decidir. Hoy no hay aviso visible (como en el visor de la Home).
 - **Supuestos:** la autoría «Raons» es texto (`autoria`), no un usuario de WordPress. Los textos alternativos de las fotos van vacíos (`alt=""`) porque el paquete no los da; en WordPress salen del adjunto.
-- **Para Misha** ([framework-ui.md](../06-framework/framework-ui.md) §10): F33 a F40; el contraste del ocre en etiquetas de 12 px (P1 abierto del contrato).
-- **Revisión de fidelidad independiente:** T7 del plan, en sesión nueva.
+- **Para Misha** ([framework-ui.md](../06-framework/framework-ui.md) §10): F33 a F40 y F78 (pie de la foto de cabecera en móvil, T8); el contraste del ocre en etiquetas de 12 px (P1 abierto del contrato).
+- **Revisión de fidelidad independiente:** hecha en T7 ([fidelidad.md](qa/article/fidelidad.md), `fix`). En T8 solo se registra el pie de la foto en §10 (F78); el reparto de columnas del pie común queda para Misha (A43).
 - **Enlaces entre maquetas (T6):** En la maqueta, los enlaces internos llevan a las otras maquetas; en WordPress serán las URLs reales de la fila de [planificacion-urls.csv](../02-estrategia/planificacion-urls.csv). Índice: [index.html](index.html) ([index.md](index.md)).
 
 ## 8. Evolución del framework
@@ -135,6 +135,8 @@ Todo lo que faltaba se ha añadido al framework, con OK previo de Misha para com
 **Demo:** sección 9 «Lectura de artículo» en [demo-guia-estilo.html](../06-framework/demo-guia-estilo.html).
 
 **La Home no cambia:** render a 390 y 1440 idéntico al del framework de HEAD (detalle en el [informe](qa/article/informe.md)).
+
+**T8 · Correcciones de fidelidad:** sin cambio visible en el artículo. Solo se registra el pie de la foto de cabecera en móvil en §10 (F78). Render a 1440 y 390 idéntico al de antes de T8.
 
 ## 9. Motion
 

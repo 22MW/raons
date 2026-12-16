@@ -123,3 +123,18 @@ Diales: 1 / 1 / 4 (READ). Taste está por debajo de D09 (C3): una excepción D09
 - Decisiones nuevas ([memoria.md](../../memoria.md) §7): formato de `valors`, texto de las tarjetas, contador del visor, «Memoria» sin acento; y la barra sticky a 320 (P2).
 - P1 de contraste del ocre: abierto en el contrato.
 - CWV, texto ampliado, otros navegadores y lector de pantalla: en staging, con el tema.
+
+## T8 · Correcciones de fidelidad (2026-12-16)
+
+Skills: `crear-maqueta-template` (corrección acotada sobre la fuente activa) y `auditar-ui` (solo lo cambiado). Fuente: [fidelidad.md](fidelidad.md).
+
+| Punto | Antes | Después |
+| --- | --- | --- |
+| R1 · Texto de bienvenida en móvil | Entradeta 18/26 frente a ≈ 17/24, sin fila | F81 en §10. Sin cambio visible |
+| R2 · Título de bienvenida a 1024 y 320 | «Un any fent ciutat amb la / gent» (1024) y «Un any fent / ciutat amb la / gent» (320) | `text-wrap: pretty` en `.text-centrat__titol`: «Un any fent ciutat amb / la gent» (1024) y «Un any fent / ciutat amb / la gent» (320). 1440 y 390 con los mismos cortes que el Figma. No se usó `balance` porque cambiaba el corte de 1440 |
+
+Capturas recapturadas (mismas rutas): [memoria-1440](memoria-1440.jpg), [memoria-390](memoria-390.jpg), [memoria-1024](memoria-1024.jpg) y [memoria-320](memoria-320.jpg). HTML sin cambios (solo el CSS); 1440 y 390 idénticas a las de antes.
+
+No tocado (decisión de Misha): pie común en móvil (A43).
+
+**Control (las demás no cambian):** capturas a página completa a 1440 y 390 de las 12 maquetas (Home, Artículo, tres legales, 404, índice, tres de Monogràfics, Memòria y Transparència plegada), del commit `a294bf7` servido en el puerto 8018 (ya parado) y de ahora, mismo script de Chrome headless con las imágenes diferidas forzadas, diferencia de píxeles. Iguales: Home, Artículo, legales, 404, índice, Memòria a 1440 y 390 y las tres de Monogràfics a 390. Cambian solo donde se esperaba: la navegación de las tres de Monogràfics a 1440 (zona x 48–1392, y 24–68) y Transparència a 1440 (4 px más alta, por la etiqueta de las tarjetas). Diferencias de pocos píxeles con el Figma no se persiguen (indicación de Misha).

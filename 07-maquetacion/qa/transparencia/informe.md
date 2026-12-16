@@ -119,3 +119,20 @@ Diales: 1 / 1 / 6 (OPERATE). Taste está por debajo de D09 (C3): una excepción 
 - Decisiones nuevas ([transparencia.md](../../transparencia.md) §7): A39, A40, ancho de la entradilla, filas de Subvencions y `.boto--actual`.
 - P1 de contraste del ocre: abierto en el contrato.
 - Hover de las piezas nuevas, CWV, texto ampliado, otros navegadores y lector de pantalla: sin probar.
+
+## T8 · Correcciones de fidelidad (2026-12-16)
+
+Skills: `crear-maqueta-template` (corrección acotada sobre la fuente activa) y `auditar-ui` (solo lo cambiado). Fuente: [fidelidad.md](fidelidad.md).
+
+| Punto | Antes | Después |
+| --- | --- | --- |
+| T1 · Dibujos de los eixos de Metodologia | Cuadrados blancos de 124 × 124 sobre la banda crema (PNG `04-…` a `09-…` sin transparencia) | `.fila__dibuix--fos` (`mix-blend-mode: multiply`, como `.logotip`) en los seis: el dibujo queda sobre el fondo. Archivos del paquete sin tocar |
+| T2 · Tabla de Subvencions | Cabecera pegada a la entradilla: de tinta a tinta ≈ 5 en desktop (Figma ≈ 35) y ≈ 3 hasta la línea en móvil (Figma ≈ 22) | `.subapartat__intro + .taula` a `--files-espai` (16 → 32), como las filas: ≈ 37 y ≈ 19 |
+| T3 · «Memòria» de las tarjetas de año | Cos 16 en desktop, 66 de ancho (Figma ≈ 78) | `t-cos t-cos-gran@d`: 19 desde 1024, 79 de ancho. Móvil igual |
+| T4 · Índice al cargar | Sin ver: las capturas de página completa marcaban otro apartado | Ventana real de 900: «Fonaments» marcado a 1440 y a 1024 ([1440 × 900](transparencia-inici-1440x900.jpg), [1024 × 900](transparencia-inici-1024x900.jpg)) |
+
+Capturas recapturadas (mismas rutas): [plegat-1440](transparencia-plegat-1440.jpg), [plegat-390](transparencia-plegat-390.jpg), [obert-1440](transparencia-obert-1440.jpg), [obert-390](transparencia-obert-390.jpg), [apartats-oberts-1440](transparencia-apartats-oberts-1440.jpg), [1024](transparencia-1024.jpg) y [sin-js-390](transparencia-sin-js-390.jpg); nuevas las dos de T4. Detector (fuente, 1440 × 900 y 390 × 844): mismos resultados que en T5 (JSON sin cambios). Sin scroll horizontal a 1440, 1024, 390 y 320; consola sin errores.
+
+No tocado (decisión de Misha): ele geminada (A46). Las pruebas de editabilidad con más y menos elementos (pendiente de T5) no entraban en este encargo.
+
+**Control (las demás no cambian):** capturas a página completa a 1440 y 390 de las 12 maquetas (Home, Artículo, tres legales, 404, índice, tres de Monogràfics, Memòria y Transparència plegada), del commit `a294bf7` servido en el puerto 8018 (ya parado) y de ahora, mismo script de Chrome headless con las imágenes diferidas forzadas, diferencia de píxeles. Iguales: Home, Artículo, legales, 404, índice, Memòria a 1440 y 390 y las tres de Monogràfics a 390. Cambian solo donde se esperaba: la navegación de las tres de Monogràfics a 1440 (zona x 48–1392, y 24–68) y Transparència a 1440 (4 px más alta, por la etiqueta de las tarjetas). Diferencias de pocos píxeles con el Figma no se persiguen (indicación de Misha).

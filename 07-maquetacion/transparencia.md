@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Plantilla de Transparència (Page `/transparencia/`) maquetada sobre el framework en el plan sin parar, T5 · Transparència (skills `preparar-contexto-visual`, `crear-maqueta-template` con Taste, `definir-editabilidad` y `auditar-ui`).
+> **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Plantilla de Transparència (Page `/transparencia/`) maquetada sobre el framework en el plan sin parar, T5 · Transparència (skills `preparar-contexto-visual`, `crear-maqueta-template` con Taste, `definir-editabilidad` y `auditar-ui`). Corregido en T8 · Correcciones de fidelidad (2026-12-16): ver §8 y el [informe](qa/transparencia/informe.md), «T8».
 
 # Maqueta · Transparència
 
@@ -97,6 +97,7 @@ Cantidades: las del Figma (8 apartados, 4 años, 4 memorias, 9 documentos). Cont
   - **Filas de Subvencions:** 1 (desktop) o 3 (móvil).
   - **Estado «página actual» en la navegación:** `.boto--actual` sale de `658:3592`; ¿vale para el resto de páginas?
 - **Contenido `[pendiente]`:** los PDF de Documentació y el CV (`href="#"`); título del sexto eje y textos de los eixos; texto de 2019; memorias 2018–2021 (solo está maquetada la de 2025).
+- **Revisión de fidelidad (T7) y correcciones (T8):** [fidelidad.md](qa/transparencia/fidelidad.md); hechos en T8 los dibujos fundidos, el aire de la tabla, la etiqueta de las tarjetas y la captura del primer pantallazo (el índice marca «Fonaments» al cargar a 1440 y 1024). La ele geminada queda para Misha (A46).
 - **Supuesto:** imágenes con `alt=""` (dibujos decorativos junto a su título y foto de grupo sin pie en el paquete).
 - **Enlaces entre maquetas (T6):** En la maqueta, los enlaces internos llevan a las otras maquetas; en WordPress serán las URLs reales de la fila de [planificacion-urls.csv](../02-estrategia/planificacion-urls.csv). Índice: [index.html](index.html) ([index.md](index.md)).
 
@@ -117,6 +118,9 @@ Todo lo nuevo va al framework (OK previo de Misha para piezas nuevas, plan sin p
 | Documento sin descripción | `.recurs--compacte` |
 | Página actual en la navegación | `.boto--actual` |
 | Entradilla en tinta solo en móvil | `.tinta-secundaria@d` |
+| T8 (T1): los dibujos de los eixos `04-…` a `09-…png` son RGB con fondo blanco y se veían como cuadrados blancos sobre la banda superficie de Metodologia | `.fila__dibuix--fos`: `mix-blend-mode: multiply` en la imagen, como `.logotip`. Los archivos del paquete no se tocan |
+| T8 (T2): tabla de Subvencions pegada a la entradilla (Figma: ~35 de tinta a tinta en desktop, ~22 en móvil) | `.subapartat__intro + .taula` a `--files-espai` (16 → 32), la misma distancia que las filas: ~37 y ~19 |
+| T8 (T3): «Memòria» de la tarjeta de año más pequeña que el Figma en desktop (67 frente a 78 de ancho) | En el HTML, `t-cos t-cos-gran@d` (19 desde 1024: 79 de ancho). La tarjeta crece 4 en desktop |
 
 **JS:** módulos 6 «Acordió» y 7 «Índex» (atributos `data-*` y `aria-expanded`; sin JS todo abierto y el índice móvil no se pinta). **Demo:** sección «Transparència» en [demo-guia-estilo.html](../06-framework/demo-guia-estilo.html), radio 12 y nuevas variantes en «Botones, círculos e iconos». **Guía:** [framework-ui.md](../06-framework/framework-ui.md) cabecera, §2–§5, §9 y §10 (F65–F77). **Datos:** filas de Transparència en [mapeo-componentes-datos.md](../06-framework/mapeo-componentes-datos.md).
 

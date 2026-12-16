@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Listado de Monogràfics y plantilla de Monogràfic (con y sin contenido destacado) maquetados sobre el framework en el plan sin parar, T3 · Monogràfics (skills `preparar-contexto-visual`, `crear-maqueta-template` con Taste y `auditar-ui`).
+> **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Listado de Monogràfics y plantilla de Monogràfic (con y sin contenido destacado) maquetados sobre el framework en el plan sin parar, T3 · Monogràfics (skills `preparar-contexto-visual`, `crear-maqueta-template` con Taste y `auditar-ui`). Corregido en T8 · Correcciones de fidelidad (2026-12-16): ver §8 y el [informe](qa/monografics/informe.md), «T8».
 
 # Maqueta · Monogràfics
 
@@ -83,6 +83,7 @@ Cantidades probadas: las del Figma (6 monogràfics, 6 contenidos, 4 recursos). T
 - **Medidas sin estilo propio:** al estilo o token más cercano, F41–F53 en [framework-ui.md](../06-framework/framework-ui.md) §10 (tamaños móviles de 17, 20, 24 y 26; espacios de 12, 25, 43 y 52; pastilla; flecha).
 - **Listado sin título visible:** el Figma no pinta ninguno; hay un `h1` «Monogràfics» solo para lectores de pantalla.
 - **Etiqueta del listado en móvil:** el Figma no la pinta; se oculta por debajo de 1024 (`__lateral--desktop`).
+- **T8 · Correcciones de fidelidad:** títulos de las tarjetas del listado en móvil en Títol 28 frente a ~26 (F79); foto del destacado en móvil entera, recortada por el centro, donde el Figma la amplía (F80, aceptada por F12 · sin punto focal).
 - **Diferencias de alto frente al Figma:** monogràfic desktop 3747 frente a 3743; sin destacado 2987 frente a 2983; listado desktop 2646 frente a 2638 (el pie). En móvil, más alto por F43, F46 y F49 (listado 3484 frente a 3400; con destacado 3759 frente a 3846, por los títulos de Continguts más bajos).
 
 ## 7. Pendientes y supuestos
@@ -92,6 +93,7 @@ Cantidades probadas: las del Figma (6 monogràfics, 6 contenidos, 4 recursos). T
   - **Cabecera del menú móvil en Monogràfics:** no está dibujada; hoy va en papel, como en la Home.
   - **Colores de edición distintos del amarillo:** solo hay `.zona-groga` ([pendiente] Prompt §10).
 - **Contenido `[pendiente]`:** URLs de los artículos de Continguts y del destacado, archivos de los recursos y URL de «Directori de projectes» (no están en el paquete; `href="#"`).
+- **Revisión de fidelidad (T7) y correcciones (T8):** informes [listado](qa/monografics/fidelidad-listado.md), [monogràfic](qa/monografics/fidelidad-monografic.md) y [con destacado](qa/monografics/fidelidad-monografic-destacat.md); corregido o registrado en T8 lo encargado (nav a 48, F79, F80). Quedan para Misha, sin tocar: pie común en móvil (A43), color de las pastillas de anterior · siguiente (A44), título de página a 36 en móvil (A45) y la ele geminada (A46).
 - **Páginas del recurso (`pagines`):** el Figma no las pinta; no se pintan.
 - **Anterior · siguiente:** el Figma da «La ciutat que cuida» y «Deliberar» para «Habitar en comú», que no cuadra con el orden del listado. Se copia el Figma.
 - **Vacíos:** sin contenidos o sin recursos, su bloque no se pinta (regla general de [mapeo-componentes-datos.md](../06-framework/mapeo-componentes-datos.md), que ahora tiene las filas de Monogràfics).
@@ -112,9 +114,10 @@ Todo lo nuevo va al framework (OK previo de Misha para piezas nuevas, plan sin p
 | Bloque destacado | `.destacat` (imagen como mucho al 45 % del panel: `--destacat-imatge-max`, para 1024) |
 | Recursos y formato | `.recurs`, `.pastilla` |
 | Banda anterior · siguiente | `.anterior-seguent`, `.boto--fosc-accent` |
+| T8 (M1): el Figma de Monogràfics dibuja la nav a 48 de cada lado; la común (Home) va a 52 | `.capcalera--seccio`: `--marge-nav: var(--marge)` (20 → 48). Solo en las tres páginas de Monogràfics; Home y demás iguales |
 | Círculo y tintas sobre oscuro y amarillo | `.cercle--accent`, `.tinta-sobre-accent(@d)`, `.tinta-ocre@d`, `.t-subtitol@d`; hover en §8 del CSS |
 
-**JS:** sin cambios. **Demo:** sección «Monogràfics» en [demo-guia-estilo.html](../06-framework/demo-guia-estilo.html). **Guía:** [framework-ui.md](../06-framework/framework-ui.md) cabecera, §2–§5, §9 y §10 (F41–F53). **Datos:** filas de Monogràfics en [mapeo-componentes-datos.md](../06-framework/mapeo-componentes-datos.md). **Sprite:** [icones.svg](../06-framework/assets/svg/icones.svg), símbolo `logo`, lee `--logo-cubs`.
+**JS:** sin cambios. **Demo:** sección «Monogràfics» en [demo-guia-estilo.html](../06-framework/demo-guia-estilo.html). **Guía:** [framework-ui.md](../06-framework/framework-ui.md) cabecera, §2–§5, §9 y §10 (F41–F53; T8: F79 y F80). **Datos:** filas de Monogràfics en [mapeo-componentes-datos.md](../06-framework/mapeo-componentes-datos.md). **Sprite:** [icones.svg](../06-framework/assets/svg/icones.svg), símbolo `logo`, lee `--logo-cubs`.
 
 **Home y Artículo:** sin cambios a 1440 y 390 (detalle en el [informe](qa/monografics/informe.md), §6).
 
