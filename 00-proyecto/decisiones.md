@@ -36,13 +36,15 @@
 
 ## Técnica
 
-- Paquete §3 · Tema a medida con plantillas PHP ligeras, sin maquetador visual (sin Elementor, Divi ni Listing Grid).
+- 2026-12-16 · A64 · Tema: GeneratePress gratis como padre + hijo `raons` con plantillas PHP ligeras propias, sin maquetador visual (sin Elementor, Divi ni Listing Grid). El hijo pinta todo lo visible, quita CSS, JS y microdatos de GP y no muestra Customizer de diseño ni panel «Layout»; sin GP Premium. Matiza Paquete §3: no rehacer lo básico de WordPress, que dio problemas en L'apòstrof, y mismo método que Vi Rei. Lista base en [stack.md](../03-arquitectura/stack.md).
 - Paquete §3 · CPT, campos, relaciones y repeaters con JetEngine. Si algo no se puede hacer así, se avisa antes de usar código propio.
 - Paquete §3 · Cuerpo del artículo con Gutenberg limitado a los bloques de la lista del paquete.
 - Paquete §3 · Inter 400 y 500 alojada en el servidor (woff2), sin servicios de terceros.
 - 2026-12-15 · A05 · Plugins de apoyo: Safe SVG y Yoast Duplicate Post.
-- 2026-12-16 · A71 · Orden manual por arrastre también en los grupos de documentos (`grup_document`), como en A55; desaparece su campo `ordre`. Monogràfic y Document siguen con orden nativo (de A13).
+- 2026-12-16 · A71 · Orden manual por arrastre también en los grupos de documentos (`grup_document`), como en A55; desaparece su campo `ordre`. El orden se guarda en un metadato oculto del término, porque WordPress no tiene orden nativo de términos. Monogràfic y Document siguen con orden nativo (de A13).
 - 2026-12-15 · A19 · Comentarios cerrados en todo el sitio (deducido de «Sin formularios», Paquete §1).
+- 2026-12-16 · A65 · Plugins extra y operación: WP Compress solo en producción (caché de página, imágenes y CDN; sin combinar ni retrasar el JS y CSS del tema), sin Redis, cron real en producción, sin plugin de seguridad (lo da el alojamiento) y copias por SSH verificadas. Porque la web es pequeña y pública, y no se duplica lo del alojamiento.
+- 2026-12-16 · A27 · Cookies sin banner mientras no haya analítica ni contenidos de terceros (solo cookies técnicas); Complianz solo si se añade analítica con cookies (A73, pendiente).
 
 ## Panel de administración
 
@@ -59,7 +61,9 @@
 - 2026-12-16 · A56 · El arrastre es código propio en `raons-functions`, solo en las listas que toca y con teclado; sin plugin de orden de terceros.
 - 2026-12-16 · A49 · Página de documentación dentro del admin que explica cómo se edita todo, con guía para IA. Modelo: la de L'apòstrof (`lapostrof-functions/includes/doc-viewer.php`).
 - 2026-12-16 · A59 · La página de documentación copia el aspecto de L'apòstrof; las pantallas de edición siguen con el aspecto de WordPress y JetEngine.
-- 2026-12-16 · A57 · Los archivos de la documentación van fuera de la carpeta pública de la web y solo se leen desde el admin.
+- 2026-12-16 · A57 · Los archivos de la documentación no se abren por URL y solo se leen desde el admin (letra ajustada por A62).
+- 2026-12-16 · A62 · La documentación va en la carpeta `doc/` de `raons-functions`, cerrada por URL, y se sube con el plugin. Porque el deploy solo publica unidades de `web/`.
+- 2026-12-16 · A63 · «Rewrite & Republish» de Duplicate Post desactivado. Raons ya tiene borradores, revisiones y «Duplica».
 - 2026-12-16 · A58 · Sin skill de Novamira: la guía para IA vive en la página de documentación y lleva un prompt listo para copiar y pegar en Novamira, Codex o Claude.
 
 ## Diseño

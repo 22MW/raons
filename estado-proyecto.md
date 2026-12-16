@@ -2,7 +2,7 @@
 
 > **Vigente · 2026-12-15 · No sustituye a nada (primera versión).** Memoria breve: dónde estamos y qué sigue. No es un historial.
 >
-> **Última revisión de la documentación:** 2026-12-16 (cierre de la sesión de tarde: maquetas cerradas a falta de la agencia).
+> **Última revisión de la documentación:** 2026-12-16 (paso 20: tema y Home piloto en el staging).
 
 ## Proyecto
 
@@ -36,9 +36,9 @@
 
 ## Punto de control
 
-- Hito actual: maquetas cerradas a falta de la agencia, en el staging (https://raons.construccio.link/maquetas/) desde el modo sin parar del 2026-12-16. Antes: revisión del diseño (2026-12-16) y Home piloto con visto bueno (2026-12-15).
+- Hito actual: paso 20 hecho en el staging (2026-12-16, noche): GeneratePress + hijo `raons` activo y Home piloto en https://raons.construccio.link/, con textos fijos provisionales a falta del modelo de JetEngine. Antes: maquetas cerradas a falta de la agencia (/maquetas/ y /maquetas-admin/).
 - Estado: `en_curso`.
-- Última decisión relevante: F82 · El framework es la ley (2026-12-16), con H03 ampliada por H04 · Pestañas e índices como el activo y H05 · Tarjeta de persona clicable entera.
+- Última decisión relevante: A64 · GeneratePress como padre y hijo `raons` (2026-12-16, noche), con A65 · Plugins extra.
 
 ## Fuentes
 
@@ -60,8 +60,11 @@
 - Hecho (2026-12-16): revisión del diseño. En el framework: tarjeta del equipo clicable entera (H05), pestañas e índices como el activo al pasar el ratón (H04), índice de Transparència en crema sin borde y pestañas de la Home e índice unificados en `.llista-pestanyes` (F82). Decididas A22–A25, A30–A32 y A44; D12 y A29 se piden a la agencia, A28 a Raons y A27 va con la tarea de plugins.
 - Hecho (2026-12-16): maquetas en el staging, https://raons.construccio.link/maquetas/ (abiertas, sin indexar). Se suben desde `web/maquetas/`, una copia generada con las rutas bajo `/maquetas/` (no va a git); tras cada cambio, regenerarla y subir solo esa carpeta. Se deshace borrando `maquetas/` del servidor. La propuesta del panel de Transparència está aparte en https://raons.construccio.link/maquetas-admin/ (copia de [temp/ejemplo-admin-transparencia.html](temp/ejemplo-admin-transparencia.html) generada en `web/maquetas-admin/`, sin indexar; se deshace borrando `maquetas-admin/` del servidor). Email a la agencia **sin enviar**: borrador en [temp/email-agencia.md](temp/email-agencia.md), lo envía Misha.
 - Hecho (2026-12-16, sin parar): A24 · «Copiat» (A22 archivada: el bloque final era inventado; compartir solo al lado, A72), A30, A31, lista de pestañas en la guía de estilo, F83 · Piezas repetidas unificadas (1–6, A, B, E), los 6 ejes de Transparència con el material de Raons a 521 px ([00-proyecto/material-raons/](00-proyecto/material-raons/)), A33 · `valors` con «;», A35 · contador «Memòria 2025». Logo de la cabecera cambiado por el original de Raons, sin el lema (F84; el exportado del Figma salía deformado). A34 a medias: falta la pieza de recorte (A69).
-- Acción segura: (1) tu OK visual a las capturas de [temp/capturas-sin-parar/](temp/capturas-sin-parar/); (2) enviar la carta ([temp/email-agencia.md](temp/email-agencia.md), lista); (3) la pieza de recorte de 3 líneas de A34 y el número de versión del archivo de iconos al generar `web/maquetas/` (la caché del navegador enseñaba el logo antiguo); (4) tarea del tema y los plugins (A64, A65, A62, A63; llevar A71 · Orden por arrastre de los grupos de documentos a `arquitectura-datos.md`); (5) cuando responda la agencia, aplicar y resubir; (6) paso 20, WordPress.
-- Responsable: Misha para (1), (2) y (3); el arquitecto para (4); el desarrollador para (5) y (6).
+- Hecho (2026-12-16, noche): tema y plugins decididos, tomando Bodegas Vi Rei como ejemplo: GeneratePress gratis como padre + hijo `raons` (A64), WP Compress solo en producción, sin Redis ni plugin de seguridad, cron real y copias SSH verificadas (A65), sin banner de cookies mientras no haya analítica (A27), `doc/` dentro de `raons-functions` (A62), «Rewrite & Republish» apagado (A63) y orden de grupos en metadato oculto (A71). Aplicado por el arquitecto en [stack.md](03-arquitectura/stack.md), [arquitectura-datos.md](03-arquitectura/arquitectura-datos.md), [sistema.md](03-arquitectura/sistema.md) y [decisiones.md](00-proyecto/decisiones.md). El artículo sigue con la lista cerrada de bloques. Abierta: A73 · Analítica en la web nueva (a Raons). Pieza de recorte de A34 aparcada por orden de Misha.
+- Hecho (2026-12-16, noche): paso 20 en el staging. GeneratePress 3.6.1 de padre y el hijo `raons` activo ([web/wp-content/themes/raons/](web/wp-content/themes/raons/)) con la lista base, sin nada de GP en el front, y la Home piloto desde la maqueta con contenido fijo provisional (en el staging no hay tipos ni campos de JetEngine). Misma altura que la maqueta a 1440 y 390 ([capturas](temp/capturas-paso20/)). Resumen: [temp/paso20-tema-home.md](temp/paso20-tema-home.md). Copia previa: `/root/backups/raons-staging-20261216-2208.*`; se deshace activando Ipsum. Rank Math aún no instalado.
+- Hecho (2026-12-16, noche): Home desde datos en el staging. JetEngine con Servei, Projecte, Persona y «Opcions globals» (Home, Contacte, Arxius), contenido de la maqueta cargado, menús asignados y `/projectes/[slug]/` con el visor abierto. Franjas aún fijas (A78). Resumen y diferencias: [temp/paso20-tema-home.md](temp/paso20-tema-home.md). Copia previa: `/root/backups/raons-staging-20261216-2226.*`.
+- Acción segura: (1) decidir A78 · Franjas en JetEngine y A79 · Visor por URL, y seguir con la siguiente plantilla; (2) enviar la carta a la agencia y la respuesta del hilo de material; (3) tu OK visual a [temp/capturas-sin-parar/](temp/capturas-sin-parar/).
+- Responsable: Misha y el desarrollador (o el arquitecto para el modelo) para (1); Misha para (2) y (3).
 - Necesita: tu orden para cada paso.
 
 ## Bloqueos

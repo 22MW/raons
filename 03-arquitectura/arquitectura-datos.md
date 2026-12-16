@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-16 · Sustituye a la versión del 2026-12-15.** Añade el panel de administración (A47–A61): «Ordre» nativo en lugar del campo `ordre`, arrastre, duplicado, dibujos, notas y documentación. A12 sigue abierta. Flujos e interfaces en [sistema.md](sistema.md).
+> **Vigente · 2026-12-16 (noche) · Sustituye a la versión del 2026-12-16.** Grupos de documentos ordenados por arrastre, sin campo `ordre` (A71), y documentación en `doc/` del plugin (A62). Flujos e interfaces en [sistema.md](sistema.md).
 
 # Arquitectura de datos — Raons (raons.coop)
 
@@ -60,7 +60,7 @@ Añadir una forma = una plantilla PHP + su repeater + su miniatura, sin tocar la
 ## Taxonomías
 
 - **Categoria** (`category`, nativa) · Article · jerárquica. Su archivo no está diseñado: sin enlace ni indexación ([seo-tecnico.md](seo-tecnico.md)).
-- **Grup de documents** (`grup_document`) · Document · no jerárquica · no pública. Términos: Memòries i balanços, Documents de la cooperativa, Contractació pública (descripción nativa del término). Campo de término `ordre` (number, A13).
+- **Grup de documents** (`grup_document`) · Document · no jerárquica · no pública. Términos: Memòries i balanços, Documents de la cooperativa, Contractació pública (descripción nativa del término). Orden por arrastre en su lista (A71): `raons-functions` lo guarda en un metadato oculto del término, sin campo visible, y la web ordena por él (WordPress no tiene orden nativo de términos).
 
 ## Opciones globales (Options Page «Opcions globals», Prompt §5.2)
 
@@ -131,7 +131,7 @@ Reglas comunes del panel (A50 · Mismo estilo de panel en Transparència, Monogr
 | E19 · Páginas legales | acordado (N04) · editar texto | Page nativa | Páginas · plantilla sencilla | Párrafo, título y lista |
 | E20 · Fijo para Raons | acordado (D09) · no editable | Tema | — | Etiquetas de interfaz («Què oferim», «Projectes relacionats», «Copiar enllaç», «Compartir», «Totes les memòries», títulos de sección), colores, iconos, ilustración del hero |
 | E21 · Títulos y metadescripciones | acordado (A03) · editar | Rank Math | Caja SEO de cada contenido | Plantillas por tipo en [seo-tecnico.md](seo-tecnico.md) |
-| E22 · Documentación del admin | acordado (A49 · Documentación en el admin) · leer y copiar el prompt; no se edita desde el admin | Archivos `.md` fuera de la carpeta pública (A57 · Documentación fuera de la web; ruta y subida pendientes, A62 · Dónde va y cómo se sube la documentación del admin) | Menú «Documentació» de `raons-functions`, con el aspecto de L'apòstrof (A59) | Explica cómo se edita todo; incluye la guía para IA con un prompt para copiar en Novamira, Codex o Claude (A58). La mantiene Misha o el desarrollador; no es un campo |
+| E22 · Documentación del admin | acordado (A49 · Documentación en el admin) · leer y copiar el prompt; no se edita desde el admin | Archivos `.md` en `raons-functions/doc/`, cerrada por URL (A57, A62 · Documentación en `doc/` del plugin) | Menú «Documentació» de `raons-functions`, con el aspecto de L'apòstrof (A59) | Explica cómo se edita todo; incluye la guía para IA con un prompt para copiar en Novamira, Codex o Claude (A58). La mantiene Misha o el desarrollador; no es un campo |
 
 Admin (Prompt §5.1): menú «Transparència» con Apartats, Subapartats, Persones, Memòries y Documents (lo agrupa `raons-functions`, A51); el resto en su propio menú; «Documentació» aparte (E22). Las opciones globales, con capacidad de Editor. Pruebas pendientes de la implementación: Editor cambia, guarda y ve el resultado; un campo vacío no deja hueco ni texto antiguo; Editor no accede a JetEngine, temas ni plugins; el orden arrastrado se ve igual en la web; un duplicado sale en borrador y no se publica solo; la documentación no se abre por URL pública.
 

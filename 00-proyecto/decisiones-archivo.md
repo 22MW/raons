@@ -24,3 +24,8 @@
 ## Técnica
 
 - 2026-12-15 · A13 · Orden manual: orden nativo en Monogràfic y Document; campo `ordre` en Grup de documents. **Archivada 2026-12-16:** el campo `ordre` de Grup de documents pasa a arrastre (A71).
+- Paquete §3 · «Tema a medida con plantillas PHP ligeras, sin maquetador visual». **Archivada 2026-12-16:** pasa a GeneratePress padre + hijo `raons` (A64); se mantiene sin maquetador.
+
+## Panel de administración
+
+- 2026-12-16 · A57 (versión anterior) · «Los archivos de la documentación van fuera de la carpeta pública de la web». Cambiada el 2026-12-16 por A62: van en `doc/` de `raons-functions`, cerrada por URL, porque el deploy solo publica `web/`.

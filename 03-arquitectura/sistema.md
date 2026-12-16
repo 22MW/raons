@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-16 · Sustituye a la versión del 2026-12-15.** Añade el panel de administración (A47–A61): plugin `raons-functions`, documentación fuera de la parte pública, duplicado de apartados y de la memoria, y la prueba de §7 ampliada.
+> **Vigente · 2026-12-16 (noche) · Sustituye a la versión del 2026-12-16.** Tema GeneratePress + hijo `raons` (A64), operación (A65), documentación en `doc/` del plugin (A62) y «Rewrite & Republish» apagado (A63).
 
 # Arquitectura del sistema — Raons (raons.coop)
 
@@ -18,7 +18,7 @@ Pasada de `arquitectura-sistema` sobre la arquitectura ya hecha: componentes, fl
 | Navegador | Pinta HTML del servidor; `framework.css` y `framework.js` (menú, servicios, visor, acordeones, índice, carruseles, copiar enlace) | Visitante | Público, solo lectura |
 | Tema `raons` | Plantillas PHP que leen campos y pintan el HTML completo; gráficos SVG de la Memòria; bloques permitidos | Servidor | Código: solo Misha / desarrollador (sin editor de archivos, N06) |
 | Plugin `raons-functions` (A51 · Plugin propio para la edición) | Menú «Transparència», dibujos de `forma` y `fons` (A52), notas (A53), lista de subapartados en el apartat (A60), arrastre en Apartats, Subapartats, Serveis y Persones (A48, A55, A56), copia de subapartados al duplicar (A54) y página «Documentació» (A49). Sin tipos ni campos (D01) | Servidor | Código: solo Misha / desarrollador. Arrastre y copia: nonce, capacidad y comprobación en el servidor |
-| Documentación del admin (A49, A57, A58) | Archivos `.md` que explican cómo se edita todo y la guía para IA con su prompt | Servidor, **fuera de la carpeta pública**; solo los lee `raons-functions` | Sin URL pública. Ruta y forma de subirlos: pendiente, A62 · Dónde va y cómo se sube la documentación del admin (el deploy actual solo publica unidades dentro de `web/`) |
+| Documentación del admin (A49, A57, A58) | Archivos `.md` que explican cómo se edita todo y la guía para IA con su prompt | Carpeta `raons-functions/doc/`, cerrada por URL; solo la lee `raons-functions` | Sin URL pública (A57, A62 · Documentación en `doc/` del plugin); se sube con el plugin |
 | WordPress | Entradas, páginas, Mediateca, menús, roles (Editor) | Servidor | Raons entra como Editor |
 | JetEngine 3.9.3 | Tipos, taxonomía, meta boxes, repeaters, campos «Posts», Options Page | Servidor | Su configuración, solo administrador |
 | Rank Math (A03) | Metas, canonical, schema, sitemap, robots y redirecciones (A04) | Servidor | Editor edita títulos y metadescripciones |
@@ -64,12 +64,12 @@ Las versiones y el detalle de cada pieza están en [stack.md](stack.md); aquí n
 | Agente ↔ WordPress | MCP JetEngine (tipos, meta boxes) · Novamira (resto) | Solo staging (N07) | Si el MCP no cubre algo (Options Page): panel de JetEngine y se documenta |
 | `raons-functions` ↔ JetEngine | HTML de las pantallas de edición → dibujos y notas | Solo estilos y textos de admin; no lee ni escribe campos de JetEngine | Si JetEngine cambia su HTML: queda el texto de la opción, sin dibujo (A52) |
 | Arrastre (JS) ↔ servidor | Nuevo orden de las filas visibles → «Ordre» nativo (`menu_order`) | Llamada AJAX del admin con nonce y capacidad; reordena solo las entradas de esa lista | Error: aviso y la lista vuelve al orden guardado |
-| Duplicate Post ↔ `raons-functions` | Acción `duplicate_post_after_duplicated` (Duplicate Post 4.6+) al duplicar un Apartat → copias de sus subapartados con `apartat` = la copia | Solo en «Duplica» de un Apartat; no en «Rewrite & Republish» de Duplicate Post (pendiente, A63 · «Rewrite & Republish» de Duplicate Post en Apartat y Subapartat) | Si falla, queda el apartado copiado sin hijos y un aviso |
+| Duplicate Post ↔ `raons-functions` | Acción `duplicate_post_after_duplicated` (Duplicate Post 4.6+) al duplicar un Apartat → copias de sus subapartados con `apartat` = la copia | Solo en «Duplica» de un Apartat; «Rewrite & Republish» está apagado y, si se activara, no copia hijos (A63 · «Rewrite & Republish» apagado) | Si falla, queda el apartado copiado sin hijos y un aviso |
 | Página «Documentació» ↔ archivos `.md` | Ruta fuera de la web → menú, buscador y prompt para copiar | Solo usuarios con permiso de edición; el modelo es `doc-viewer.php` de L'apòstrof (A59) | Sin la carpeta, el menú no aparece |
 
 ## 6. Decisiones por componente
 
-Todas cerradas en [decisiones.md](../00-proyecto/decisiones.md) y detalladas, con alternativas descartadas, en [stack.md](stack.md): tema clásico a medida (Paquete §3), JetEngine (D01), Rank Math y sus redirecciones (A03, A04), Safe SVG y Duplicate Post (A05, A47), visor sin API REST (A01), Inter local (F08), panel de administración con `raons-functions` (A47–A61, análisis en [temp/analisis-admin-jetengine.md](../temp/analisis-admin-jetengine.md)). Staging: no indexable, `WP_ENVIRONMENT_TYPE=staging`, `Europe/Madrid`, sin editor de archivos y `.mcp.json` con Novamira y JetEngine (N05–N07). Sin decidir: alojamiento de producción y sus plugins de caché, seguridad y copias.
+Todas cerradas en [decisiones.md](../00-proyecto/decisiones.md) y detalladas, con alternativas descartadas, en [stack.md](stack.md): GeneratePress padre + hijo `raons` (A64, matiza Paquete §3), JetEngine (D01), Rank Math y sus redirecciones (A03, A04), Safe SVG y Duplicate Post (A05, A47), visor sin API REST (A01), Inter local (F08), panel de administración con `raons-functions` (A47–A61, análisis en [temp/analisis-admin-jetengine.md](../temp/analisis-admin-jetengine.md)). Staging: no indexable, `WP_ENVIRONMENT_TYPE=staging`, `Europe/Madrid`, sin editor de archivos y `.mcp.json` con Novamira y JetEngine (N05–N07). Operación (A65): WP Compress solo en producción, cron real, copias por SSH verificadas, seguridad del alojamiento, sin Redis; cookies sin banner mientras no haya analítica (A27). Sin decidir: alojamiento de producción y analítica (A73).
 
 ## 7. Incertidumbre decisiva y comprobación temprana
 
@@ -85,7 +85,7 @@ Lo que puede obligar a cambiar el plan es si **JetEngine 3.9.3 y `raons-function
 | 6 | Duplicate Post copia los repeaters y campos «Posts» de JetEngine; en un Apartat, copia también sus subapartados colgando de la copia (A47, A54) | Copia íntegra en borrador; el original no cambia | Aviso a Misha; duplicar a mano no es opción para Raons |
 | 7 | Rank Math lee los campos de JetEngine en sus variables | Metas con el campo | Texto a mano por contenido |
 | 8 | Arrastre en las listas de Apartats, Subapartats (filtrada por apartado), Serveis y Persones, también con teclado (A48, A55, A56) | El orden se guarda solo y la web lo sigue; otros apartados no cambian | Queda el número «Ordre» nativo |
-| 9 | La documentación no se abre por URL y sí desde el admin (A57; ruta según A62) | 404 o 403 fuera; visible para el Editor | Aviso a Misha antes de subir los archivos |
+| 9 | La documentación no se abre por URL y sí desde el admin (A57, A62: `raons-functions/doc/`) | 404 o 403 fuera; visible para el Editor | Aviso a Misha antes de subir los archivos |
 
 Segunda incertidumbre: **la Home pintada dentro de la URL de cada proyecto** (A01). Se comprueba con la primera plantilla PHP de la Home: misma salida que `/` más el visor abierto, canónica propia y sin consultas duplicadas.
 
