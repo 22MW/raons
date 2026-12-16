@@ -1,4 +1,4 @@
-> **Vigente · 2026-12-15 · Sustituye a la versión del 2026-12-15 (T1).** Ajustada tras la pasada de [sistema.md](sistema.md): A01–A11, A13 y A14 cerradas; F05, F10, F11 y F12 incorporadas.
+> **Vigente · 2026-12-16 · Sustituye a la versión del 2026-12-15.** El orden de servicios y apartados pasa al «Ordre» nativo (A55); antes: A01–A11, A13 y A14 cerradas; F05, F10, F11 y F12 incorporadas.
 
 # Wireframes — Raons (raons.coop)
 
@@ -39,7 +39,7 @@ Destino del CTA «Explica'ns el teu projecte»: `mailto:` al email de opciones (
 6. **05 Formem part** (`658:2891` · `686:9855`) — Intro + 10 logos atenuados, 6 columnas (móvil 3). E08.
 7. **07 Pie** (`661:6602` · `686:9880`).
 
-Notas: «Què fem» desktop abre el servicio 1; el orden de servicios lo da su campo «ordre» (oferta prioritaria `[pendiente]`, auditoría). Ancla `#que-fem` para el enlace «Serveis» del pie: propuesta A18 · Destinos internos sin fijar `[pendiente]`.
+Notas: «Què fem» desktop abre el servicio 1; el orden de servicios lo da su «Ordre» nativo, que Raons cambia arrastrando en la lista (A55 · Orden nativo y arrastre en todos los tipos ordenables; oferta prioritaria `[pendiente]`, auditoría). Ancla `#que-fem` para el enlace «Serveis» del pie: propuesta A18 · Destinos internos sin fijar `[pendiente]`.
 
 ## Visor de proyecto (`/projectes/[nom]/`) — Single:Projecte
 
@@ -60,10 +60,10 @@ Notas: visor único para Home y Memòria (Prompt §9). Entrada directa por URL: 
 
 1. **Índice** — Desktop: lista sticky en la columna izquierda (activo en pill amarilla; capa `658:4843`, mal nombrada «Llista de serveis»). Móvil: botón flotante abajo a la izquierda que despliega chips (`682:8229`). El activo sigue al scroll. E11.
 2. **01 Hero** (`658:4512` · móvil en `686:9993`) — Título «Una cooperativa d'iniciativa social», intro, «Origen i història» en 2 columnas, línea de tiempo (años; móvil vertical). E10.
-3. **Apartados plegables**, en el orden del campo «ordre» (Prompt §5.3): Els nostres fonaments · La nostra metodologia · Memòries (oscuro, no se pliega) · Premis i reconeixements · El nostre equip (foto de grupo) · La nostra organització · Les nostres finances · Documentació. Cada uno: título + «+/−» + intro; dentro, subapartados cerrados con «+» y sus filas (formas 1–11). E11–E14.
+3. **Apartados plegables**, en su «Ordre» nativo, que Raons cambia arrastrando en la lista (Prompt §5.3; A48, A55): Els nostres fonaments · La nostra metodologia · Memòries (oscuro, no se pliega) · Premis i reconeixements · El nostre equip (foto de grupo) · La nostra organització · Les nostres finances · Documentació. Cada uno: título + «+/−» + intro; dentro, subapartados cerrados con «+» y sus filas (formas 1–11). E11–E14.
 4. **07 Pie** (`661:6427`).
 
-Notas: comportamiento según Prompt §5.3 y §9 (todo cerrado, varios abiertos a la vez, ancla abre su apartado). En `658:4492` el orden es Metodologia antes que Fonaments y el índice repite «Fonaments»; en `658:3592` el orden es Fonaments, Metodologia: manda el campo «ordre» y el orden de §5.3. Los textos del índice («Qui en forma part»…) no coinciden con los títulos (punto abierto de la agencia): campo propio, A06 · Etiqueta del índice. Bloques sin acordeón: A07 · Sense capçalera. En móvil, `textos/mobile-03-…` indica 390 × 3754 (tamaño de la versión descartada): manda la captura válida de 390 × 3593 (Prompt §9).
+Notas: comportamiento según Prompt §5.3 y §9 (todo cerrado, varios abiertos a la vez, ancla abre su apartado). En `658:4492` el orden es Metodologia antes que Fonaments y el índice repite «Fonaments»; en `658:3592` el orden es Fonaments, Metodologia: manda el «Ordre» nativo (A55) y el orden de §5.3. Los textos del índice («Qui en forma part»…) no coinciden con los títulos (punto abierto de la agencia): campo propio, A06 · Etiqueta del índice. Bloques sin acordeón: A07 · Sense capçalera. En móvil, `textos/mobile-03-…` indica 390 × 3754 (tamaño de la versión descartada): manda la captura válida de 390 × 3593 (Prompt §9).
 
 ## Memòria anual (`/memories/[any]/`) — Single:Memòria
 

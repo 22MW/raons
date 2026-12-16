@@ -1,10 +1,10 @@
-> **Vigente · 2026-12-15 · Sustituye a la versión del 2026-12-15 (T1).** A01, A03–A05 y A13 cerradas; C4 y N05–N07 incorporadas; componentes, flujos e incertidumbres en [sistema.md](sistema.md).
+> **Vigente · 2026-12-16 · Sustituye a la versión del 2026-12-15.** Añade el panel de administración (A47–A61): plugin propio `raons-functions`, duplicado y orden por arrastre. Componentes, flujos e incertidumbres en [sistema.md](sistema.md).
 
 # Stack del proyecto — Raons (raons.coop)
 
 Cómo se construye la web. Las reglas técnicas vienen del [Prompt](../00-proyecto/raons-figma-ia/PROMPT-agente-desarrollo.md) §3 y de [decisiones.md](../00-proyecto/decisiones.md) (Técnica); aquí se pasan a formato LMB y se completan con lo que el paquete no decidía, marcado `A..` (ya **decidido** en [decisiones.md](../00-proyecto/decisiones.md)). Versiones reales: [diagnostico-entorno.md](diagnostico-entorno.md) (2026-12-15). Datos: [arquitectura-datos.md](arquitectura-datos.md). SEO: [seo-tecnico.md](seo-tecnico.md).
 
-Preferencias ya declaradas (no se vuelven a preguntar): tema a medida con plantillas PHP ligeras; sin maquetador ni Listing Grid; JetEngine para tipos, campos, relaciones y repeaters; Gutenberg solo en el cuerpo del artículo y limitado; Inter 400 y 500 en local (Prompt §3).
+Preferencias ya declaradas (no se vuelven a preguntar): tema a medida con plantillas PHP ligeras; sin maquetador ni Listing Grid; JetEngine para tipos, campos, relaciones y repeaters; Gutenberg solo en el cuerpo del artículo y limitado; Inter 400 y 500 en local (Prompt §3); plugin propio solo para la experiencia de edición (A51).
 
 ## Entorno comprobado
 
@@ -14,7 +14,9 @@ Preferencias ya declaradas (no se vuelven a preguntar): tema a medida con planti
 | PHP | 8.3 (PHP-FPM) |
 | Base de datos | MariaDB 10.11 |
 | Servidor | nginx delante de Apache 2.4 (Plesk, WP Toolkit); `.htaccess` permitido |
-| JetEngine | 3.9.3 activo; MCP de JetEngine responde (11 herramientas: tipos, CCT, taxonomías, meta boxes, listings, queries, glosarios, módulos, configuración) |
+| JetEngine | 3.9.3 activo; MCP de JetEngine responde (11 herramientas: tipos, CCT, taxonomías, meta boxes, listings, queries, glosarios, módulos, configuración). El 2026-12-16 aún sin tipos, meta boxes ni opciones creados |
+| Imunify Security | 4.2.1 activo (del alojamiento; no elegido en este stack). Posible causa, sin comprobar, del «Rate limit exceeded» de Novamira el 2026-12-16 |
+| Yoast Duplicate Post | no instalado (A05) |
 | Novamira | 2.0.3 + Pro 2.0.0, MCP activo |
 | Enlaces permanentes | `/%postname%/` (puestos en T2) |
 | Tema activo | Ipsum (de serie); se sustituye por el tema a medida |
@@ -48,7 +50,9 @@ Formas de fila de Transparència: una plantilla parcial por forma (`template-par
 
 - Tipos, taxonomía `grup_document`, meta boxes con repeaters de un nivel, campos «Posts» para las relaciones y una Options Page «Opcions globals».
 - Canal: MCP de JetEngine para tipos, taxonomías y meta boxes; Novamira para el resto de WordPress. Si el MCP no cubre las Options Pages, se crean desde el panel de JetEngine y se documenta.
-- Comprobar en el staging antes de cerrar: (1) agrupar tipos bajo el menú «Transparència» (Prompt §5.1); si JetEngine no lo permite, filtro `register_post_type_args` en el tema y aviso a Misha; (2) lógica condicional para mostrar el repeater de la forma elegida; (3) radio con miniatura para «Forma de les files» (si no, CSS de administración, Prompt §5.3); (4) capacidad de Editor en la Options Page.
+- JetEngine sigue siendo el **único responsable** del modelo de datos (D01): ni el tema ni `raons-functions` registran tipos, taxonomías ni campos.
+- Lo que JetEngine no trae (visto en su código 3.8.15; en 3.9.3, sin comprobar): imagen en las opciones de un radio, colgar un tipo de otro menú (solo sí/no) y ordenar arrastrando en el listado. Lo cubre `raons-functions` (A51, ver abajo). Análisis: [temp/analisis-admin-jetengine.md](../temp/analisis-admin-jetengine.md).
+- Se comprueba en el staging con un tipo de prueba antes de crear el modelo entero: [sistema.md](sistema.md) §7.
 
 ## Plugins
 
@@ -58,10 +62,30 @@ Formas de fila de Transparència: una plantilla parcial por forma (`template-par
 | Plugin SEO: Rank Math (gratuito) | Títulos, metadescripciones, Open Graph, schema básico, sitemap, robots | A03 · Rank Math gratuito, decidido |
 | Redirecciones | Las 346 redirecciones del inventario | A04 · Redirecciones en Rank Math, decidido: su módulo si importa el CSV en el staging; si no, plugin Redirection. Un solo responsable, nunca los dos |
 | Safe SVG | Subir SVG saneados (ilustraciones de servicio, logos de redes cuando lleguen en SVG) | A05 · Plugins de apoyo, decidido. WordPress no admite SVG por defecto |
-| Yoast Duplicate Post | Duplicar memorias, monogràfics y proyectos con sus campos | A05, decidido. Lo pide el Prompt §5.2; comprobar que copia los repeaters de JetEngine ([sistema.md](sistema.md) §7) |
+| Yoast Duplicate Post | Duplicar memorias, monogràfics, proyectos, apartados y subapartados con sus campos | A05 · Plugins de apoyo y A47 · «Duplica» en Apartat y Subapartat. Copia todas las claves meta (cada repeater es una sola clave); comprobar en el staging ([sistema.md](sistema.md) §7). Al duplicar un apartado, `raons-functions` copia también sus subapartados (A54). «Rewrite & Republish»: pendiente, A63 · «Rewrite & Republish» de Duplicate Post en Apartat y Subapartat |
 | Novamira (+ Pro) | Canal MCP de trabajo | Solo staging, en `.mcp.json` junto al MCP de JetEngine (N07). En producción, desactivado salvo decisión |
 
-Sin plugin de caché, seguridad ni copias por ahora: dependen del alojamiento de producción, que está sin definir `[pendiente]`. Ordenar arrastrando en el listado: no en V1 (manda el campo «Ordre», Prompt §5.3; A13 · Orden manual). Comentarios cerrados en todo el sitio: el formulario de comentarios no está en el diseño (Prompt §1, sin formularios). Sin Ninja Forms ni otro plugin de formularios (ver A12 en [seo-tecnico.md](seo-tecnico.md)).
+Sin plugin de caché, seguridad ni copias por ahora: dependen del alojamiento de producción, que está sin definir `[pendiente]`. Sin plugin de orden de terceros: el arrastre es de `raons-functions` (A56). Comentarios cerrados en todo el sitio: el formulario de comentarios no está en el diseño (Prompt §1, sin formularios). Sin Ninja Forms ni otro plugin de formularios (ver A12 en [seo-tecnico.md](seo-tecnico.md)).
+
+## Plugin propio `raons-functions` (A51)
+
+Mejora cómo se edita y se explica el contenido; **no** guarda datos propios. Es el aviso del Paquete §3 sobre código propio, aprobado por Misha el 2026-12-16.
+
+| Hace | Decisión |
+| --- | --- |
+| Menú «Transparència» con Apartats, Subapartats, Persones, Memòries y Documents (Prompt §5.1) | A51 |
+| Dibujo en las opciones de `forma` y `fons` con estilos de admin sobre el radio de JetEngine; si falla, queda el texto | A52 · Opciones con dibujo |
+| Nota «Què controla aquesta pantalla» en cada pantalla de edición y en cada lista, en catalán | A53 · Nota en cada pantalla |
+| Lista de los subapartados del apartado en su pantalla de edición, con enlaces y orden, solo para ver | A60 · Subapartados en el apartat |
+| Ordenar arrastrando en las listas de Apartats, Subapartats, Serveis y Persones, con teclado; guarda el «Ordre» nativo solo | A48 · Arrastre en la lista · A55 · Orden nativo y arrastre en todos los tipos ordenables · A56 · Arrastre propio |
+| Al duplicar un apartado, copia sus subapartados en borrador y colgando de la copia | A54 · Duplicar con subapartados |
+| Página «Documentació» con guía para IA y prompt para copiar | A49 · Documentación en el admin · A58 · Prompt para copiar · A59 · Aspecto de L'apòstrof |
+
+Límites:
+- **Sin tipos, taxonomías ni campos** (D01). Si falta el plugin, los datos y la web siguen igual; solo se pierden dibujos, notas, arrastre, duplicado de hijos y documentación.
+- Mismo estilo en Transparència, Monogràfics y Opcions globals (A50 · Mismo estilo de panel). Las pantallas de edición conservan el aspecto de WordPress y JetEngine; la de documentación copia el de L'apòstrof, sin el 22MW Admin Kit (A59).
+- Arrastre y duplicado: capacidad `edit_others_posts` del tipo, nonce y comprobación en el servidor; solo reordena las entradas visibles de la lista.
+- Los archivos de la documentación van **fuera de la carpeta pública** y solo se leen desde el admin (A57). Ruta en el servidor y forma de subirlos: pendiente, A62 · Dónde va y cómo se sube la documentación del admin (el deploy actual solo publica unidades dentro de `web/`).
 
 ## Editor de bloques (Prompt §3)
 
@@ -88,7 +112,8 @@ Sin plugin de caché, seguridad ni copias por ahora: dependen del alojamiento de
 | Necesidad | Recomendación inicial (Agencia) | Preferencia | Decisión | Motivo |
 | --- | --- | --- | --- | --- |
 | Campos personalizados | ACF o equivalente | JetEngine | JetEngine | D01, Prompt §3 |
-| Agrupar en menú | — | JetEngine | por comprobar | Prompt §5.1 |
+| Agrupar en menú | — | JetEngine | `raons-functions` | JetEngine solo deja mostrar u ocultar el tipo en el menú (A51) |
+| Ordenar arrastrando | Plugin de orden de terceros | Código propio | `raons-functions` | Solo en las listas que tocan, sin cambiar otras consultas (A56) |
 
 ## Alternativas descartadas
 
@@ -100,21 +125,25 @@ Sin plugin de caché, seguridad ni copias por ahora: dependen del alojamiento de
 | Sin plugin SEO (el tema hace metas, schema y sitemap nativo `/wp-sitemap.xml`) | Viable y más ligero, pero Raons no podría editar títulos y metadescripciones sin campos nuevos. Descartado con A03 |
 | Redirecciones en `.htaccess` | No editables por Raons, sin registro de 404 y con nginx delante gestionado por Plesk |
 | Visor por API REST | Más código y depende de la API; el enlace real sirve también a buscadores |
+| Panel entero en plugin propio, sin JetEngine | Rehace lo que JetEngine ya da y choca con D01 |
+| Skill de Novamira para la guía de IA | La guía vive en la documentación, con prompt para copiar (A58) |
 
 ## Estructura de carpetas `web/`
 
 ```
 web/
 └── wp-content/
-    └── themes/
-        └── raons/
-            ├── style.css · functions.php · front-page.php · single-*.php · archive-monografic.php · page-*.php · 404.php
-            ├── assets/ (css/framework.css, js/, fonts/inter-*.woff2, svg/)
-            ├── inc/ (bloques permitidos, menú de administración, gráficos SVG, ayudas de plantilla)
-            └── template-parts/ (secciones, visor, files/[forma].php)
+    ├── themes/
+    │   └── raons/
+    │       ├── style.css · functions.php · front-page.php · single-*.php · archive-monografic.php · page-*.php · 404.php
+    │       ├── assets/ (css/framework.css, js/, fonts/inter-*.woff2, svg/)
+    │       ├── inc/ (bloques permitidos, gráficos SVG, ayudas de plantilla)
+    │       └── template-parts/ (secciones, visor, files/[forma].php)
+    └── plugins/
+        └── raons-functions/ (A51: menú, dibujos de forma y fons, notas, arrastre, duplicado, visor de documentación)
 ```
 
-Sin plugin propio: la lógica es de presentación y vive en el tema. Si apareciera lógica de datos que deba sobrevivir a un cambio de tema, se valora entonces.
+La presentación de la web vive en el tema; la experiencia de edición, en `raons-functions` (A51). Los `.md` de la documentación no van en `web/` (A57).
 
 ## Ajustes del staging (N05–N07)
 

@@ -44,6 +44,24 @@
 - 2026-12-15 · A13 · Orden manual: orden nativo en Monogràfic y Document; campo `ordre` en Grup de documents.
 - 2026-12-15 · A19 · Comentarios cerrados en todo el sitio (deducido de «Sin formularios», Paquete §1).
 
+## Panel de administración
+
+- 2026-12-16 · A51 · Plugin propio `raons-functions` para la experiencia de edición: menú, miniaturas, notas, arrastre, duplicado de apartados y documentación. Sin tipos ni campos: los datos siguen en JetEngine (D01). Es el aviso del Paquete §3 sobre código propio. Análisis: [temp/analisis-admin-jetengine.md](../temp/analisis-admin-jetengine.md).
+- 2026-12-16 · A50 · Mismo estilo de panel en Transparència, Monogràfics y la página de opciones: miniaturas, solo los campos que tocan, ayuda corta y nota. Porque quien edita entiende de qué va y es fácil de explicar.
+- 2026-12-16 · A52 · Opciones `forma` y `fons` con dibujo, con estilos de admin sobre el radio de JetEngine; si el dibujo falla, queda el texto.
+- 2026-12-16 · A53 · Nota «Què controla aquesta pantalla», en catalán, en cada pantalla de edición y en cada lista.
+- 2026-12-16 · A61 · La ayuda del campo `forma` avisa de que las filas de la forma anterior se guardan pero no se ven.
+- 2026-12-16 · A60 · Al editar un apartado se ve la lista de sus subapartados, con enlaces y orden, solo para ver.
+- 2026-12-16 · A47 · «Duplica» en Apartat y Subapartat con Yoast Duplicate Post (amplía A05).
+- 2026-12-16 · A54 · Duplicar un apartado copia también sus subapartados, en borrador y colgando de la copia (código en `raons-functions`).
+- 2026-12-16 · A48 · Apartats y subapartats se ordenan arrastrando en la lista y el orden se guarda solo.
+- 2026-12-16 · A55 · Orden nativo de WordPress en Apartat, Subapartat, Servei y Persona, como Monogràfic y Document (amplía A13), y todos se ordenan arrastrando en su lista, como en A48: desaparece su campo `ordre`.
+- 2026-12-16 · A56 · El arrastre es código propio en `raons-functions`, solo en las listas que toca y con teclado; sin plugin de orden de terceros.
+- 2026-12-16 · A49 · Página de documentación dentro del admin que explica cómo se edita todo, con guía para IA. Modelo: la de L'apòstrof (`lapostrof-functions/includes/doc-viewer.php`).
+- 2026-12-16 · A59 · La página de documentación copia el aspecto de L'apòstrof; las pantallas de edición siguen con el aspecto de WordPress y JetEngine.
+- 2026-12-16 · A57 · Los archivos de la documentación van fuera de la carpeta pública de la web y solo se leen desde el admin.
+- 2026-12-16 · A58 · Sin skill de Novamira: la guía para IA vive en la página de documentación y lleva un prompt listo para copiar y pegar en Novamira, Codex o Claude.
+
 ## Diseño
 
 - 2026-12-15 · D04 · Ruta visual trasladada: framework y maquetas HTML/CSS, comparados con las capturas, y después el paso al tema PHP de WordPress.
