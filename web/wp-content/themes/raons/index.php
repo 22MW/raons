@@ -1,7 +1,7 @@
 <?php
 /**
  * Respaldo (lista base 3) con cabecera y pie del diseño. Sustituye las plantillas de GeneratePress
- * (single, page, archive, search, 404 cargan este archivo) hasta que existan las plantillas propias.
+ * (archive y search cargan este archivo; single, page y 404 tienen la suya desde la tarea 2).
  * Contenido singular: estructura de la página legal (07-maquetacion/avis-legal.html, .lectura--text).
  * Listados y 404: estructura de la 404 (07-maquetacion/404.html).
  */

@@ -2257,6 +2257,13 @@ button {
   background-color: var(--bg-muted);
 }
 
+.media__marc > :is(video, iframe) {        /* Vídeo propio o inserción (Gutenberg, paso 20 T2): llenan la caja sin recortar */
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .media__peu {
   margin-top: var(--space-12);
 }

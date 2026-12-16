@@ -1,10 +1,12 @@
 <?php
 /**
  * Cabecera (.capcalera). Logo fijo enlazado a la Home; enlaces del menú «Principal» (E01).
+ * En el Artículo y las páginas de texto, fondo superficie en desktop (.capcalera--superficie@d), como sus maquetas.
  */
+$raons_superficie = is_singular( array( 'post', 'page' ) ) && ! is_front_page();
 ?>
 <?php /* E01 · Navegación (menú nativo «Principal») */ ?>
-<header class="capcalera">
+<header class="capcalera<?php echo $raons_superficie ? ' capcalera--superficie@d' : ''; ?>">
   <div class="capcalera__interior">
     <a class="capcalera__marca" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Raons, inici">
       <svg class="capcalera__logo" aria-hidden="true" focusable="false"><use href="<?php echo raons_uri( 'assets/svg/icones.svg' ); ?>#logo"></use></svg>
