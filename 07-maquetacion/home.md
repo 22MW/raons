@@ -165,6 +165,7 @@ Las medidas son de las capturas a 1440 y a 390 con el servicio 1 abierto.
   - A12 · Destino de «Newsletter»;
   - A15 · Contexto del visor fuera de un servicio;
   - A18 · Destinos internos.
+- **Enlaces entre maquetas (T6):** En la maqueta, los enlaces internos llevan a las otras maquetas; en WordPress serán las URLs reales de la fila de [planificacion-urls.csv](../02-estrategia/planificacion-urls.csv). Índice: [index.html](index.html) ([index.md](index.md)).
 
 ## 8. Evolución del framework
 

@@ -96,6 +96,7 @@ Cantidades probadas: las del Figma (6 monogràfics, 6 contenidos, 4 recursos). T
 - **Anterior · siguiente:** el Figma da «La ciutat que cuida» y «Deliberar» para «Habitar en comú», que no cuadra con el orden del listado. Se copia el Figma.
 - **Vacíos:** sin contenidos o sin recursos, su bloque no se pinta (regla general de [mapeo-componentes-datos.md](../06-framework/mapeo-componentes-datos.md), que ahora tiene las filas de Monogràfics).
 - **Supuesto:** las imágenes llevan `alt=""` porque el título va en el mismo enlace (como las tarjetas de la Home).
+- **Enlaces entre maquetas (T6):** En la maqueta, los enlaces internos llevan a las otras maquetas; en WordPress serán las URLs reales de la fila de [planificacion-urls.csv](../02-estrategia/planificacion-urls.csv). Índice: [index.html](index.html) ([index.md](index.md)).
 
 ## 8. Evolución del framework
 

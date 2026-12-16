@@ -98,6 +98,7 @@ Cantidades: las del Figma (8 apartados, 4 años, 4 memorias, 9 documentos). Cont
   - **Estado «página actual» en la navegación:** `.boto--actual` sale de `658:3592`; ¿vale para el resto de páginas?
 - **Contenido `[pendiente]`:** los PDF de Documentació y el CV (`href="#"`); título del sexto eje y textos de los eixos; texto de 2019; memorias 2018–2021 (solo está maquetada la de 2025).
 - **Supuesto:** imágenes con `alt=""` (dibujos decorativos junto a su título y foto de grupo sin pie en el paquete).
+- **Enlaces entre maquetas (T6):** En la maqueta, los enlaces internos llevan a las otras maquetas; en WordPress serán las URLs reales de la fila de [planificacion-urls.csv](../02-estrategia/planificacion-urls.csv). Índice: [index.html](index.html) ([index.md](index.md)).
 
 ## 8. Evolución del framework
 

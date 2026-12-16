@@ -99,6 +99,7 @@ Cantidades: las del Figma (8 datos, 3 proyectos, 4 fites). Vacíos: §7.
 - **Títulos de las tarjetas:** los del Figma no coinciden con los proyectos de esas fotos; el visor muestra el proyecto real (slugs de la Home).
 - **Vacíos:** regla general del mapeo (un bloque sin elementos no se pinta).
 - **Supuesto:** las imágenes llevan `alt=""` porque son decorativas o el título va en el mismo enlace (como la Home).
+- **Enlaces entre maquetas (T6):** En la maqueta, los enlaces internos llevan a las otras maquetas; en WordPress serán las URLs reales de la fila de [planificacion-urls.csv](../02-estrategia/planificacion-urls.csv). Índice: [index.html](index.html) ([index.md](index.md)).
 
 ## 8. Evolución del framework
 

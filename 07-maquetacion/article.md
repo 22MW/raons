@@ -112,6 +112,7 @@ Ver [framework-ui.md](../06-framework/framework-ui.md) §5. Los marcados con (T1
 - **Supuestos:** la autoría «Raons» es texto (`autoria`), no un usuario de WordPress. Los textos alternativos de las fotos van vacíos (`alt=""`) porque el paquete no los da; en WordPress salen del adjunto.
 - **Para Misha** ([framework-ui.md](../06-framework/framework-ui.md) §10): F33 a F40; el contraste del ocre en etiquetas de 12 px (P1 abierto del contrato).
 - **Revisión de fidelidad independiente:** T7 del plan, en sesión nueva.
+- **Enlaces entre maquetas (T6):** En la maqueta, los enlaces internos llevan a las otras maquetas; en WordPress serán las URLs reales de la fila de [planificacion-urls.csv](../02-estrategia/planificacion-urls.csv). Índice: [index.html](index.html) ([index.md](index.md)).
 
 ## 8. Evolución del framework
 

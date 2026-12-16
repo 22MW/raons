@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Índice de maquetas · Raons Públiques</title>
+  <!-- Índice de las maquetas (T6 del plan sin parar, crear-maqueta-template). Vigente · 2026-12-16.
+       Página de trabajo para revisar las maquetas con Raons: NO forma parte de la web y no tiene plantilla en WordPress.
+       Solo clases de ../06-framework/framework.css y su JS (R01, D11): sin CSS ni JS propio. Documentación: index.md.
+       Una entrada por maqueta (.recurs): nombre de la plantilla (03-arquitectura/wireframes.md), URL real en la web
+       (02-estrategia/planificacion-urls.csv) y enlace a la maqueta. Se sirve por http desde la raíz del proyecto. -->
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="/06-framework/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/06-framework/framework.css">
+</head>
+<body>
+
+  <!-- E01 · Navegación, igual que en las maquetas (en catalán, como la web) -->
+  <header class="capcalera" lang="ca">
+    <div class="capcalera__interior">
+      <a class="capcalera__marca" href="/07-maquetacion/home.html" aria-label="Raons, inici">
+        <svg class="capcalera__logo" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#logo"></use></svg>
+      </a>
+      <nav class="capcalera__accions" aria-label="Principal">
+        <a class="boto boto--contorn t-cos" href="/07-maquetacion/transparencia.html">Transparència</a>
+        <a class="boto boto--contorn t-cos" href="/07-maquetacion/monografics.html">Monogràfics</a>
+      </nav>
+      <button class="boto boto--contorn t-cos capcalera__menu" type="button" aria-controls="menu-mobil" aria-expanded="false" data-menu-obrir>Menú</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Bloques con etiqueta (.seccio--blocs + .quadern--etiquetat), como Continguts y Recursos del monogràfic -->
+    <div class="seccio seccio--blocs">
+      <header class="contenidor">
+        <h1 class="t-portada">Maquetas de Raons</h1>
+        <p class="seccio__intro t-entradeta">Página de trabajo para revisar las maquetas. No forma parte de la web.</p>
+      </header>
+
+      <section class="contenidor quadern quadern--etiquetat" aria-labelledby="grup-home">
+        <h2 class="quadern__lateral t-etiqueta t-etiqueta--majuscules tinta-ocre" id="grup-home">Home y visor</h2>
+        <ul class="quadern__panell">
+          <li>
+            <a class="recurs" href="/07-maquetacion/home.html">
+              <span class="recurs__titol t-entradeta">Home</span>
+              <span class="recurs__accio"><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-secundaria">En la web: /</span>
+            </a>
+          </li>
+          <li>
+            <a class="recurs" href="/07-maquetacion/home.html?projecte=proces-participatiu-poum-de-tarragona">
+              <span class="recurs__titol t-entradeta">Visor de proyecto</span>
+              <span class="recurs__accio"><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-secundaria">En la web: /projectes/[nom]/ (se abre sobre la Home)</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="contenidor quadern quadern--etiquetat" aria-labelledby="grup-transparencia">
+        <h2 class="quadern__lateral t-etiqueta t-etiqueta--majuscules tinta-ocre" id="grup-transparencia">Transparència y Memòria</h2>
+        <ul class="quadern__panell">
+          <li>
+            <a class="recurs" href="/07-maquetacion/transparencia.html">
+              <span class="recurs__titol t-entradeta">Transparència</span>
+              <span class="recurs__accio"><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-secundaria">En la web: /transparencia/</span>
+            </a>
+          </li>
+          <li>
+            <a class="recurs" href="/07-maquetacion/memoria.html">
+              <span class="recurs__titol t-entradeta">Memòria anual</span>
+              <span class="recurs__accio"><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-secundaria">En la web: /memories/[any]/</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="contenidor quadern quadern--etiquetat" aria-labelledby="grup-article">
+        <h2 class="quadern__lateral t-etiqueta t-etiqueta--majuscules tinta-ocre" id="grup-article">Artículo</h2>
+        <ul class="quadern__panell">
+          <li>
+            <a class="recurs" href="/07-maquetacion/article.html">
+              <span class="recurs__titol t-entradeta">Artículo</span>
+              <span class="recurs__accio"><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-secundaria">En la web: /articles/[nom]/</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="contenidor quadern quadern--etiquetat" aria-labelledby="grup-monografics">
+        <h2 class="quadern__lateral t-etiqueta t-etiqueta--majuscules tinta-ocre" id="grup-monografics">Monogràfics</h2>
+        <ul class="quadern__panell">
+          <li>
+            <a class="recurs" href="/07-maquetacion/monografics.html">
+              <span class="recurs__titol t-entradeta">Monogràfics (listado)</span>
+              <span class="recurs__accio"><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-secundaria">En la web: /monografics/</span>
+            </a>
+          </li>
+          <li>
+            <a class="recurs" href="/07-maquetacion/monografic.html">
+              <span class="recurs__titol t-entradeta">Monogràfic, sin destacado</span>
+              <span class="recurs__accio"><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-secundaria">En la web: /monografics/[nom]/</span>
+            </a>
+          </li>
+          <li>
+            <a class="recurs" href="/07-maquetacion/monografic-destacat.html">
+              <span class="recurs__titol t-entradeta">Monogràfic, con destacado</span>
+              <span class="recurs__accio"><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-secundaria">En la web: /monografics/[nom]/</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="contenidor quadern quadern--etiquetat" aria-labelledby="grup-legals">
+        <h2 class="quadern__lateral t-etiqueta t-etiqueta--majuscules tinta-ocre" id="grup-legals">Páginas legales y 404</h2>
+        <ul class="quadern__panell">
+          <li>
+            <a class="recurs" href="/07-maquetacion/avis-legal.html">
+              <span class="recurs__titol t-entradeta">Páginas legales · Avís legal</span>
+              <span class="recurs__accio"><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-secundaria">En la web: /avis-legal/</span>
+            </a>
+          </li>
+          <li>
+            <a class="recurs" href="/07-maquetacion/politica-de-privadesa.html">
+              <span class="recurs__titol t-entradeta">Páginas legales · Política de privadesa</span>
+              <span class="recurs__accio"><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-secundaria">En la web: /politica-de-privadesa/</span>
+            </a>
+          </li>
+          <li>
+            <a class="recurs" href="/07-maquetacion/politica-de-cookies.html">
+              <span class="recurs__titol t-entradeta">Páginas legales · Política de cookies</span>
+              <span class="recurs__accio"><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-secundaria">En la web: /politica-de-cookies/</span>
+            </a>
+          </li>
+          <li>
+            <a class="recurs" href="/07-maquetacion/404.html">
+              <span class="recurs__titol t-entradeta">Página 404</span>
+              <span class="recurs__accio"><span class="cercle cercle--md" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></span>
+              <span class="recurs__text t-cos tinta-secundaria">En la web: cualquier dirección que no existe</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- E09 · Pie, igual que en las maquetas (en catalán, como la web) -->
+  <footer class="peu" lang="ca">
+    <div class="peu__interior">
+      <div class="peu__superior">
+        <div class="peu__contacte">
+          <p class="t-etiqueta">Parlem del vostre projecte</p>
+          <a class="boto-fletxa" href="mailto:hola@raons.coop" data-camp="contacte.email"><span class="boto boto--clar t-cos">Escriu-nos a hola@raons.coop</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+        </div>
+        <div class="peu__enllacos t-cos t-etiqueta@d">
+          <address class="peu__grup">
+            <span data-camp="contacte.adreca">Carrer de la Concòrdia 30<br>Barcelona</span>
+            <span data-camp="contacte.telefon">931 814 025</span>
+          </address>
+          <ul class="peu__grup">
+            <li><a href="#" data-camp="contacte.linkedin">LinkedIn</a></li>
+            <li><a href="#" data-camp="contacte.whatsapp">Canal de WhatsApp</a></li>
+            <!-- [pendiente A12 · Destino de «Newsletter»] sin destino hasta que Raons diga con qué envían el boletín -->
+            <li><a href="#" data-camp="contacte.newsletter">Newsletter</a></li>
+          </ul>
+          <ul class="peu__grup">
+            <li><a href="/07-maquetacion/home.html#que-fem">Serveis</a></li>
+            <li><a href="/07-maquetacion/transparencia.html">Transparència</a></li>
+            <li><a href="/07-maquetacion/monografics.html">Monogràfics</a></li>
+          </ul>
+          <ul class="peu__grup">
+            <li><a href="/07-maquetacion/politica-de-privadesa.html">Privacitat</a></li>
+            <li><a href="/07-maquetacion/avis-legal.html">Avís legal</a></li>
+            <li><a href="/07-maquetacion/politica-de-cookies.html">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="peu__marca t-marca tinta-accent">raons.coop</p>
+    </div>
+  </footer>
+
+  <!-- E01 + E09 · Menú móvil, igual que en las maquetas -->
+  <dialog class="menu-mobil" id="menu-mobil" aria-label="Menú" lang="ca">
+    <div class="capcalera menu-mobil__capcalera">
+      <div class="capcalera__interior">
+        <a class="capcalera__marca" href="/07-maquetacion/home.html" aria-label="Raons, inici">
+          <svg class="capcalera__logo" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#logo"></use></svg>
+        </a>
+        <button class="boto boto--contorn t-cos" type="button" data-menu-tancar>Tancar</button>
+      </div>
+    </div>
+    <ul class="menu-mobil__llista">
+      <li><a class="menu-mobil__enllac t-titol" href="/07-maquetacion/transparencia.html">Transparència<span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a></li>
+      <li><a class="menu-mobil__enllac t-titol" href="/07-maquetacion/monografics.html">Monogràfics<span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a></li>
+    </ul>
+    <div class="menu-mobil__peu">
+      <p class="t-etiqueta t-etiqueta--majuscules tinta-ocre">Parlem del vostre projecte</p>
+      <a class="boto-fletxa" href="mailto:hola@raons.coop" data-camp="contacte.email"><span class="boto boto--fosc t-cos">Explica’ns el teu projecte</span><span class="cercle" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false"><use href="/06-framework/assets/svg/icones.svg#fletxa"></use></svg></span></a>
+      <p class="t-cos"><span data-camp="contacte.email">hola@raons.coop</span> · <span data-camp="contacte.telefon">931 814 025</span></p>
+    </div>
+  </dialog>
+
+  <script src="/06-framework/assets/js/framework.js"></script>
+</body>
+</html>

@@ -101,7 +101,8 @@ No hay Figma de estas páginas. Las elecciones de composición son las del wiref
 - **Para Misha y Raons:** la propuesta de estilos del wireframe (§3) está hecha; falta su visto bueno. Y un riesgo de contenido: el texto legal describe la web actual (formularios de contacto y descarga, «banner flotant», Google Analytics, Google+, correo `info@raons.coop` frente a `hola@raons.coop` del pie). N04 manda copiarlo tal cual; conviene que Raons lo revise antes de publicar.
 - **404:** `[pendiente: texto de la 404]` en título, línea y `<title>`.
 - **Ritmo:** el cuerpo usa el aire del Artículo (48 / 32 entre bloques). En el Avís legal, las líneas de «Dades identificadores» quedan muy separadas; es el ritmo decidido, se señala para el visto bueno.
-- **Supuesto:** el enlace de la 404 va a `/` (la Home); en la maqueta, a la raíz del servidor (los enlaces entre maquetas son T6).
+- **Supuesto:** el enlace de la 404 va a `/` (la Home); en la maqueta, a [home.html](home.html).
+- **Enlaces entre maquetas (T6):** En la maqueta, los enlaces internos llevan a las otras maquetas; en WordPress serán las URLs reales de la fila de [planificacion-urls.csv](../02-estrategia/planificacion-urls.csv). Índice: [index.html](index.html) ([index.md](index.md)).
 
 ## 8. Evolución del framework
 
