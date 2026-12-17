@@ -1,5 +1,5 @@
 {
-  "_comentario": "Plantilla Sistema LMB. No se copia a mano: 'python3 scripts/lmb-env.py claude' genera .mcp.json desde aquí con los datos de .env.local, y solo incluye los MCP que tienen todos sus datos. woocommerce: verificar antes que la web expone /wp-json/woocommerce/mcp (Novamira ya cubre WooCommerce). Modular DS (https://mcp.modulards.com/mcp, OAuth) no necesita datos: añadirlo a mano en .mcp.json si se usa. Nunca escribir credenciales aquí.",
+  "_comentario": "Plantilla 22LMB. No se copia a mano: 'python3 scripts/lmb-env.py claude' genera .mcp.json desde aquí con los datos de .env.local, y solo incluye los MCP que tienen todos sus datos. woocommerce: verificar antes que la web expone /wp-json/woocommerce/mcp (Novamira ya cubre WooCommerce). Modular DS (https://mcp.modulards.com/mcp, OAuth) no necesita datos: añadirlo a mano en .mcp.json si se usa. Nunca escribir credenciales aquí.",
   "mcpServers": {
     "wordpress": {
       "type": "http",

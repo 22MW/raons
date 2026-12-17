@@ -1,6 +1,6 @@
-# Sistema LMB — Capa Claude Code
+# 22LMB — Capa Claude Code
 
-Este proyecto usa el **Sistema LMB**. El sistema es uno solo y se mantiene en Kilo:
+Este proyecto usa **22LMB**: el Sistema LMB con la capa 22MW encima. LMB es uno solo y se mantiene en Kilo:
 
 - **Doctrina común:** `AGENTS.md`, cargada abajo.
 - **Metodología:** `sistema-lmb/SISTEMA.md`. Lee las secciones que pida la tarea.
@@ -20,7 +20,7 @@ Este documento solo añade lo propio de Claude Code. Si contradice una skill o u
 @.kilo/agents/jefe-proyecto.md
 
 - **Quién lo hace:** código, maquetación y framework, el `desarrollador`; estructura, el `arquitecto`. El Jefe solo hace cambios literales (un texto, un enlace, un valor). Un hook pide permiso si el Jefe edita código.
-- **Roles conversacionales en la sesión principal:** Estratega, Creativo y Redactor. Antes de actuar como uno de ellos, carga su rol con `/lmb-recargar [rol]`. Necesitan diálogo, y los subagentes no lo tienen.
+- **Roles conversacionales en la sesión principal:** Estratega, Creativo y Redactor. Antes de actuar como uno de ellos, carga su rol con `/22lmb-sesion-recargar [rol]`. Necesitan diálogo, y los subagentes no lo tienen.
 - **Subagentes** (`.claude/agents/`): `arquitecto` y `desarrollador`. Al delegar, anuncia en cuál y por qué. Pásales las fuentes concretas, la skill LMB que deben cargar (regla 15), lo que falta, las restricciones y el resultado esperado.
 - **Los subagentes no preguntan:** devuelven bloqueos. Preguntar al usuario es tarea de la sesión principal, antes o después de delegar.
 - **Roles retirados en el CORE:** el Maquetador ya no existe (framework, maquetas y presentación los hace el `desarrollador`) y el Copywriter se llama Redactor. Si un documento antiguo del proyecto los nombra, aplica esta equivalencia sin reescribirlo.
@@ -36,13 +36,13 @@ Si varias tareas seguidas son del mismo subagente y el contexto no ha cambiado, 
 ### Modelo al delegar
 
 - **Todo plan dice quién lo hace y con qué modelo y esfuerzo** (por defecto `22mw/modelos.json` y `00-proyecto/modelos.json`). **Antes de lanzar o continuar un subagente, se pregunta** con el formulario: quién, modelo y esfuerzo, con la opción de cambiarlos (regla 1). También dentro de «haz todo el plan»; un lanzamiento por pregunta. La primera vez, el formulario ofrece además cuánto vale el sí (permisos que duran, regla 1).
-- **Con permiso `subagentes` vigente o en modo sin parar** (`/lmb-sin-parar`), no se pregunta: se lanza con el modelo por defecto o el del plan y se dice en una línea. Los permisos vigentes salen en el recordatorio de cada mensaje.
+- **Con permiso `subagentes` vigente o en modo sin parar** (`/22lmb-sesion-sin-parar`), no se pregunta: se lanza con el modelo por defecto o el del plan y se dice en una línea. Los permisos vigentes salen en el recordatorio de cada mensaje.
 - El hook `.claude/hooks/modelo-subagente.py` bloquea `arquitecto` y `desarrollador` lanzados sin `model` o sin skill nombrada (o «sin skill: motivo»).
 
 ### Normas a la vista
 
 - Cada subagente recibe su rol entero al arrancar (hook `rol-subagente.py`).
-- `/lmb-recargar` vuelve a poner delante rol, reglas 22MW y doctrina. Un hook avisa cuando la conversación se alarga y pregunta si recargar o cerrar.
+- `/22lmb-sesion-recargar` vuelve a poner delante rol, reglas 22MW y doctrina. Un hook avisa cuando la conversación se alarga y pregunta si recargar o cerrar.
 
 ---
 
@@ -54,9 +54,9 @@ Las reglas de trabajo del usuario están en `22mw/REGLAS.md` y se cargan aquí. 
 
 ### Capa personal (compañeros)
 
-Si esta carpeta tiene capa personal, `capas/activa.md` (la crea `/lmb-iniciar` al conectar con el equipo, no se sube a git) se carga en la línea siguiente: se suma a las reglas 22MW y manda sobre ellas en lo que cambie. Si no existe, esa línea no carga nada.
+Si esta carpeta tiene carpeta personal (`misha/` o `NOMBRE/`, en la raíz), `capa-activa.md` (la crea `/22lmb-inicio` al conectar con el equipo, no se sube a git) se carga en la línea siguiente y carga su `CAPA.md`: se suma a las reglas 22MW y manda sobre ellas en lo que cambie. Si no existe, esa línea no carga nada.
 
-@capas/activa.md
+@capa-activa.md
 
 ---
 

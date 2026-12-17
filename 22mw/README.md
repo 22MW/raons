@@ -14,6 +14,8 @@ Tu forma de trabajar encima de LMB: reglas, prompts y skills propias. El CORE de
 | `skills/crocoblocks/` (12) | Stack CrocoBlocks / CrocoBuilder. Punto de entrada: `crocoblocks-mcp-operator` (su `references/skill-map.md` dice qué skill usar en cada caso) |
 | `skills/elementor/` (2) | `elementor-setup` (configuración inicial) y `elementor-dev` (desarrollo) |
 
+**Skills solo tuyas:** en `skills/` de tu carpeta propia (`misha/skills/`, `NOMBRE/skills/`). Las conecta solas `scripts/lmb-skills.sh`, leyendo `capa-activa.md`. La de Misha lleva `admin-kit` (22MW Admin Kit), que ya no está en `skills/plugins/`.
+
 **Dónde ponerlas:** en tus skills personales, fuera de cualquier proyecto. Así no tocan el CORE de Kilo y sirven en todos los proyectos.
 
 | Herramienta | Carpeta |
@@ -42,7 +44,7 @@ Reinicia Claude Code o Codex para que las carguen.
 | [wordpress.md](wordpress.md) | Cómo trabajas WordPress por defecto (local + SFTP, estructura por MCP) |
 | [comandos/](comandos/) | `/lmb-*`: sesión, cerrar, seguimiento, iniciar, actualizar, prompt, migrar, skill-nueva |
 | [hooks/recordatorio.sh](hooks/recordatorio.sh) | Aviso automático para que Claude y Codex no olviden LMB |
-| [plantillas/capa/](plantillas/capa/CAPA.md) | Carpeta de cada compañero (`capas/NOMBRE/`): `CAPA.md` (sus reglas) y `PROMPT.md` (cómo organizarla). La copia `/lmb-iniciar` |
+| [plantillas/capa/](plantillas/capa/CAPA.md) | Carpeta propia de cada compañero (`NOMBRE/`, en la raíz): `CAPA.md` (sus reglas) y `PROMPT.md` (cómo organizarla). La copia `/22lmb-inicio`; la carga `capa-activa.md` |
 | [guia/](guia/) | La guía 22MW: `plantilla.html`, `explicaciones.tsv` y `prompts.md`; `index.html` se genera |
 
 ## Cómo crece la guía

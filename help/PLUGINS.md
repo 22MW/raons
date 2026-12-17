@@ -1,4 +1,4 @@
-# Plugins con LMB
+# Plugins con 22LMB
 
 > **Vigente · 2026-12-04 · Sustituye a PluginSystem** (el sistema viejo queda archivado en cada espacio migrado).
 
@@ -30,7 +30,7 @@ Para traer un espacio con PluginSystem: archivar antes su sistema viejo (`.claud
 | Plugin desconocido o heredado | `auditar-plugin` |
 | Algo falla | `diagnosticar-bug` (no toca código) |
 | Plugin nuevo | `crear-plugin` |
-| Admin o ajustes del plugin | `plan-backend-plugin` y `22mw-back` (siempre con el 22MW Admin Kit) |
+| Admin o ajustes del plugin | `plan-backend-plugin` y, si está disponible, `admin-kit` (22MW Admin Kit, solo en la carpeta propia de Misha) |
 | Toca WooCommerce | `extender-woocommerce` |
 | Hacer el cambio | `implementar-incremento` (LMB) |
 | Comprobar el cambio | `validar-cambio` |

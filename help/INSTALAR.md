@@ -1,8 +1,8 @@
-# Instalar el Sistema LMB en un proyecto
+# Instalar 22LMB en un proyecto
 
 ## 1. Instalar
 
-**Lo más fácil:** abre Claude en tu carpeta base de LMB y escribe `/lmb-nuevo`. Pregunta dónde y con qué nombre, crea la carpeta e instala el sistema. Después, `/lmb-iniciar` dentro del proyecto (en Codex, `$lmb-iniciar`).
+**Lo más fácil:** abre Claude en tu carpeta base de LMB y escribe `/22lmb-nuevo`. Pregunta dónde y con qué nombre, crea la carpeta e instala el sistema. Después, `/22lmb-inicio` dentro del proyecto (en Codex, `$22lmb-inicio`).
 
 A mano: abre la terminal en la carpeta del proyecto (puede estar vacía) y ejecuta:
 
@@ -12,7 +12,7 @@ bash "/Users/22mw/Local Sites/lmb/scripts/actualizar-lmb.sh" "$PWD"
 
 Responde `s` cuando lo pregunte.
 
-**Sin comando: carpeta plantilla.** En `Local Sites/_plantilla-lmb` está el sistema ya instalado, sin git ni datos. Cópiala con Finder, ponle el nombre del proyecto y sigue en el paso 2 (o directamente `/lmb-iniciar`).
+**Sin comando: carpeta plantilla.** En `Local Sites/_plantilla-lmb` está el sistema ya instalado, sin git ni datos. Cópiala con Finder, ponle el nombre del proyecto y sigue en el paso 2 (o directamente `/22lmb-inicio`).
 
 - **Otro ordenador:** comprime la plantilla con Finder (botón derecho → Comprimir) y descomprímela en un Mac con doble clic. Si los accesos de skills se rompen, `scripts/lmb-skills.sh .` los rehace. Para tener también `lmb`: `git clone https://github.com/22MW/lmb.git`.
 - **Al actualizar `lmb`, refresca la plantilla:** `bash "/Users/22mw/Local Sites/lmb/scripts/actualizar-lmb.sh" "/Users/22mw/Local Sites/_plantilla-lmb"`.
@@ -62,7 +62,7 @@ Crea `.vscode/sftp.json` con tu conexión: SSH si la tienes; FTP solo si no hay 
 
 ## 6. Empezar
 
-Abre Claude o Codex en la carpeta del proyecto y escribe `/lmb-iniciar` (en Codex, `$lmb-iniciar`). Qué hace cada comando, rol y skill: [guía 22MW](../22mw/guia/index.html).
+Abre Claude o Codex en la carpeta del proyecto y escribe `/22lmb-inicio` (en Codex, `$22lmb-inicio`). Qué hace cada comando, rol y skill: [guía 22MW](../22mw/guia/index.html).
 
 ---
 

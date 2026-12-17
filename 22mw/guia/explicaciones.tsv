@@ -8,18 +8,18 @@ creativo	Roles	Imagen: identidad, dirección de arte y contrato visual. Trabaja 
 redactor	Roles	Textos: voz de la marca, contenidos de páginas y piezas para canales. Trabaja conversando contigo.
 arquitecto	Roles	Estructura: datos, stack, wireframes, SEO técnico y automatizaciones. Trabaja solo y te devuelve el resultado.
 desarrollador	Roles	Construye: entorno, framework, maquetas, WordPress, SEO, git y publicación. Trabaja solo y te devuelve el resultado.
-lmb-sesion	Comandos 22MW	Empezar el día o retomar tras un resumen: lee sistema, reglas y estado, y te dice dónde estáis y qué toca.
-lmb-cerrar	Comandos 22MW	Acabar el día: propone apuntar estado, decisiones, limpiar temp/ y commit; aplica solo con tu OK.
-lmb-seguimiento	Comandos 22MW	Saber qué está decidido, qué falta y en qué orden, sin crear listas nuevas.
-lmb-iniciar	Comandos 22MW	Arrancar un proyecto nuevo: revisa la instalación, prepara datos, MCP y git, y empieza la conversación. En tu base de LMB (venga del zip o de un clon), explica qué es, mira todo de una vez y solo guía en lo que falte: git, conexión con GitHub, tu rama equipo/NOMBRE, tu carpeta capas/NOMBRE/, tus claves en .env.local, el origen y tus proyectos (help/COMPANEROS.md). En Codex, $lmb-iniciar.
-lmb-update	Comandos 22MW	Traer a tu LMB las novedades de Misha (main) y después ofrecer actualizar tus proyectos. Comprueba antes tu rama, tu carpeta y el origen; si algo choca fuera de tu carpeta, se queda lo de main. Pregunta antes de cada paso. En Codex, $lmb-update.
-lmb-sin-parar	Comandos 22MW	Dejar trabajando una tarea grande sin estar delante: lo comprueba todo y pide los permisos antes, y con un solo OK trabaja hasta el final con vuelta atrás en cada paso.
-lmb-nuevo	Comandos 22MW	Crear un proyecto nuevo desde tu carpeta base: pregunta dónde y con qué nombre, instala LMB y lo añade a tu lista. Después, /lmb-iniciar dentro del proyecto.
-lmb-actualizar	Comandos 22MW	Poner al día el sistema en un proyecto (o traer a lmb una versión nueva de Kilo), enseñando antes qué cambia.
-lmb-prompt	Comandos 22MW	Contar una tarea a tu manera en varios mensajes y recibir uno o varios prompts listos para otra sesión.
-lmb-migrar	Comandos 22MW	Auditar, limpiar o pasar a producción una web WordPress con datos vivos, con las lecciones de migraciones reales.
-lmb-recargar	Comandos 22MW	Volver a poner delante las normas (Jefe, reglas 22MW y doctrina) cuando la conversación es larga; con un rol (por ejemplo, redactor) carga también ese rol.
-lmb-skill-nueva	Comandos 22MW	Traer una skill de fuera: la revisa, dice si es segura o repite algo y propone dónde instalarla.
+22lmb-sesion-iniciar	Comandos: sesión y día a día	Empezar el día o retomar tras un resumen: lee sistema, reglas y estado, y te dice dónde estáis y qué toca.
+22lmb-sesion-cerrar	Comandos: sesión y día a día	Acabar el día: propone apuntar estado, decisiones, limpiar temp/ y commit; aplica solo con tu OK.
+22lmb-sesion-recargar	Comandos: sesión y día a día	Volver a poner delante las normas (Jefe, reglas 22MW y doctrina) cuando la conversación es larga; con un rol (por ejemplo, redactor) carga también ese rol.
+22lmb-sesion-sin-parar	Comandos: sesión y día a día	Dejar trabajando una tarea grande sin estar delante: lo comprueba todo y pide los permisos antes, y con un solo OK trabaja hasta el final con vuelta atrás en cada paso.
+22lmb-sesion-seguimiento	Comandos: sesión y día a día	Saber qué está decidido, qué falta y en qué orden, sin crear listas nuevas.
+22lmb-prompt	Comandos: sesión y día a día	Contar una tarea a tu manera en varios mensajes y recibir uno o varios prompts listos para otra sesión.
+22lmb-migrar	Comandos: sesión y día a día	Auditar, limpiar o pasar a producción una web WordPress con datos vivos, con las lecciones de migraciones reales.
+22lmb-inicio	Comandos: sistema	Arrancar un proyecto nuevo: revisa la instalación, prepara datos, MCP y git, y empieza la conversación. En tu base de LMB (venga del zip o de un clon), explica qué es, mira todo de una vez, pregunta en un solo formulario y hace seguido solo lo que falte: git, conexión con GitHub, tu rama equipo/NOMBRE, tu carpeta NOMBRE/ (muda la vieja capas/NOMBRE/ si queda), tus claves en .env.local, el origen y tus proyectos (help/COMPANEROS.md). En Codex, $22lmb-inicio.
+22lmb-nuevo	Comandos: sistema	Crear un proyecto nuevo desde tu carpeta base: pregunta dónde y con qué nombre, instala LMB y lo añade a tu lista. Después, /22lmb-inicio dentro del proyecto.
+22lmb-update	Comandos: sistema	Traer a tu LMB las novedades de Misha (main) y, si quieres, actualizar tus proyectos. Lo mira todo (rama, carpeta, origen, novedades), pregunta una sola vez y lo hace todo seguido; si algo choca fuera de tu carpeta, se queda lo de main, y muda la carpeta vieja capas/ a NOMBRE/. En Codex, $22lmb-update.
+22lmb-actualizar-proyectos	Comandos: sistema	Poner al día el sistema en un proyecto (o traer a lmb una versión nueva de Kilo), enseñando antes qué cambia.
+22lmb-skill-nueva	Comandos: sistema	Traer una skill de fuera: la revisa, dice si es segura o repite algo y propone dónde instalarla.
 iniciar-proyecto	Empezar y organizar	Orientar el principio de cualquier proyecto: qué es, en qué situación está y qué recorrido toca.
 descubrimiento-proyecto	Empezar y organizar	Entender a fondo una idea o proyecto antes de elegir tecnología: valor, alcance, riesgos y viabilidad.
 incorporar-proyecto-existente	Empezar y organizar	Coger un proyecto o negocio que ya existe y ver su estado real antes de decidir si se mejora, rehace o migra.
@@ -108,15 +108,14 @@ auditar-plugin	Tus skills: Plugins	Conocer a fondo un plugin traído o desconoci
 diagnosticar-bug	Tus skills: Plugins	Encontrar la causa de un error, warning o fatal con pruebas antes de arreglar nada.
 crear-plugin	Tus skills: Plugins	Crear un plugin nuevo desde cero, instalable y vacío, con su repo y su memoria _dev, en web/wp-content/plugins/.
 plan-backend-plugin	Tus skills: Plugins	Planificar el admin de un plugin: ajustes, menús, pestañas, formularios y AJAX.
-22mw-back	Tus skills: Plugins	Admin de plugin siempre con el 22MW Admin Kit: la copia maestra está aquí, en lmb, y cada plugin lleva la suya.
 extender-woocommerce	Tus skills: Plugins	Extender WooCommerce con sus APIs y hooks, sin rehacer productos, pedidos ni pagos.
 validar-cambio	Tus skills: Plugins	Validar un cambio de plugin: qué se probó, qué no, riesgos y mínimos de seguridad (nonces, escaping, capabilities).
 preparar-release	Tus skills: Plugins	Sacar una versión: número, changelog, comprobaciones y ZIP limpio en dist/.
 screen-doc	Tus skills: General	Hacer capturas de pantalla, solas o dentro de las guías: pregunta qué, para qué, tamaño, entorno e idioma, hace unas de prueba para tu OK y después todas.
 gestionar-memoria	Tus skills: Plugins	Llevar la memoria _dev de cada plugin: contexto activo, roadmap y decisiones, sin repetir investigación.
-actualizar-lmb.sh	Scripts	Instala o actualiza el sistema en un proyecto (o trae a lmb un CORE nuevo de Kilo). Enseña el plan y hace copia de seguridad. Lo usa /lmb-actualizar.
-lmb-global.sh	Scripts	Guarda qué carpeta es tu origen de LMB en este ordenador y la lista de tus proyectos (en ~/.lmb/config.json). Busca proyectos con LMB, los añade o quita, y hace que «actualiza todos» sepa cuáles son. Lo usa /lmb-iniciar.
-lmb-skills.sh	Scripts	Conecta las skills de Kilo, tus comandos y skills-proyecto/ para que Claude y Codex las vean. Se ejecuta solo al actualizar.
+actualizar-lmb.sh	Scripts	Instala o actualiza el sistema en un proyecto (o trae a lmb un CORE nuevo de Kilo). Enseña el plan y hace copia de seguridad. Lo usa /22lmb-actualizar-proyectos.
+lmb-global.sh	Scripts	Guarda qué carpeta es tu origen de LMB en este ordenador y la lista de tus proyectos (en ~/.lmb/config.json). Busca proyectos con LMB, los añade o quita, y hace que «actualiza todos» sepa cuáles son. Lo usa /22lmb-inicio.
+lmb-skills.sh	Scripts	Conecta las skills de Kilo, tus comandos, skills-proyecto/ y las skills de tu carpeta propia (la que dice capa-activa.md) para que Claude y Codex las vean. Se ejecuta solo al actualizar.
 lmb-env.py	Scripts	Lee .env.local y genera la configuración privada: .mcp.json (Claude), SFTP y comprobaciones de WordPress (check-wp).
 modelo-subagente.py	Scripts	Hook de Claude: no deja lanzar al Arquitecto ni al Desarrollador sin elegir modelo. Los modelos por defecto están en 22mw/modelos.json; un proyecto los cambia en 00-proyecto/modelos.json (también el modo sin preguntar).
 jefe-codigo.py	Scripts	Hook de Claude: si el Jefe va a editar código o maquetación, te pide permiso; eso lo hace el desarrollador. Deja pasar los cambios literales (un texto, un valor) y lo de temp/.
@@ -126,7 +125,7 @@ aviso-largo.py	Scripts	Hook de Claude: cuando la conversación se alarga (150.00
 punto-control.py	Scripts	Hook de Claude: cuando vuelve un subagente, tras un commit, push o subida, recuerda poner al día el estado y los pendientes. No escribe nada.
 lmb-base.mjs	Scripts	Puente con el actualizador de Kilo: registra y comprueba la «base» (huellas) del sistema instalado. Lo usa actualizar-lmb.sh.
 lmb-guia.py	Scripts	Genera esta guía a partir de los archivos del sistema y de 22mw/guia/explicaciones.tsv.
-recordatorio.sh	Scripts	El aviso automático para que Claude y Codex no olviden que están en LMB (al empezar, tras un resumen y en cada mensaje).
+recordatorio.sh	Scripts	El aviso automático para que Claude y Codex no olviden que están en LMB (al empezar, tras un resumen y en cada mensaje). Si queda la carpeta vieja capas/, avisa de mudarla con /22lmb-update.
 guardian-deploy.py	Scripts	Vigila los comandos de Claude: bloquea subidas inseguras (la raíz, .env, claves, .git, .claude, node_modules…), pregunta antes de publicar _dev y pide permiso para los wp que cambian WordPress. Se ajusta por proyecto en 00-proyecto/guardian.json.
 panel de Kilo	Kilo	Panel web local del proyecto (node tools/proyecto-local.mjs panel). Pensado para Kilo; en Claude y Codex no se usa.
 proyecto-local.mjs	Kilo	Herramienta de Kilo para iniciar, actualizar y recuperar el sistema en un proyecto. La usan nuestros scripts por debajo.

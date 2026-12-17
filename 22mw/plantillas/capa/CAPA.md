@@ -1,8 +1,8 @@
 # Capa de NOMBRE
 
-> **Vigente · FECHA · Nueva.** Tus reglas encima de las de 22MW. Las carga cada sesión, en Claude y en Codex, por `capas/activa.md`.
+> **Vigente · FECHA · Nueva.** Tus reglas encima de las de 22MW. Las carga cada sesión, en Claude y en Codex, por `capa-activa.md`, en la raíz.
 
-Heredas todas las reglas de [22mw/REGLAS.md](../../22mw/REGLAS.md) (P4). Aquí solo va lo que añades o cambias. Si una regla tuya choca con una de 22MW, manda la tuya, pero solo en tu carpeta y en tus proyectos.
+Heredas todas las reglas de [22mw/REGLAS.md](../22mw/REGLAS.md) (P4). Aquí solo va lo que añades o cambias. Si una regla tuya choca con una de 22MW, manda la tuya, pero solo en tu carpeta y en tus proyectos.
 
 Cómo organizar esta carpeta: [PROMPT.md](PROMPT.md).
 

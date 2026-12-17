@@ -14,7 +14,7 @@
 - Tema: `localStorage.vfKitTheme` = `light` o `dark`, **antes** de abrir la página.
 - La cabecera del plugin y su menú se quedan fijos al bajar (en AI Knowledge, 71 px): se tienen en cuenta al cortar los trozos.
 - Apartados: `h2.vf-panel` y tarjetas `h3.vf-card`; sirven para medir y para buscar zonas por estructura.
-- Identidad del admin: ver la skill `22mw-back`.
+- Identidad del admin: ver la skill `admin-kit`, si está disponible (solo en la carpeta propia de Misha, `misha/skills/admin-kit/`).
 
 ## Idioma
 

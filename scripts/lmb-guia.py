@@ -96,6 +96,8 @@ def main() -> None:
     for d in sorted((RAIZ / "22mw" / "comandos").glob("*/SKILL.md")):
         fm = frontmatter(d)
         comandos.append(ficha(fm.get("name", d.parent.name), "Comando", fm.get("description", ""), rel(d)))
+    orden_expl = list(expl)   # los comandos, en el orden de explicaciones.tsv
+    comandos.sort(key=lambda f: orden_expl.index(f["nombre"]) if f["nombre"] in expl else len(orden_expl))
 
     skills = []
     for d in skills_kilo:

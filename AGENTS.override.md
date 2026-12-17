@@ -1,8 +1,8 @@
-# Sistema LMB — Capa Codex
+# 22LMB — Capa Codex
 
 Codex lee este archivo **en lugar de** `AGENTS.md`. Kilo solo lee `AGENTS.md`, así que cada herramienta tiene su entrada sin tocar el CORE.
 
-Este proyecto usa el **Sistema LMB**. El sistema es uno solo y se mantiene en Kilo:
+Este proyecto usa **22LMB**: el Sistema LMB con la capa 22MW encima. LMB es uno solo y se mantiene en Kilo:
 
 - **Doctrina común:** `AGENTS.md`. **Léela al empezar**, porque Codex no la carga sola cuando existe este archivo.
 - **Metodología:** `sistema-lmb/SISTEMA.md`. Lee las secciones que pida la tarea.
@@ -39,7 +39,7 @@ Si varias tareas seguidas son del mismo subagente y el contexto no ha cambiado, 
 ### Esfuerzo al delegar
 
 - **Antes de lanzar un subagente**, propón el esfuerzo en una línea, con el motivo, y espera el OK: «Arquitecto · esfuerzo alto: decide la estructura de todo el MVP. ¿OK u otro?». Usa la escala E0–E4 de `elegir-modelo`.
-- **Con permiso `subagentes` vigente o en modo sin parar** (`/lmb-sin-parar`), no preguntes: usa el esfuerzo por defecto o el del plan y dilo en una línea. Los permisos vigentes salen en el recordatorio de cada mensaje (regla 1 de `22mw/REGLAS.md`).
+- **Con permiso `subagentes` vigente o en modo sin parar** (`/22lmb-sesion-sin-parar`), no preguntes: usa el esfuerzo por defecto o el del plan y dilo en una línea. Los permisos vigentes salen en el recordatorio de cada mensaje (regla 1 de `22mw/REGLAS.md`).
 - Cada agente de `.codex/agents/` lleva su esfuerzo por defecto: alto el arquitecto y medio el desarrollador. El modelo es el de la sesión. Si `00-proyecto/modelos.json` tiene `preguntar: false`, no preguntes: usa el de por defecto y dilo.
 - En Codex no hay hook que vigile el lanzamiento: depende de esta regla.
 
@@ -49,7 +49,7 @@ Si varias tareas seguidas son del mismo subagente y el contexto no ha cambiado, 
 
 **Lee `22mw/REGLAS.md` al empezar, junto con `AGENTS.md`.** Son las reglas de trabajo del usuario y **mandan sobre el CORE de LMB**. Codex no lo carga solo: si la conversación se ha resumido, vuelve a leerlo.
 
-**Capa personal (compañeros):** si existe `capas/activa.md`, léelo al empezar, después de `22mw/REGLAS.md`, y lee el `CAPA.md` que enlaza. Se suma a 22MW y manda sobre ellas en lo que cambie. Si no existe, no hay capa.
+**Capa personal (compañeros):** si existe `capa-activa.md` en la raíz, léelo al empezar, después de `22mw/REGLAS.md`, y lee el `CAPA.md` que enlaza (`misha/CAPA.md` o `NOMBRE/CAPA.md`). Se suma a 22MW y manda sobre ellas en lo que cambie. Si no existe, no hay capa.
 
 ---
 

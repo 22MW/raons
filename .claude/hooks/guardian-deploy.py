@@ -72,7 +72,7 @@ def command_from(payload):
 
 
 def block(message):
-    print("DEPLOY BLOQUEADO (Sistema LMB): " + message, file=sys.stderr)
+    print("DEPLOY BLOQUEADO (22LMB): " + message, file=sys.stderr)
     return 2
 
 
@@ -173,7 +173,7 @@ def ask(message):
     print(json.dumps({"hookSpecificOutput": {
         "hookEventName": "PreToolUse",
         "permissionDecision": "ask",
-        "permissionDecisionReason": "Sistema LMB: " + message,
+        "permissionDecisionReason": "22LMB: " + message,
     }}, ensure_ascii=False))
     return 0
 

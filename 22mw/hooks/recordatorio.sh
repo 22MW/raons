@@ -12,12 +12,21 @@ if { [ -f temp/sin-parar.json ] || [ -f temp/permisos.json ]; } && [ -f .claude/
   python3 -B .claude/hooks/sin_parar.py recordatorio 2>/dev/null
 fi
 
+# Carpeta vieja capas/ (22MW 1.21 y anteriores; P31): avisa en cada mensaje hasta que se mude a <nombre>/.
+# Llega aunque el comando que se ejecutó fuera el viejo, porque este archivo se lee de nuevo en cada mensaje.
+if [ -d capas ]; then
+  case "$(git symbolic-ref --short -q HEAD 2>/dev/null)" in
+    equipo/*) echo 'LMB · queda la carpeta vieja capas/: ejecuta /22lmb-update (en Codex, $22lmb-update) para mudarla.' ;;
+    *) echo 'LMB · queda la carpeta vieja capas/: en tu base, /22lmb-update la muda; en un proyecto, actualízalo desde tu base.' ;;
+  esac
+fi
+
 case "${1:-mensaje}" in
   inicio)
     cat <<'TXT'
-Estás en un proyecto del Sistema LMB y eres el Jefe de Proyecto.
+Estás en un proyecto 22LMB y eres el Jefe de Proyecto.
 Tu rol, AGENTS.md y 22mw/REGLAS.md (mandan sobre LMB) ya están cargados; lee estado-proyecto.md si existe.
-Si la conversación se ha resumido, ofrece /lmb-recargar y retoma desde las fuentes: no actúes de memoria.
+Si la conversación se ha resumido, ofrece /22lmb-sesion-recargar y retoma desde las fuentes: no actúes de memoria.
 El código y la maquetación los hace el desarrollador; tú, solo cambios literales.
 Antes de cada trabajo carga la skill LMB que lo cubre y síguela entera (las de fuera, solo si LMB no tiene ninguna); al encargar a un subagente, nombra la skill.
 Recuerda: nada sin orden en el último mensaje, un paso y una pregunta cada vez, el código sigue siempre el framework del proyecto (lo que sale mal se rehace desde lo que funcionaba, no se parchea), apunta al momento las decisiones en temp/decisiones-pendientes.md (se confirman al terminar la tarea) pon al día estado y documentación en cada punto de control (vuelve un subagente, subida, commit o push) termina cada respuesta con la línea de estado (regla 10) y nunca uses emojis ni iconos de colores (regla 8).

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guía 22MW · Sistema LMB</title>
+<title>Guía 22LMB</title>
 <!-- No editar index.html: se genera con python3 scripts/lmb-guia.py desde esta plantilla. -->
 <style>
 :root {
@@ -163,7 +163,7 @@ main.ancho { max-width: none; }
 </head>
 <body>
 <aside class="lateral">
-  <a class="marca" href="#inicio"><b>22MW</b> <span>· Sistema LMB</span></a>
+  <a class="marca" href="#inicio"><b>22LMB</b> <span>· LMB con la capa 22MW</span></a>
   <div class="version" id="version"></div>
   <input id="buscar" class="buscar" type="search" placeholder="Buscar: deploy, textos, wordpress…" aria-label="Buscar en la guía" autocomplete="off">
   <p class="pista">Pulsa <code>/</code> para buscar. Busca en nombres, explicaciones y descripciones técnicas.</p>
@@ -238,8 +238,8 @@ main.ancho { max-width: none; }
         <div class="capa"><h3>Tu proyecto</h3><p><code>web/</code>, carpetas de fase, <code>estado-proyecto.md</code>, <code>.env.local</code>. El trabajo de verdad. Ninguna actualización lo toca.</p></div>
       </div>
       <p><b>La lógica:</b> hablas siempre con el <b>Jefe de Proyecto</b>. Él lee el estado, decide quién hace cada cosa (un rol) y con qué receta (una skill). Lo importante se apunta en <code>estado-proyecto.md</code> y en las decisiones, para que la próxima sesión no empiece de cero. Tus reglas mandan sobre LMB: nada se cambia sin tu orden.</p>
-      <p><b>Cómo se pide algo:</b> escribe un comando (<code>/lmb-sesion</code>) o pídelo con tus palabras («revisa los textos de la home»). Si sabes la skill, puedes nombrarla («usa <code>revisar-textos</code>»). Ejemplos de cómo pedir bien: en la <a href="#lmb" data-lmb="titulo-pedir">guía LMB</a>.</p>
-      <p class="corto"><b>En pocas palabras:</b> un proyecto = una carpeta. Abres Claude o Codex en ella, empiezas con <code>/lmb-sesion</code> y acabas con <code>/lmb-cerrar</code>. Lo que se decide se apunta solo; lo que se cambia, con tu «ok».</p>
+      <p><b>Cómo se pide algo:</b> escribe un comando (<code>/22lmb-sesion-iniciar</code>) o pídelo con tus palabras («revisa los textos de la home»). Si sabes la skill, puedes nombrarla («usa <code>revisar-textos</code>»). Ejemplos de cómo pedir bien: en la <a href="#lmb" data-lmb="titulo-pedir">guía LMB</a>.</p>
+      <p class="corto"><b>En pocas palabras:</b> un proyecto = una carpeta. Abres Claude o Codex en ella, empiezas con <code>/22lmb-sesion-iniciar</code> y acabas con <code>/22lmb-sesion-cerrar</code>. Lo que se decide se apunta solo; lo que se cambia, con tu «ok».</p>
       <p><b>Documentos de ayuda</b> (en <code>help/</code>, se abren como texto):</p>
       <div class="docs">
         <a class="chip" href="../../help/INSTALAR.md">INSTALAR: instalar y plantilla</a>
@@ -253,7 +253,7 @@ main.ancho { max-width: none; }
     <section id="companeros" data-parte="empezar">
       <p class="etiqueta">Compañeros</p>
       <h2>Cómo empezar si te pasan LMB.</h2>
-      <p class="corto"><b>En pocas palabras:</b> te descargas LMB, abres Claude y escribes <code>/lmb-iniciar</code>. Te guía paso a paso: en cada paso te explica qué hace, te pregunta y, si dices sí, lo hace. Nada se hace solo.</p>
+      <p class="corto"><b>En pocas palabras:</b> te descargas LMB, abres Claude y escribes <code>/22lmb-inicio</code>. Te guía paso a paso: en cada paso te explica qué hace, te pregunta y, si dices sí, lo hace. Nada se hace solo.</p>
       <h3>Qué necesitas antes</h3><ol>
         <li><b>Cuenta de GitHub</b> (github.com). Es donde está guardado LMB. Pasa tu usuario a Misha.</li>
         <li><b>git</b>, el programa que descarga LMB y guarda tus cambios. Compruébalo en Terminal con <code>git --version</code>; si no sale una versión, en Mac: <code>xcode-select --install</code>.</li>
@@ -261,12 +261,12 @@ main.ancho { max-width: none; }
       <h3>Instalar, paso a paso</h3><ol>
         <li>Misha te invita al repositorio. Acepta la invitación del correo.</li>
         <li>Descomprime el zip de LMB que te pasa Misha y abre esa carpeta en Claude.</li>
-        <li>Escribe <code>/lmb-iniciar</code>. Comprueba lo que tienes, te dice lo que falta y te pregunta cada paso: descargar LMB de GitHub, tu nombre, tu rama y tu carpeta, y subirlo.</li>
+        <li>Escribe <code>/22lmb-inicio</code>. Comprueba lo que tienes, te dice lo que falta y te pregunta cada paso: descargar LMB de GitHub, tu nombre, tu rama y tu carpeta, y subirlo.</li>
         <li>Al final te dice qué se ha hecho y qué te queda. La carpeta del zip ya no hace falta.</li></ol>
       <h3>Qué te queda</h3><ol>
         <li><b>Tu rama</b>, <code>equipo/tu-nombre</code>: tu copia de LMB. <code>main</code> solo la cambia Misha.</li>
-        <li><b>Tu carpeta</b>, <code>capas/tu-nombre/</code>: tus reglas y skills. Se suman a las de 22MW y mandan en lo que cambies.</li>
-        <li><b>Novedades:</b> cuando Misha avise, escribe <code>/lmb-update</code>. Te cuenta qué hay nuevo, pregunta si lo trae y después si actualiza tus proyectos. Si algo choca, para y te dice que avises a Misha.</li></ol>
+        <li><b>Tu carpeta</b>, <code>tu-nombre/</code>, en la raíz: tus reglas y skills. Se suman a las de 22MW y mandan en lo que cambies.</li>
+        <li><b>Novedades:</b> cuando Misha avise, escribe <code>/22lmb-update</code>. Te cuenta qué hay nuevo, pregunta si lo trae y después si actualiza tus proyectos. Si algo choca, para y te dice que avises a Misha.</li></ol>
       <h3>Lo que hace Misha</h3><ol>
         <li>Pedirte tu usuario de GitHub e invitarte: <code>22MW/lmb</code> → Settings → Collaborators → Add people.</li>
         <li>Pasarte el zip y avisarte cuando haya novedades.</li></ol>
@@ -289,26 +289,26 @@ main.ancho { max-width: none; }
         <button role="tab" aria-selected="false" aria-controls="r-skill">Skill nueva</button>
       </div>
       <div class="recorrido" role="tabpanel" id="r-nuevo"><h3>Empezar un proyecto nuevo</h3><ol>
-        <li>Desde <code>lmb</code>: «instala el sistema en RUTA» (<code>/lmb-actualizar</code> con la ruta). O copia la carpeta <code>_plantilla-lmb</code>.</li>
-        <li>Abre Claude o Codex en el proyecto y escribe <code>/lmb-iniciar</code>.</li>
+        <li>Desde <code>lmb</code>: «instala el sistema en RUTA» (<code>/22lmb-actualizar-proyectos</code> con la ruta). O copia la carpeta <code>_plantilla-lmb</code>.</li>
+        <li>Abre Claude o Codex en el proyecto y escribe <code>/22lmb-inicio</code>.</li>
         <li>Conversa con el Jefe (y el Estratega) hasta acordar la primera versión.</li></ol></div>
       <div class="recorrido" role="tabpanel" id="r-dia" hidden><h3>El día a día</h3><ol>
-        <li>Al empezar: <code>/lmb-sesion</code>. Te dice dónde estáis, qué queda pendiente y qué toca.</li>
+        <li>Al empezar: <code>/22lmb-sesion-iniciar</code>. Te dice dónde estáis, qué queda pendiente y qué toca.</li>
         <li>Una tarea pequeña cada vez. Lo nuevo que pidas a mitad se apunta para la siguiente.</li>
         <li>Al acabar cada tarea, contestas los pendientes (<code>1 sí, 2 no</code>).</li>
-        <li>Al acabar el día: <code>/lmb-cerrar</code>. Para saber cómo va todo: <code>/lmb-seguimiento</code>.</li></ol></div>
+        <li>Al acabar el día: <code>/22lmb-sesion-cerrar</code>. Para saber cómo va todo: <code>/22lmb-sesion-seguimiento</code>.</li></ol></div>
       <div class="recorrido" role="tabpanel" id="r-encargar" hidden><h3>Encargar una tarea a otra sesión</h3><ol>
-        <li><code>/lmb-prompt</code> y cuéntala a tu manera, en varios mensajes.</li>
+        <li><code>/22lmb-prompt</code> y cuéntala a tu manera, en varios mensajes.</li>
         <li>Di «genera». Copia el prompt (o los prompts, por fases) en una sesión nueva.</li></ol></div>
       <div class="recorrido" role="tabpanel" id="r-actualizar" hidden><h3>Actualizar el sistema</h3><ol>
         <li><b>Todos los proyectos:</b> en <code>lmb</code>, «actualiza todos». Enseña la lista con la versión de cada uno; eliges cuáles y se hacen de uno en uno, con copia de seguridad.</li>
-        <li><b>Uno solo:</b> en el proyecto, <code>/lmb-actualizar</code>.</li>
-        <li><b>Si eres compañero:</b> en tu LMB, <code>/lmb-update</code>. Trae las novedades de Misha y después ofrece actualizar tus proyectos.</li>
-        <li><b>Versión nueva de Kilo:</b> en <code>lmb</code>, <code>/lmb-actualizar</code> con la ruta del paquete, en una rama nueva; probar en la copia de un proyecto y llevar a <code>main</code>.</li></ol>
+        <li><b>Uno solo:</b> en el proyecto, <code>/22lmb-actualizar-proyectos</code>.</li>
+        <li><b>Si eres compañero:</b> en tu LMB, <code>/22lmb-update</code>. Trae las novedades de Misha y después ofrece actualizar tus proyectos.</li>
+        <li><b>Versión nueva de Kilo:</b> en <code>lmb</code>, <code>/22lmb-actualizar-proyectos</code> con la ruta del paquete, en una rama nueva; probar en la copia de un proyecto y llevar a <code>main</code>.</li></ol>
         <p>Detalle: <a href="../../help/ACTUALIZACIONES.md">help/ACTUALIZACIONES.md</a>.</p></div>
       <div class="recorrido" role="tabpanel" id="r-ordenador" hidden><h3>Instalar en otro ordenador</h3><ol>
         <li>Haz un zip de <code>_plantilla-lmb</code> (ya lleva la última versión) y cópialo.</li>
-        <li>Para un proyecto nuevo: descomprime, cambia el nombre de la carpeta y <code>/lmb-iniciar</code>.</li>
+        <li>Para un proyecto nuevo: descomprime, cambia el nombre de la carpeta y <code>/22lmb-inicio</code>.</li>
         <li>Para actualizar proyectos de ese ordenador: desde la plantilla, <code>scripts/actualizar-lmb.sh RUTA</code>. Funciona sin el git de <code>lmb</code>.</li></ol>
         <p>Detalle: <a href="../../help/INSTALAR.md">help/INSTALAR.md</a>.</p></div>
       <div class="recorrido" role="tabpanel" id="r-plugins" hidden><h3>Trabajar con plugins</h3><ol>
@@ -320,9 +320,9 @@ main.ancho { max-width: none; }
         <li><code>validar-deploy</code>: enseña qué se sube y cómo, sin subir nada.</li>
         <li><code>desplegar</code>: sube solo lo validado y lo comprueba. El guardián bloquea subidas peligrosas.</li></ol></div>
       <div class="recorrido" role="tabpanel" id="r-migrar" hidden><h3>Web existente con datos vivos</h3><ol>
-        <li><code>/lmb-migrar</code>: auditoría, limpieza en staging, comparación y traspaso con vuelta atrás.</li></ol></div>
+        <li><code>/22lmb-migrar</code>: auditoría, limpieza en staging, comparación y traspaso con vuelta atrás.</li></ol></div>
       <div class="recorrido" role="tabpanel" id="r-skill" hidden><h3>Traer una skill que has encontrado</h3><ol>
-        <li><code>/lmb-skill-nueva</code> con la ruta de la carpeta: la revisa y te propone dónde instalarla.</li></ol></div>
+        <li><code>/22lmb-skill-nueva</code> con la ruta de la carpeta: la revisa y te propone dónde instalarla.</li></ol></div>
     </section>
 
     <section id="prompts" data-parte="dia">
@@ -342,7 +342,7 @@ main.ancho { max-width: none; }
           <tr><td>Sale algo mientras habláis</td><td><code>temp/decisiones-pendientes.md</code></td><td>No. Te lo dice en una línea</td></tr>
           <tr><td><b>Punto de control:</b> vuelve un subagente, se sube algo, commit, push o git nuevo</td><td><code>estado-proyecto.md</code> y la documentación que toque</td><td>No. Te dice qué cambió</td></tr>
           <tr><td>Termina una tarea («Tarea terminada»)</td><td>Pendientes → <code>00-proyecto/decisiones.md</code></td><td>Sí: contestas <code>1 sí, 2 no</code></td></tr>
-          <tr><td>Acabas el día: <code>/lmb-cerrar</code></td><td>Repaso, decisiones superadas al archivo, siguiente paso</td><td>Sí</td></tr>
+          <tr><td>Acabas el día: <code>/22lmb-sesion-cerrar</code></td><td>Repaso, decisiones superadas al archivo, siguiente paso</td><td>Sí</td></tr>
           <tr><td>Cada 7 días</td><td>Limpieza de <code>temp/</code> y documentos terminados</td><td>Sí</td></tr>
           <tr><td>Guardar en git o subir</td><td>Commit, push y deploy</td><td>Solo si lo ordenas</td></tr>
         </tbody>
@@ -365,7 +365,7 @@ main.ancho { max-width: none; }
       </div>
       <h3 class="grupo-titulo">Lo que no hace solo</h3>
       <ul><li>Commits, push, deploys y borrar: solo con tu orden.</li>
-        <li>Actualizar los proyectos: desde <code>lmb</code> con «actualiza todos» o <code>/lmb-actualizar</code>.</li>
+        <li>Actualizar los proyectos: desde <code>lmb</code> con «actualiza todos» o <code>/22lmb-actualizar-proyectos</code>.</li>
         <li>Una sesión abierta antes de actualizar sigue con las reglas viejas: ciérrala y ábrela.</li></ul>
     </section>
 
@@ -375,8 +375,8 @@ main.ancho { max-width: none; }
       <p class="corto"><b>En pocas palabras:</b> casi siempre es una sesión abierta antes de actualizar, un aviso del guardián o un acceso de skills roto. Los problemas de Kilo están en la <a href="#lmb" data-lmb="titulo-ayuda">guía LMB</a>.</p>
       <div class="acordeon">
         <details><summary>No apunta nada, o se pierde lo hablado</summary>
-          <p>Mira la última línea de la respuesta («— Estado: …»): dice si el estado está al día. Si la sesión se abrió antes de actualizar, ciérrala y ábrela. Si no, pídele «cierra la tarea» o usa <code>/lmb-cerrar</code>.</p></details>
-        <details><summary>No salen las skills o los comandos <code>/lmb-*</code></summary>
+          <p>Mira la última línea de la respuesta («— Estado: …»): dice si el estado está al día. Si la sesión se abrió antes de actualizar, ciérrala y ábrela. Si no, pídele «cierra la tarea» o usa <code>/22lmb-sesion-cerrar</code>.</p></details>
+        <details><summary>No salen las skills o los comandos <code>/22lmb-*</code></summary>
           <p>Comprueba los accesos con <code>scripts/lmb-skills.sh --comprobar .</code> y, si fallan, rehazlos con <code>scripts/lmb-skills.sh .</code>. Después, sesión nueva.</p></details>
         <details><summary>Error 401 de WordPress</summary>
           <p>Antes de culpar a un plugin de seguridad: <code>python3 scripts/lmb-env.py check-wp</code>. Suele ser la contraseña de aplicación de <code>.env.local</code>.</p></details>
@@ -505,8 +505,14 @@ function pintar() {
   DATOS.reglas_lmb.forEach((r) => (bloques[r.bloque] ||= []).push(r));
   $("#lista-reglas-lmb").innerHTML = Object.entries(bloques).map(([b, rs]) => `<h3 class="grupo-titulo">${esc(b)}</h3><ul class="reglas">${
     rs.map((r) => `<li class="${r.choque ? "choca" : ""}"><span class="n">L${r.n}</span>${fmt(r.texto)}${r.choque ? `<span class="choque">⚠ ${esc(r.choque)}</span>` : ""}</li>`).join("")}</ul>`).join("");
-  $("#lista-roles").outerHTML = fichasPlegables(DATOS.roles, `Ver los ${DATOS.roles.length} roles`);
-  $("#lista-comandos").outerHTML = fichasPlegables(DATOS.comandos, `Ver los ${DATOS.comandos.length} comandos`);
+  // Roles y comandos, abiertos; los comandos, por grupos en el orden de explicaciones.tsv (sesión primero, luego sistema)
+  $("#lista-roles").innerHTML = DATOS.roles.map((f) => ficha(f)).join("");
+  const gruposCmd = {};
+  DATOS.comandos.forEach((f) => (gruposCmd[f.grupo] ||= []).push(f));
+  const posCmd = (g) => { const i = DATOS.orden_grupos.indexOf(g); return i < 0 ? 999 : i; };
+  const tituloCmd = (g) => { const t = g.replace(/^Comandos:\s*/, ""); return t[0].toUpperCase() + t.slice(1); };
+  $("#lista-comandos").outerHTML = Object.keys(gruposCmd).sort((a, b) => posCmd(a) - posCmd(b)).map((g) =>
+    `<h3 class="grupo-titulo">${esc(tituloCmd(g))} <span class="chip">${gruposCmd[g].length}</span></h3><div class="fichas">${gruposCmd[g].map((f) => ficha(f)).join("")}</div>`).join("");
   porGrupos(DATOS.skills, $("#lista-skills"), $("#menu-grupos"));
   porGrupos(DATOS.propias, $("#lista-propias"));
   const sc = DATOS.otros.filter((f) => f.tipo === "Script"), ki = DATOS.otros.filter((f) => f.tipo === "Kilo");

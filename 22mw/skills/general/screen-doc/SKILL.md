@@ -75,7 +75,7 @@ Se enseñan al usuario (enlazadas) y se espera su OK o los cambios. **Sin ese OK
 
 ## 6. Tanda completa
 
-- Se ejecuta la lista entera. Pruebas con medida (regla 17): como mucho 100 capturas y 10 minutos por tanda; si hace falta más, avisar antes con número y tiempo.
+- Se ejecuta la lista entera. Comprobar con medida (regla 17): como mucho 100 capturas y 10 minutos por tanda; si hace falta más, avisar antes con número y tiempo.
 - **En cada captura se comprueba:** avisos de PHP en el texto de la página, errores de JavaScript y que se encontró lo que había que marcar. Si algo falla, se para y se dice; no se da por buena.
 - Al acabar, si hubo cambios temporales (idioma, opción de un asistente), se comprueba que quedaron como estaban.
 

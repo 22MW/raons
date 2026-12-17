@@ -18,6 +18,7 @@
 - 2026-12-15 · N05 · El staging no se indexa: casilla «Disuadir a los motores de búsqueda» de WordPress, sin contraseña en Plesk.
 - 2026-12-15 · N06 · Staging con `WP_ENVIRONMENT_TYPE=staging`, zona horaria `Europe/Madrid` y sin editor de archivos en el panel.
 - 2026-12-15 · N07 · `.mcp.json` del proyecto con solo Novamira y JetEngine contra el staging (sin la entrada `wordpress` de la plantilla, que duplica Novamira). Lleva credenciales: nunca en git.
+- 2026-12-17 · A98 · Copias de seguridad del staging. Todas en el servidor, en `/root/backups/raons/` (fuera de la web y aparte de otros proyectos); no se bajan al Mac ni van a GitHub. **Cada día de trabajo, al empezar:** copia entera (base de datos y archivos), y se guardan las de los 5 últimos días. **Antes de cada cambio en la web:** copia de la base de datos, siempre, para poder volver atrás. **Si se tocan archivos importantes:** también copia entera, aunque el código esté en GitHub. **Al acabar el desarrollo:** se borra la carpeta entera, para no llevar nada a producción. Porque así siempre se puede volver atrás sin llenar el Mac ni el repositorio.
 
 ## URLs y SEO
 

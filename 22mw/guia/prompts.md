@@ -8,7 +8,7 @@
 Para qué: abrir una sesión y saber dónde estáis y qué toca, sin cambiar nada.
 
 ```
-Empezamos sesión. Usa /lmb-sesion y dime en pocas líneas: dónde estamos, qué decisiones quedan pendientes y cuál es el siguiente paso seguro. No cambies nada hasta que te diga.
+Empezamos sesión. Usa /22lmb-sesion-iniciar y dime en pocas líneas: dónde estamos, qué decisiones quedan pendientes y cuál es el siguiente paso seguro. No cambies nada hasta que te diga.
 ```
 
 ## Cerrar el día
@@ -16,7 +16,7 @@ Empezamos sesión. Usa /lmb-sesion y dime en pocas líneas: dónde estamos, qué
 Para qué: dejar el estado y las decisiones al día y salir con un prompt para mañana.
 
 ```
-Cerramos por hoy. Usa /lmb-cerrar. Primero enséñame qué archivos tocarías y qué decisiones quedan por confirmar; aplica solo cuando te diga «hazlo». Al final dame el prompt para la próxima conversación.
+Cerramos por hoy. Usa /22lmb-sesion-cerrar. Primero enséñame qué archivos tocarías y qué decisiones quedan por confirmar; aplica solo cuando te diga «hazlo». Al final dame el prompt para la próxima conversación.
 ```
 
 ## Empezar un proyecto nuevo
@@ -24,7 +24,7 @@ Cerramos por hoy. Usa /lmb-cerrar. Primero enséñame qué archivos tocarías y 
 Para qué: preparar la carpeta y arrancar la conversación para entender el proyecto.
 
 ```
-Quiero empezar un proyecto nuevo en esta carpeta. Usa /lmb-iniciar: comprueba qué hay, dime qué falta y pregúntame los pasos de uno en uno. Luego conversa conmigo para entender qué quiero hacer, antes de proponer nada.
+Quiero empezar un proyecto nuevo en esta carpeta. Usa /22lmb-inicio: comprueba qué hay, dime qué falta y pregúntame los pasos de uno en uno. Luego conversa conmigo para entender qué quiero hacer, antes de proponer nada.
 ```
 
 ## Apuntar mejoras del sistema mientras trabajo
@@ -40,7 +40,7 @@ Mientras trabajamos, cada vez que te diga «mejora:» apunta la nota en temp/mej
 Para qué: traer al proyecto abierto lo nuevo del sistema, con copia de seguridad y viendo antes qué cambia.
 
 ```
-Actualiza este proyecto a la última versión de LMB con /lmb-actualizar. Pregúntame dónde está lmb si no lo sabes, enséñame qué cambia y para si hay conflictos. No apliques nada hasta que te diga «hazlo».
+Actualiza este proyecto a la última versión de LMB con /22lmb-actualizar-proyectos. Pregúntame dónde está lmb si no lo sabes, enséñame qué cambia y para si hay conflictos. No apliques nada hasta que te diga «hazlo».
 ```
 
 ## Encargar una tarea a otra sesión
@@ -48,7 +48,7 @@ Actualiza este proyecto a la última versión de LMB con /lmb-actualizar. Pregú
 Para qué: convertir lo que cuentas, aunque sea desordenado, en un prompt completo para pegar en una sesión nueva.
 
 ```
-Quiero encargar una tarea a otra sesión. Usa /lmb-prompt. Te la cuento a mi manera en varios mensajes; resume lo que entiendes después de cada uno y no generes nada hasta que diga «genera».
+Quiero encargar una tarea a otra sesión. Usa /22lmb-prompt. Te la cuento a mi manera en varios mensajes; resume lo que entiendes después de cada uno y no generes nada hasta que diga «genera».
 ```
 
 ## Revisar una web existente antes de tocarla
@@ -64,5 +64,5 @@ Esta web ya existe y todavía no hemos tocado nada. Usa auditar-web-existente: d
 Para qué: revisar una skill descargada o copiada de otro sitio antes de instalarla.
 
 ```
-Tengo una skill que no es de LMB, en esta carpeta: RUTA. Usa /lmb-skill-nueva: léela entera, dime qué hace, si es segura y si repite algo que ya tenemos, y propón dónde ponerla. No instales nada hasta que te diga «hazlo».
+Tengo una skill que no es de LMB, en esta carpeta: RUTA. Usa /22lmb-skill-nueva: léela entera, dime qué hace, si es segura y si repite algo que ya tenemos, y propón dónde ponerla. No instales nada hasta que te diga «hazlo».
 ```

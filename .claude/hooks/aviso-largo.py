@@ -4,14 +4,14 @@
 Lee el transcript de la sesión, toma el uso de la última respuesta del asistente
 (input_tokens + cache_creation_input_tokens + cache_read_input_tokens) como tamaño de
 la conversación y, si pasa un umbral, añade un contexto para que Claude pregunte al
-usuario si recarga las normas (/lmb-recargar) o cierra y abre otra (/lmb-cerrar).
+usuario si recarga las normas (/22lmb-sesion-recargar) o cierra y abre otra (/22lmb-sesion-cerrar).
 
 Umbrales: `aviso_conversacion` de 22mw/modelos.json (lo que cambie el proyecto, en
 00-proyecto/modelos.json). Por defecto, primero a 150000 y luego cada 100000 más.
 Cada umbral avisa una sola vez por sesión: el estado se guarda en $TMPDIR.
 Ante cualquier error, sale sin avisar y sin bloquear.
 
-Modo sin parar (/lmb-sin-parar): si temp/sin-parar.json está activo, en lugar de
+Modo sin parar (/22lmb-sesion-sin-parar): si temp/sin-parar.json está activo, en lugar de
 preguntar dice a Claude que recargue él mismo las normas y siga con el plan.
 """
 import json
@@ -103,11 +103,11 @@ def main():
         texto = (f"LMB · la conversación ocupa unos {tokens} tokens y estás en modo sin parar. "
                  "No preguntes al usuario: recarga tú las normas releyendo "
                  ".kilo/agents/jefe-proyecto.md, 22mw/REGLAS.md, AGENTS.md y "
-                 "22mw/comandos/lmb-sin-parar/SKILL.md, y sigue con el plan.")
+                 "22mw/comandos/22lmb-sesion-sin-parar/SKILL.md, y sigue con el plan.")
     else:
         texto = (f"LMB · la conversación ocupa unos {tokens} tokens. Antes de seguir con lo "
-                 "pedido, pregunta al usuario en una línea si quiere /lmb-recargar (vuelve a "
-                 "poner delante las normas) o cerrar con /lmb-cerrar y abrir otra.")
+                 "pedido, pregunta al usuario en una línea si quiere /22lmb-sesion-recargar (vuelve a "
+                 "poner delante las normas) o cerrar con /22lmb-sesion-cerrar y abrir otra.")
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
                                              "additionalContext": texto}},
                      ensure_ascii=False))

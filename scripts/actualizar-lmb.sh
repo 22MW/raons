@@ -1,5 +1,5 @@
 #!/bin/bash
-# Sustituye solo las piezas del Sistema LMB por la versión nueva, sin tocar el resto.
+# Sustituye solo las piezas de 22LMB por la versión nueva, sin tocar el resto.
 #
 # Uso:
 #   scripts/actualizar-lmb.sh PROYECTO            instala o actualiza el sistema de lmb en un proyecto
@@ -14,6 +14,10 @@
 #     que conserva ediciones locales y para si hay conflictos.
 #   - sin base (proyecto antiguo o nuevo): copia completa y después registra la base.
 # La capa Claude/Codex siempre se copia con rsync. Las huellas necesitan Node 22+.
+# Carpeta personal (la que dice capa-activa.md del origen, p. ej. misha/): si existe y está fuera de git,
+# se copia como espejo a la raíz de los proyectos (no a la plantilla _plantilla*) y se crea capa-activa.md si falta.
+# En un proyecto con git se ignoran en .git/info/exclude, sin tocar su .gitignore. La de un compañero va a git
+# en su rama: no se copia. Además retira el montaje anterior (capas/misha/ y capas/activa.md) de los proyectos.
 #
 # Guía: scripts/README-actualizar-lmb.md
 set -euo pipefail
@@ -33,6 +37,10 @@ CAPA_FILES=(CLAUDE.md AGENTS.override.md .codex/hooks.json .env.example .mcp.exa
 FUSION_FILES=(.claude/settings.json)    # se copian fusionando: lo del sistema manda y se conserva lo propio del proyecto
 IF_MISSING=(.gitignore)                 # solo se copian si el proyecto no tiene uno
 LINKS=(.claude/skills .agents/skills)   # carpetas de accesos: las rehace scripts/lmb-skills.sh
+ACTIVA_MD=capa-activa.md                # qué carpeta personal carga el proyecto («@NOMBRE/CAPA.md»); se crea solo si falta
+VIEJO_DIR=capas/misha                   # montaje anterior (22MW 1.21): se retira de los proyectos
+VIEJO_ACTIVA=capas/activa.md
+VIEJO_LINEA="@capas/misha/CAPA.md"
 
 die() { echo "ERROR: $*" >&2; exit 1; }
 GLOBAL_SH="$LMB/scripts/lmb-global.sh"
@@ -80,7 +88,7 @@ SKILLS_SH="$LMB/scripts/lmb-skills.sh"   # accesos de .claude/skills y .agents/s
 
 # Historial de lmb: cada versión de cada archivo que ha estado en la capa o en una carpeta retirada.
 # Con git se lee del repositorio; sin git (una copia de la plantilla) se lee de lmb-huellas.txt,
-# que el script regenera en lmb cada vez que actualiza un proyecto desde allí.
+# que el script regenera en lmb (rama main, la de Misha) cada vez que actualiza un proyecto desde allí.
 HUELLAS="$LMB/scripts/lmb-huellas.txt"
 CON_GIT=0
 command -v git >/dev/null 2>&1 && git -C "$LMB" rev-parse --git-dir >/dev/null 2>&1 && CON_GIT=1
@@ -209,7 +217,7 @@ if [ "$MODO" = proyecto ]; then
   command -v python3 >/dev/null 2>&1 || die "Hace falta python3 para actualizar un proyecto."
   # Una base LMB (otro clon de lmb, como la rama equipo/NOMBRE de un compañero) no es un proyecto.
   if [ -f "$GLOBAL_SH" ] && motivo="$(bash "$GLOBAL_SH" es-base "$DESTINO" 2>/dev/null)"; then
-    die "El destino es una base LMB, no un proyecto ($motivo). No se ha cambiado nada: una base se actualiza con /lmb-update, no con este script."
+    die "El destino es una base LMB, no un proyecto ($motivo). No se ha cambiado nada: una base se actualiza con /22lmb-update, no con este script."
   fi
   # No se baja la versión de la 22MW: si el destino tiene una más nueva que el origen, se para.
   v_org="$(tr -d ' \t\r\n' < "$ORIGEN/22mw/VERSION" 2>/dev/null || true)"
@@ -233,8 +241,32 @@ if [ "$MODO" = proyecto ]; then
   fi
 fi
 
-# --- Huellas para copias sin git (la plantilla): se regeneran en lmb ---
-if [ "$MODO" = proyecto ] && [ "$CON_GIT" = 1 ]; then
+# --- Carpeta personal: la que dice capa-activa.md del origen, si existe y está fuera de git; nunca a la plantilla ---
+MISHA=0; ACTIVA_ESTADO=""; MISHA_GIT=0; MISHA_DIR=""; ACTIVA_LINEA=""
+if [ "$MODO" = proyecto ] && [ -f "$ORIGEN/$ACTIVA_MD" ]; then
+  nom="$(sed -n 's#^@\([A-Za-z0-9][A-Za-z0-9._-]*\)/CAPA\.md[[:space:]]*$#\1#p' "$ORIGEN/$ACTIVA_MD" | head -1)"
+  if [ -n "$nom" ] && [ -d "$ORIGEN/$nom" ] && [ "$CON_GIT" = 1 ] && git -C "$ORIGEN" check-ignore -q "$nom/CAPA.md"; then
+    case "$(basename "$DESTINO")" in _plantilla*) ;; *) MISHA=1; MISHA_DIR="$nom"; ACTIVA_LINEA="@$nom/CAPA.md" ;; esac
+  fi
+fi
+# --- Montaje anterior en el proyecto (capas/misha/, capas/activa.md y sus líneas de .git/info/exclude) ---
+VIEJOS=(); VIEJO_EXCL=""
+if [ "$MODO" = proyecto ]; then
+  [ -d "$DESTINO/$VIEJO_DIR" ] && VIEJOS+=("$VIEJO_DIR")
+  [ -f "$DESTINO/$VIEJO_ACTIVA" ] && [ "$(grep -v '^[[:space:]]*$' "$DESTINO/$VIEJO_ACTIVA")" = "$VIEJO_LINEA" ] && VIEJOS+=("$VIEJO_ACTIVA")
+  if [ -e "$DESTINO/.git" ] && command -v git >/dev/null 2>&1; then
+    e="$(git -C "$DESTINO" rev-parse --git-path info/exclude 2>/dev/null || true)"
+    case "$e" in /*|"") ;; *) e="$DESTINO/$e" ;; esac
+    [ -n "$e" ] && [ -f "$e" ] && grep -qxF -e "$VIEJO_DIR/" -e "$VIEJO_ACTIVA" "$e" && VIEJO_EXCL="$e"
+  fi
+fi
+
+# --- Huellas para copias sin git (la plantilla): se regeneran solo en el lmb de Misha (P32) ---
+# El de Misha es el único en la rama main. La base de un compañero (rama equipo/NOMBRE) no las toca:
+# un cambio sin guardar ahí bloquearía su siguiente /22lmb-update.
+RAMA_LMB=""
+[ "$CON_GIT" = 1 ] && RAMA_LMB="$(git -C "$LMB" symbolic-ref --short -q HEAD 2>/dev/null || true)"
+if [ "$MODO" = proyecto ] && [ "$CON_GIT" = 1 ] && [ "$RAMA_LMB" = main ]; then
   tmp="$(mktemp)"
   # Historial más las versiones actuales: así, al hacer commit, la lista no cambia. Nunca se incluye a sí misma.
   { historial "${CAPA_DIRS[@]}" "${RETIRADAS[@]}"
@@ -314,9 +346,52 @@ for f in ${FUSION[@]+"${FUSION[@]}"}; do
   printf '%-26s %s\n' "$f" "$estado"
 done
 if [ ${#LNKS[@]} -gt 0 ]; then
-  if [ -d "$DESTINO/.kilo/skills" ] && "$SKILLS_SH" --comprobar "$DESTINO"; then estado="igual"
-  else estado="se rehacen los accesos (skills de Kilo + comandos 22mw)"; TOTAL=$((TOTAL + 1)); fi
+  faltan=0   # skills de la carpeta personal que el proyecto aún no tiene conectadas (--comprobar mira el proyecto de hoy)
+  if [ "$MISHA" = 1 ] && [ -d "$ORIGEN/$MISHA_DIR/skills" ]; then
+    for d in "$ORIGEN/$MISHA_DIR"/skills/*/; do
+      [ -f "$d/SKILL.md" ] || continue
+      [ "$(readlink "$DESTINO/.claude/skills/$(basename "$d")" 2>/dev/null)" = "../../$MISHA_DIR/skills/$(basename "$d")" ] || faltan=1
+    done
+  fi
+  if [ "$faltan" = 0 ] && [ -d "$DESTINO/.kilo/skills" ] && "$SKILLS_SH" --comprobar "$DESTINO"; then estado="igual"
+  else estado="se rehacen los accesos (skills de Kilo, 22mw y carpeta personal)"; TOTAL=$((TOTAL + 1)); fi
   printf '%-26s %s\n' "skills (Claude y Codex)" "$estado"
+fi
+if [ "$MISHA" = 1 ]; then
+  out="$(rsync -ani --delete --exclude .DS_Store "$ORIGEN/$MISHA_DIR/" "$DESTINO/$MISHA_DIR/" 2>/dev/null || true)"
+  if [ -d "$DESTINO/$MISHA_DIR" ]; then
+    n=$(printf '%s\n' "$out" | grep -c '^>f+++++++' || true)
+    c=$(printf '%s\n' "$out" | grep '^>f' | grep -vc '^>f+++++++' || true)
+  else n=$(printf '%s\n' "$out" | grep -c '^>f' || true); c=0; fi
+  r=$(printf '%s\n' "$out" | grep -c '^\*deleting' || true)
+  printf '%-26s %s\n' "$MISHA_DIR/" "carpeta personal, espejo de lmb: $n nuevos, $c cambiados, $r retirados"
+  TOTAL=$((TOTAL + n + c + r))
+  if [ ! -e "$DESTINO/$ACTIVA_MD" ]; then ACTIVA_ESTADO="nuevo"; TOTAL=$((TOTAL + 1))
+  elif grep -qxF "$ACTIVA_LINEA" "$DESTINO/$ACTIVA_MD"; then ACTIVA_ESTADO="igual (ya carga $ACTIVA_LINEA)"
+  else ACTIVA_ESTADO="se conserva el del proyecto (AVISO: no carga $ACTIVA_LINEA)"; fi
+  printf '%-26s %s\n' "$ACTIVA_MD" "$ACTIVA_ESTADO"
+  if [ -e "$DESTINO/.git" ] && command -v git >/dev/null 2>&1; then
+    if git -C "$DESTINO" check-ignore -q "$MISHA_DIR/CAPA.md" && git -C "$DESTINO" check-ignore -q "$ACTIVA_MD"; then
+      printf '%-26s %s\n' "git del proyecto" "ya los ignora"
+    else
+      MISHA_GIT=1; TOTAL=$((TOTAL + 1))
+      printf '%-26s %s\n' "git del proyecto" "se ignoran en .git/info/exclude (local; su .gitignore no se toca)"
+    fi
+  else
+    printf '%-26s %s\n' "git del proyecto" "sin git: si lo creas, ignora $MISHA_DIR/ y $ACTIVA_MD"
+  fi
+fi
+for v in ${VIEJOS[@]+"${VIEJOS[@]}"}; do
+  TOTAL=$((TOTAL + 1))
+  if [ "$v" = "$VIEJO_DIR" ]; then printf '%-26s %s\n' "$v/" "se retira (montaje anterior; la carpeta personal va en la raíz)"
+  else printf '%-26s %s\n' "$v" "se retira (montaje anterior; ahora $ACTIVA_MD)"; fi
+done
+if [ "$MODO" = proyecto ] && [ -f "$DESTINO/$VIEJO_ACTIVA" ] && [ -z "$(printf '%s\n' ${VIEJOS[@]+"${VIEJOS[@]}"} | grep -xF "$VIEJO_ACTIVA")" ]; then
+  printf '%-26s %s\n' "$VIEJO_ACTIVA" "AVISO: se conserva, no es el de antes ($VIEJO_LINEA); ya no lo carga nadie: pásalo a $ACTIVA_MD"
+fi
+if [ -n "$VIEJO_EXCL" ]; then
+  TOTAL=$((TOTAL + 1))
+  printf '%-26s %s\n' "git del proyecto" "se quitan $VIEJO_DIR/ y $VIEJO_ACTIVA de .git/info/exclude"
 fi
 for f in ${MISS[@]+"${MISS[@]}"}; do
   if [ -e "$DESTINO/$f" ]; then estado="se conserva el del proyecto"
@@ -360,6 +435,9 @@ existentes=()
 TODO=("${DIRS[@]}" "${FILES[@]}" ${FUSION[@]+"${FUSION[@]}"})
 [ "$CORE_MODO" = huellas ] && TODO+=("${CORE_DIRS[@]}" "${CORE_FILES[@]}")
 TODO+=(${RETIRAR[@]+"${RETIRAR[@]}"})
+[ "$MISHA" = 1 ] && TODO+=("$MISHA_DIR")
+TODO+=(${VIEJOS[@]+"${VIEJOS[@]}"})
+case "$VIEJO_EXCL" in "$DESTINO"/*) TODO+=("${VIEJO_EXCL#"$DESTINO"/}") ;; esac
 for p in "${TODO[@]}" ${LNKS[@]+"${LNKS[@]}"}; do [ -e "$DESTINO/$p" ] || [ -L "$DESTINO/$p" ] && existentes+=("$p"); done
 if [ ${#existentes[@]} -gt 0 ]; then
   tar -czf "$BK" -C "$DESTINO" "${existentes[@]}"
@@ -385,6 +463,25 @@ for f in "${FILES[@]}"; do
   mkdir -p "$DESTINO/$(dirname "$f")"
   cp -p "$ORIGEN/$f" "$DESTINO/$f"
 done
+if [ "$MISHA" = 1 ]; then
+  mkdir -p "$DESTINO/$MISHA_DIR"
+  rsync -a --delete --exclude .DS_Store "$ORIGEN/$MISHA_DIR/" "$DESTINO/$MISHA_DIR/"
+  [ -e "$DESTINO/$ACTIVA_MD" ] || printf '%s\n' "$ACTIVA_LINEA" > "$DESTINO/$ACTIVA_MD"
+  if [ "$MISHA_GIT" = 1 ]; then
+    excl="$(git -C "$DESTINO" rev-parse --git-path info/exclude)"
+    case "$excl" in /*) ;; *) excl="$DESTINO/$excl" ;; esac
+    mkdir -p "$(dirname "$excl")"; touch "$excl"
+    for ig in "/$MISHA_DIR/" "/$ACTIVA_MD"; do grep -qxF "$ig" "$excl" || printf '%s\n' "$ig" >> "$excl"; done
+  fi
+fi
+for v in ${VIEJOS[@]+"${VIEJOS[@]}"}; do rm -rf "${DESTINO:?}/$v"; echo "Retirado: $v (montaje anterior; está en la copia de seguridad)"; done
+if [ -d "$DESTINO/capas" ] && [ -z "$(find "$DESTINO/capas" -mindepth 1 ! -name .DS_Store -print -quit)" ]; then
+  rm -rf "${DESTINO:?}/capas"; echo "Retirada: capas/ (vacía)"
+fi
+if [ -n "$VIEJO_EXCL" ]; then
+  t="$(mktemp)"; grep -vxF -e "$VIEJO_DIR/" -e "$VIEJO_ACTIVA" "$VIEJO_EXCL" > "$t" || true
+  cat "$t" > "$VIEJO_EXCL"; rm -f "$t"
+fi
 i=0
 for f in ${FUSION[@]+"${FUSION[@]}"}; do
   mkdir -p "$DESTINO/$(dirname "$f")"

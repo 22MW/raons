@@ -7,7 +7,7 @@ description: Planificar cambios en el backend/admin de un plugin: pantallas de a
 
 Skill especializada de backend/admin. Normalmente se encadena desde el plan acordado con el Jefe. No implementa ni modifica settings reales.
 
-**Quién la ejecuta:** la sesión principal para el plan. Si hay uso del 22MW Admin Kit, navegación, settings o guardado, la decisión técnica la cierra el subagente `arquitecto` antes de desarrollar. El admin usa siempre el 22MW Admin Kit: se encadena `22mw-back`.
+**Quién la ejecuta:** la sesión principal para el plan. Si hay uso del 22MW Admin Kit, navegación, settings o guardado, la decisión técnica la cierra el subagente `arquitecto` antes de desarrollar. El admin usa el 22MW Admin Kit con la skill `admin-kit` **si está disponible** (solo en la carpeta propia de Misha, `misha/skills/admin-kit/`). Si no está, se sigue sin ella; lo que dice abajo del kit solo aplica cuando está.
 
 Relevo minimo: pantallas afectadas, navegacion, carga de contenido, datos, permisos, criterios y riesgos.
 
@@ -30,7 +30,7 @@ Convertir una idea de backend/admin en un alcance claro, seguro y ejecutable, se
 - No programar.
 - No mezclar frontend público con backend/admin salvo que el usuario lo pida explícitamente.
 - No cambiar lógica funcional del plugin si el objetivo es solo interfaz de administración.
-- AJAX: lo fija el 22MW Admin Kit, guardar y actuar sin recargar siempre que se pueda ([punto 7](../22mw-back/22mw-framework-kit/README.md#7-ajax-todo-lo-que-se-pueda-sin-recargar), vía `22mw-back`).
+- AJAX: guardar y actuar sin recargar siempre que se pueda. Con el kit, lo fija su README (punto 7, vía `admin-kit`).
 - No tocar settings reales, base de datos ni permisos sin plan y permiso explícito.
 - Mantener cambios por fases pequeñas.
 - Separar visual, arquitectura, implementación y QA.
@@ -62,9 +62,9 @@ Convertir una idea de backend/admin en un alcance claro, seguro y ejecutable, se
 
 Definir siempre:
 
-- Navegación: la fija el 22MW Admin Kit ([punto 4](../22mw-back/22mw-framework-kit/README.md#4-estructura-de-la-pantalla), vía `22mw-back`).
-- Carga de contenido: sin recargar siempre que se pueda ([punto 7](../22mw-back/22mw-framework-kit/README.md#7-ajax-todo-lo-que-se-pueda-sin-recargar)).
-- Día y noche: lo hace el kit, con el botón de la cabecera y la elección recordada en el navegador; con qué modo se abre se elige con `theme` en `setup()` ([punto 10](../22mw-back/22mw-framework-kit/README.md#10-modo-día-y-modo-noche)).
+- Navegación: con el kit, la fija su README (punto 4, vía `admin-kit`).
+- Carga de contenido: sin recargar siempre que se pueda (con el kit, punto 7).
+- Día y noche: con el kit, lo hace él, con el botón de la cabecera y la elección recordada en el navegador; con qué modo se abre se elige con `theme` en `setup()` (punto 10).
 - Componentes: header, menú, cards, formularios, switches, botones, avisos, editores.
 - Fallback si falla JS/AJAX.
 
@@ -157,7 +157,7 @@ Revisar siempre:
 
 Para cambios de backend/admin medianos o grandes:
 
-1. Subagente `arquitecto`: estructura, uso del 22MW Admin Kit (`22mw-back`), navegación, datos, seguridad y riesgos.
+1. Subagente `arquitecto`: estructura, uso del 22MW Admin Kit (`admin-kit`, si está disponible), navegación, datos, seguridad y riesgos.
 2. Subagente `desarrollador`: solo el alcance aprobado, con `implementar-incremento` (LMB).
 3. `validar-cambio`: visual, guardado, navegación, responsive y regresiones cercanas.
 4. La sesión principal consolida memoria con `gestionar-memoria`: `roadmap.md`, `decisiones.md` y `visual.html`.

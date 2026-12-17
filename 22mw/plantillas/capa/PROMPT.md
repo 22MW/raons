@@ -1,13 +1,14 @@
 # Cómo organizar tu carpeta
 
-> **Vigente · FECHA · Nuevo.** Lo crea `/lmb-iniciar` al conectarte con el equipo. Puedes pegar este texto a Claude o a Codex cuando quieras ordenar tu carpeta.
+> **Vigente · FECHA · Nuevo.** Lo crea `/22lmb-inicio` al conectarte con el equipo. Puedes pegar este texto a Claude o a Codex cuando quieras ordenar tu carpeta.
 
-Esta es tu carpeta, `capas/NOMBRE/`, en tu rama `equipo/NOMBRE` del repositorio de LMB. Solo tú la cambias y solo se sube a tu rama, nunca a `main`. El resto del sistema lo manda `main`: lo que cambies fuera de esta carpeta se pierde al recibir novedades con `/lmb-update` (P18).
+Esta es tu carpeta, `NOMBRE/` (en la raíz), en tu rama `equipo/NOMBRE` del repositorio de LMB. Solo tú la cambias y solo se sube a tu rama, nunca a `main`. El resto del sistema lo manda `main`: lo que cambies fuera de esta carpeta se pierde al recibir novedades con `/22lmb-update` (P18).
 
 ## Qué va aquí
 
 - [CAPA.md](CAPA.md): tus reglas, encima de las de 22MW. Una regla por línea, con la fecha.
 - Tus notas y prompts que quieras guardar, en archivos `.md` cortos con nombre claro.
+- Tus skills, en `skills/` (cada una en su carpeta con su `SKILL.md`). Las conecta `scripts/lmb-skills.sh` para Claude y Codex.
 - **Opcional:** tu propia `guia.html`, una guía de cómo trabajas tú, si te sirve. Pídela a Claude o a Codex con este archivo y tu `CAPA.md` delante.
 
 ## Qué no va aquí
@@ -18,4 +19,4 @@ Esta es tu carpeta, `capas/NOMBRE/`, en tu rama `equipo/NOMBRE` del repositorio 
 
 ## Prompt para ordenarla
 
-> Lee `capas/NOMBRE/CAPA.md` y `capas/NOMBRE/PROMPT.md`. Ayúdame a ordenar mi carpeta: dime qué hay, qué sobra y qué falta, y propón cambios sin hacerlos. Nada de claves en la carpeta: van en `.env.local`. Un paso y una pregunta cada vez.
+> Lee `NOMBRE/CAPA.md` y `NOMBRE/PROMPT.md`. Ayúdame a ordenar mi carpeta: dime qué hay, qué sobra y qué falta, y propón cambios sin hacerlos. Nada de claves en la carpeta: van en `.env.local`. Un paso y una pregunta cada vez.

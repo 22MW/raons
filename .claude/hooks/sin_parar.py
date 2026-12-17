@@ -118,7 +118,7 @@ def recordatorio(raiz=None):
     if activo:
         lineas.append(
             "LMB · MODO SIN PARAR activo hasta el %s · plan: %s · para las tareas de ese plan "
-            "valen las normas de la Parte 2 de 22mw/comandos/lmb-sin-parar/SKILL.md (reglas 1, 2, 4, "
+            "valen las normas de la Parte 2 de 22mw/comandos/22lmb-sesion-sin-parar/SKILL.md (reglas 1, 2, 4, "
             "9, 10 y 16 aflojadas como dice allí); fuera del plan y en el resto de reglas, todo igual."
             % (activo["hasta"], activo["plan"] or "sin plan indicado"))
     partes = []

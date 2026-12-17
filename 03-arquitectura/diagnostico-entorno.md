@@ -51,8 +51,8 @@ Módulos de Apache cargados: `rewrite`, `headers`, `setenvif`, `proxy_fcgi`. El 
 
 | Cambio | Cómo |
 | --- | --- |
-| Copia de la base de datos | `wp db export` → `/root/backups/raons-staging-20261215-1406.sql` (2,3 MB, 15 tablas, volcado completo, permisos 600) |
-| Copia de `.htaccess` | en la raíz **no había**. Se copió el único existente, el del sandbox de Novamira, a `/root/backups/raons-staging-20261215-1406.novamira-sandbox.htaccess` (no se ha tocado) |
+| Copia de la base de datos | `wp db export` → `/root/backups/raons/raons-staging-20261215-1406.sql` (2,3 MB, 15 tablas, volcado completo, permisos 600) |
+| Copia de `.htaccess` | en la raíz **no había**. Se copió el único existente, el del sandbox de Novamira, a `/root/backups/raons/raons-staging-20261215-1406.novamira-sandbox.htaccess` (no se ha tocado) |
 | Enlaces permanentes `/%postname%/` | `wp rewrite structure '/%postname%/'` |
 | `.htaccess` de WordPress | generado por el propio WordPress (`wp rewrite flush --hard`, indicando a WP-CLI que `mod_rewrite` está cargado); propietario `construccio:psacln`, 644 |
 | Paso de la cabecera `Authorization` | ya lo incluye el bloque estándar de WordPress: `RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]`. No hizo falta nada más |
@@ -83,7 +83,7 @@ No comprobado: que el cliente MCP de Claude Code se conecte. `.mcp.json` no exis
 ```bash
 ssh arnau-root
 cd /var/www/vhosts/construccio.link/raons.construccio.link
-wp --allow-root db import /root/backups/raons-staging-20261215-1406.sql   # enlaces simples y Novamira apagado
+wp --allow-root db import /root/backups/raons/raons-staging-20261215-1406.sql   # enlaces simples y Novamira apagado
 rm .htaccess                                                              # antes no existía
 ```
 
@@ -123,15 +123,15 @@ Aplica las decisiones N05, N06 y N07 de [decisiones.md](../00-proyecto/decisione
 
 **Aviso:** `lmb-env.py claude` vuelve a añadir `wordpress` y `bricks-wordpress` cada vez que se ejecuta, porque salen de la plantilla. Tras regenerarlo hay que quitarlos otra vez. El mismo comando copia también los datos `LMB_` al bloque `env` de `.claude/settings.local.json` (fuera de git, 600).
 
-Copias: `/root/backups/raons-staging-20261215-1839.sql` y `/root/backups/raons-staging-20261215-1839.wp-config.php` (600).
+Copias: `/root/backups/raons/raons-staging-20261215-1839.sql` y `/root/backups/raons/raons-staging-20261215-1839.wp-config.php` (600).
 
 Cómo deshacer:
 
 ```bash
 ssh arnau-root
 cd /var/www/vhosts/construccio.link/raons.construccio.link
-wp --allow-root db import /root/backups/raons-staging-20261215-1839.sql          # blog_public y zona horaria
-cp -p /root/backups/raons-staging-20261215-1839.wp-config.php wp-config.php     # quita las dos constantes
+wp --allow-root db import /root/backups/raons/raons-staging-20261215-1839.sql          # blog_public y zona horaria
+cp -p /root/backups/raons/raons-staging-20261215-1839.wp-config.php wp-config.php     # quita las dos constantes
 ```
 
 En local: borrar `.mcp.json`. Solo las constantes: `wp --allow-root config delete WP_ENVIRONMENT_TYPE` y `... config delete DISALLOW_FILE_EDIT`.

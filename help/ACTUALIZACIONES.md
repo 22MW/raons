@@ -1,9 +1,9 @@
-# Actualizaciones del Sistema LMB
+# Actualizaciones de 22LMB
 
 Cómo llega una versión nueva de LMB a `lmb` y de `lmb` a los proyectos, sin romper los que ya están en marcha y manteniendo Claude, Codex y Kilo.
 
 Herramienta: `scripts/actualizar-lmb.sh` (detalle técnico en `scripts/README-actualizar-lmb.md`).
-Comando: `/lmb-actualizar` (ver el final).
+Comando: `/22lmb-actualizar-proyectos` (ver el final).
 
 **Dos versiones:** la de LMB (`0.4.1`) es la del CORE de Kilo y no se toca a mano: la cambia una versión nueva de Kilo. La de tu capa está en `22mw/VERSION` y se sube en cada commit que cambie la capa (22MW, Claude o Codex): un número más el segundo dígito; el primero, si cambia mucho. `scripts/actualizar-lmb.sh --todos` enseña las dos de cada proyecto.
 
@@ -53,12 +53,12 @@ Hace su propio respaldo en `.lmb/respaldos/` y, si se corta, se recupera con `no
 
 Los archivos salen **siempre de `lmb`**; el script se ejecuta desde allí.
 
-- **La primera vez** (proyecto viejo): desde `lmb`. Abre Claude o Codex en `lmb` y pide «actualiza el proyecto RUTA», o usa `/lmb-actualizar` y dale la ruta. El proyecto aún no tiene el comando.
-- **Las siguientes:** desde `lmb` igual, o desde el proyecto con `/lmb-actualizar`, que pregunta dónde está `lmb`.
+- **La primera vez** (proyecto viejo): desde `lmb`. Abre Claude o Codex en `lmb` y pide «actualiza el proyecto RUTA», o usa `/22lmb-actualizar-proyectos` y dale la ruta. El proyecto aún no tiene el comando.
+- **Las siguientes:** desde `lmb` igual, o desde el proyecto con `/22lmb-actualizar-proyectos`, que pregunta dónde está `lmb`.
 
 ## Lista de proyectos del ordenador
 
-Cada ordenador marca **un origen** y guarda la lista de sus proyectos en `~/.lmb/config.json` (fuera de cualquier proyecto). La gestiona `scripts/lmb-global.sh` (`estado`, `marcar-origen`, `buscar`, `anadir`, `quitar`, `lista`) y `/lmb-iniciar` la prepara abriendo el origen: marca, busca proyectos con LMB, enseña sus versiones y añade los elegidos. Con ella, «actualiza todos» (`actualizar-lmb.sh --todos`) recorre esa lista y no la carpeta padre; los proyectos que se actualizan desde el origen entran solos. Sin ese archivo, todo funciona como antes. Detalle: `scripts/README-actualizar-lmb.md`.
+Cada ordenador marca **un origen** y guarda la lista de sus proyectos en `~/.lmb/config.json` (fuera de cualquier proyecto). La gestiona `scripts/lmb-global.sh` (`estado`, `marcar-origen`, `buscar`, `anadir`, `quitar`, `lista`) y `/22lmb-inicio` la prepara abriendo el origen: marca, busca proyectos con LMB, enseña sus versiones y añade los elegidos. Con ella, «actualiza todos» (`actualizar-lmb.sh --todos`) recorre esa lista y no la carpeta padre; los proyectos que se actualizan desde el origen entran solos. Sin ese archivo, todo funciona como antes. Detalle: `scripts/README-actualizar-lmb.md`.
 
 ## Caso B — Proyecto que ya está en el sistema nuevo (con base)
 
@@ -93,5 +93,5 @@ Los proyectos se actualizan **de uno en uno**, nunca en bloque, y solo después 
 
 ## Comandos
 
-- `/lmb-actualizar` ([22mw/comandos/lmb-actualizar/SKILL.md](../22mw/comandos/lmb-actualizar/SKILL.md)) hace los casos A, B y C en Claude y en Codex: enseña el plan, aplica con orden y comprueba.
-- Prompts para pegar en sesiones nuevas: se generan con `/lmb-prompt` cuando hagan falta.
+- `/22lmb-actualizar-proyectos` ([22mw/comandos/22lmb-actualizar-proyectos/SKILL.md](../22mw/comandos/22lmb-actualizar-proyectos/SKILL.md)) hace los casos A, B y C en Claude y en Codex: enseña el plan, aplica con orden y comprueba.
+- Prompts para pegar en sesiones nuevas: se generan con `/22lmb-prompt` cuando hagan falta.

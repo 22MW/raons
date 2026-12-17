@@ -27,4 +27,4 @@ Se elige al preparar el proyecto (skills `configurar-entorno-desarrollo` y `conf
 - Producción solo se **mira** mientras se desarrolla, nunca se cambia.
 - Con MCP, pedir solo lo necesario: `return` resumido en `execute-php`, nada de volcados enteros. Mejor una ability concreta que `execute-php` genérico.
 - Cambiar URLs en la base de datos: siempre `wp search-replace`, nunca `UPDATE` a mano (rompe los datos serializados).
-- Si la web ya existe y tiene datos vivos, primero `/lmb-migrar`.
+- Si la web ya existe y tiene datos vivos, primero `/22lmb-migrar`.
