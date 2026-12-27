@@ -73,3 +73,31 @@ web/wp-content/backups*/
 # === Copia de las maquetas para subir al staging (se genera; no se versiona) ===
 web/maquetas/
 web/maquetas-admin/
+
+# >>> LMB (bloque de scripts/actualizar-lmb.sh: no editar entre las marcas)
+# El sistema LMB se copia y se actualiza desde lmb: no va al git del proyecto, y temp/ tampoco.
+/sistema-lmb/
+/.kilo/
+/vendor/
+/tools/
+/guia/
+/help/
+/scripts/
+/22mw/
+/misha/
+/.claude/
+/.codex/
+/.agents/
+/.lmb/
+/.lmb-locks/
+/AGENTS.md
+/AGENTS.override.md
+/CLAUDE.md
+/capa-activa.md
+/kilo.example.jsonc
+/MANIFIESTO-PAQUETE.json
+/.mcp.example.json
+/.env.example
+/.vscode/sftp.example.json
+/temp/
+# <<< LMB
